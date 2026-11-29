@@ -66,6 +66,12 @@ export function choose(slug: string): void {
   save(KEY, slug)
 }
 
+/** Mark the active state inside a newly materialized subtree. */
+export function syncState(root: ParentNode): void {
+  if (!chosen) return
+  root.querySelectorAll(`[data-geo="${CSS.escape(chosen)}"]`).forEach((el) => el.classList.add('is-sel'))
+}
+
 for (const area of document.querySelectorAll<HTMLElement>('[data-peek]')) {
   const tile = (e: Event) => (e.target as Element).closest<HTMLElement>('a[data-geo]')?.dataset.geo
   const peek = (slug: string | undefined) => slug && apply(slug, true)

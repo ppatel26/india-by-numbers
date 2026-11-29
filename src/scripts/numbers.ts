@@ -9,21 +9,30 @@ type Mode = 'indian' | 'intl'
 const KEY = 'ibn:numbers'
 let mode: Mode = 'intl'
 
-function apply(next: Mode): void {
-  if (next === mode) return
-  mode = next
-  document.querySelectorAll<Element>('[data-alt]').forEach((el) => {
+function swapIn(root: ParentNode): void {
+  root.querySelectorAll<Element>('[data-alt]').forEach((el) => {
     const alt = el.getAttribute('data-alt')!
     el.setAttribute('data-alt', el.textContent ?? '')
     el.textContent = alt
   })
-  document.querySelectorAll<Element>('[data-tip-alt]').forEach((el) => {
+  root.querySelectorAll<Element>('[data-tip-alt]').forEach((el) => {
     const alt = el.getAttribute('data-tip-alt')!
     el.setAttribute('data-tip-alt', el.getAttribute('data-tip') ?? '')
     el.setAttribute('data-tip', alt)
   })
+}
+
+function apply(next: Mode): void {
+  if (next === mode) return
+  mode = next
+  swapIn(document)
   document.querySelectorAll<HTMLButtonElement>('[data-numbers]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.numbers === mode)))
   document.documentElement.dataset.numbers = mode
+}
+
+/** Apply the active number mode to a newly materialized subtree. */
+export function syncNumbers(root: ParentNode): void {
+  if (mode === 'indian') swapIn(root)
 }
 
 document.addEventListener('click', (e) => {

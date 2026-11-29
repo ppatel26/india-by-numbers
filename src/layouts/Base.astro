@@ -6,6 +6,7 @@ import { NOINDEX, SITE, ogImagePath } from '~/lib/site'
 import { tokenCss } from '~/lib/tokens'
 import display from '@fontsource/marcellus/files/marcellus-latin-400-normal.woff2?url'
 import body from '@fontsource/hanken-grotesk/files/hanken-grotesk-latin-400-normal.woff2?url'
+import bold from '@fontsource/hanken-grotesk/files/hanken-grotesk-latin-600-normal.woff2?url'
 
 interface Props {
   title: string
@@ -35,6 +36,7 @@ const full = path === '/' ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE
     <meta name="description" content={description} />
     <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={body} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bold} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonical} />
     {NOINDEX && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -56,6 +58,27 @@ const full = path === '/' ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     <style is:inline set:html={tokenCss()} />
+    <script
+      type="speculationrules"
+      is:inline
+      set:html={JSON.stringify({
+        prerender: [
+          {
+            where: {
+              and: [
+                { href_matches: '/*' },
+                { not: { href_matches: '/api/*' } },
+                { not: { href_matches: '/charts/*.*' } },
+                { not: { href_matches: '/data/*' } },
+                { not: { href_matches: '/og/*' } },
+                { not: { selector_matches: '[download]' } },
+              ],
+            },
+            eagerness: 'moderate',
+          },
+        ],
+      })}
+    />
     <slot name="head" />
   </head>
   <body>

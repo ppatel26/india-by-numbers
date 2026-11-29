@@ -3,11 +3,11 @@ import Seal from './Seal.astro'
 import { SITE } from '~/lib/site'
 ---
 
-<a class="wordmark" href="/" aria-label={`${SITE.name}, home`}>
+<a class="wordmark" href="/">
   <Seal size={32} />
   <span>
-    <span class="name">{SITE.name}</span>
-    <span class="hi" lang="hi">{SITE.hindiName}</span>
+    <span class="name">{SITE.name}<span class="visually-hidden">, home</span></span>
+    <span class="hi" lang="hi" aria-hidden="true">{SITE.hindiName}</span>
   </span>
 </a>
 

@@ -13,15 +13,18 @@ interface Props {
   topic: TopicSlug
   size: number
   deep?: boolean
+  sizes?: string
+  eager?: boolean
+  priority?: boolean
 }
-const { topic, size, deep = false } = Astro.props
+const { topic, size, deep = false, sizes, eager = false, priority = false } = Astro.props
 const alt = emblemAlt(topic)
 ---
 
 {
   alt !== undefined && (
     <div class:list={['medallion', { deep }]} style={`--ground:${pigments[topic].hex};--size:${size}px`}>
-      <Emblem name={topic} alt={alt} size={Math.round(size * 0.78)} />
+      <Emblem name={topic} alt={alt} size={Math.round(size * 0.78)} sizes={sizes} eager={eager} priority={priority} />
     </div>
   )
 }

@@ -30,7 +30,7 @@ import { SITE } from '~/lib/site'
           {home.search.tryTerms.map((t) => <a href={`/search/?q=${encodeURIComponent(t)}`}>{t}</a>)}
         </p>
       </div>
-      <Emblem name="home" alt={EMBLEM_ALT.home} size={200} eager />
+      <Emblem name="home" alt={EMBLEM_ALT.home} size={200} sizes="(max-width: 720px) 84px, 200px" eager priority />
     </div>
   </header>
 

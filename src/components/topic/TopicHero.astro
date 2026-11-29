@@ -68,7 +68,7 @@ const parts = Array.from({ length: turns }, () => legend).flat()
           </textPath>
         </text>
       </svg>
-      {alt !== undefined && <Emblem name={topic.slug} alt={alt} eager />}
+      {alt !== undefined && <Emblem name={topic.slug} alt={alt} sizes="(max-width: 900px) 88px, 280px" eager priority />}
     </div>
   </div>
 </header>

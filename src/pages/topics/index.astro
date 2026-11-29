@@ -63,11 +63,15 @@ function kindOf(c: Chart): string {
 
   <div class="wrap">
     <ul class="topics">
-      {topics.map((t) => {
+      {topics.map((t, i) => {
         const row = page.rows[t.slug]
         return (
           <li class:list={['topic', { bare: !hasEmblem(t.slug) }]}>
-            {hasEmblem(t.slug) && <div class="tile"><Medallion topic={t.slug} size={128} /></div>}
+            {hasEmblem(t.slug) && (
+              <div class="tile">
+                <Medallion topic={t.slug} size={128} sizes="(max-width: 720px) 75px, 100px" eager={i < 2} priority={i === 0} />
+              </div>
+            )}
             <div>
               <h2 class="display name">{t.name}</h2>
               <p class="deva muted" lang="hi">{t.hindi}</p>

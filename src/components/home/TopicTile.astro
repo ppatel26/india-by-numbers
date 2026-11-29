@@ -21,7 +21,7 @@ const count = charts.filter((c) => c.topic.slug === topic.slug).length
 
 <li class:list={['tile', p.text === 'light' ? 'on-dark' : 'on-light']} style={`--ground:${p.hex}`} data-jaali>
   <p class="label count">{count} charts</p>
-  <Medallion topic={topic.slug} size={156} deep />
+  <Medallion topic={topic.slug} size={156} deep sizes="(max-width: 640px) 59px, 122px" />
   <h3>
     <a href={`/${topic.slug}/`} class="display">{topic.name}</a>
     <span class="deva" lang="hi">{topic.hindi}</span>

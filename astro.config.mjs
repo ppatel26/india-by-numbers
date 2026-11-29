@@ -32,9 +32,10 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   compressHTML: true,
-  // Inline the CSS: one round trip less before the first paint.
+  // Inline cleaned CSS (no base64 font subsets via assetsInlineLimit: 0): zero render-blocking CSS requests.
   build: { format: 'directory', inlineStylesheets: 'always' },
   vite: {
+    build: { assetsInlineLimit: 0 },
     ssr: { external: ['@resvg/resvg-js'] },
     plugins: [labSave],
   },

@@ -60,33 +60,56 @@ const steps = page && chart.kind === 'states' ? timelineOf(chart) : []
   )}
   </div>
   )}
-  {views.map((v) => (
-    <div class:list={['view', v]} id={`${id}-${v}`} role={views.length > 1 ? 'tabpanel' : undefined} aria-labelledby={views.length > 1 ? `${id}-tab-${v}` : undefined} hidden={v !== open}>
-      {v === 'table' ? (
-        <ChartTable chart={chart} />
-      ) : v === 'map' && steps.length > 0 ? (
-        <div class="timeline" data-timeline>
-          {steps.map((s, i) => (
-            <div data-step={i} hidden={i !== steps.length - 1}>
-              <div class="w-wide" set:html={renderPlot(s.chart, 'map', 'wide').html} />
-              <div class="w-narrow" set:html={renderPlot(s.chart, 'map', 'narrow').html} />
-            </div>
-          ))}
-          <label class="slider">
-            <span class="label muted">{steps[0]!.label}</span>
-            <input type="range" min="0" max={steps.length - 1} value={steps.length - 1} step="1" aria-label="Month" aria-valuetext={steps.at(-1)!.label} data-labels={steps.map((s) => s.label).join('|')} />
-            <span class="label muted">{steps.at(-1)!.label}</span>
-            <output class="label">{steps.at(-1)!.label}</output>
-          </label>
-        </div>
-      ) : (
-        <>
-          <div class="w-wide" set:html={renderPlot(chart, v, 'wide').html} />
-          <div class="w-narrow" set:html={renderPlot(chart, v, 'narrow').html} />
-        </>
-      )}
-    </div>
-  ))}
+  {views.map((v) => {
+    const lazy = hidden || (v !== open && (v === 'table' || v === 'map'))
+    return (
+      <div class:list={['view', v]} id={`${id}-${v}`} role={views.length > 1 ? 'tabpanel' : undefined} aria-labelledby={views.length > 1 ? `${id}-tab-${v}` : undefined} hidden={v !== open}>
+        {lazy ? (
+          <template data-lazy>
+            {v === 'table' ? (
+              <ChartTable chart={chart} />
+            ) : (
+              <>
+                <div class="w-wide" set:html={renderPlot(chart, v, 'wide').html} />
+                <div class="w-narrow" set:html={renderPlot(chart, v, 'narrow').html} />
+              </>
+            )}
+          </template>
+        ) : v === 'table' ? (
+          <ChartTable chart={chart} />
+        ) : v === 'map' && steps.length > 0 ? (
+          <div class="timeline" data-timeline>
+            {steps.map((s, i) => (
+              <div data-step={i} hidden={i !== steps.length - 1}>
+                {i !== steps.length - 1 ? (
+                  <template data-lazy>
+                    <div class="w-wide" set:html={renderPlot(s.chart, 'map', 'wide').html} />
+                    <div class="w-narrow" set:html={renderPlot(s.chart, 'map', 'narrow').html} />
+                  </template>
+                ) : (
+                  <>
+                    <div class="w-wide" set:html={renderPlot(s.chart, 'map', 'wide').html} />
+                    <div class="w-narrow" set:html={renderPlot(s.chart, 'map', 'narrow').html} />
+                  </>
+                )}
+              </div>
+            ))}
+            <label class="slider">
+              <span class="label muted">{steps[0]!.label}</span>
+              <input type="range" min="0" max={steps.length - 1} value={steps.length - 1} step="1" aria-label="Month" aria-valuetext={steps.at(-1)!.label} data-labels={steps.map((s) => s.label).join('|')} />
+              <span class="label muted">{steps.at(-1)!.label}</span>
+              <output class="label">{steps.at(-1)!.label}</output>
+            </label>
+          </div>
+        ) : (
+          <>
+            <div class="w-wide" set:html={renderPlot(chart, v, 'wide').html} />
+            <div class="w-narrow" set:html={renderPlot(chart, v, 'narrow').html} />
+          </>
+        )}
+      </div>
+    )
+  })}
   {chart.note && <p class="note">Note: {chart.note}</p>}
   <figcaption class="foot">
     <Hallmark {...chart.punches} status={chart.status} checked={chart.checked} />

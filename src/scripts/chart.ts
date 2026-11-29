@@ -1,4 +1,15 @@
 /** Chart tabs (Chart, Table, Map) and the hover tooltip for anything with data-tip. */
+import { syncNumbers } from './numbers'
+import { syncState } from './state'
+
+/** Materialize deferred <template data-lazy> panels on first reveal, syncing active state and number mode. */
+function hydrate(el: Element): void {
+  const tpls = el.querySelectorAll<HTMLTemplateElement>('template[data-lazy]')
+  if (!tpls.length) return
+  for (const tpl of tpls) tpl.replaceWith(tpl.content)
+  syncNumbers(el)
+  syncState(el)
+}
 
 function select(frame: Element, view: string, focus = false): void {
   const tabs = frame.querySelectorAll<HTMLButtonElement>('[role="tab"]')
@@ -8,7 +19,10 @@ function select(frame: Element, view: string, focus = false): void {
     tab.setAttribute('aria-selected', String(on))
     tab.tabIndex = on ? 0 : -1
     const panel = document.getElementById(tab.getAttribute('aria-controls') ?? '')
-    if (panel) panel.hidden = !on
+    if (panel) {
+      if (on) hydrate(panel)
+      panel.hidden = !on
+    }
     if (on && focus) tab.focus()
   }
 }
@@ -36,6 +50,10 @@ function swap(from: HTMLElement, to: HTMLElement, focus: boolean): void {
   from.hidden = true
   to.hidden = false
   if (view) select(to, view)
+  else {
+    const openPanel = to.querySelector<HTMLElement>('.view:not([hidden])')
+    if (openPanel) hydrate(openPanel)
+  }
   if (focus) to.querySelector<HTMLAnchorElement>(`[data-period="${to.dataset.chart}"]`)?.focus()
 }
 
@@ -69,19 +87,35 @@ const tab = new URLSearchParams(location.search).get('tab')
 if (tab) document.querySelectorAll('[data-chart]').forEach((f) => select(f, tab))
 
 const tip = document.querySelector<HTMLElement>('.tip')
+let activeTipEl: Element | null = null
+let activeTipText = ''
+let tipW = 0
+let tipH = 0
+
+function hideTip(): void {
+  if (!tip) return
+  tip.hidden = true
+  activeTipEl = null
+  activeTipText = ''
+}
 
 function show(el: Element, x: number, y: number): void {
   if (!tip) return
-  const [head, ...rest] = (el.getAttribute('data-tip') ?? '').split('\n')
-  tip.replaceChildren()
-  const strong = document.createElement('strong')
-  strong.textContent = head ?? ''
-  tip.append(strong, rest.join('\n'))
-  tip.hidden = false
-  const w = tip.offsetWidth
-  const h = tip.offsetHeight
-  tip.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - w - 8))}px`
-  tip.style.top = `${y + h + 20 > innerHeight ? y - h - 14 : y + 14}px`
+  const text = el.getAttribute('data-tip') ?? ''
+  if (el !== activeTipEl || text !== activeTipText || tip.hidden) {
+    const [head, ...rest] = text.split('\n')
+    tip.replaceChildren()
+    const strong = document.createElement('strong')
+    strong.textContent = head ?? ''
+    tip.append(strong, rest.join('\n'))
+    tip.hidden = false
+    tipW = tip.offsetWidth
+    tipH = tip.offsetHeight
+    activeTipEl = el
+    activeTipText = text
+  }
+  tip.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - tipW - 8))}px`
+  tip.style.top = `${y + tipH + 20 > innerHeight ? y - tipH - 14 : y + 14}px`
 }
 
 document.addEventListener('pointermove', (e) => {
@@ -89,7 +123,7 @@ document.addEventListener('pointermove', (e) => {
   if (e.pointerType === 'touch') return
   const el = (e.target as Element).closest?.('[data-tip]')
   if (el) show(el, e.clientX, e.clientY)
-  else if (tip) tip.hidden = true
+  else if (activeTipEl) hideTip()
 })
 
 document.addEventListener('focusin', (e) => {
@@ -100,7 +134,7 @@ document.addEventListener('focusin', (e) => {
 })
 
 document.addEventListener('focusout', () => {
-  if (tip) tip.hidden = true
+  hideTip()
 })
 
 // On touch screens a tap on any mark shows its readout. On a linked mark (a tile, a state name,
@@ -122,10 +156,10 @@ document.addEventListener(
       show(el, e.clientX, e.clientY)
     } else if (el && !link) {
       pinned = null
-      if (tip) tip.hidden = true
+      hideTip()
     } else if (!el) {
       pinned = null
-      if (tip) tip.hidden = true
+      hideTip()
     }
   },
   true,
@@ -137,7 +171,7 @@ addEventListener(
   () => {
     if (touch && tip && !tip.hidden) {
       pinned = null
-      tip.hidden = true
+      hideTip()
     }
   },
   { passive: true },
@@ -150,7 +184,11 @@ for (const tl of document.querySelectorAll<HTMLElement>('[data-timeline]')) {
   const labels = input.dataset.labels!.split('|')
   input.addEventListener('input', () => {
     const i = Number(input.value)
-    tl.querySelectorAll<HTMLElement>('[data-step]').forEach((s) => (s.hidden = Number(s.dataset.step) !== i))
+    tl.querySelectorAll<HTMLElement>('[data-step]').forEach((s) => {
+      const on = Number(s.dataset.step) === i
+      if (on) hydrate(s)
+      s.hidden = !on
+    })
     out.textContent = labels[i] ?? ''
     input.setAttribute('aria-valuetext', labels[i] ?? '')
   })
