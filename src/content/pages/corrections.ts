@@ -48,7 +48,7 @@ const corrections: CorrectionsPage = {
   },
   policy: {
     heading: 'Our policy',
-    body: "We check every report against the publisher's release. A fixed error keeps a dated note on its chart for 12 months and a row in this log. A publisher revision is not a correction: it goes on the Releases page.",
+    body: "We check every report against the publisher's release. A fixed error keeps a dated note on its chart for 12 months and a row in this log. A publisher revision isn't a correction: it goes on the Releases page.",
   },
   form: {
     heading: 'Report a problem',
@@ -57,7 +57,7 @@ const corrections: CorrectionsPage = {
       page: { label: 'Page', placeholder: '', hint: 'Filled in when you come from a chart.' },
       problem: {
         label: 'What looks wrong',
-        placeholder: "For example: the value for Kerala in October 2026 does not match MoSPI's table.",
+        placeholder: "For example: the value for Kerala in October 2026 doesn't match MoSPI's table.",
         multiline: true,
       },
       source: { label: 'Source you checked', placeholder: 'Link or document name' },
@@ -65,8 +65,8 @@ const corrections: CorrectionsPage = {
     },
     submit: 'Send report',
     status: {
-      sent: 'Thank you. We have your report and will check it against the source.',
-      error: 'We could not send the report. Try again.',
+      sent: "Thank you. We have your report and we'll check it against the source.",
+      error: "We couldn't send the report. Try again.",
     },
     links: { report: 'Report a problem', contact: 'Contact' },
   },

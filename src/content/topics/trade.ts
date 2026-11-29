@@ -191,7 +191,7 @@ const topic: Topic = {
             slug: 'current-account-parts',
             checked: CHECKED,
             title: 'Parts of the current account, 2006-07 to 2025-26',
-            subtitle: 'Net value of each part, US$ billion, India. Columns above zero bring money in; columns below zero take it out.',
+            subtitle: 'Net value of each part, US$ billion, India. Columns above zero bring money in, and columns below zero take it out.',
             punches: { office: 'RBI', unit: 'US$ billion', period: '2025-26' },
             status: ['Provisional'],
             note: 'The parts add up to the current account balance, within rounding. The data table gives the balance for each year.',
@@ -217,7 +217,7 @@ const topic: Topic = {
             know: [
               'Goods is the trade balance in the balance of payments: exports minus imports. Services covers travel, transportation, insurance, government services and miscellaneous services, which include software and business services. Private transfers are mostly money that Indians abroad send home. Income is investment income and compensation of employees, received minus paid.',
               'India had a current account surplus of US$23.9 billion in 2020-21, when imports fell.',
-              'Goods come from Table 128. The other parts come from Table 130, which starts in 2006-07. RBI also prints both tables in ₹ crore (Tables 129 and 131); the data file keeps them.',
+              'Goods come from Table 128. The other parts come from Table 130, which starts in 2006-07. RBI also prints both tables in ₹ crore (Tables 129 and 131), and the data file keeps them.',
               BPM_KNOW,
               PRELIMINARY_KNOW,
             ],
@@ -495,7 +495,7 @@ const topic: Topic = {
               'Foreign currency assets in US dollars include the change in value of other currencies that RBI holds, such as the euro, sterling and yen.',
               'Gold includes 200 tonnes that RBI bought from the IMF on 3 November 2009. SDRs include IMF allocations on 28 August 2009 and 23 August 2021.',
               'Import cover is reserves divided by a month of imports (Table 241). It was 10.59 months in 2025-26 and 17.38 months in 2020-21.',
-              'RBI also prints reserves in ₹ crore. The rupee value changes with the exchange rate; the data file keeps both.',
+              'RBI also prints reserves in ₹ crore. The rupee value changes with the exchange rate, and the data file keeps both.',
             ],
             processing: [
               'Read the four parts and the total from Handbook Table 144, in US$ million, at the end of each financial year from 1968-69 to 2025-26.',
@@ -519,9 +519,9 @@ const topic: Topic = {
     revisions:
       'RBI marks 2025-26 as provisional or preliminary in every table, and 2024-25 as revised in most. The next Handbook will revise them. We use the word Provisional for both.',
     breaks:
-      'The share of GDP uses the GDP series of its time, with new bases in 2004-05, 2011-12 and 2022-23; the chart breaks at each. The Handbook gives no year in which RBI moved from the BPM5 to the BPM6 presentation, so the current account charts show no break for it.',
+      'The share of GDP uses the GDP series of its time, with new bases in 2004-05, 2011-12 and 2022-23, and the chart breaks at each. The Handbook gives no year in which RBI moved from the BPM5 to the BPM6 presentation, so the current account charts show no break for it.',
     coverage:
-      'India only. Current account parts: 2006-07 to 2025-26. Current account share of GDP: 1987-88 to 2025-26. Goods trade: 1987-88 to 2025-26. Goods by commodity: 2020-21 to 2025-26; by partner: 2021-22 to 2025-26. Reserves: end of March 1969 to end of March 2026. All values in US$, as RBI prints them; RBI also prints ₹ tables.',
+      'India only. Current account parts: 2006-07 to 2025-26. Current account share of GDP: 1987-88 to 2025-26. Goods trade: 1987-88 to 2025-26. Goods by commodity: 2020-21 to 2025-26, and by partner: 2021-22 to 2025-26. Reserves: end of March 1969 to end of March 2026. All values in US$, as RBI prints them (RBI also prints ₹ tables).',
     missing:
       'No figures by state. No services trade by partner country. Customs and balance of payments goods figures differ, so the trade charts and the current account charts do not match. Reuse: the RBI Copyright Policy says its material "may be reproduced accurately and without modification, subject to appropriate acknowledgement of the RBI as the source".',
   },

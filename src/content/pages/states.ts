@@ -110,11 +110,11 @@ const states: StatesPage = {
     eyebrow: 'About the data',
     heading: 'Which states does each data set cover?',
     intro:
-      `India has had ${count.states} states and ${count.uts} union territories since 2020. The latest census, in 2011, counted 35 units, so three of today's tiles do not match it.`,
+      `India has had ${count.states} states and ${count.uts} union territories since 2020. The latest census, in 2011, counted 35 units, so three of today's tiles don't match it.`,
     changes: [
       {
         heading: 'Telangana',
-        body: 'Formed from Andhra Pradesh in 2014. Census 2011 counts it inside Andhra Pradesh, so Telangana has no 2011 figures. 2011 Andhra Pradesh figures do not compare with later ones.',
+        body: "Formed from Andhra Pradesh in 2014. Census 2011 counts it inside Andhra Pradesh, so Telangana has no 2011 figures. 2011 Andhra Pradesh figures don't compare with later ones.",
       },
       {
         heading: 'Ladakh',
@@ -132,7 +132,7 @@ const states: StatesPage = {
       { dataSet: 'Income per person', period: 'FY 2024-25', of36: 32, gaps: 'No 2024-25 figure for Nagaland, Ladakh, Lakshadweep, DNH and DD' },
       { dataSet: 'Growth of state economy', period: 'FY 2024-25', of36: 30, gaps: 'Also no Assam or Haryana. Base 2011-12.' },
       { dataSet: 'Infant mortality, birth rate', period: '2024', of36: 36, gaps: 'Survey estimate. 15 smaller states and UTs: 2022-24 average' },
-      { dataSet: 'Fertility rate, sex ratio at birth', period: '2024; 2022-24', of36: 22, gaps: 'Survey estimate. SRS gives the 22 bigger states and UTs only' },
+      { dataSet: 'Fertility rate, sex ratio at birth', period: '2024, 2022-24', of36: 22, gaps: 'Survey estimate. SRS gives the 22 bigger states and UTs only' },
       { dataSet: 'Life expectancy', period: '2020-24', of36: 22, gaps: 'Survey estimate. 21 bigger states and Himachal Pradesh' },
       { dataSet: 'Maternal mortality', period: '2022-24', of36: 19, gaps: 'Survey estimate. The rest form one "other states" group' },
       { dataSet: 'Child nutrition (NFHS-6)', period: '2023-24', of36: 35, gaps: 'Survey estimate · Provisional. No survey in Manipur' },

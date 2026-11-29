@@ -948,7 +948,7 @@ const topic: Topic = {
     breaks:
       'A new sample design started in January 2025. Monthly rates and rural quarterly rates began in April 2025. Annual reports moved to calendar years. Weekly and yearly rates are different measures. The Time Use Survey records one 24-hour day per person, so its measures of work do not compare with PLFS rates.',
     coverage:
-      'India, rural and urban, ages 15 and over and 15 to 29. The annual report covers all 36 states and UTs. Counts of workers use MoHFW population projections, not a census. The Time Use Survey covers people aged 6 and over; its state values are for 2024 only.',
+      'India, rural and urban, ages 15 and over and 15 to 29. The annual report covers all 36 states and UTs. Counts of workers use MoHFW population projections, not a census. The Time Use Survey covers people aged 6 and over, and its state values are for 2024 only.',
     missing:
       'No rural rate for March 2026. No quarterly estimate for January to March 2025. No earnings or EPFO data. No stated reuse licence.',
   },

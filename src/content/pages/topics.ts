@@ -155,8 +155,8 @@ const topics: TopicsPage = {
         'How much defence equipment does India export, and how much comes from the public and the private sector?',
         'How large are India\'s armed forces against its neighbours, as a share of the labour force?',
       ],
-      latest: { date: '31 Jul 2026', label: 'RBI Handbook of Statistics 2025-26, Table 89; PIB release on defence exports, 2 Apr 2026' },
-      next: { date: 'Not announced', label: 'The Union Budget each February; defence exports each April.' },
+      latest: { date: '31 Jul 2026', label: 'RBI Handbook of Statistics 2025-26, Table 89, and PIB release on defence exports, 2 Apr 2026' },
+      next: { date: 'Not announced', label: 'The Union Budget each February, and defence exports each April.' },
     },
     transport: {
       questions: [

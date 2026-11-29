@@ -485,7 +485,7 @@ const topic: Topic = {
             ],
             processing: [
               'Read Statement 1.3.1 of NSS Report No. 587: the India rows for agricultural and for all rural households.',
-              'Check each share against indicator 16 of NSS round 77 on the eSankhyiki API, which gives the number of households in each class. Each share is within 0.05 percentage points of the count divided by the total. We publish the report shares and compute none.',
+              'Check each share against indicator 16 of NSS round 77 on the eSankhyiki API, which gives the number of households in each class. Each share is within 0.05 percentage points of the count divided by the total. Publish the report shares and compute none.',
             ],
             nextRelease: 'not announced',
           },
@@ -540,11 +540,11 @@ const topic: Topic = {
     frequency:
       'One survey round, January to December 2019, with two visits to each household. The report cover is dated September 2021. The earlier rounds were NSS round 70 (2013) and round 59 (2003). No date published for the next round.',
     revisions:
-      'MoSPI has one edition of Report 587. The PDF was created on 10 Mar 2023, after the cover date; MoSPI does not say what changed.',
+      'MoSPI has one edition of Report 587. The PDF was created on 10 Mar 2023, after the cover date, and MoSPI does not say what changed.',
     breaks:
       'Round 77 counts rent from land leased out, which round 70 did not collect, and adds a set of incomes after imputed expenses. MoSPI asks for due care in any comparison with round 70, so this topic shows no income trend. The 2012-13 and 2002-03 holdings come from NSS Report No. 571, as Report 587 reprints them.',
     coverage:
-      'Rural India only. India and 28 states one by one; Jammu and Kashmir includes Ladakh. Income is for July 2018 to June 2019, in rupees at current prices. Debt is the loan outstanding on the day of the first visit, January to August 2019. Land possessed is for July to December 2018.',
+      'Rural India only. India and 28 states one by one, with Jammu and Kashmir including Ladakh. Income is for July 2018 to June 2019, in rupees at current prices. Debt is the loan outstanding on the day of the first visit, January to August 2019. Land possessed is for July to December 2018.',
     missing:
       'No crop area, production or yield yet: they come from the yearly crop statistics of the Ministry of Agriculture and Farmers Welfare, which asks for permission before reuse, and will follow. No value for Goa, Delhi or the UTs other than Jammu and Kashmir. No livestock, crop sales, crop insurance or MSP figures yet: the API has them, but they are not built. MoSPI states no reuse licence.',
   },

@@ -267,7 +267,7 @@ const topic: Topic = {
             title: 'Road deaths per lakh people by state, 2024',
             subtitle: 'People killed in road accidents recorded by the police, per lakh people, by state and UT.',
             punches: { office: 'MoRTH', unit: 'per lakh people', period: '2024' },
-            note: 'Police-recorded; deaths within 30 days of the accident. A low rate can mean fewer deaths or fewer records.',
+            note: 'Police-recorded, deaths within 30 days of the accident. A low rate can mean fewer deaths or fewer records.',
             sources: [rai2024],
             format: { decimals: 1 },
             data: { file: BY_STATE, where: { period: '2024', indicator: 'deaths-per-lakh-population' }, x: 'geography' },
@@ -304,7 +304,7 @@ const topic: Topic = {
             title: 'Road deaths per 100 accidents by state, 2024',
             subtitle: 'People killed for every 100 road accidents recorded by the police, by state and UT.',
             punches: { office: 'MoRTH', unit: 'deaths per 100 accidents', period: '2024' },
-            note: 'Police-recorded; deaths within 30 days of the accident. A state that records few minor accidents shows a high value.',
+            note: 'Police-recorded, deaths within 30 days of the accident. A state that records few minor accidents shows a high value.',
             sources: [rai2024],
             format: { decimals: 1 },
             data: { file: BY_STATE, where: { period: '2024', indicator: 'severity' }, x: 'geography' },
@@ -342,7 +342,7 @@ const topic: Topic = {
             title: 'Road accidents and road deaths in India, 1970 to 2024',
             subtitle: 'Road accidents and people killed, as recorded by the police, India. Panels have different scales.',
             punches: { office: 'MoRTH', unit: 'accidents, persons killed', period: '1970-2024' },
-            note: 'Police-recorded; deaths within 30 days of the accident. MoRTH gives 1970, 1980 and 1990, then every year from 1995: the early years are dots.',
+            note: 'Police-recorded, deaths within 30 days of the accident. MoRTH gives 1970, 1980 and 1990, then every year from 1995: the early years are dots.',
             sources: [rai2024],
             y: { min: 0 },
             series: [
@@ -379,7 +379,7 @@ const topic: Topic = {
             title: 'Road deaths per lakh people in India, 1970 to 2024',
             subtitle: 'People killed in road accidents recorded by the police, per lakh people, India.',
             punches: { office: 'MoRTH', unit: 'per lakh people', period: '1970-2024' },
-            note: 'Police-recorded; deaths within 30 days of the accident. The early years are dots: MoRTH gives 1970, 1980 and 1990, then every year from 1995.',
+            note: 'Police-recorded, deaths within 30 days of the accident. The early years are dots: MoRTH gives 1970, 1980 and 1990, then every year from 1995.',
             sources: [rai2024],
             format: { decimals: 1 },
             y: { min: 0 },
@@ -413,7 +413,7 @@ const topic: Topic = {
             title: 'Road deaths by road user in India, 2023 and 2024',
             subtitle: 'Share of people killed in road accidents, by the kind of road user they were, India.',
             punches: { office: 'MoRTH', unit: '% of road deaths', period: '2024' },
-            note: 'Police-recorded; deaths within 30 days of the accident. The road user is the person killed, not the vehicle that hit them.',
+            note: 'Police-recorded, deaths within 30 days of the accident. The road user is the person killed, not the vehicle that hit them.',
             sources: [rai2024],
             format: { unit: '%', decimals: 1 },
             by: 'road_user',
@@ -691,7 +691,7 @@ const topic: Topic = {
             slug: 'overnight-trips-by-purpose',
             checked: CHECKED,
             title: 'Overnight trips by leading purpose in India, rural and urban, 2025-26',
-            subtitle: 'Overnight trips for every 100 households, by the leading purpose of the trip, India. Holiday, pilgrimage, health and shopping trips are over the last 365 days; the others over the last 30 days.',
+            subtitle: 'Overnight trips for every 100 households, by the leading purpose of the trip, India. Holiday, pilgrimage, health and shopping trips are over the last 365 days, and the others over the last 30 days.',
             punches: { office: 'MoSPI', unit: 'trips per 100 households', period: '2025-26' },
             status: ['Survey estimate'],
             note: 'Denominator: all households, with or without a trip. Do not compare a 365-day count with a 30-day count.',
@@ -729,7 +729,7 @@ const topic: Topic = {
             subtitle: 'Average spending on one overnight trip, in rupees, by the leading purpose of the trip, India.',
             punches: { office: 'MoSPI', unit: '₹ per trip', period: '2025-26' },
             status: ['Survey estimate'],
-            note: 'Denominator: overnight trips. Spending for the whole trip, not per person. Holiday, pilgrimage, health and shopping trips are over the last 365 days; the others over the last 30 days.',
+            note: 'Denominator: overnight trips. Spending for the whole trip, not per person. Holiday, pilgrimage, health and shopping trips are over the last 365 days, and the others over the last 30 days.',
             sources: [dtesReport, dtesT15],
             format: { unit: '₹', decimals: 0 },
             by: 'purpose_period',
@@ -790,7 +790,7 @@ const topic: Topic = {
               },
             ],
             know: [
-              'A package tour is a trip that a tour operator sells as one product, with more than one service: transport, a place to stay, food or sightseeing. Its cost is one item; MoSPI does not split it.',
+              'A package tour is a trip that a tour operator sells as one product, with more than one service: transport, a place to stay, food or sightseeing. Its cost is one item, and MoSPI does not split it.',
               '"Recreation" covers recreation, religious, cultural and sporting activities. "Medical" covers medical and health-related spending.',
               'MoSPI gives the items for rural and urban areas separately in Statements 3.14a and 3.14b, as shares of spending outside the package. This chart shows rural and urban together.',
               DTES_PERIODS_KNOW,
@@ -813,13 +813,13 @@ const topic: Topic = {
     publisher:
       'The Transport Research Wing of the Ministry of Road Transport and Highways (MoRTH) publishes Road Accidents in India, from the records of the police of each state and UT. The National Statistics Office (NSO), MoSPI, publishes the National Household Travel Survey (NHTS) 2025-26, and the Domestic Tourism Expenditure Survey (DTES) in NSS Report 597.',
     frequency:
-      'Road Accidents in India: once a year. MoRTH gives no release date for the 2024 edition; it says the report was late because of the move to the e-DAR system. NHTS: first round, July 2025 to June 2026, fact sheet released on 5 Oct 2026. DTES: NSS round 80, July 2025 to June 2026, released on 23 Sep 2026; earlier rounds were in 2008-09 and 2014-15. No date published for the next releases.',
+      'Road Accidents in India: once a year. MoRTH gives no release date for the 2024 edition, and says the report was late because of the move to the e-DAR system. NHTS: first round, July 2025 to June 2026, fact sheet released on 5 Oct 2026. DTES: NSS round 80, July 2025 to June 2026, released on 23 Sep 2026 (earlier rounds were in 2008-09 and 2014-15). No date published for the next releases.',
     revisions:
       'Every 2023 count and rate in the 2024 edition equals the 2023 edition, except Lakshadweep deaths: "-" in 2023, 0 in 2024. MoRTH notes that it reconciled West Bengal data for 2015 to 2017, 2019 and 2020, and Tamil Nadu data for 2017 to 2020.',
     breaks:
       "West Bengal did not send its 2024 data in MoRTH's formats. MoRTH recast it from e-DAR totals: the totals are valid, but the 2024 breakdowns by road user, helmet and seat belt follow West Bengal's 2023 pattern. From 2021, MoRTH computes rates with the Registrar General's population projections of July 2020.",
     coverage:
-      'Road safety: India and all 36 states and UTs, calendar years 2023 and 2024, with India from 1970. MoRTH gives 1970, 1980 and 1990, then every year from 1995. Travel: India and all 36 states and UTs, July 2025 to June 2026, trips of 1 km or more. Tourism: India and all 36 states and UTs, July 2025 to June 2026; trips and spending for India only. Chandigarh has no rural sample in either survey.',
+      'Road safety: India and all 36 states and UTs, calendar years 2023 and 2024, with India from 1970. MoRTH gives 1970, 1980 and 1990, then every year from 1995. Travel: India and all 36 states and UTs, July 2025 to June 2026, trips of 1 km or more. Tourism: India and all 36 states and UTs, July 2025 to June 2026, with trips and spending for India only. Chandigarh has no rural sample in either survey.',
     missing:
       'No railways, aviation, freight or vehicle registrations yet. No accidents by road type, cause or time of day, and no city figures: MoRTH prints them, but they are not built yet. No road length or vehicle count after 2022. No trip distance: the NHTS does not publish one. No road accident data for 2025: a dated MoRTH report comes first. No tourism comparison with the 2014-15 round, which counted pilgrimage trips over 30 days. Neither publisher states a reuse licence.',
   },

@@ -71,7 +71,7 @@ const about: AboutPage = {
       heading: 'The objects',
       body: [
         {
-          text: 'The object at the top of each topic, such as the punch-marked coin for Prices, is made with an image model and labelled as a recast. It is decoration, not data. A new topic can appear before its object is made. It then shows no object, and nothing stands in for it.',
+          text: "The object at the top of each topic, such as the punch-marked coin for Prices, is made with an image model and labelled as a recast. It's decoration, not data. A new topic can appear before its object is made. It then shows no object, and nothing stands in for it.",
         },
       ],
     },
@@ -81,7 +81,7 @@ const about: AboutPage = {
       body: [
         { text: 'Text, charts and data files: CC BY 4.0. Code: MIT.', style: 'lead' },
         {
-          text: `Credit "India by Numbers" and link to the page. Each publisher's terms still apply to its figures; none of our ${sources.publishers.list.length} publishers states an open licence.`,
+          text: `Credit "India by Numbers" and link to the page. Each publisher's terms still apply to its figures. None of our ${sources.publishers.list.length} publishers states an open licence.`,
         },
       ],
     },

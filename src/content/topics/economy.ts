@@ -618,7 +618,7 @@ const topic: Topic = {
             processing: [
               'Read factories in operation, persons engaged and GVA for 2020-21 to 2024-25 from Statement 3A of the ASI 2024-25 Summary Results.',
               'Fetch the same three values for 2008-09 to 2019-20 from the MoSPI eSankhyiki API (NIC 2008, all industries, all India).',
-              'Check the API against Statement 3A of the 2023-24 and 2024-25 editions. Every value agrees except 2023-24 GVA, where the API is ₹1 lakh higher. We use the Statement.',
+              'Check the API against Statement 3A of the 2023-24 and 2024-25 editions. Every value agrees except 2023-24 GVA, where the API is ₹1 lakh higher. Use the Statement.',
               'Show GVA in lakh crore. MoSPI publishes it in ₹ lakh.',
             ],
             nextRelease: 'not announced',
@@ -769,9 +769,9 @@ const topic: Topic = {
             processing: [
               'Read Tables 86, 87, 88 and 89 of the RBI Handbook of Statistics on Indian Economy 2025-26, the row for 2024-25.',
               'Into the pool: direct taxes and indirect taxes (Table 87), non-tax revenue (Table 87), loan recoveries and disinvestment (Table 88, added: derived), and the gross fiscal deficit (Table 86).',
-              'Out of the pool: interest and subsidies (Table 89); defence, revenue and capital added (derived); other revenue spending and other capital outlay, the rest of each account (derived); loans and advances (Table 89).',
+              'Out of the pool: interest and subsidies (Table 89), defence revenue and capital added (derived), other revenue spending and other capital outlay as the rest of each account (derived), and loans and advances (Table 89).',
               'Check that the flows in equal the flows out, and that both equal total spending in Table 89 within ₹2 crore. pipeline/economy/build_central_flows.py stops if any check fails.',
-              'The data file holds ₹ crore, as published. The chart multiplies by 1,00,00,000 to show rupees in lakh crore; the values do not change.',
+              'The data file holds ₹ crore, as published. The chart multiplies by 1,00,00,000 to show rupees in lakh crore, without changing the values.',
             ],
             nextRelease: 'not announced',
           },
@@ -1067,13 +1067,13 @@ const topic: Topic = {
     publisher:
       ["MoSPI's National Statistics Office (NSO) publishes the national and state accounts, the Index of Industrial Production (IIP), the Annual Survey of Industries (ASI) and the Annual Survey of Unincorporated Sector Enterprises (ASUSE). The RBI publishes exchange rate tables and the monthly Payment System Indicators. Financial Benchmarks India (FBIL) sets the daily reference rate.", WDI_ABOUT].join(' '),
     frequency:
-      'GDP: quarterly (latest 31 August 2026). IIP: monthly; October 2026 is due on 30 November 2026. State accounts: as states report. ASI and ASUSE: yearly. RBI Handbook: yearly. RBI Payment System Indicators: monthly, with no release date stated. FBIL rate: each working day.',
+      'GDP: quarterly (latest 31 August 2026). IIP: monthly, with October 2026 due on 30 November 2026. State accounts: as states report. ASI and ASUSE: yearly. RBI Handbook: yearly. RBI Payment System Indicators: monthly, with no release date stated. FBIL rate: each working day.',
     revisions:
-      'MoSPI revised 2022-23 to 2025-26 on 31 August 2026. This page uses the new rates, not the older RBI Handbook rates. 2025-26 is a Provisional Estimate. MoSPI revises each IIP quick estimate the next month. RBI marks all payment data as provisional and revises some earlier months; we use the latest print.',
+      'MoSPI revised 2022-23 to 2025-26 on 31 August 2026. This page uses the new rates, not the older RBI Handbook rates. 2025-26 is a Provisional Estimate. MoSPI revises each IIP quick estimate the next month. RBI marks all payment data as provisional and revises some earlier months, so we use the latest print.',
     breaks:
       'GDP moved to base 2022-23 on 27 February 2026. State accounts stay on base 2011-12. IIP growth on base 2022-23 starts in April 2024. We derive annual growth before 2023-24, and sector shares. ASUSE moved from October to September rounds to the calendar year in 2025.',
     coverage:
-      'All India for GDP, GVA, IIP and the exchange rate. For 2024-25, income per person covers 32 of 36 states and UTs, and GSDP growth covers 30. Jammu and Kashmir excludes Ladakh from 2019-20. ASI covers registered factories; ASUSE covers small unincorporated firms outside farming and construction. Payment data are all India only, and count domestic transactions.',
+      'All India for GDP, GVA, IIP and the exchange rate. For 2024-25, income per person covers 32 of 36 states and UTs, and GSDP growth covers 30. Jammu and Kashmir excludes Ladakh from 2019-20. ASI covers registered factories, and ASUSE covers small unincorporated firms outside farming and construction. Payment data are all India only, and count domestic transactions.',
     missing:
       'MoSPI has no 2024-25 income per person for four states and UTs, and no GSDP growth for six. It has no IIP rate for April 2021, and no ASI estimate for Lakshadweep. Monthly payment data start in June 2020: the RBI archive starts with the June 2021 release, which also prints June 2020. The RBI allows accurate reproduction without modification, with acknowledgement. MoSPI states no reuse licence.',
   },

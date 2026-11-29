@@ -71,17 +71,17 @@ const PUBLISHERS: readonly Publisher[] = [
     full: 'National Statistics Office (NSO), Ministry of Statistics and Programme Implementation',
     topics: ['prices', 'economy', 'jobs', 'living-standards', 'agriculture', 'health', 'education', 'elections', 'transport'],
     dataSets: [
-      { name: 'Consumer Price Index', detail: 'Base 2012=100 to Dec 2025; base 2024=100 from Jan 2026', rhythm: 'Monthly, on the 12th', match: /Consumer Price Index|CPI/ },
+      { name: 'Consumer Price Index', detail: 'Base 2012=100 to Dec 2025, base 2024=100 from Jan 2026', rhythm: 'Monthly, on the 12th', match: /Consumer Price Index|CPI/ },
       { name: 'National Accounts', detail: 'GDP, GVA and state income', rhythm: 'Quarterly, with annual revisions', match: /National Accounts|GDP|state accounts/ },
       { name: 'Index of Industrial Production', detail: 'Base 2011-12 and base 2022-23', rhythm: 'Monthly, on the 28th', match: /Industrial Production/ },
       { name: 'Periodic Labour Force Survey', detail: 'Monthly and quarterly bulletins, annual report', rhythm: 'Monthly, quarterly and yearly', match: /PLFS/ },
       { name: 'Time Use Survey', detail: 'Reports for 2019 and 2024', rhythm: 'Two rounds so far, 2019 and 2024', match: /Time Use/ },
       { name: 'Women and Men in India', detail: 'Election tables, from ECI data', rhythm: 'Yearly', match: /Women and Men in India/ },
       { name: 'NSS education surveys', detail: 'CMS: Education 2025 (round 80) and CAMS 2022-23 (round 79)', rhythm: 'One-off survey rounds', match: /CMS: Education|CAMS/ },
-      { name: 'Household Consumption Expenditure Survey', detail: 'HCES 2022-23 and 2023-24, with India values from 1999-00', rhythm: 'Survey rounds; the round before 2022-23 was 2011-12', match: /Household Consumption Expenditure/ },
-      { name: 'NSS round 76', detail: 'Persons with disabilities (Report 583); drinking water, sanitation, hygiene and housing condition (Report 584), 2018', rhythm: 'One-off survey round', match: /round 76/ },
+      { name: 'Household Consumption Expenditure Survey', detail: 'HCES 2022-23 and 2023-24, with India values from 1999-00', rhythm: 'Survey rounds. The round before 2022-23 was 2011-12', match: /Household Consumption Expenditure/ },
+      { name: 'NSS round 76', detail: 'Persons with disabilities (Report 583), drinking water, sanitation, hygiene and housing condition (Report 584), 2018', rhythm: 'One-off survey round', match: /round 76/ },
       { name: 'National Household Travel Survey', detail: 'NHTS 2025-26 fact sheet and Appendix A and B tables: mode of travel to work and school, overnight trips', rhythm: 'First round, July 2025 to June 2026', match: /Household Travel/ },
-      { name: 'NSS round 77', detail: 'Situation Assessment of Agricultural Households and Land and Livestock Holdings, 2019 (Report 587): income, debt, loans and land', rhythm: 'One-off survey round; earlier rounds in 2013 and 2003', match: /round 77/ },
+      { name: 'NSS round 77', detail: 'Situation Assessment of Agricultural Households and Land and Livestock Holdings, 2019 (Report 587): income, debt, loans and land', rhythm: 'One-off survey round. Earlier rounds in 2013 and 2003', match: /round 77/ },
     ],
     licence: NOT_STATED,
     access: ['eSankhyiki API (api.mospi.gov.in)', 'A press note with each release'],
@@ -94,8 +94,8 @@ const PUBLISHERS: readonly Publisher[] = [
     full: 'Office of the Registrar General and Census Commissioner, India',
     topics: ['population', 'health', 'education', 'religion-and-culture'],
     dataSets: [
-      { name: 'Census of India', detail: '2011 tables A-01, A-02, C-01, C-14, C-16 and the Primary Census Abstract; 2001 table C-01', rhythm: 'Each census. The 2027 count runs to 28 Feb 2027 in most states.', match: /Census/ },
-      { name: 'Sample Registration System', detail: 'Bulletin and Statistical Report 2024; maternal mortality 2022-24; life tables 2020-24; causes of death 2021-23 and 2022-24', rhythm: 'Yearly', match: /SRS/ },
+      { name: 'Census of India', detail: '2011 tables A-01, A-02, C-01, C-14, C-16 and the Primary Census Abstract, and 2001 table C-01', rhythm: 'Each census. The 2027 count runs to 28 Feb 2027 in most states.', match: /Census/ },
+      { name: 'Sample Registration System', detail: 'Bulletin and Statistical Report 2024, maternal mortality 2022-24, life tables 2020-24, and causes of death 2021-23 and 2022-24', rhythm: 'Yearly', match: /SRS/ },
       { name: 'Civil Registration System', detail: 'Vital Statistics of India based on CRS 2024: registration level and sex ratio of registered births', rhythm: 'Yearly', match: /Civil Registration/ },
     ],
     licence: '"Rights Reserved" on its catalogue pages',
@@ -110,7 +110,7 @@ const PUBLISHERS: readonly Publisher[] = [
     topics: ['education'],
     dataSets: [
       { name: 'UDISE+', detail: 'Schools: booklets 2021-22 to 2025-26, existing structure', rhythm: 'Yearly', match: /UDISE/ },
-      { name: 'AISHE', detail: 'Higher education: report 2023-24; enrolment ratios from 2011-12', rhythm: 'Yearly, about two years after the year it covers', match: /AISHE|Higher Education/ },
+      { name: 'AISHE', detail: 'Higher education: report 2023-24, and enrolment ratios from 2011-12', rhythm: 'Yearly, about two years after the year it covers', match: /AISHE|Higher Education/ },
     ],
     licence: NOT_STATED,
     access: ['UDISE+ booklets (udiseplus.gov.in)', 'AISHE reports (aishe.gov.in)'],
@@ -124,8 +124,8 @@ const PUBLISHERS: readonly Publisher[] = [
     dataSets: [
       { name: 'Policy repo rate', detail: "Governor's statements", rhythm: 'At each Monetary Policy Committee meeting', match: /Governor/ },
       { name: 'Inflation target', detail: '4%, with a band of 2% to 6%, to 31 Mar 2031', rhythm: 'Every five years', match: /Monetary Policy Framework/ },
-      { name: 'Handbook of Statistics on Indian Economy', detail: 'Tables 9, 10, 40, 133 and 236; for trade, Tables 111, 113, 115 and 119 (DGCI&S data), 128, 130, 144 and 241; for defence, Table 89', rhythm: 'Yearly', match: /Handbook/ },
-      { name: 'Rupee reference rate', detail: 'US dollar, since 25 Aug 1998; set by FBIL since 10 Jul 2018', rhythm: 'Each working day', match: /Reference Rate|Current Rates/ },
+      { name: 'Handbook of Statistics on Indian Economy', detail: 'Tables 9, 10, 40, 133 and 236. For trade: Tables 111, 113, 115 and 119 (DGCI&S data), 128, 130, 144 and 241. For defence: Table 89', rhythm: 'Yearly', match: /Handbook/ },
+      { name: 'Rupee reference rate', detail: 'US dollar, since 25 Aug 1998. Set by FBIL since 10 Jul 2018', rhythm: 'Each working day', match: /Reference Rate|Current Rates/ },
       { name: 'Payment System Indicators', detail: 'UPI, NEFT, RTGS, IMPS and card payments, monthly from June 2020', rhythm: 'Monthly', match: /Payment System Indicators/ },
     ],
     licence: 'RBI Copyright Policy: material "may be reproduced accurately and without modification, subject to appropriate acknowledgement of the RBI as the source".',
@@ -183,9 +183,9 @@ const PUBLISHERS: readonly Publisher[] = [
       { name: 'Industrial production, quick estimate', detail: 'For MoSPI', rhythm: 'Monthly', match: /IIP/ },
       { name: 'State election turnout', detail: 'For ECI', rhythm: 'After each phase of polling', match: /poll|turnout/i },
       { name: 'NFHS-5 anaemia by state', detail: 'A Lok Sabha reply of 17 Dec 2021', rhythm: 'One release', match: /NFHS-5/ },
-      { name: 'Ministry of Defence releases', detail: 'Defence exports by year and by public and private sector; the split of the 2026-27 defence budget', rhythm: 'Exports each April; the budget backgrounder each February', match: /[Dd]efence/ },
+      { name: 'Ministry of Defence releases', detail: 'Defence exports by year and by public and private sector, and the split of the 2026-27 defence budget', rhythm: 'Exports each April. Budget backgrounder each February', match: /[Dd]efence/ },
     ],
-    licence: 'PIB Copyright Policy: material "may be reproduced free of charge and there is no need for any prior approval", reproduced accurately and with the source acknowledged (read from an Internet Archive copy of 10 Nov 2025; the live page refuses scripts).',
+    licence: 'PIB Copyright Policy: material "may be reproduced free of charge and there is no need for any prior approval", reproduced accurately and with the source acknowledged (read from an Internet Archive copy of 10 Nov 2025, because the live page refuses scripts).',
     access: ["Press releases for every ministry (pib.gov.in)", 'Internet Archive copies of releases, because pib.gov.in refuses scripts'],
     site: 'https://www.pib.gov.in',
   },
@@ -249,7 +249,7 @@ const PUBLISHERS: readonly Publisher[] = [
     topics: ['population'],
     dataSets: [
       { name: 'World Population Prospects 2024', detail: 'Age and sex estimates for 1951 and annual national rates through 2026.', rhythm: 'Periodic revisions', match: /World Population Prospects 2024/ },
-      { name: 'International Migrant Stock 2024', detail: 'People born in India living in other countries, by sex and by country, 1990 to 2024', rhythm: 'Periodic revisions; the one before was 2020', match: /International Migrant Stock/ },
+      { name: 'International Migrant Stock 2024', detail: 'People born in India living in other countries, by sex and by country, 1990 to 2024', rhythm: 'Periodic revisions. The one before was 2020', match: /International Migrant Stock/ },
     ],
     licence: 'CC BY 3.0 IGO, stated on every sheet of the International Migrant Stock 2024 files',
     access: ['CSV files for the medium projection variant', 'Excel workbooks for the migrant stock'],
@@ -264,7 +264,7 @@ const PUBLISHERS: readonly Publisher[] = [
       {
         name: 'World Development Indicators',
         detail: 'Comparison charts: GDP per person at PPP, life expectancy and fertility (from UN WPP 2024), CO2 per person (from EDGAR), women\'s labour force participation (ILO modelled estimates), and research spending and researchers (from the UNESCO Institute for Statistics) and armed forces as a share of the labour force (from IISS), for India, six other countries and the world. Also scientific and technical journal articles from India (from NSF), which no Indian office counts',
-        rhythm: 'Several updates a year; this site uses the update of 11 Nov 2026',
+        rhythm: 'Several updates a year. This site uses the update of 11 Nov 2026',
         match: /World Development Indicators/,
       },
     ],
@@ -303,12 +303,12 @@ const PUBLISHERS: readonly Publisher[] = [
     full: 'National Crime Records Bureau, Ministry of Home Affairs',
     topics: ['crime-and-justice'],
     dataSets: [
-      { name: 'Crime in India', detail: 'Crimes, murder, crimes against women, Scheduled Castes and Scheduled Tribes, police and court disposal, deaths in police custody, trafficking and missing children, 2024; national rates from 2015', rhythm: 'Yearly', match: /Crime in India/ },
-      { name: 'Prison Statistics India', detail: 'Prison capacity, prisoners and undertrials, 31 Dec 2024; deaths in prisons, 2024; India from 2014', rhythm: 'Yearly', match: /Prison Statistics India/ },
+      { name: 'Crime in India', detail: 'Crimes, murder, crimes against women, Scheduled Castes and Scheduled Tribes, police and court disposal, deaths in police custody, trafficking and missing children, 2024, and national rates from 2015', rhythm: 'Yearly', match: /Crime in India/ },
+      { name: 'Prison Statistics India', detail: 'Prison capacity, prisoners and undertrials on 31 Dec 2024, deaths in prisons in 2024, and India from 2014', rhythm: 'Yearly', match: /Prison Statistics India/ },
     ],
     licence: 'Not stated. NCRB pages say "All Rights Reserved".',
     access: ['Volumes and tables as PDF (ncrb.gov.in)'],
-    note: 'NCRB gives no release date for Crime in India 2024. Its site opens in Hindi; the English pages list the volumes.',
+    note: 'NCRB gives no release date for Crime in India 2024. Its site opens in Hindi, and the English pages list the volumes.',
     site: 'https://www.ncrb.gov.in',
   },
   {
@@ -330,7 +330,7 @@ const PUBLISHERS: readonly Publisher[] = [
     full: 'Office of the Controller General of Patents, Designs, Trade Marks and Geographical Indications, Department for Promotion of Industry and Internal Trade',
     topics: ['science-and-technology'],
     dataSets: [
-      { name: 'Annual Report', detail: 'Patent applications by residents and non-residents, grants and patents in force, 2005-06 to 2024-25; applications by state, by type of applicant and by field of invention', rhythm: 'Yearly, some months after the financial year', match: /Annual Report 20\d\d-\d\d, Office of the Controller General/ },
+      { name: 'Annual Report', detail: 'Patent applications by residents and non-residents, grants and patents in force, 2005-06 to 2024-25, plus applications by state, by type of applicant and by field of invention', rhythm: 'Yearly, some months after the financial year', match: /Annual Report 20\d\d-\d\d, Office of the Controller General/ },
     ],
     licence: 'Reuse free of charge in any format without asking, if reproduced accurately and credited to "Office of the Controller General of Patents, Designs and Trade Marks, Government of India (ipindia.gov.in)" (ipindia.gov.in Copyright Policy)',
     access: ['Annual reports as PDF (ipindia.gov.in/annual-report)'],
@@ -343,7 +343,7 @@ const PUBLISHERS: readonly Publisher[] = [
     full: 'Transport Research Wing, Ministry of Road Transport and Highways',
     topics: ['transport'],
     dataSets: [
-      { name: 'Road Accidents in India', detail: 'Accidents, deaths and injuries by state, 2023 and 2024; road users killed; deaths without a helmet or seat belt; India from 1970', rhythm: 'Yearly', match: /Road Accidents in India/ },
+      { name: 'Road Accidents in India', detail: 'Accidents, deaths and injuries by state (2023 and 2024), road users killed, deaths without a helmet or seat belt, and India from 1970', rhythm: 'Yearly', match: /Road Accidents in India/ },
     ],
     licence: NOT_STATED,
     access: ['Reports as PDF (morth.gov.in)'],
@@ -374,7 +374,7 @@ const sources: SourcesPage = {
   publishers: {
     eyebrow: 'Publishers, by number of charts',
     heading: 'Who publishes the data we use?',
-    logoNote: 'Each logo belongs to its publisher and only identifies it. India by Numbers is not affiliated with any of them.',
+    logoNote: "Each logo belongs to its publisher and only identifies it. India by Numbers isn't affiliated with any of them.",
     labels: {
       charts: (n) => (n === 1 ? 'chart uses it' : 'charts use it'),
       dataSet: 'Data set',
@@ -390,8 +390,8 @@ const sources: SourcesPage = {
   },
   notUsed: {
     eyebrow: 'Checked and left out',
-    heading: 'Which sources do we not use?',
-    heads: { source: 'Source', why: 'Why we do not use it' },
+    heading: "Which sources don't we use?",
+    heads: { source: 'Source', why: "Why we don't use it" },
     rows: [
       {
         source: 'Open Government Data (data.gov.in)',
@@ -415,7 +415,7 @@ const sources: SourcesPage = {
       },
       {
         source: 'Answers in Parliament on court pendency, Department of Justice (sansad.in)',
-        why: 'The sansad.in Copyright Policy allows reproduction only with the permission of the Parliament of India and NIC. We have not asked yet, so the pendency charts wait for a reply. The data are kept in research/data/crime.',
+        why: "The sansad.in Copyright Policy allows reproduction only with the permission of the Parliament of India and NIC. We haven't asked yet, so the pendency charts wait for a reply. The data are kept in research/data/crime.",
       },
       {
         source: 'Department of Justice, compilation of pendency answers (doj.gov.in)',
@@ -427,15 +427,15 @@ const sources: SourcesPage = {
       },
       {
         source: 'Agricultural Statistics at a Glance 2024-25, Ministry of Agriculture and Farmers Welfare (desagri.gov.in)',
-        why: 'Its website allows reuse only after permission by mail. We have not asked yet, so crop area, production and yields, and the Agriculture Census holdings it reprints, wait for a reply.',
+        why: "Its website allows reuse only after permission by mail. We haven't asked yet, so crop area, production and yields, and the Agriculture Census holdings it reprints, wait for a reply.",
       },
       {
         source: 'Research and Development Statistics at a Glance 2025-26 and S&T Indicators Tables 2025-26, DST (nstmis-dst.org)',
-        why: 'Its website allows reuse only after permission by mail. We have not asked yet, so India\'s own research spending, by sector and from 1995-96, waits for a reply.',
+        why: "Its website allows reuse only after permission by mail. We haven't asked yet, so India's own research spending, by sector and from 1995-96, waits for a reply.",
       },
       {
         source: 'Indian Telecom Services Yearly Performance Indicators 2025-26, TRAI (trai.gov.in)',
-        why: 'Its website allows reuse only after permission by mail. We have not asked yet, so the price of mobile data per GB and the data used per subscriber wait for a reply.',
+        why: "Its website allows reuse only after permission by mail. We haven't asked yet, so the price of mobile data per GB and the data used per subscriber wait for a reply.",
       },
       {
         source: 'News reports of official figures',

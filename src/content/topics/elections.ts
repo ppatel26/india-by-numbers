@@ -120,7 +120,7 @@ const PIB_WB2_2026: Source = {
 // S14
 const PIB_ECINET_2026: Source = {
   publisher: 'ECI via PIB',
-  release: 'Index Cards and Statistical Reports published on ECINET; re-poll in 144-Falta, West Bengal (Release ID 2258991)',
+  release: 'Index Cards and Statistical Reports published on ECINET, re-poll in 144-Falta, West Bengal (Release ID 2258991)',
   released: '2026-05-08',
   url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2258991&reg=3&lang=1',
 }
@@ -154,14 +154,14 @@ const MLAS = 'elections/women-mlas-by-state.csv'
 
 /** Why a place has no panchayat value on 31 Mar 2025 (MoPR Table 3.5, remarks). */
 const NO_PANCHAYAT: Readonly<Record<string, string>> = {
-  manipur: 'Panchayats dissolved in Oct 2022; elections not held yet',
-  'tamil-nadu': 'Panchayats dissolved in Dec 2024; elections not held yet',
-  telangana: 'Panchayats dissolved in May 2024; elections not held yet',
-  uttarakhand: 'No value on 31 Mar 2025; MoPR says the election has since been held',
-  'jammu-kashmir': 'Panchayats dissolved in Dec 2023; elections not held yet',
-  ladakh: 'Panchayats dissolved in Dec 2023; elections not held yet',
-  lakshadweep: 'Panchayats dissolved in Dec 2022; elections not held yet',
-  puducherry: 'Panchayats dissolved in Jul 2011; elections not held yet',
+  manipur: 'Panchayats dissolved in Oct 2022, elections not held yet',
+  'tamil-nadu': 'Panchayats dissolved in Dec 2024, elections not held yet',
+  telangana: 'Panchayats dissolved in May 2024, elections not held yet',
+  uttarakhand: 'No value on 31 Mar 2025, though MoPR says the election has since been held',
+  'jammu-kashmir': 'Panchayats dissolved in Dec 2023, elections not held yet',
+  ladakh: 'Panchayats dissolved in Dec 2023, elections not held yet',
+  lakshadweep: 'Panchayats dissolved in Dec 2022, elections not held yet',
+  puducherry: 'Panchayats dissolved in Jul 2011, elections not held yet',
   meghalaya: 'Not covered by Part IX of the Constitution',
   mizoram: 'Not covered by Part IX of the Constitution',
   nagaland: 'Not covered by Part IX of the Constitution',
@@ -253,9 +253,9 @@ const topic: Topic = {
               'The first general election ran from October 1951 to February 1952. MoSPI dates it 1952.',
             ],
             processing: [
-              'We take every value from Table 5.6 of MoSPI, Women and Men in India 2025.',
-              'The table has no text layer, so we type the values from the page and check doubtful digits at a higher zoom.',
-              'We keep the values as published, to one decimal place. We do not estimate the years with no figures by sex.',
+              'Take every value from Table 5.6 of MoSPI, Women and Men in India 2025.',
+              'Type the values from the page (the table has no text layer) and check doubtful digits at a higher zoom.',
+              'Keep the values as published, to one decimal place. Do not estimate the years with no figures by sex.',
             ],
             nextRelease: 'not announced',
           },
@@ -287,10 +287,10 @@ const topic: Topic = {
               'There is no count of electors by sex for 1952 and 1957.',
             ],
             processing: [
-              'We take the totals from Table 5.6 of MoSPI, Women and Men in India 2025.',
-              'The table has no text layer, so we type the values from the page and check doubtful digits at a higher zoom.',
-              'MoSPI gives the counts in units of 10 lakh. We convert them to crore.',
-              'We keep the values as published and do not correct the 1991 totals.',
+              'Take the totals from Table 5.6 of MoSPI, Women and Men in India 2025.',
+              'Type the values from the page (the table has no text layer) and check doubtful digits at a higher zoom.',
+              'Convert the counts from units of 10 lakh (as MoSPI gives them) to crore.',
+              'Keep the values as published and do not correct the 1991 totals.',
             ],
             nextRelease: 'not announced',
           },
@@ -341,10 +341,10 @@ const topic: Topic = {
               'The Lok Sabha Secretariat also counts 74 women MPs, 13.62% of 543 seats, as on 20 December 2024 (chart 3.2).',
             ],
             processing: [
-              'We take the counts from Table 5.2 of MoSPI, Women and Men in India 2025.',
-              'The table has no text layer, so we type the values from the page and check doubtful digits at a higher zoom.',
-              'We checked the 2024 counts against ECI Report 33: 800 women candidates and 74 women elected in both.',
-              'We keep the counts as published, including the 1999 values.',
+              'Take the counts from Table 5.2 of MoSPI, Women and Men in India 2025.',
+              'Type the values from the page (the table has no text layer) and check doubtful digits at a higher zoom.',
+              'Check the 2024 counts against ECI Report 33: 800 women candidates and 74 women elected in both.',
+              'Keep the counts as published, including the 1999 values.',
             ],
             nextRelease: 'not announced',
           },
@@ -377,15 +377,15 @@ const topic: Topic = {
               'The chart uses 2024 boundaries: Jammu and Kashmir and Ladakh are separate, and Dadra and Nagar Haveli and Daman and Diu are one UT.',
             ],
             processing: [
-              'We take the published turnout for India and all 36 states and UTs from Table 5.7 of MoSPI, Women and Men in India 2025.',
-              'The table has no text layer, so we type the values from the page and check doubtful digits at a higher zoom.',
-              'We recompute voters divided by electors for every row. All 37 rows agree with the published rate within 0.6 points.',
-              'We show the published rate, to two decimal places.',
+              'Take the published turnout for India and all 36 states and UTs from Table 5.7 of MoSPI, Women and Men in India 2025.',
+              'Type the values from the page (the table has no text layer) and check doubtful digits at a higher zoom.',
+              'Recompute voters divided by electors for every row. All 37 rows agree with the published rate within 0.6 points.',
+              'Show the published rate, to two decimal places.',
             ],
             nextRelease: 'not announced',
           },
         },
-        { text: 'West Bengal elected 11 women MPs, the most of any state; 14 states and UTs elected none.' },
+        { text: 'West Bengal elected 11 women MPs, the most of any state, while 14 states and UTs elected none.' },
         {
           chart: {
             kind: 'bars',
@@ -424,9 +424,9 @@ const topic: Topic = {
               "The source gives each state's share of women MPs as a whole number. Only the India share has decimals: 13.62%.",
             ],
             processing: [
-              'We take seats and women MPs for India and all 36 states and UTs from Table 5.3 of MoSPI, Women and Men in India 2025.',
-              'We check that the state rows sum to the published India totals: 74 women MPs and 543 seats.',
-              'We keep the shares as published.',
+              'Take seats and women MPs for India and all 36 states and UTs from Table 5.3 of MoSPI, Women and Men in India 2025.',
+              'Check that the state rows sum to the published India totals: 74 women MPs and 543 seats.',
+              'Keep the shares as published.',
             ],
             nextRelease: 'not announced',
           },
@@ -454,10 +454,10 @@ const topic: Topic = {
               'We compute these shares. ECI publishes the constituency counts, not a state table.',
             ],
             processing: [
-              'We read every candidate row and NOTA row for the 542 constituencies in ECI Report 33.',
-              'We check that the candidate votes in each constituency sum to the published total.',
-              'We add NOTA votes and votes counted by state, and divide.',
-              'We round the share to two decimal places.',
+              'Read every candidate row and NOTA row for the 542 constituencies in ECI Report 33.',
+              'Check that the candidate votes in each constituency sum to the published total.',
+              'Add NOTA votes and votes counted by state, and divide.',
+              'Round the share to two decimal places.',
             ],
             nextRelease: 'not announced',
           },
@@ -475,7 +475,7 @@ const topic: Topic = {
             title: 'Seats and vote share by party, 2024 general election',
             subtitle: 'Parties with at least 1% of valid votes or 5 seats, then all others.',
             punches: { office: 'ECI', unit: 'seats · %', period: '2024' },
-            note: 'Basis: "ECI" shares are as published; "Derived" shares are our calculation from ECI vote counts.',
+            note: 'Basis: "ECI" shares are as published. "Derived" shares are our calculation from ECI vote counts.',
             sources: [ECI_RESULTS_JUN_2024, ECI_REPORT_20, ECI_REPORT_33],
             data: { file: PARTY_RESULTS },
             by: 'party_name',
@@ -500,15 +500,15 @@ const topic: Topic = {
               'Party names are as ECI prints them, including spelling.',
             ],
             processing: [
-              'We take seats from the ECI results page for June 2024.',
-              'We take votes from ECI Report 33 and check the national totals and the six national parties against ECI Report 20.',
-              'We compute the shares that ECI does not publish and mark them "Derived".',
-              'We checked the seats against a second ECI results capture, of 10 June 2024. All 18 named parties and independents match.',
+              'Take seats from the ECI results page for June 2024.',
+              'Take votes from ECI Report 33 and check the national totals and the six national parties against ECI Report 20.',
+              'Compute the shares that ECI does not publish and mark them "Derived".',
+              'Check the seats against a second ECI results capture, of 10 June 2024. All 18 named parties and independents match.',
             ],
             nextRelease: 'not announced',
           },
         },
-        { text: 'West Bengal recorded a provisional turnout of 92.47% in April 2026; its previous highest was 84.72% in 2011.' },
+        { text: 'West Bengal recorded a provisional turnout of 92.47% in April 2026. Its previous highest was 84.72% in 2011.' },
         {
           chart: {
             kind: 'bars',
@@ -554,18 +554,18 @@ const topic: Topic = {
               assembly('west-bengal', 'West Bengal'),
             ],
             know: [
-              'Delhi and Bihar held assembly elections in 2025; Assam, Kerala, Puducherry, Tamil Nadu and West Bengal in 2026. Polls ran February 2025 to April 2026.',
+              'Delhi and Bihar held assembly elections in 2025, and Assam, Kerala, Puducherry, Tamil Nadu and West Bengal in 2026. Polls ran February 2025 to April 2026.',
               'Turnout is the provisional poll-day figure from ECI. It excludes service voters and postal ballots, so the final Index Card figure can be higher.',
               'ECI gives no turnout release for Delhi 2025, so the chart shows no Delhi turnout.',
               'West Bengal includes the result of the re-poll in 144-Falta, held on 21 May 2026.',
               'Puducherry has 30 elected seats. Nominated members are not counted.',
             ],
             processing: [
-              'We take seats for every party that won one from the ECI results pages for each election.',
-              'We take turnout from the ECI releases on PIB for each poll.',
-              'We check that the parties in each state sum to the assembly size.',
-              'We divide the seats each party won by the size of the assembly, so that the panels share one scale. The table keeps the seat counts.',
-              'We keep party names and short names as ECI prints them.',
+              'Take seats for every party that won one from the ECI results pages for each election.',
+              'Take turnout from the ECI releases on PIB for each poll.',
+              'Check that the parties in each state sum to the assembly size.',
+              'Divide the seats each party won by the size of the assembly, so that the panels share one scale. The table keeps the seat counts.',
+              'Keep party names and short names as ECI prints them.',
             ],
             nextRelease: 'not announced',
           },
@@ -601,7 +601,7 @@ const topic: Topic = {
             processing: [
               'Read Table 3.5 of MoPR, Basic Statistics of Panchayati Raj Institutions 2025: elected representatives, women elected representatives and the share of women, as on 31 Mar 2025.',
               'Check that the states add up to the national totals in Table 3.2: 24,14,943 and 11,69,896. They do.',
-              'MoPR rounds some shares and cuts others to two decimals. We print its shares as published.',
+              'Print MoPR shares as published (MoPR rounds some shares and cuts others to two decimals).',
               'Work out the India share from the Table 3.2 totals: MoPR prints none. This is a derived value.',
             ],
             nextRelease: 'not announced',
@@ -618,7 +618,7 @@ const topic: Topic = {
             title: 'Women MLAs by state, latest assembly in each state',
             subtitle: 'Women as a share of members elected to each state assembly, at the latest election MoSPI lists, 2014 to 2025.',
             punches: { office: 'MoSPI', unit: '% of MLAs', period: '2014-2025' },
-            note: 'The election year differs by state; the tooltip gives it. MoSPI rounds each state share to a whole number.',
+            note: 'The election year differs by state, and the tooltip gives it. MoSPI rounds each state share to a whole number.',
             sources: [WMI_5_4],
             format: { unit: '%', decimals: 0 },
             data: { file: MLAS, where: { measure: 'women share', geography: STATES_AND_UTS }, x: 'geography', note: 'note' },
@@ -633,7 +633,7 @@ const topic: Topic = {
               'No assembly seats are reserved for women yet. The Constitution (One Hundred and Sixth Amendment) Act, 2023 reserves one third of them, from the delimitation that follows the next census.',
             ],
             processing: [
-              'Read Table 5.4 of MoSPI, Women and Men in India 2025. The table is an image, so we type the values from the page.',
+              'Read Table 5.4 of MoSPI, Women and Men in India 2025. Type the values from the page, because the table is an image.',
               'Check that men plus women equal the total in every row, and that the rows add up to the printed Total row: 3,721 men, 389 women and 4,110 seats. They do.',
               'Check each printed share against women divided by the total, rounded half up. All agree.',
             ],
@@ -646,19 +646,19 @@ const topic: Topic = {
   // LATER: the About band's side line ("How each election figure is made, where it breaks, and what is missing.") has no field.
   about: {
     intro:
-      "ECI's reports are the source; we read archived copies of the original ECI pages.",
+      "ECI's reports are the source. We read archived copies of the original ECI pages.",
     publisher:
       'The Election Commission of India (ECI) runs elections and publishes the results. MoSPI republishes the Lok Sabha series by sex and the women elected to state assemblies. The Lok Sabha Secretariat counts women MPs. The Ministry of Panchayati Raj (MoPR) counts elected panchayat representatives.',
     frequency:
-      'Lok Sabha elections are every five years, most recently in 2024. Each state assembly has its own five-year term. Women and Men in India is annual; the 2025 edition came out on 29 April 2026.',
+      'Lok Sabha elections are every five years, most recently in 2024. Each state assembly has its own five-year term. Women and Men in India is annual, and the 2025 edition came out on 29 April 2026.',
     revisions:
       'Results are final when ECI declares them. Poll-day turnout for assembly elections is provisional: it excludes postal ballots and service voters. The Lok Sabha counts on this page are final.',
     breaks:
       'Counts have no base year. The state charts use 2024 boundaries, so no state series goes back before 2024. MoSPI dates the first general election, held October 1951 to February 1952, as 1952.',
     coverage:
-      'All 543 Lok Sabha seats. Surat was won unopposed in 2024, so turnout and votes cover 542 constituencies. Assembly elections: Delhi and Bihar (2025); Assam, Kerala, Puducherry, Tamil Nadu and West Bengal (2026).',
+      'All 543 Lok Sabha seats. Surat was won unopposed in 2024, so turnout and votes cover 542 constituencies. Assembly elections: Delhi and Bihar (2025), and Assam, Kerala, Puducherry, Tamil Nadu and West Bengal (2026).',
     missing:
-      'No turnout or electors by sex for 1952 and 1957, and no turnout by sex for 1971. No assembly vote shares, and no Delhi 2025 turnout. No women in the Union Council of Ministers: MoSPI Table 5.1 does not add up (it gives 1 woman minister and a total of 0 for 1996). No comparison of women in parliaments: the World Bank series comes from the IPU, whose terms do not allow commercial reuse. No figures on how Parliament works: the Ministry of Parliamentary Affairs and sansad.in ask for permission before reuse. No ECI or MoSPI file states a reuse licence; MoPR allows reproduction with acknowledgement.',
+      'No turnout or electors by sex for 1952 and 1957, and no turnout by sex for 1971. No assembly vote shares, and no Delhi 2025 turnout. No women in the Union Council of Ministers: MoSPI Table 5.1 does not add up (it gives 1 woman minister and a total of 0 for 1996). No comparison of women in parliaments: the World Bank series comes from the IPU, whose terms do not allow commercial reuse. No figures on how Parliament works: the Ministry of Parliamentary Affairs and sansad.in ask for permission before reuse. No ECI or MoSPI file states a reuse licence. MoPR allows reproduction with acknowledgement.',
   },
   // The board has six rows; rows that name two releases are split so each has its own link and date.
   sources: [

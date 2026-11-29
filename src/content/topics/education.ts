@@ -838,11 +838,11 @@ const topic: Topic = {
     publisher:
       'The Ministry of Education publishes school data (UDISE+) and college data (AISHE). NSO, MoSPI, publishes the PLFS literacy estimate and the NSS surveys of school spending (CMS: Education 2025) and schooling (CAMS 2022-23). The Registrar General of India (ORGI) runs the Census.',
     frequency:
-      'UDISE+: yearly, latest on 7 Jul 2026. AISHE: yearly, about two years behind; latest on 8 Jul 2026. PLFS: yearly. NSS education surveys: one-off rounds, latest on 26 Aug 2025. Census: last full count in 2011.',
+      'UDISE+: yearly, latest on 7 Jul 2026. AISHE: yearly, about two years behind, latest on 8 Jul 2026. PLFS: yearly. NSS education surveys: one-off rounds, latest on 26 Aug 2025. Census: last full count in 2011.',
     revisions:
       'AISHE and Census figures are final as published. MoSPI revised the PLFS 2025 report on 29 May 2026.',
     breaks:
-      'UDISE+ replaced UDISE in 2018-19. From 2022-23 it counts each student and uses new population projections; do not compare ratios across this break. Literacy: 2011 is a full count, 2025 a survey. School spending in 2025 does not compare with NSS round 75 (2017-18).',
+      'UDISE+ replaced UDISE in 2018-19. From 2022-23 it counts each student and uses new population projections, so do not compare ratios across this break. Literacy: 2011 is a full count, 2025 a survey. School spending in 2025 does not compare with NSS round 75 (2017-18).',
     coverage:
       'India and all 36 states and UTs. School levels use the existing structure, not NEP 2020. College ratios cover ages 18 to 23. Literacy covers ages 7 and over. School spending covers students from pre-primary to class 12.',
     missing:

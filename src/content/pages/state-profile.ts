@@ -98,7 +98,7 @@ const stateProfile: StateProfile = {
         { label: 'Workers in small firms', chart: 'small-firm-workers-by-state' },
       ],
       footnote:
-        "Ranks count only states and UTs with data. State accounts are on base 2011-12; India's 2022-23-base GDP figures do not compare. Factory jobs (ASI) and small-firm workers (ASUSE) come from different surveys; do not add them.",
+        "Ranks count only states and UTs with data. State accounts are on base 2011-12, so India's 2022-23-base GDP figures don't compare. Factory jobs (ASI) and small-firm workers (ASUSE) come from different surveys, so don't add them.",
     },
     {
       topic: 'population',
@@ -121,7 +121,7 @@ const stateProfile: StateProfile = {
         { label: "Women's unpaid domestic and care work", chart: 'women-unpaid-work-by-state' },
       ],
       footnote:
-        'Ranks count only states and UTs with data. Annual rates use usual status (ps+ss); monthly rates use current weekly status and do not compare. Unpaid work is minutes a day from the Time Use Survey 2024.',
+        "Ranks count only states and UTs with data. Annual rates use usual status (ps+ss). Monthly rates use current weekly status and don't compare. Unpaid work is minutes a day from the Time Use Survey 2024.",
     },
     {
       topic: 'living-standards',
@@ -220,7 +220,7 @@ const stateProfile: StateProfile = {
         { label: 'Households that made an overnight trip', chart: 'overnight-trip-households-by-state' },
       ],
       footnote:
-        'Ranks count only states and UTs with data. Road deaths are police records within 30 days of the accident, so a low value can mean fewer records as well as fewer deaths. The two-wheeler share is a survey estimate, with wide errors in small states and UTs. The overnight trip share is a survey estimate from the tourism survey, which does not compare with the travel survey.',
+        "Ranks count only states and UTs with data. Road deaths are police records within 30 days of the accident, so a low value can mean fewer records as well as fewer deaths. The two-wheeler share is a survey estimate, with wide errors in small states and UTs. The overnight trip share is a survey estimate from the tourism survey, which doesn't compare with the travel survey.",
     },
     {
       topic: 'climate',

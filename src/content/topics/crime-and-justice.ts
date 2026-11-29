@@ -629,7 +629,7 @@ const topic: Topic = {
             slug: 'prison-deaths-by-cause',
             checked: CHECKED_PART6,
             title: 'Deaths in prisons by cause, India, 2024',
-            subtitle: 'Deaths of prison inmates during 2024, by cause, India. Illness and ageing are natural deaths; the others are un-natural.',
+            subtitle: 'Deaths of prison inmates during 2024, by cause, India. Illness and ageing are natural deaths, and the others are un-natural.',
             punches: { office: 'NCRB', unit: 'deaths', period: '2024' },
             note: 'These are deaths in prisons, not in police custody. NCRB counts the two separately.',
             sources: [psi2024],
@@ -802,7 +802,7 @@ const topic: Topic = {
     coverage:
       'India and all 36 states and UTs. Crime: calendar year 2024, with national rates from 2015. Prisons: 31 December 2024, with India from 2014. Crimes against Scheduled Castes and Scheduled Tribes, deaths in police custody and in prisons, trafficking and missing children: 2024. Deaths by cause and cases against police for human right violation are shown for India only.',
     missing:
-      'No crime figures for cities. No trend in the charge-sheeting or conviction rate. No data on how long undertrials are held. Murder and crimes against women rates start in 2017. No court pendency: the Department of Justice gives it in answers to questions in Parliament, and sansad.in, which holds the answers, allows reuse only with the permission of Parliament. The figures wait for that permission. No custody death counts from the National Human Rights Commission (NHRC): they differ from NCRB counts, and this page does not combine the two. No trend in deaths in custody before 2024. No publisher states a reuse licence; NCRB pages say "All Rights Reserved".',
+      'No crime figures for cities. No trend in the charge-sheeting or conviction rate. No data on how long undertrials are held. Murder and crimes against women rates start in 2017. No court pendency: the Department of Justice gives it in answers to questions in Parliament, and sansad.in, which holds the answers, allows reuse only with the permission of Parliament. The figures wait for that permission. No custody death counts from the National Human Rights Commission (NHRC): they differ from NCRB counts, and this page does not combine the two. No trend in deaths in custody before 2024. No publisher states a reuse licence. NCRB pages say "All Rights Reserved".',
   },
   sources: [cii2024v1, cii2024v2, cii2024v3, ...CII_EDITIONS, psi2024, ...PSI_SUMMARIES],
   related: [

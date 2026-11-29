@@ -282,7 +282,7 @@ const topic: Topic = {
             ],
             know: [
               'Religion is what each person reported to the census. The categories are the Census names, as published.',
-              '"Other religions and persuasions" groups many smaller faiths. The C-01 Appendix lists them; Sarna is the largest.',
+              '"Other religions and persuasions" groups many smaller faiths. The C-01 Appendix lists them, and Sarna is the largest.',
               'ORGI publishes counts. Each share is the count divided by all people, times 100, to two decimals. Rounded, they add to 100.02%.',
               'Table C-01 also splits each religion by rural and urban residence.',
               'No official count of religion exists after Census 2011. Census 2027 asks the question again.',
@@ -496,7 +496,7 @@ const topic: Topic = {
     frequency:
       'Each census. Census 2011 is the latest. Census 2027 asks about religion and mother tongue again. In most states its count runs from 25 January to 28 February 2027.',
     revisions:
-      'Census 2011 tables are final. Census 2027 tables will replace them when ORGI publishes them; no date is announced.',
+      'Census 2011 tables are final. Census 2027 tables will replace them when ORGI publishes them, with no date announced.',
     breaks:
       'The 1981 Census used the household head’s religion for most people. Before and after 1981, the returns give each person’s religion. The population covered also changes between censuses.',
     coverage:

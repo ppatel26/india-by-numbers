@@ -98,13 +98,13 @@ const howWeCheck: HowWeCheck = {
         heading: 'Fetch',
         body: 'We download each release as the publisher posted it, and record its address and SHA-256 checksum.',
         machine: 'Downloads the file.',
-        person: 'Confirms it is the release the chart needs.',
+        person: "Confirms it's the release the chart needs.",
       },
       {
         number: '02',
         heading: 'Read',
         body: 'A script for each source turns the file into rows, each with a unit, a period and a base year.',
-        machine: 'Reads PDF text, Excel and API files. Stops on a row it cannot read.',
+        machine: "Reads PDF text, Excel and API files. Stops on a row it can't read.",
         person: 'Types the values from tables that exist only as images, and marks them transcribed.',
         example: 'Four election tables in Women and Men in India 2025 are images. We read them at 2.5x zoom, and doubtful digits at 4x.',
       },
@@ -112,7 +112,7 @@ const howWeCheck: HowWeCheck = {
         number: '03',
         heading: 'Compare',
         body: "The rows must add up to the publisher's own totals.",
-        machine: 'Adds up the parts. A test fails if the text quotes a number that is not in the data.',
+        machine: "Adds up the parts. A test fails if the text quotes a number that isn't in the data.",
         person: 'Reads every revised value and rewrites any sentence it changes.',
         example: 'ECI Report 33: candidate votes add up to the total in all 542 constituencies. CEA: the parts add up to 5.63 lakh MW on 31 October 2026.',
       },
@@ -129,7 +129,7 @@ const howWeCheck: HowWeCheck = {
   part2: {
     eyebrow: 'Part 2 · The hallmark',
     heading: 'What does the mark on each figure say?',
-    lede: 'Four punches, read left to right, like the hallmark on a silver coin. A status word follows when a figure is not final.',
+    lede: "Four punches, read left to right, like the hallmark on a silver coin. A status word follows when a figure isn't final.",
     punches: [
       {
         heading: '1 · Office',
@@ -181,7 +181,7 @@ const howWeCheck: HowWeCheck = {
       {
         status: 'Method break',
         hallmark: { office: 'MoSPI', unit: '% y/y', period: 'JAN 2026' },
-        means: 'The base, method or coverage changed, so the two sides do not compare. Example: CPI moved to base 2024=100 in January 2026.',
+        means: "The base, method or coverage changed, so the two sides don't compare. Example: CPI moved to base 2024=100 in January 2026.",
         changes: 'Never dropped. The chart page lists each break.',
       },
       {
@@ -212,8 +212,8 @@ const howWeCheck: HowWeCheck = {
         title: 'Consumer price inflation, January 2025 to October 2026',
         subtitle: '% change on the same month a year earlier, India, rural and urban combined',
         finding:
-          'December 2025, the last month on base 2012=100: 1.33%. January 2026, the first on base 2024=100: 2.74%. The two do not compare directly.',
-        note: 'Note: MoSPI also publishes a 2024-base back series from 2013. It only rescales the old series, so we do not use it.',
+          "December 2025, the last month on base 2012=100: 1.33%. January 2026, the first on base 2024=100: 2.74%. The two don't compare directly.",
+        note: "Note: MoSPI also publishes a 2024-base back series from 2013. It only rescales the old series, so we don't use it.",
         hallmark: { office: 'MoSPI', unit: '% y/y', period: 'OCT 2026', status: ['Provisional', 'Method break'] },
         source:
           'Source: MoSPI, Consumer Price Index (2012=100) to December 2025 and (2024=100) from January 2026, October 2026 release, 12 Nov 2026. Checked 18 Nov 2026.',
@@ -258,7 +258,7 @@ const howWeCheck: HowWeCheck = {
       },
       {
         heading: 'No figure without a dated release',
-        body: 'A live ticker is not a release. For the rupee we use the FBIL reference rate, which carries its date.',
+        body: "A live ticker isn't a release. For the rupee we use the FBIL reference rate, which carries its date.",
       },
     ],
   },

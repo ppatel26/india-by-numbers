@@ -200,7 +200,7 @@ const topic: Topic = {
             ],
             processing: [
               'Read the table in PIB release 1912885 (1 Apr 2023) for 2016-17 to 2022-23, and the text of releases 2117348 (1 Apr 2025) and 2248124 (2 Apr 2026) for 2023-24 to 2025-26.',
-              'pib.gov.in refuses scripts, so we read each release from an Internet Archive copy, named in the source link.',
+              'Read each release from an Internet Archive copy, named in the source link, because pib.gov.in refuses scripts.',
               'Check that the DPSU and private values add up to each total, and that the 2024-25 values in the 2026 release equal the 2025 release. All agree.',
             ],
             nextRelease: '2027-04-02 (estimated)',
@@ -238,17 +238,17 @@ const topic: Topic = {
     intro:
       'Spending here comes from the RBI, which reprints the central government\'s budget accounts and leaves out defence pensions. Exports and the budget split come from Ministry of Defence releases on PIB. The armed forces comparison comes from the World Bank. No state figures exist for defence.',
     publisher:
-      ['The RBI publishes the Handbook of Statistics on Indian Economy each year; Table 89 gives the major heads of central government spending from the Union Budget documents. PIB publishes Ministry of Defence press releases and backgrounders.', WDI_ABOUT].join(' '),
+      ['The RBI publishes the Handbook of Statistics on Indian Economy each year. Table 89 gives the major heads of central government spending from the Union Budget documents. PIB publishes Ministry of Defence press releases and backgrounders.', WDI_ABOUT].join(' '),
     frequency:
-      'RBI Handbook: yearly (latest 31 Jul 2026). Union Budget: each February. Defence exports: a release each April for the year just ended. WDI: several updates a year; this page uses the update of 11 Nov 2026.',
+      'RBI Handbook: yearly (latest 31 Jul 2026). Union Budget: each February. Defence exports: a release each April for the year just ended. WDI: several updates a year, and this page uses the update of 11 Nov 2026.',
     revisions:
       'Budget estimates become revised estimates and then accounts. PIB has given different figures for the same year in different releases, for example defence production in 2024-25. We keep the figure of each release we name.',
     breaks:
-      'No method break in the RBI series. The RBI series leaves out defence pensions; the PIB budget split counts them, so the two are never joined.',
+      'No method break in the RBI series. The RBI series leaves out defence pensions, while the PIB budget split counts them, so the two are never joined.',
     coverage:
       'All India. Central government spending only: the states do not spend on defence. Exports by value, not by item or buyer.',
     missing:
-      'No spending at constant prices; no military spending comparison between countries, because the World Bank series for it carries SIPRI terms that need permission; no defence production series, because PIB gives only scattered years; no imports. The Ministry of Defence and the Department of Defence Production websites ask for permission by mail before reuse.',
+      'No spending at constant prices. No military spending comparison between countries, because the World Bank series for it carries SIPRI terms that need permission. No defence production series, because PIB gives only scattered years. No imports. The Ministry of Defence and the Department of Defence Production websites ask for permission by mail before reuse.',
   },
   sources: [T89, BUDGET_2026, EXPORTS_2023, EXPORTS_2025, EXPORTS_2026, WDI.armedForces],
   related: [

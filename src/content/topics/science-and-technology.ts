@@ -121,7 +121,7 @@ const RESIDENT_KNOW =
   'A resident is an applicant whose address is in India. The office counts an application by its first applicant, so an application by an Indian and a foreign applicant together counts once.'
 
 const ROUTES_KNOW =
-  'Non-residents file in three ways: an ordinary application filed first in India; a convention application, which claims the date of an earlier filing in another country; and a national phase application under the Patent Cooperation Treaty (PCT), which enters India after an international application.'
+  'Non-residents file in three ways: an ordinary application filed first in India, a convention application (claiming the date of an earlier filing in another country), or a national phase application under the Patent Cooperation Treaty (PCT), which enters India after an international application.'
 
 const YEAR_KNOW = 'Each year is a financial year, April to March.'
 
@@ -172,7 +172,7 @@ const topic: Topic = {
             ],
             processing: [
               'Read Appendix C of the Annual Report 2024-25 for 2015-16 to 2024-25, and Appendix C of the Annual Report 2014-15 for 2005-06 to 2014-15.',
-              'The 2014-15 report is a scan, so we read its table from the page image. We check 2013-14 and 2014-15 against Appendix C of the Annual Report 2022-23. All agree.',
+              'Read the 2014-15 table from the page image (the report is a scan). Check 2013-14 and 2014-15 against Appendix C of the Annual Report 2022-23. All agree.',
               'Check 2015-16 to 2022-23 against the Annual Report 2022-23, and 2020-21 to 2024-25 against the trends table in the 2024-25 report. All agree.',
               'Check that residents and the three routes add up to the total each year. All do, except 2006-07.',
             ],
@@ -390,7 +390,7 @@ const topic: Topic = {
             ],
             processing: [
               'Read Appendix E (applications) and Appendix F (grants) of the Annual Report 2024-25, the row for 2024-25.',
-              'Check that the major fields add up to the total, and that Appendix E1 and F1 add up to "other fields". Applications agree; grants differ by 2.',
+              'Check that the major fields add up to the total, and that Appendix E1 and F1 add up to "other fields". Applications agree, and grants differ by 2.',
             ],
             nextRelease: 'not announced',
           },
@@ -406,7 +406,7 @@ const topic: Topic = {
             title: 'Patent applications in India by field of invention, 2024-25',
             subtitle: 'Patent applications filed in 2024-25, by the field of invention the office assigns, with the fields grouped as "other fields" shown inside it.',
             punches: { office: 'IP India', unit: 'applications', period: '2024-25' },
-            note: 'Chemical includes pharmaceuticals. Fields with no applications have no tile; the table lists them.',
+            note: 'Chemical includes pharmaceuticals. Fields with no applications have no tile, and the table lists them.',
             sources: [ar2425],
             format: COUNT,
             by: 'field',
@@ -524,7 +524,7 @@ const topic: Topic = {
     publisher:
       ['The Office of the Controller General of Patents, Designs, Trade Marks and Geographical Indications (CGPDTM, "IP India"), Department for Promotion of Industry and Internal Trade, publishes an annual report with the year\'s patent, design and trade mark figures.', WDI_ABOUT].join(' '),
     frequency:
-      'IP India: one annual report each financial year, April to March, published some months after the year ends; the report for 2024-25 is the latest. WDI: updated several times a year; this page uses the update of 11 Nov 2026.',
+      'IP India: one annual report each financial year, April to March, published some months after the year ends. The report for 2024-25 is the latest. WDI: updated several times a year, and this page uses the update of 11 Nov 2026.',
     revisions:
       'IP India reprints ten years of filings and grants in each report. The years that overlap in the 2014-15, 2022-23 and 2024-25 reports agree. WDI revises whole series at each update.',
     breaks:

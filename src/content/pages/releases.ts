@@ -59,7 +59,7 @@ const releases: ReleasesPage = {
   dueNext: {
     eyebrow: 'Upcoming',
     heading: 'Due next',
-    key: 'Announced: the publisher gave the date. Expected: the publisher has a fixed monthly day but has not announced this date.',
+    key: "Announced: the publisher gave the date. Expected: the publisher has a fixed monthly day but hasn't announced this date.",
     heads: { date: 'Date', release: 'Release', charts: 'Charts it will update' },
     rows: [
       {
@@ -177,7 +177,7 @@ const releases: ReleasesPage = {
       {
         released: '31 Aug 2026',
         release: 'MoSPI · GDP for Q1 FY 2026-27',
-        detail: 'Growth 7.8%. 2022-23 to 2025-26 revised; 2024-25 now 7.2%.',
+        detail: 'Growth 7.8%. 2022-23 to 2025-26 revised. 2024-25 is now 7.2%.',
         kind: 'Revision',
         charts: 'Quarterly GDP growth · Annual GDP growth since 1951-52 · Farming, industry and services',
         topics: ['economy'],
@@ -266,7 +266,7 @@ const releases: ReleasesPage = {
       {
         released: '1 Jan 2026',
         release: 'IMD · Statement on the Climate of India during 2025',
-        detail: '+0.28°C against the 1991-2020 average; the 8th warmest year since 1901.',
+        detail: '+0.28°C against the 1991-2020 average, the 8th warmest year since 1901.',
         kind: 'New period',
         charts: "India's warmest years · Temperature in 2025 by season",
         topics: ['climate'],

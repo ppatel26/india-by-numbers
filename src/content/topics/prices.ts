@@ -457,7 +457,7 @@ const topic: Topic = {
             know: [
               'Each line is the change in prices for one division on the same month a year earlier, for rural and urban India combined.',
               'The four divisions shown carry the largest weights: food and beverages (36.75%), housing, water and fuels (17.66%), transport (8.80%), and clothing and footwear (6.38%).',
-              'The series starts in January 2026, the first month on base 2024=100. January to September are final; October is provisional.',
+              'The series starts in January 2026, the first month on base 2024=100. January to September are final, and October is provisional.',
               'All items is the general index, 6.09% in October 2026.',
               'The Consumer Food Price Index (CFPI) covers food items only, with its own weights. In October 2026 it was 8.94%, against 8.51% for the division.',
             ],
