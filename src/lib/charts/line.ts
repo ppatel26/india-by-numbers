@@ -120,7 +120,15 @@ function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values
   const keyed = !!chart.band
   const ruled = (chart.breaks ?? []).length + (chart.markers ?? []).length > 0
   const top = (panel.label ? 34 : 16) + (keyed ? 24 : 0) + (ruled ? 24 : 0)
-  const m = { top, right: endLabels ? Math.min(labelRoom, W * (narrow ? 0.4 : 0.22)) : 12, bottom: 28, left: yRoom(values, axis, f) }
+  // On a phone the names wrap to two lines: the column takes only the width the longest of those
+  // lines or the longest value needs, and the plot keeps the rest.
+  const twoLines = (label: string): number => {
+    let c = Math.max(...label.split(' ').map((w) => w.length))
+    while (wrapLines(label, c, Infinity).length > 2) c++
+    return c
+  }
+  const phoneRoom = Math.max(...panel.series.map((s) => Math.max(twoLines(s.label), lastLine(s))), 6) * 7 + 12
+  const m = { top, right: endLabels ? Math.min(labelRoom, narrow ? phoneRoom : Infinity, W * (narrow ? 0.4 : 0.22)) : 12, bottom: 28, left: yRoom(values, axis, f) }
   const pts = panel.series.flatMap((s) => s.points)
   const ts = pts.map((p) => p.t)
   const x = scaleLinear().domain([Math.min(...ts), Math.max(...ts)]).range([m.left, W - m.right])
@@ -178,6 +186,7 @@ ${names.map((n, i) => svg`<text x="${x(p.t) + 8}" y="${ly - 2 + i * 14}" font-si
     avoid: endBoxes,
     edge: W,
     step: chart.step,
+    strict: narrow,
   })
 
   const band = chart.band

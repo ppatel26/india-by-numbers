@@ -112,6 +112,21 @@ function indianFirst(value: number, fmt: Format = {}, raw?: string): Shown {
   return alt === text ? { text } : { text, alt }
 }
 
+/**
+ * A short form for a small space, such as a map tile on a phone: three significant digits and a
+ * letter. ₹489k, or ₹4.89L in lakh and crore mode. The exact figure stays in the readout and table.
+ */
+export function compactNumber(value: number, fmt: Format = {}): Shown {
+  const v = value * (fmt.multiply ?? 1)
+  const short = (steps: readonly (readonly [number, string])[]): string => {
+    const [per, word] = steps.find(([p]) => Math.abs(v) >= p) ?? [1, '']
+    return withUnit(`${Number((v / per).toPrecision(3))}${word}`, fmt.unit, fmt.suffix)
+  }
+  const text = short([[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'k']])
+  const alt = short([[1e7, 'Cr'], [1e5, 'L'], [1e3, 'k']])
+  return alt === text ? { text } : { text, alt }
+}
+
 /** The international unit for an axis that reaches `peak`: one unit on every tick. */
 export interface IntlScale {
   per: number

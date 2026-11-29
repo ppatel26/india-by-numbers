@@ -7,7 +7,7 @@ import { yGrid } from '~/lib/charts/axes'
 import { renderPlot } from '~/lib/charts'
 import { placed } from '~/content'
 import { EMBLEM_ALT, hasEmblem } from '~/lib/emblems'
-import { both, fmt, formatNumber, ordinal } from '~/lib/format'
+import { both, compactNumber, fmt, formatNumber, ordinal } from '~/lib/format'
 import { formatDate, longPeriod, parsePeriod, yyMmOf } from '~/lib/period'
 import { match, normalise, SYNONYMS, type Entry } from '~/lib/search'
 
@@ -32,6 +32,12 @@ describe('formatNumber', () => {
     expect(formatNumber(205324, { unit: '₹', scale: 'lakh', decimals: 2 })).toEqual({ text: '₹205,324', alt: '₹2.05 lakh' })
     expect(formatNumber(1426000, { scale: 'crore', multiply: 1000 }).alt).toBe('142.6 crore')
     expect(formatNumber(247219766, { scale: 'crore', decimals: 2 })).toEqual({ text: '247.22 million', alt: '24.72 crore' })
+  })
+  it('shortens a value for a phone map tile, in both forms', () => {
+    expect(compactNumber(489173, { unit: '₹' })).toEqual({ text: '₹489k', alt: '₹4.89L' })
+    expect(compactNumber(99999, { unit: '₹' })).toEqual({ text: '₹100k' })
+    expect(compactNumber(1646183, { unit: '₹' })).toEqual({ text: '₹1.65M', alt: '₹16.5L' })
+    expect(compactNumber(-25400, { unit: 'US$' })).toEqual({ text: '-US$25.4k' })
   })
   it('builds a string in both forms, for tooltips and callouts', () => {
     expect(both(() => `People: ${fmt(1426000000, { scale: 'crore' })}`)).toEqual({ text: 'People: 1.43 billion', alt: 'People: 142.6 crore' })

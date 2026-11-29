@@ -34,6 +34,8 @@ export interface NoteBox {
   avoid?: readonly Box[]
   /** The frame's right edge: no label runs past it. Default: `right`. */
   edge?: number
+  /** Phones: a callout with no clear spot is left out, not drawn over a line or rule. */
+  strict?: boolean
 }
 
 interface Box {
@@ -167,7 +169,7 @@ function callout(c: Callout, chart: WithNotes, box: NoteBox, taken: Box[]): Mark
     one.find((o) => o.crossed === 0) ??
     two.find((o) => o.crossed === 0) ??
     [...one, ...two].sort((a, b) => a.crossed - b.crossed)[0]
-  if (!best) return null
+  if (!best || (box.strict && best.crossed > 0)) return null
   taken.push(best.r)
   // A label that had to move away from its point keeps a grey leader line back to it.
   const gapX = px < best.r.l ? best.r.l - px : px > best.r.r ? px - best.r.r : 0

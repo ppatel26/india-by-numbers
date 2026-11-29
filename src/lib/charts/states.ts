@@ -1,6 +1,6 @@
 /** One value per state and UT: ranked bars with an India line, and the tile map. */
 import { scaleLinear } from 'd3-scale'
-import { decimalsOf, fmt } from '~/lib/format'
+import { compactNumber, decimalsOf, fmt } from '~/lib/format'
 import { GRID, type Place } from '~/lib/geography'
 import { attr, svg, type Markup } from '~/lib/markup'
 import { colorVar, div, seq, textOn, type Token } from '~/lib/tokens'
@@ -186,7 +186,9 @@ export function renderTiles(chart: Of<'states'>, width: Width): Markup {
     const has = pt && pt.y !== null
     const token: Token | undefined = has ? binOf(b, pt.y!).token : undefined
     const ink = token ? textOn(token) : 'var(--ink)'
-    const v = has ? show(chart, pt) : undefined
+    const full = has ? show(chart, pt) : undefined
+    // A phone tile is 40 px wide: a long value takes its short form rather than shrinking past reading.
+    const v = full && narrow && Math.max(full.text.length, full.alt?.length ?? 0) > 6 ? compactNumber(pt!.y!, chart.format) : full
     // A long value (₹2,16,590) shrinks to fit its tile rather than running into the next one.
     const vSize = Math.min(narrow ? 10.5 : 12, ((tileW - 9) / Math.max(1, (v?.text.length ?? 1) * 0.58)))
     const [l1, l2] = place.short.includes('-') ? place.short.split('-').map((s, i) => (i === 0 ? `${s}-` : s)) : [place.short]
