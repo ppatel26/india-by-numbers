@@ -115,7 +115,7 @@ export const tickRoom = (width: number, label: string): number => Math.max(2, Ma
  * Tick positions for a time axis. Calendar data gets year ticks; financial
  * years and other spans get every n-th label.
  */
-export function timeTicks(pts: readonly Point[], x: (t: number) => number, max: number): { x: number; label: string }[] {
+export function timeTicks(pts: readonly Point[], x: (t: number) => number, max: number, minYears = 0): { x: number; label: string }[] {
   const spans = pts.some((p) => /^\d{4}-\d{2}$|Q\d/.test(p.label))
   if (pts.some((p) => /Q\d/.test(p.label))) {
     // Quarters: tick the first quarter of a year, every n-th year, so ticks never cycle Q1, Q4, Q3.
@@ -152,11 +152,18 @@ export function timeTicks(pts: readonly Point[], x: (t: number) => number, max: 
       .filter((_, i) => i % step === 0)
       .map((p, i) => ({ x: x(p.t), label: i === 0 || p.label.startsWith('Jan') ? p.label : p.label.split(' ')[0]! }))
   }
-  return scaleLinear()
-    .domain([t0, t1])
-    .ticks(max)
-    .filter((t) => Number.isInteger(t))
-    .map((t) => ({ x: x(t), label: String(t) }))
+  // Year ticks. `minYears` asks for at least that many: four-digit years are short, so a phone
+  // plot that rounded down to two (2000, 2020) still has room for a third.
+  const years = (n: number) => scaleLinear().domain([t0, t1]).ticks(n).filter((t) => Number.isInteger(t))
+  let ts = years(max)
+  if (ts.length < minYears) {
+    for (let n = max + 1; ts.length < minYears && n <= max + 4; n++) ts = years(n)
+    // A finer step can overshoot (50 years to 20): keep every k-th tick, counted back from the
+    // latest, so the spacing stays even and no label is crowded out.
+    const k = ts.length > minYears + 1 ? Math.ceil(ts.length / minYears) : 1
+    ts = ts.filter((_, i) => (ts.length - 1 - i) % k === 0)
+  }
+  return ts.map((t) => ({ x: x(t), label: String(t) }))
 }
 
 /**

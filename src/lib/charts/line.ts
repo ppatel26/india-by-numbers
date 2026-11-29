@@ -259,7 +259,7 @@ ${note(right - 4, y(r.y) - 5, r.label, 'end')}`
 
   return svg`${panel.label ? svg`<text x="${m.left}" y="14" font-size="13" font-weight="600" fill="var(--ink)">${panel.label}</text>` : null}
 ${key}${bandEl}${yGrid(y, ticks, m.left, W - m.right, f)}${refs}${notes.under}
-${xLabels(timeTicks(sorted, x, Math.min(narrow || small ? 5 : 8, tickRoom(W - m.left - m.right, sorted.at(-1)?.label ?? '2026'))), H - m.bottom, { left: m.left, right: W - m.right })}
+${xLabels(timeTicks(sorted, x, Math.min(narrow || small ? 5 : 8, tickRoom(W - m.left - m.right, sorted.at(-1)?.label ?? '2026')), narrow ? 3 : 0), H - m.bottom, { left: m.left, right: W - m.right })}
 ${noData}${lines}${notes.over}${ends}<g class="hits">${hits}</g>`
 }
 
