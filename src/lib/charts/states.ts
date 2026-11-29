@@ -6,7 +6,7 @@ import { attr, svg, type Markup } from '~/lib/markup'
 import { colorVar, div, seq, textOn, type Token } from '~/lib/tokens'
 import { WIDTH, frame, tipAttr, type Width } from './axes'
 import { nameColumn, rowName } from './dots'
-import { gapFormat, ranked, show, statesOf, type Of, type StateData } from './model'
+import { gapDecimals, gapFormat, ranked, show, statesOf, type Of, type StateData } from './model'
 
 const href = (p: Place) => `/states/${p.slug}/`
 
@@ -14,7 +14,7 @@ const href = (p: Place) => `/states/${p.slug}/`
 function gapText(chart: Of<'states'>, data: StateData, y: number): string {
   const india = data.india
   if (!india || india.y === null || chart.total) return ''
-  const d = Math.max(decimalsOf(india.raw), 1)
+  const d = gapDecimals(data)
   const gap = +(y - india.y).toFixed(d)
   if (gap === 0) return `Same as India (${show(chart, india).text})`
   const unit = chart.format?.unit === '%' ? 'points' : ''

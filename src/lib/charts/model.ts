@@ -2,7 +2,7 @@
 import type { Chart, Color, Format, Series } from '~/content/types'
 import { latest, points, type Point } from '~/lib/data'
 import { INDIA, places, type Place } from '~/lib/geography'
-import { formatNumber, type Shown } from '~/lib/format'
+import { decimalsOf, formatNumber, type Shown } from '~/lib/format'
 import { parsePeriod } from '~/lib/period'
 import { flowSeries } from './flows'
 
@@ -160,6 +160,10 @@ export const tipLine = (chart: Chart, s: SeriesData, p: Point | undefined): stri
 /** A value with all its published digits, for tables: no rounding to the chart's decimals, no crore. */
 export const exact = (chart: Chart, pt: Point, s?: { format?: Format }): Shown =>
   formatNumber(pt.y!, { ...(s?.format ?? chart.format), decimals: undefined, scale: 'none' }, pt.raw)
+
+/** Decimals for gaps from India: the most any published value has, so whole-number data gets whole-number gaps. */
+export const gapDecimals = (data: StateData): number =>
+  Math.max(0, ...[data.india, ...data.values.map((v) => v.pt)].map((p) => (p ? decimalsOf(p.raw) : 0)))
 
 /** Format for a gap from India, in the chart's unit ('%' becomes percentage points). */
 export const gapFormat = (f: Format | undefined, decimals: number): Format => ({

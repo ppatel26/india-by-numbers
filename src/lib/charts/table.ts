@@ -6,7 +6,7 @@ import { decimalsOf, fmt, formatNumber, type Shown } from '~/lib/format'
 import { INDIA, places } from '~/lib/geography'
 import { seq, type Token } from '~/lib/tokens'
 import { rowName } from './dots'
-import { exact, gapFormat, seriesOf, standing, statesOf, type Of, type SeriesData } from './model'
+import { exact, gapDecimals, gapFormat, seriesOf, standing, statesOf, type Of, type SeriesData } from './model'
 import { checkFlows, nodeName } from './flows'
 import { scatterData } from './scatter'
 import { changeFormat, slopeRows } from './slope'
@@ -101,7 +101,7 @@ export function tableOf(chart: Chart): TableModel {
 function statesTable(chart: Of<'states'>): TableModel {
   const data = statesOf(chart)
   const india = data.india
-  const d = india ? Math.max(decimalsOf(india.raw), 1) : 1
+  const d = gapDecimals(data)
   const rows = [
     ...(india ? [{ key: INDIA, head: 'India', pt: india }] : []),
     ...data.values.map((v) => ({ key: v.place.slug, head: v.place.name, pt: v.pt })),
