@@ -16,10 +16,10 @@ export const GET: APIRoute = () => {
       // A chart of states also answers "state wise" and the name of each state it shows.
       const shown = placesOf(c.chart).map((p) => p.name)
       const states = shown.length ? `state wise statewise ${shown.join(' ')}` : ''
-      return entry(
-        { kind: 'Chart', title: c.chart.title, detail: `${c.topic.name} · ${c.chart.subtitle}`, href: `/charts/${c.chart.slug}/` },
-        `${SYNONYMS[c.topic.slug]} ${CHART_SYNONYMS[c.chart.slug] ?? ''} ${states}`,
-      )
+      return {
+        ...entry({ kind: 'Chart', title: c.chart.title, detail: `${c.topic.name} · ${c.chart.subtitle}`, href: `/charts/${c.chart.slug}/` }, `${CHART_SYNONYMS[c.chart.slug] ?? ''} ${states}`),
+        topic: c.topic.slug,
+      }
     }),
   ]
   return new Response(JSON.stringify(index), { headers: { 'Content-Type': 'application/json' } })

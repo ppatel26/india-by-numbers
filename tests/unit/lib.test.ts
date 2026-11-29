@@ -112,6 +112,14 @@ describe('search', () => {
     expect(match(index, 'കേരളം')[0]?.href).toBe('/states/kerala/')
   })
   it('needs every word', () => expect(match(index, 'inflation kerala')).toEqual([]))
+  it("ranks a chart's own words above its topic's words", () => {
+    const charts: Entry[] = [
+      { kind: 'Chart', title: 'Tobacco use by state', detail: 'Health', href: '/charts/t/', words: normalise('Tobacco use by state Health'), topic: 'health' },
+      { kind: 'Chart', title: 'Infant mortality by state', detail: 'Health', href: '/charts/i/', words: normalise('Infant mortality by state Health imr'), topic: 'health' },
+    ]
+    expect(match(charts, 'imr state').map((e) => e.href)).toEqual(['/charts/i/', '/charts/t/'])
+    expect(match(charts, 'swasthya tobacco').map((e) => e.href)).toEqual(['/charts/t/'])
+  })
   it('reads a plural as its singular and skips linking words', () => expect(match(index, 'inflation of states').map((e) => e.href)).toEqual(['/charts/a/']))
 })
 

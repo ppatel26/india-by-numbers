@@ -7,6 +7,8 @@ export interface Entry {
   href: string
   /** Lower-case words to match: title, detail and synonyms. */
   words: string
+  /** A chart's topic slug: the topic's SYNONYMS match the chart too, ranked below its own words. */
+  topic?: string
 }
 
 /** Words people type for each topic, in English, Hindi and Hinglish. */
@@ -56,13 +58,17 @@ const singular = (t: string): string => (t.length > 3 && t.endsWith('s') && !t.e
 /** Linking words a query can hold that a title often does not ("birth rate in Bihar"). */
 const SKIP = new Set(['in', 'of', 'for', 'the', 'a', 'an', 'across', 'per', 'all'])
 
-/** Entries that contain every word of the query, topics and states first. */
+/** Entries that contain every word of the query, topics and states first, then entries that match on their own words. */
 export function match(index: readonly Entry[], query: string, limit = Infinity): Entry[] {
   const terms = normalise(query).split(/\s+/).filter((t) => t && !SKIP.has(t)).map(singular)
   if (terms.length === 0) return []
+  const topicWords = (e: Entry) => (e.topic ? normalise(SYNONYMS[e.topic] ?? '') : '')
   return index
-    .filter((e) => terms.every((t) => e.words.includes(t)))
-    .map((e) => ({ e, score: ORDER[e.kind] * 10 + (normalise(e.title).startsWith(terms[0]!) ? 0 : 5) }))
+    .filter((e) => terms.every((t) => e.words.includes(t) || topicWords(e).includes(t)))
+    .map((e) => ({
+      e,
+      score: ORDER[e.kind] * 10 + (normalise(e.title).startsWith(terms[0]!) ? 0 : 5) + (terms.every((t) => e.words.includes(t)) ? 0 : 2),
+    }))
     .sort((a, b) => a.score - b.score)
     .slice(0, limit)
     .map((x) => x.e)
