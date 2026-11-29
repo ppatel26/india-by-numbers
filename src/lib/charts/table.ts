@@ -3,7 +3,7 @@ import { csvFormatRows } from 'd3-dsv'
 import type { Chart } from '~/content/types'
 import { select, toNumber, type Point } from '~/lib/data'
 import { decimalsOf, fmt, formatNumber, type Shown } from '~/lib/format'
-import { INDIA, places } from '~/lib/geography'
+import { INDIA, isPlace, places } from '~/lib/geography'
 import { seq, type Token } from '~/lib/tokens'
 import { rowName } from './dots'
 import { exact, gapDecimals, gapFormat, seriesOf, standing, statesOf, type Of, type SeriesData } from './model'
@@ -237,6 +237,47 @@ function plainTable(chart: Of<'table'>): TableModel {
       }),
     })),
   }
+}
+
+export type SortDirection = 'ascending' | 'descending'
+
+/** A column the reader can sort: the direction of the first click and each row's sort key ('' sorts last). */
+export interface SortColumn {
+  first: SortDirection
+  keys: string[]
+}
+
+/** Rows that keep their place when the table sorts: India leads as the reference, a published total ends. */
+export const pinOf = (chart: Chart, key: string): 'top' | 'bottom' | undefined =>
+  key === INDIA ? 'top' : chart.kind === 'treemap' && key === 'total' ? 'bottom' : undefined
+
+/** A table this short reads at a glance; sorting adds nothing. */
+const SORT_MIN_ROWS = 6
+
+/**
+ * Which columns of a chart's Table view sort, by column. A value column sorts when every value
+ * it holds is a number: largest first, or rank 1 first. Text columns (an interval, a party, a
+ * parent group) do not. The row heads sort when they are states and UTs (A to Z) or periods
+ * (oldest first, since the table opens newest first); categories keep the chart's order.
+ */
+export function sortOf(chart: Chart, t: TableModel): (SortColumn | undefined)[] {
+  const rows = t.rows.filter((r) => !pinOf(chart, r.key))
+  const off = t.columns.map(() => undefined)
+  if (rows.length < SORT_MIN_ROWS) return off
+  const time = chart.kind === 'line' || chart.kind === 'columns' || chart.kind === 'area'
+  const placeRows = rows.every((r) => isPlace(r.key))
+  const head: SortColumn | undefined = time
+    ? { first: 'ascending', keys: t.rows.map((_, i) => String(t.rows.length - i)) }
+    : placeRows
+      ? { first: 'ascending', keys: t.rows.map((r) => r.head) }
+      : undefined
+  const values = t.columns.slice(1).map((label, i): SortColumn | undefined => {
+    const raws = t.rows.map((r) => r.cells[i]!.raw.trim())
+    const nums = raws.map((raw) => (raw === '' ? null : Number(raw.replace(/,/g, ''))))
+    if (nums.some((n) => Number.isNaN(n)) || nums.filter((n) => n !== null).length < 2) return undefined
+    return { first: /^Rank\b/.test(label) ? 'ascending' : 'descending', keys: nums.map((n) => (n === null ? '' : String(n))) }
+  })
+  return [head, ...values]
 }
 
 /** The ramp colour for a value, given bin edges low to high. */

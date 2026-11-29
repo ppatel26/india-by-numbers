@@ -99,13 +99,13 @@ const groups = [
         <tr>
           <th scope="col">{states.boundaries.coverageHeads.dataSet}</th>
           <th scope="col">{states.boundaries.coverageHeads.period}</th>
-          <th scope="col" class="num">{states.boundaries.coverageHeads.of36}</th>
+          <th scope="col" class="num" data-sort="descending"><button type="button">{states.boundaries.coverageHeads.of36}</button></th>
           <th scope="col">{states.boundaries.coverageHeads.gaps}</th>
         </tr>
       </thead>
       <tbody>
         {states.boundaries.coverage.map((r) => (
-          <tr><td>{r.dataSet}</td><td data-label={states.boundaries.coverageHeads.period}>{r.period}</td><td class="num" data-label={states.boundaries.coverageHeads.of36}>{r.of36}</td><td>{r.gaps}</td></tr>
+          <tr><td>{r.dataSet}</td><td data-label={states.boundaries.coverageHeads.period}>{r.period}</td><td class="num" data-label={states.boundaries.coverageHeads.of36} data-key={r.of36}>{r.of36}</td><td>{r.gaps}</td></tr>
         ))}
       </tbody>
     </table>

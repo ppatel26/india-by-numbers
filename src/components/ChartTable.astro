@@ -1,6 +1,6 @@
 ---
 import type { Chart } from '~/content/types'
-import { heat, tableOf } from '~/lib/charts/table'
+import { heat, pinOf, sortOf, tableOf } from '~/lib/charts/table'
 import { fmt } from '~/lib/format'
 import { colorVar, textOn } from '~/lib/tokens'
 import { isPlace } from '~/lib/geography'
@@ -10,6 +10,7 @@ interface Props {
 }
 const { chart } = Astro.props
 const t = tableOf(chart)
+const sort = sortOf(chart, t)
 const bins = chart.kind === 'table' ? chart.bins : undefined
 // Bin edges print in the chart's unit (40%), as round numbers.
 const edge = (n: number) => fmt(n, { ...chart.format, decimals: undefined })
@@ -27,14 +28,14 @@ const legend = bins?.map((e, i, all) => ({ fill: heat(bins, e), label: i === all
   <table class="ruled">
     <caption class="visually-hidden">{chart.title}</caption>
     <thead>
-      <tr>{t.columns.map((c, i) => <th scope="col" class:list={{ num: i > 0 }}>{c}</th>)}</tr>
+      <tr>{t.columns.map((c, i) => <th scope="col" class:list={{ num: i > 0 }} data-sort={sort[i]?.first}>{sort[i] ? <button type="button">{c}</button> : c}</th>)}</tr>
     </thead>
     <tbody>
-      {t.rows.map((r) => (
-        <tr data-geo={isPlace(r.key) || r.key === 'india' ? r.key : undefined}>
-          <th scope="row">{isPlace(r.key) ? <a href={`/states/${r.key}/`}>{r.head}</a> : r.head}</th>
-          {r.cells.map((c) => (
-            <td class="num" data-alt={c.shown.alt} style={c.fill && `background:${colorVar(c.fill)};color:${textOn(c.fill)}`}>{c.shown.text}</td>
+      {t.rows.map((r, j) => (
+        <tr data-geo={isPlace(r.key) || r.key === 'india' ? r.key : undefined} data-pin={pinOf(chart, r.key)}>
+          <th scope="row" data-key={sort[0]?.keys[j]}>{isPlace(r.key) ? <a href={`/states/${r.key}/`}>{r.head}</a> : r.head}</th>
+          {r.cells.map((c, i) => (
+            <td class="num" data-key={sort[i + 1]?.keys[j]} data-alt={c.shown.alt} style={c.fill && `background:${colorVar(c.fill)};color:${textOn(c.fill)}`}>{c.shown.text}</td>
           ))}
         </tr>
       ))}

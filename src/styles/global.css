@@ -314,6 +314,43 @@ p {
   text-align: right;
 }
 
+/* A sortable column (src/scripts/sort.ts): the header is a button with an arrow after it. */
+.ruled th[data-sort] > button {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ruled th[data-sort] > button::after {
+  content: '↕' / '';
+  display: inline-block;
+  margin-left: 4px;
+  letter-spacing: 0;
+  opacity: 0.45;
+}
+
+.ruled th[aria-sort] > button,
+.ruled th[data-sort] > button:hover {
+  color: var(--ink);
+}
+
+.ruled th[aria-sort='ascending'] > button::after {
+  content: '↑' / '';
+  opacity: 1;
+}
+
+.ruled th[aria-sort='descending'] > button::after {
+  content: '↓' / '';
+  opacity: 1;
+}
+
 .on-dark .ruled thead th {
   color: var(--silver-dim);
 }

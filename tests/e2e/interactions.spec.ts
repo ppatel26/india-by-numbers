@@ -25,6 +25,32 @@ test('?tab=table opens the table on a chart page', async ({ page }) => {
   await expect(page.getByRole('table').first()).toBeVisible()
 })
 
+test('a table sorts by a column, then back to its own order, with India kept first', async ({ page }) => {
+  await page.goto('/charts/maternal-mortality-by-state/?tab=table')
+  const table = page.getByRole('table').first()
+  const heads = table.locator('tbody th')
+  const before = await heads.allTextContents()
+  const value = table.getByRole('columnheader', { name: /per 1,00,000/ })
+  await value.getByRole('button').click()
+  await expect(value).toHaveAttribute('aria-sort', 'descending')
+  const nums = async () => (await table.locator('tbody tr:not([data-pin]) td:nth-child(2)').evaluateAll((tds) => tds.map((td) => (td as HTMLElement).dataset.key))).filter(Boolean).map(Number)
+  const down = await nums()
+  expect(down.length).toBeGreaterThan(5)
+  expect(down).toEqual([...down].sort((a, b) => b - a))
+  await expect(heads.first()).toHaveText('India')
+  await value.getByRole('button').click()
+  await expect(value).toHaveAttribute('aria-sort', 'ascending')
+  const up = await nums()
+  expect(up).toEqual([...up].sort((a, b) => a - b))
+  // Missing values sort last either way.
+  await expect(table.locator('tbody tr').last().locator('td').nth(0)).toContainText('No data')
+  await value.getByRole('button').click()
+  await expect(value).not.toHaveAttribute('aria-sort')
+  expect(await heads.allTextContents()).toEqual(before)
+  // The interval is text, not one number: it does not sort.
+  await expect(table.getByRole('columnheader', { name: '95% interval' }).getByRole('button')).toHaveCount(0)
+})
+
 test('the tooltip shows a value on hover', async ({ page }) => {
   await page.goto('/prices/')
   await page.locator('[data-chart="cpi-inflation-by-state"] .tile[data-geo="kerala"]').first().hover()

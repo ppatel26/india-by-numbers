@@ -5,6 +5,7 @@ import { renderPlot, viewsOf } from '~/lib/charts'
 import { depths, flowsOf, imbalances, layoutFlows } from '~/lib/charts/flows'
 import { squarify, type Rect } from '~/lib/charts/treemap'
 import { stack } from '~/lib/charts/slope'
+import { sortOf, tableOf } from '~/lib/charts/table'
 
 const area = (r: Rect) => r.w * r.h
 const overlap = (a: Rect, b: Rect) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y))
@@ -110,5 +111,17 @@ describe('the newer chart kinds', () => {
       expect(html, chart.slug).not.toContain('data-geo="india"')
       expect(html, chart.slug).toContain('class="india"')
     }
+  })
+})
+
+describe('sortable table columns', () => {
+  const chart = (slug: string) => charts.find((c) => c.chart.slug === slug)!.chart
+  const firsts = (slug: string) => sortOf(chart(slug), tableOf(chart(slug))).map((s) => s?.first)
+  it('sort numbers and state names, not intervals or text, and rank 1 first', () => {
+    expect(firsts('maternal-mortality-by-state')).toEqual(['ascending', 'descending', undefined, 'descending', 'ascending'])
+    expect(firsts('patent-applications-by-field')).toEqual([undefined, undefined, 'descending', 'descending'])
+  })
+  it('leave a short table in its own order', () => {
+    expect(firsts('defence-budget-split-2026-27').every((f) => f === undefined)).toBe(true)
   })
 })
