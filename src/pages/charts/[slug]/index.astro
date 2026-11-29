@@ -32,9 +32,17 @@ const facts = [
 ] as const
 // The whole source files this chart reads, for the Files row.
 const files = [...new Set(picksOf(chart).map((p) => p.file))]
+const named = (chart.related ?? []).map((slug) => {
+  const c = charts.find((c) => c.chart.slug === slug)
+  if (!c) throw new Error(`${chart.slug}: related chart ${slug} does not exist`)
+  return c
+})
 const related = [
-  ...charts.filter((c) => c.topic === topic && c.part === placed.part && c !== placed),
-  ...charts.filter((c) => c.topic === topic && c.part !== placed.part),
+  ...new Set([
+    ...named,
+    ...charts.filter((c) => c.topic === topic && c.part === placed.part && c !== placed),
+    ...charts.filter((c) => c.topic === topic && c.part !== placed.part),
+  ]),
 ].slice(0, 4)
 
 ---

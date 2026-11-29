@@ -2,7 +2,7 @@
 import type { Placed } from '~/content'
 import type { Chart, Pick, Source } from '~/content/types'
 import { select } from './data'
-import { INDIA, places } from './geography'
+import { INDIA, places, type Place } from './geography'
 import { formatDate, parsePeriod, yyMmOf } from './period'
 import { SITE, checkedOf } from './site'
 import { releasedText } from './sources'
@@ -34,12 +34,19 @@ const safeT = (x: string): number => {
   }
 }
 
+const geosOf = (chart: Chart): Set<string> => new Set(picksOf(chart).flatMap((k) => select(k).map((r) => r.geography ?? '')))
+
+/** The states and UTs in the geography column of every row the chart reads. */
+export const placesOf = (chart: Chart): Place[] => {
+  const geos = geosOf(chart)
+  return places.filter((pl) => geos.has(pl.slug))
+}
+
 /** "36 states and UTs, and India": counted from the geography column of every row the chart reads. */
 export function geographyOf(p: Placed): string {
-  const geos = new Set(picksOf(p.chart).flatMap((k) => select(k).map((r) => r.geography ?? '')))
-  const n = places.filter((pl) => geos.has(pl.slug)).length
+  const n = placesOf(p.chart).length
   if (n === 0) return 'India'
-  return `${n} states and UTs${geos.has(INDIA) ? ', and India' : ''}`
+  return `${n} states and UTs${geosOf(p.chart).has(INDIA) ? ', and India' : ''}`
 }
 
 /** "14 Dec 2026", "17 Dec 2026 (estimated)" or "Not announced". */

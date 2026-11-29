@@ -29,15 +29,36 @@ export const SYNONYMS: Record<string, string> = {
   'religion-and-culture': 'religion language mother tongue hindu muslim census dharm धर्म bhasha भाषा',
 }
 
+const VITAL = 'crude birth rate cbr crude death rate cdr janm dar जन्म दर mrityu dar मृत्यु दर'
+const IMR = 'infant death rate imr shishu mrityu dar शिशु मृत्यु दर'
+const FACILITY = 'institutional births institutional delivery deliveries hospital births'
+
+/** Words people type for one chart, beside its topic's words. */
+export const CHART_SYNONYMS: Record<string, string> = {
+  'birth-death-rates-india': VITAL,
+  'birth-death-rates-by-state': VITAL,
+  'birth-death-rates-by-state-projected': VITAL,
+  'infant-mortality': IMR,
+  'infant-mortality-by-state': IMR,
+  'births-in-health-facilities': FACILITY,
+  'facility-births-by-state': FACILITY,
+}
+
 export function normalise(s: string): string {
   return s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}\p{M}\s]/gu, ' ')
 }
 
 const ORDER: Record<Entry['kind'], number> = { Topic: 0, State: 1, Chart: 2, Page: 3 }
 
+/** A plural reads as its singular ("rates" finds "rate"); words of three letters or fewer stay as typed. */
+const singular = (t: string): string => (t.length > 3 && t.endsWith('s') && !t.endsWith('ss') ? t.slice(0, -1) : t)
+
+/** Linking words a query can hold that a title often does not ("birth rate in Bihar"). */
+const SKIP = new Set(['in', 'of', 'for', 'the', 'a', 'an', 'across', 'per', 'all'])
+
 /** Entries that contain every word of the query, topics and states first. */
 export function match(index: readonly Entry[], query: string, limit = Infinity): Entry[] {
-  const terms = normalise(query).split(/\s+/).filter(Boolean)
+  const terms = normalise(query).split(/\s+/).filter((t) => t && !SKIP.has(t)).map(singular)
   if (terms.length === 0) return []
   return index
     .filter((e) => terms.every((t) => e.words.includes(t)))

@@ -112,6 +112,7 @@ describe('search', () => {
     expect(match(index, 'കേരളം')[0]?.href).toBe('/states/kerala/')
   })
   it('needs every word', () => expect(match(index, 'inflation kerala')).toEqual([]))
+  it('reads a plural as its singular and skips linking words', () => expect(match(index, 'inflation of states').map((e) => e.href)).toEqual(['/charts/a/']))
 })
 
 describe('objects', () => {

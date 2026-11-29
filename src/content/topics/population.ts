@@ -676,6 +676,7 @@ const topic: Topic = {
                 kind: 'dots',
                 title: 'Birth rate and death rate by state, 2024',
                 subtitle: 'Births and deaths per 1,000 people per year, 36 states and UTs.',
+                related: ['infant-mortality-by-state', 'facility-births-by-state'],
                 punches: { office: 'ORGI · SRS', unit: 'per 1,000', period: '2024' },
                 status: ['Survey estimate'],
                 note: 'Rates for small states and UTs rest on small samples.',
