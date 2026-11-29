@@ -19,8 +19,9 @@ const rows = content.pairs.map((pair) => {
   if (!chart) throw new Error(`${pair.chart} has no value per state`)
   const data = statesOf(chart)
   const max = Math.max(data.india?.y ?? 0, ...data.values.map((v) => v.pt?.y ?? 0))
-  const pct = (y: number) => `${Math.max(0.5, (y / max) * 100).toFixed(2)}%`
-  return { pair, chart, data, pct }
+  // A bar's share of the longest: the CSS scales it inside the room left after the value.
+  const share = (y: number) => `--share:${Math.max(0.005, y / max).toFixed(4)}`
+  return { pair, chart, data, share }
 })
 const first = rows[0]!
 const sentence = (slug: string): string => {
@@ -35,7 +36,7 @@ const sentence = (slug: string): string => {
       <p class="key"><span class="sw state"></span><span data-state-name></span><span class="sw india"></span>India</p>
       <p class="label muted">{content.legendNote}</p>
     </div>
-    {rows.map(({ pair, chart, data, pct }) => (
+    {rows.map(({ pair, chart, data, share }) => (
       <div class="row">
         <div>
           <a href={`/charts/${chart.slug}/`}><strong>{pair.label}</strong></a>
@@ -45,14 +46,14 @@ const sentence = (slug: string): string => {
           <div class="per-state">
             {data.values.map((v) =>
               v.pt?.y != null ? (
-                <p class="bar-row" data-geo={v.place.slug}><span class="bar state" style={`width:${pct(v.pt.y)}`}></span><strong data-alt={show(chart, v.pt).alt}>{show(chart, v.pt).text}</strong></p>
+                <p class="bar-row" data-geo={v.place.slug}><span class="bar state" style={share(v.pt.y)}></span><strong data-alt={show(chart, v.pt).alt}>{show(chart, v.pt).text}</strong></p>
               ) : (
                 <p class="bar-row" data-geo={v.place.slug}><span class="muted">No data</span></p>
               ),
             )}
           </div>
           {data.india && (
-            <p class="bar-row"><span class="bar india" style={`width:${pct(data.india.y!)}`}></span><span data-alt={show(chart, data.india).alt}>{show(chart, data.india).text}</span></p>
+            <p class="bar-row"><span class="bar india" style={share(data.india.y!)}></span><span data-alt={show(chart, data.india).alt}>{show(chart, data.india).text}</span></p>
           )}
         </div>
       </div>
@@ -134,7 +135,8 @@ const sentence = (slug: string): string => {
   .bar {
     display: block;
     height: 14px;
-    max-width: calc(100% - 90px);
+    /* Proportional to the value inside the room the value text leaves, so no bar is capped. */
+    width: calc((100% - 90px) * var(--share));
   }
   .per-state > [data-geo] {
     display: none;
@@ -181,21 +183,6 @@ const sentence = (slug: string): string => {
     .row {
       grid-template-columns: minmax(0, 1fr);
       gap: 8px;
-    }
-    /* Each bar sits in a fixed track and the value has its own column, so lengths stay true. */
-    .bar-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 92px;
-      gap: 10px;
-    }
-    .bar-row > .muted {
-      grid-column: 1 / -1;
-    }
-    .per-state > [data-geo]:global(.is-sel) {
-      display: grid;
-    }
-    .bar {
-      max-width: none;
     }
     .peek {
       width: 100%;
