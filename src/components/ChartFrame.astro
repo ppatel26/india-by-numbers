@@ -338,6 +338,10 @@ const steps = page && chart.kind === 'states' ? timelineOf(chart) : []
   .chart :global(.hit:hover) {
     fill: rgb(22 24 29 / 0.05);
   }
+  /* A hit band takes focus only from a click or tap (tabindex -1), never from Tab: no ring. */
+  .chart :global(.hit:focus) {
+    outline: none;
+  }
   .chart :global(.row:hover .name) {
     text-decoration: underline;
   }

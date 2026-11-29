@@ -85,6 +85,8 @@ function show(el: Element, x: number, y: number): void {
 }
 
 document.addEventListener('pointermove', (e) => {
+  // A finger landing on a mark to scroll is not a request for its readout: taps show it (below).
+  if (e.pointerType === 'touch') return
   const el = (e.target as Element).closest?.('[data-tip]')
   if (el) show(el, e.clientX, e.clientY)
   else if (tip) tip.hidden = true
@@ -133,7 +135,7 @@ document.addEventListener(
 addEventListener(
   'scroll',
   () => {
-    if (touch && pinned && tip) {
+    if (touch && tip && !tip.hidden) {
       pinned = null
       tip.hidden = true
     }
