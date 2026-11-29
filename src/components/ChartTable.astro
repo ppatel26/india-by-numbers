@@ -11,6 +11,8 @@ interface Props {
 const { chart } = Astro.props
 const t = tableOf(chart)
 const sort = sortOf(chart, t)
+// "Rank (of 35)": the count hides on phones, so the header fits on one line. Screen readers still hear it.
+const label = (c: string) => c.match(/^(Rank)( \(of \d+\))$/)
 const bins = chart.kind === 'table' ? chart.bins : undefined
 // Bin edges print in the chart's unit (40%), as round numbers.
 const edge = (n: number) => fmt(n, { ...chart.format, decimals: undefined })
@@ -28,7 +30,11 @@ const legend = bins?.map((e, i, all) => ({ fill: heat(bins, e), label: i === all
   <table class="ruled">
     <caption class="visually-hidden">{chart.title}</caption>
     <thead>
-      <tr>{t.columns.map((c, i) => <th scope="col" class:list={{ num: i > 0 }} data-sort={sort[i]?.first}>{sort[i] ? <button type="button">{c}</button> : c}</th>)}</tr>
+      <tr>{t.columns.map((c, i) => <th scope="col" class:list={{ num: i > 0 }} data-sort={sort[i]?.first}>{(() => {
+        const m = label(c)
+        const text = m ? <>{m[1]}<span class="of">{m[2]}</span></> : c
+        return sort[i] ? <button type="button">{text}</button> : text
+      })()}</th>)}</tr>
     </thead>
     <tbody>
       {t.rows.map((r, j) => (
@@ -107,6 +113,17 @@ const legend = bins?.map((e, i, all) => ({ fill: heat(bins, e), label: i === all
     }
     thead th:first-child {
       z-index: 2;
+    }
+    th:has(.of) {
+      white-space: nowrap;
+    }
+    .of {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
   }
   tr[data-geo='india'] th,
