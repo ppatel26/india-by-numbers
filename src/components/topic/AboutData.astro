@@ -119,9 +119,36 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
       grid-template-columns: 1fr;
       gap: 6px;
     }
-    table th:nth-child(3),
+    .about {
+      padding-block: 48px 64px;
+      margin-top: 64px;
+    }
+    .sub {
+      margin-top: 40px;
+    }
+    /* Each source is a stacked block: publisher, release, then the link, which may break. */
+    table,
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+    thead {
+      display: none;
+    }
+    tr {
+      padding-block: 12px;
+      border-bottom: 1px solid var(--kajal-rule);
+    }
+    .about table td {
+      padding: 0;
+      border: 0;
+    }
     table td:nth-child(3) {
       display: none;
+    }
+    td a {
+      overflow-wrap: anywhere;
     }
   }
 </style>

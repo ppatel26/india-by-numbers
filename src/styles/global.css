@@ -300,3 +300,46 @@ p {
   background: var(--band);
   outline: none;
 }
+
+/*
+ * Tablets and phones. Desktop (above 900 px) keeps the rules above unchanged.
+ * The gutter steps down to 24 px, then 16 px, so content and charts get the width.
+ */
+@media (max-width: 900px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 16px;
+  }
+  .section {
+    padding-block: 48px 0;
+  }
+  .section-head {
+    align-items: baseline;
+    gap: 4px 16px;
+    padding-bottom: 12px;
+  }
+  .section-head p {
+    margin-top: 4px;
+  }
+  /* The list stays inside a narrow search box, and keeps paper colours on a dark hero. */
+  .typeahead {
+    min-width: 0;
+    max-height: min(440px, 60vh);
+  }
+  .typeahead a {
+    grid-template-columns: 48px minmax(0, 1fr);
+    padding: 10px 12px;
+  }
+  .typeahead .muted {
+    color: var(--slate);
+  }
+  .ruled {
+    font-size: 14px;
+    line-height: 21px;
+  }
+}

@@ -195,9 +195,75 @@ import { SITE } from '~/lib/site'
       display: none;
     }
   }
+  /*
+   * Phones: the headline wraps at a readable size beside the seal, which stays on the page (one
+   * object, at the top). The search spans the width and the suggestions scroll in one row.
+   * The hero no longer clips, so the search list can open over the page below.
+   */
+  @media (max-width: 720px) {
+    .hero {
+      overflow: visible;
+    }
+    .inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0 12px;
+      min-height: 0;
+      padding-block: 28px 24px;
+    }
+    .text {
+      display: contents;
+    }
+    h1 {
+      grid-column: 1;
+      grid-row: 1;
+      white-space: normal;
+      font-size: clamp(27px, 8vw, 34px);
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+    .inner > :global(.emblem) {
+      display: block;
+      grid-column: 2;
+      grid-row: 1;
+      width: 84px !important;
+      height: 84px !important;
+      filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.3));
+    }
+    .search,
+    .try {
+      grid-column: 1 / -1;
+    }
+    .search {
+      margin-top: 20px;
+      height: 52px;
+      padding: 0 14px;
+    }
+    .try {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 14px calc(-1 * var(--gutter)) 0;
+      padding-inline: var(--gutter);
+      white-space: nowrap;
+    }
+    .try::-webkit-scrollbar {
+      display: none;
+    }
+    .try a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 20px;
+    }
+  }
   @media (max-width: 640px) {
     .tiles {
       grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 16px;
     }
     .tiles > :global(li:last-of-type:nth-of-type(n)) {
       grid-column: auto;

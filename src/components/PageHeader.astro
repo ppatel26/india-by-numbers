@@ -43,4 +43,17 @@ const { title, hindi, intro } = Astro.props
   .lede {
     max-width: 700px;
   }
+  @media (max-width: 720px) {
+    .head {
+      padding-block: 28px 24px;
+    }
+    h1 {
+      font-size: clamp(32px, 9vw, 40px);
+    }
+    .deva {
+      display: block;
+      margin: 6px 0 0;
+      font-size: 22px;
+    }
+  }
 </style>

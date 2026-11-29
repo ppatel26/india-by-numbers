@@ -104,7 +104,7 @@ const barName = (short: string) => short.split(/[ ,]/)[0]
     <section class="part last" aria-labelledby="not-used">
       <p class="label muted">{notUsed.eyebrow}</p>
       <h2 class="display" id="not-used">{notUsed.heading}</h2>
-      <table class="ruled">
+      <table class="ruled not-used">
         <thead>
           <tr><th scope="col">{notUsed.heads.source}</th><th scope="col">{notUsed.heads.why}</th></tr>
         </thead>
@@ -335,6 +335,25 @@ const barName = (short: string) => short.split(/[ ,]/)[0]
     }
     .ruled th[scope='row'] {
       width: 40%;
+    }
+    /* Sources we do not use: the source, then why, as one block each. */
+    .not-used thead {
+      display: none;
+    }
+    .not-used tr {
+      display: grid;
+      gap: 4px;
+      padding-block: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .ruled.not-used th[scope='row'],
+    .ruled.not-used td {
+      width: auto;
+      padding: 0;
+      border: 0;
+    }
+    .ruled.not-used th[scope='row'] {
+      font-weight: 600;
     }
   }
 </style>

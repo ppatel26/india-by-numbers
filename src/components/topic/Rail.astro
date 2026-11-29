@@ -121,5 +121,13 @@ const { topic } = Astro.props
     .contents {
       display: none;
     }
+    /* The state picker is the only block before Part 1: no rule over it. */
+    .contents + .block {
+      padding-top: 0;
+      border-top: 0;
+    }
+    h2 {
+      margin-bottom: 8px;
+    }
   }
 </style>

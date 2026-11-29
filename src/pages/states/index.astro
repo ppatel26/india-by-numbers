@@ -105,7 +105,7 @@ const groups = [
       </thead>
       <tbody>
         {states.boundaries.coverage.map((r) => (
-          <tr><td>{r.dataSet}</td><td>{r.period}</td><td class="num">{r.of36}</td><td>{r.gaps}</td></tr>
+          <tr><td>{r.dataSet}</td><td data-label={states.boundaries.coverageHeads.period}>{r.period}</td><td class="num" data-label={states.boundaries.coverageHeads.of36}>{r.of36}</td><td>{r.gaps}</td></tr>
         ))}
       </tbody>
     </table>
@@ -157,6 +157,45 @@ const groups = [
     }
     .measures button {
       flex-shrink: 0;
+      min-height: 44px;
+    }
+    /* The row fades at the right edge, so it reads as one that scrolls. */
+    .measures {
+      mask: linear-gradient(to left, transparent, #000 40px);
+      padding-right: 40px;
+    }
+    /* Coverage: each data set is a block. Its period and count share a line, then its gaps. */
+    .cover thead {
+      display: none;
+    }
+    .cover tr {
+      display: grid;
+      grid-template-columns: auto auto 1fr;
+      gap: 2px 16px;
+      padding-block: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .ruled.cover td {
+      padding: 0;
+      border: 0;
+      text-align: left;
+    }
+    .cover td:first-child {
+      grid-column: 1 / -1;
+      font-weight: 600;
+    }
+    .cover td:nth-child(2)::before,
+    .cover td:nth-child(3)::before {
+      content: attr(data-label) ' ';
+      font: 400 11px/16px var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+    .cover td:last-child {
+      grid-column: 1 / -1;
+      margin-top: 4px;
+      color: var(--slate);
     }
   }
   .measures button[aria-pressed='true'] {

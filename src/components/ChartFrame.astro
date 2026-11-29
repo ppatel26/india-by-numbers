@@ -267,6 +267,25 @@ const steps = page && chart.kind === 'states' ? timelineOf(chart) : []
     }
     .files {
       order: 1;
+      align-items: center;
+      gap: 4px;
+    }
+    /* Touch: 44 px targets for the tabs, period switch and downloads. */
+    .switch button,
+    .switch a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 16px;
+    }
+    .files a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 10px;
+    }
+    .files .label {
+      margin-right: 4px;
     }
   }
   /* Selected state (src/scripts/state.ts). */

@@ -204,24 +204,53 @@ const parts = Array.from({ length: turns }, () => legend).flat()
     .legend {
       display: none;
     }
-    .die {
-      position: absolute;
-      top: 12px;
-      right: 0;
+    /* A header row: the crumbs and title at the left, the coin at the right. The standfirst and
+       figures take the full width below, so the coin never sits on the copy. */
+    .inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0 12px;
+      min-height: 0;
+      padding-block: 20px 24px;
+    }
+    .text {
+      display: contents;
+    }
+    .text > :global(.crumbs) {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: end;
+    }
+    .title {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: start;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 10px;
+    }
+    .deva {
       margin-left: 0;
+    }
+    .standfirst,
+    .figures {
+      grid-column: 1 / -1;
+    }
+    .standfirst {
+      margin-top: 12px;
+    }
+    .die {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      width: 120px;
+      height: 120px;
+      margin: 0 -4px 0 0;
     }
     .die > :global(.emblem) {
       width: 88px !important;
       height: 88px !important;
-    }
-    .text {
-      min-width: 0;
-    }
-    .title {
-      padding-right: 108px;
-    }
-    .bare .title {
-      padding-right: 0;
     }
     .standfirst {
       font-size: 16px;

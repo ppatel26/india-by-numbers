@@ -148,6 +148,60 @@ const count = charts.filter((c) => c.topic.slug === topic.slug).length
   .on-light .fig :global(.punch) {
     color: var(--on-light-dim);
   }
+  /* Phones: a compact tile. The medallion sits beside the name, so there is no empty block above it. */
+  @media (max-width: 640px) {
+    .tile {
+      min-height: 0;
+      grid-template-rows: auto;
+      padding: 18px 18px 20px;
+    }
+    .tile::before {
+      mask:
+        url('/patterns/jaali.svg') 0 0 / 40px 40px repeat,
+        radial-gradient(circle 120px at calc(100% - 54px) 54px, #000 30%, transparent);
+      mask-composite: intersect;
+    }
+    .tile > :global(.medallion) {
+      top: 16px;
+      right: 16px;
+      --size: 76px !important;
+    }
+    .tile > :global(.medallion .emblem) {
+      width: 59px !important;
+      height: 59px !important;
+    }
+    h3 {
+      margin-top: 10px;
+      padding-right: 92px;
+    }
+    h3 a {
+      font-size: 26px;
+    }
+    .deva {
+      font-size: 17px;
+      line-height: 24px;
+    }
+    .questions {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .questions li + li {
+      margin-top: 4px;
+    }
+    .fig {
+      margin-top: 14px;
+      padding-top: 12px;
+    }
+    .fig :global(.value) {
+      font-size: 26px;
+      line-height: 32px;
+    }
+    .fig :global(.name) {
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
 </style>
 
 <script>

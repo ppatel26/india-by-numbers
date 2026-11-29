@@ -97,15 +97,15 @@ const sub = (r: (typeof sections)[number]['rows'][number]) =>
                     <span class="label muted">{sub(r)}</span>
                   </div>
                 </th>
-                <td class="v">
+                <td class="v" data-label={profile.columns.state(place.name)}>
                   {r.value ? <span data-alt={show(r.chart, r.value).alt}>{show(r.chart, r.value).text}</span> : <span class="muted">No data</span>}
                   {r.value?.note && <span class="muted note">{r.value.note}</span>}
                 </td>
-                <td>
+                <td class="i" data-label={profile.columns.india}>
                   {r.data.india && !r.spec.noIndia ? <span data-alt={show(r.chart, r.data.india).alt}>{show(r.chart, r.data.india).text}</span> : <span class="muted">–</span>}
                   {r.spec.indiaNote && <span class="muted note">{r.spec.indiaNote}</span>}
                 </td>
-                <td>{r.rank ? rankText(r.rank) : <span class="muted">–</span>}</td>
+                <td class="r" data-label={profile.columns.rank}>{r.rank ? rankText(r.rank) : <span class="muted">–</span>}</td>
                 <td class="strip-col"><Strip row={r} /></td>
               </tr>
             ))}
@@ -341,12 +341,113 @@ const sub = (r: (typeof sections)[number]['rows'][number]) =>
       margin-top: 0;
     }
   }
-  @media (max-width: 720px) {
+  /* Tablets: the strip plot goes, so the table fits without a sideways scroll. */
+  @media (max-width: 900px) {
     .strip-col {
       display: none;
     }
     table {
       min-width: 0;
+    }
+    .lead {
+      justify-items: start;
+    }
+    .head {
+      padding-block: 24px 24px;
+    }
+    .side {
+      margin-top: 0;
+    }
+  }
+  /*
+   * Phones: each measure is one ledger row. The name and its mono line take the width; the state,
+   * India and the rank sit below in three labelled columns.
+   */
+  @media (max-width: 720px) {
+    .head,
+    .topic {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    table,
+    tbody {
+      display: block;
+    }
+    thead {
+      display: none;
+    }
+    tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 6px 12px;
+      padding-block: 14px 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+    tbody th,
+    tbody td {
+      padding: 0 !important;
+      border: 0 !important;
+      min-width: 0;
+      vertical-align: top !important;
+    }
+    tbody th {
+      grid-column: 1 / -1;
+    }
+    tbody td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 2px;
+      font: 400 10px/14px var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .v {
+      font-size: 22px;
+      line-height: 28px;
+      white-space: normal;
+    }
+    .i,
+    .r {
+      font-size: 15px;
+      line-height: 21px;
+    }
+    .i::before,
+    .r::before {
+      margin-bottom: 9px;
+    }
+    .note {
+      font-size: 12px;
+      line-height: 17px;
+    }
+    .tags {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+    }
+    .tags::-webkit-scrollbar {
+      display: none;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      white-space: nowrap;
+    }
+    .topic {
+      margin-top: 48px;
+      gap: 20px;
+    }
+    .lead h2 {
+      font-size: 30px;
+    }
+    .gaps {
+      margin-top: 64px;
+      padding-block: 48px;
     }
     .names {
       font-size: 26px;

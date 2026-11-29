@@ -97,18 +97,39 @@ const rows = Astro.props.rows.map((r) => {
       grid-row: 1;
     }
   }
+  /*
+   * Phones: one column. The topic and date share a line, then the figure, what it is, and the
+   * hallmark. Flex, not grid: the hallmark is a child component, so a scoped grid reset misses it.
+   */
   @media (max-width: 600px) {
     li {
-      grid-template-columns: 1fr;
-      gap: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-block: 18px 20px;
     }
-    li > * {
-      grid-column: 1 !important;
-      grid-row: auto !important;
+    .when {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 12px;
+      font-size: 13px;
     }
     .value {
+      align-self: flex-start;
       font-size: 36px;
-      line-height: 40px;
+      line-height: 42px;
+    }
+    .what {
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .what a {
+      font-size: 16px;
+      line-height: 22px;
+    }
+    li > :global(.hallmark) {
+      margin-top: 6px;
     }
   }
 </style>

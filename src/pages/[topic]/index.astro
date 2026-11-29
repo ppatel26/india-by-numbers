@@ -90,4 +90,24 @@ const numbered = new Map(charts.filter((c) => c.topic.slug === topic.slug).map((
       grid-template-columns: 1fr;
     }
   }
+  /* Phones: less space before the first part and between parts. */
+  @media (max-width: 720px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      padding-top: 24px;
+    }
+    .part + .part {
+      margin-top: 64px;
+    }
+    h2 {
+      font-size: 30px;
+    }
+    .part > :global(.chart) {
+      margin-top: 24px;
+    }
+    .finding {
+      margin-top: 32px;
+    }
+  }
 </style>

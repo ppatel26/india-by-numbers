@@ -275,6 +275,14 @@ const shownTopics = topics.filter((t) => rows.some((r) => r.topics.includes(t.sl
     }
   }
   @media (max-width: 720px) {
+    /* Touch: each filter is a 44 px target; the gap shrinks to keep the rows tight. */
+    .kinds {
+      gap: 0 12px;
+    }
+    .kinds button {
+      min-height: 44px;
+      padding-inline: 2px;
+    }
     .log thead {
       display: none;
     }

@@ -61,6 +61,17 @@ const mark: Record<Status, string> = {
     color: var(--silver);
     border-radius: 2px;
   }
+  /* Phones: a 44 px touch area round the small seal, with no change to how it looks. */
+  @media (max-width: 720px) {
+    .assay {
+      position: relative;
+    }
+    .assay::after {
+      content: '';
+      position: absolute;
+      inset: -10px;
+    }
+  }
   .status {
     display: inline-flex;
     align-items: center;

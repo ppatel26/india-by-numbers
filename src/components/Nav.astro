@@ -33,7 +33,10 @@ const placeholder = `Search ${charts.length} charts, ${topics.length} topics and
     </form>
     <NumberSwitch class="in-bar" />
     <details class="menu">
-      <summary>Menu</summary>
+      <summary>
+        <svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path class="bars" d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" fill="none"></path><path class="x" d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg>
+        <span>Menu</span>
+      </summary>
       <ul>
         {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
         <li><a href="/search/">Search</a></li>
@@ -140,21 +143,99 @@ const placeholder = `Search ${charts.length} charts, ${topics.length} topics and
       text-decoration: none;
     }
   }
+  .menu .icon {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    /* Tablets and phones: the wordmark keeps one line; the number switch moves into the menu. */
+    .bar {
+      padding-inline: var(--gutter);
+      gap: 16px;
+    }
+    .bar :global(.wordmark .name) {
+      white-space: nowrap;
+    }
+    .bar > :global(.in-bar) {
+      display: none;
+    }
+    .in-menu {
+      display: block;
+      padding: 12px var(--gutter) 16px;
+      border-top: 1px solid var(--rule);
+      margin-top: 4px;
+    }
+    /* The menu is a button, and opens as a full-width panel under the bar. */
+    .menu {
+      position: static;
+    }
+    .menu summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--rule);
+      border-radius: 22px;
+    }
+    .menu[open] summary {
+      border-color: var(--ink);
+    }
+    .menu .icon {
+      display: block;
+    }
+    .menu .x,
+    .menu[open] .bars {
+      display: none;
+    }
+    .menu[open] .x {
+      display: inline;
+    }
+    .menu ul {
+      top: 100%;
+      left: 0;
+      right: 0;
+      min-width: 0;
+      padding: 8px 0 0;
+      border-width: 0 0 1px;
+      border-radius: 0;
+      box-shadow: 0 16px 24px rgb(22 24 29 / 0.1);
+    }
+    .menu li a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 var(--gutter);
+      font-size: 17px;
+    }
+    .menu li a:hover {
+      background: var(--band);
+    }
+  }
   @media (max-width: 720px) {
     .bar {
-      padding-inline: 16px;
       gap: 12px;
     }
-    .search,
-    .bar > :global(.in-bar) {
+    .search {
       display: none;
     }
     .menu {
       margin-left: auto;
     }
-    .in-menu {
-      display: block;
-      padding: 8px 16px;
-    }
   }
 </style>
+
+<script>
+  // Escape or a tap outside the menu closes it.
+  const menu = document.querySelector<HTMLDetailsElement>('nav.site .menu')
+  if (menu) {
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false
+    })
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false
+        menu.querySelector('summary')?.focus()
+      }
+    })
+  }
+</script>

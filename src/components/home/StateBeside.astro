@@ -173,9 +173,32 @@ const sentence = (slug: string): string => {
     }
   }
   @media (max-width: 720px) {
+    .beside {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      margin-top: 20px;
+    }
     .row {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 8px;
+    }
+    /* Each bar sits in a fixed track and the value has its own column, so lengths stay true. */
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: 10px;
+    }
+    .bar-row > .muted {
+      grid-column: 1 / -1;
+    }
+    .per-state > [data-geo]:global(.is-sel) {
+      display: grid;
+    }
+    .bar {
+      max-width: none;
+    }
+    .peek {
+      width: 100%;
     }
   }
 </style>

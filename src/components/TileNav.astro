@@ -85,6 +85,18 @@ const { size = 'small', current } = Astro.props
     font-weight: 600;
   }
   @media (max-width: 720px) {
+    /* Tiles shrink to fit a narrow phone instead of pushing the page sideways. */
+    .tiles {
+      grid-template-columns: repeat(var(--cols), minmax(0, var(--tile)));
+      grid-template-rows: none;
+      grid-auto-rows: auto;
+      width: 100%;
+      max-width: calc(var(--cols) * var(--tile) + (var(--cols) - 1) * 4px);
+    }
+    li {
+      aspect-ratio: 1;
+      min-width: 0;
+    }
     .large {
       --tile: 40px;
     }

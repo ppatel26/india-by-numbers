@@ -80,7 +80,7 @@ function show(el: Element, x: number, y: number): void {
   tip.hidden = false
   const w = tip.offsetWidth
   const h = tip.offsetHeight
-  tip.style.left = `${Math.min(x + 14, innerWidth - w - 8)}px`
+  tip.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - w - 8))}px`
   tip.style.top = `${y + h + 20 > innerHeight ? y - h - 14 : y + 14}px`
 }
 
@@ -101,8 +101,9 @@ document.addEventListener('focusout', () => {
   if (tip) tip.hidden = true
 })
 
-// On touch screens the first tap on a linked mark (a tile, a state name) shows its readout;
-// a second tap on the same mark follows the link.
+// On touch screens a tap on any mark shows its readout. On a linked mark (a tile, a state name,
+// a scatter dot, whose link sits inside the mark) a second tap on the same mark follows the link;
+// on any other mark a second tap hides the readout.
 let touch = false
 let pinned: Element | null = null
 document.addEventListener('pointerdown', (e) => (touch = e.pointerType === 'touch'))
@@ -110,17 +111,34 @@ document.addEventListener(
   'click',
   (e) => {
     if (!touch) return
-    const el = (e.target as Element).closest('[data-tip]')
-    if (el && el.closest('a') && pinned !== el) {
-      e.preventDefault()
+    const target = e.target as Element
+    const el = target.closest('[data-tip]')
+    const link = target.closest('a')
+    if (el && pinned !== el) {
+      if (link) e.preventDefault()
       pinned = el
       show(el, e.clientX, e.clientY)
+    } else if (el && !link) {
+      pinned = null
+      if (tip) tip.hidden = true
     } else if (!el) {
       pinned = null
       if (tip) tip.hidden = true
     }
   },
   true,
+)
+
+// A pinned readout follows nothing on touch: scrolling the page hides it.
+addEventListener(
+  'scroll',
+  () => {
+    if (touch && pinned && tip) {
+      pinned = null
+      tip.hidden = true
+    }
+  },
+  { passive: true },
 )
 
 // The month-by-month map on a chart page: the slider shows one step.

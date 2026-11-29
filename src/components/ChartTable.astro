@@ -79,6 +79,35 @@ const legend = bins?.map((e, i, all) => ({ fill: heat(bins, e), label: i === all
     top: 0;
     background: var(--paper);
   }
+  /*
+   * Phones: the row label stays in view while the figures scroll sideways, and a shadow at the
+   * right edge shows there is more (the same paper-cover trick as the bottom edge).
+   */
+  @media (max-width: 720px) {
+    .scroll {
+      background:
+        linear-gradient(to left, transparent, var(--paper) 70%) right / 32px 100% no-repeat local,
+        radial-gradient(farthest-side at 100% 50%, rgb(22 24 29 / 0.14), transparent) right / 12px 100% no-repeat scroll,
+        linear-gradient(transparent, var(--paper) 70%) bottom / 100% 32px no-repeat local,
+        radial-gradient(farthest-side at 50% 100%, rgb(22 24 29 / 0.14), transparent) bottom / 100% 12px no-repeat scroll;
+    }
+    .scroll.full {
+      background:
+        linear-gradient(to left, transparent, var(--paper) 70%) right / 32px 100% no-repeat local,
+        radial-gradient(farthest-side at 100% 50%, rgb(22 24 29 / 0.14), transparent) right / 12px 100% no-repeat scroll;
+    }
+    tbody th,
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: var(--paper);
+      box-shadow: 1px 0 0 var(--rule);
+    }
+    thead th:first-child {
+      z-index: 2;
+    }
+  }
   tr[data-geo='india'] th,
   tr[data-geo='india'] td {
     font-weight: 600;
