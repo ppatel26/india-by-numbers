@@ -1,7 +1,7 @@
 ---
 /** The last part of every topic page, on kajal: six fixed rows, sources, related charts. */
 import type { AboutLine, Topic } from '~/content/types'
-import { aboutLogos, releasedText } from '~/lib/sources'
+import { publisherLogos, releasedText } from '~/lib/sources'
 import logoSize from '~/content/logos.json'
 
 interface Props {
@@ -18,8 +18,6 @@ const rows = [
   ['What is missing', topic.about.missing],
 ] as const
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
-/** Logos only beside who publishes and when: the other rows name subjects, not publishers. */
-const LOGO_ROWS = new Set(['Publisher', 'Frequency'])
 const LOGO_H = 28
 const logoW = (l: string) => Math.round((logoSize[l as keyof typeof logoSize].width / logoSize[l as keyof typeof logoSize].height) * LOGO_H)
 const allPairs = (lines: readonly AboutLine[]): lines is readonly (readonly [string, string])[] => lines.every((l) => typeof l !== 'string')
@@ -41,7 +39,8 @@ const allPairs = (lines: readonly AboutLine[]): lines is readonly (readonly [str
                 <table class="pairs">
                   <tbody>
                     {v.map(([name, text]) => {
-                      const logos = LOGO_ROWS.has(k) ? aboutLogos(name) : []
+                      // Logos only in the Publisher row: the other rows name releases and subjects, not publishers.
+                      const logos = k === 'Publisher' ? publisherLogos(name) : []
                       return (
                         <tr>
                           <th scope="row">

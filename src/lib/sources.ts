@@ -76,25 +76,22 @@ export function publisherOf(publisher: string): string {
   return hit[1]
 }
 
-/**
- * Logos (files in public/logos/) for the names in the Publisher and Frequency rows of "About the
- * data": a publisher, or a release that one publisher makes. Names not listed show no logo.
- */
-const ABOUT_LOGOS = new Map<string, string[]>()
-for (const [logo, names] of [
-  ['mospi', ['NSO, MoSPI', 'MoSPI', 'NSS', 'CPI', 'GDP', 'IIP', 'State accounts', 'ASI and ASUSE', 'Monthly bulletin', 'Quarterly bulletin', 'Annual report', 'Time Use Survey', 'HCES', 'CAMS', 'NSS round 76', 'NSS round 77', 'AIDIS 2019', 'PLFS', 'NSS education surveys', 'Women and Men in India', 'Disability', 'NHTS', 'DTES']],
-  ['orgi', ['ORGI', 'Census', 'Census 2027', 'SRS', 'SRS Bulletin', 'SRS pooled data', 'CRS']],
-  ['rbi', ['RBI', 'Repo rate', 'CPI-IW long-run table', 'RBI Handbook', 'RBI Payment System Indicators']],
-  ['mohfw', ['National Commission on Population', 'Projections', 'NHSRC', 'Health accounts']],
-  ['iips', ['IIPS', 'NFHS']],
-  ['moe', ['Ministry of Education', 'UDISE+', 'AISHE']],
-  ['eci', ['ECI', 'Lok Sabha', 'State assemblies']],
-  ['pib', ['PIB', 'Defence exports']],
-  ['imd', ['IMD', 'Monsoon', 'Temperature']],
-  ['cea', ['CEA', 'CEA and MNRE capacity']],
-  ['mnre', ['MNRE', 'CEA and MNRE capacity']],
-] as const) {
-  for (const n of names) ABOUT_LOGOS.set(n, [...(ABOUT_LOGOS.get(n) ?? []), logo])
+/** Logos (files in public/logos/) for publisher names in the Publisher row of "About the data". Names not listed show none. */
+const PUBLISHER_LOGOS: Readonly<Record<string, readonly string[]>> = {
+  'NSO, MoSPI': ['mospi'],
+  MoSPI: ['mospi'],
+  NSS: ['mospi'],
+  ORGI: ['orgi'],
+  RBI: ['rbi'],
+  'National Commission on Population': ['mohfw'],
+  NHSRC: ['mohfw'],
+  IIPS: ['iips'],
+  'Ministry of Education': ['moe'],
+  ECI: ['eci'],
+  PIB: ['pib'],
+  IMD: ['imd'],
+  CEA: ['cea'],
+  MNRE: ['mnre'],
 }
 
-export const aboutLogos = (name: string): readonly string[] => ABOUT_LOGOS.get(name) ?? []
+export const publisherLogos = (name: string): readonly string[] => PUBLISHER_LOGOS[name] ?? []
