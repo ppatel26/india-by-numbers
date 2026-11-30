@@ -394,7 +394,22 @@ const topic: Topic = {
               'Restaurants and accommodation services': 'Restaurants and hotels',
               'Recreation, sport and culture': 'Recreation and culture',
             },
-            colors: { 'Food and beverages': 's6' },
+            // A colour for each division. The palette has eight slots, so the four smallest divisions reuse
+            // a slot of a division that never touches them, at any width.
+            colors: {
+              'Food and beverages': 's6',
+              'Housing, water, electricity, gas and other fuels': 's5',
+              Transport: 's4',
+              'Clothing and footwear': 's7',
+              Health: 's1',
+              'Personal care, social protection and miscellaneous goods and services': 's3',
+              'Furnishings, household equipment and routine household maintenance': 's2',
+              'Restaurants and accommodation services': 's8',
+              'Information and communication': 's6',
+              'Education services': 's4',
+              'Paan, tobacco and intoxicants': 's7',
+              'Recreation, sport and culture': 's2',
+            },
             series: [
               {
                 key: 'weight',

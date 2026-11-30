@@ -534,6 +534,27 @@ const topic: Topic = {
             format: { unit: '%', decimals: 1 },
             by: 'party_abbr',
             axis: { min: 0, max: 100 },
+            // One colour per party, the same in every panel, and never two alike in one panel. Parties
+            // under 5% of the seats in every assembly, and independents, stay grey.
+            colors: {
+              BJP: 's8',
+              INC: 's5',
+              TVK: 's6',
+              'JD(U)': 's4',
+              AITC: 's4',
+              DMK: 's1',
+              ADMK: 's3',
+              'CPI(M)': 's7',
+              RJD: 's1',
+              IUML: 's4',
+              AAAP: 's2',
+              LJPRV: 's2',
+              AINRC: 's2',
+              BOPF: 's1',
+              AGP: 's2',
+              CPI: 's2',
+              KEC: 's3',
+            },
             // One scale for every assembly, with the seats needed for a majority as a share of its seats.
             panels: [
               { label: 'Delhi 2025, 70 seats', series: ['delhi'], refs: [{ value: 51.43, label: 'Majority 36' }] },

@@ -413,6 +413,18 @@ const topic: Topic = {
             rowHead: 'Field of invention',
             parent: { column: 'group', groups: { other: 'Other fields' } },
             labels: { ...FIELDS, ...OTHER_FIELDS },
+            // One colour for each major field, so neighbouring tiles differ; the remainder group stays grey.
+            colors: {
+              'computer science and electronics': 's5',
+              'mechanical engineering': 's8',
+              chemical: 's3',
+              'bio-medical': 's1',
+              communication: 's4',
+              electrical: 's6',
+              physics: 's7',
+              'polymer science and technology': 's2',
+              'Other fields': 'other',
+            },
             series: [
               {
                 key: 'filed',

@@ -759,7 +759,7 @@ const topic: Topic = {
             series: [
               industrySeries('2011-12', 's5'),
               industrySeries('2017-18', 's4'),
-              industrySeries('2022', 'other'),
+              industrySeries('2022', 's6'),
               industrySeries('2025', 'ink'),
               industrySeries('2025', 's3', { women: true }),
               ...['2018-19', '2019-20', '2020-21', '2021-22', '2022-23', '2023-24', '2023', '2024'].map(
