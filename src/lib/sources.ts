@@ -92,6 +92,13 @@ const PUBLISHER_LOGOS: Readonly<Record<string, readonly string[]>> = {
   IMD: ['imd'],
   CEA: ['cea'],
   MNRE: ['mnre'],
+  NCRB: ['ncrb'],
+  'IP India': ['ipindia'],
+  MoPR: ['mopr'],
+  MoRTH: ['morth'],
+  FBIL: ['fbil'],
+  // DGCI&S is part of the Department of Commerce, so it shows the Ministry of Commerce and Industry mark.
+  'DGCI&S': ['moci'],
 }
 
 export const publisherLogos = (name: string): readonly string[] => PUBLISHER_LOGOS[name] ?? []

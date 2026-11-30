@@ -10,6 +10,10 @@ official = {
     "imd.webp": "https://mausam.imd.gov.in/responsive/img/logo/imd_logo_a.webp",
     "cea.webp": "https://cea.nic.in/images/CEA_Embulum_Logo.webp",
     "iips.png": "https://www.iipsindia.ac.in/sites/all/themes/iips/images/IIPS-LOGO.png",
+    "ncrb.png": "https://www.ncrb.mha.gov.in/static/dist/images/icons/ncrb-logo.png",
+    "ipindia.png": "https://ipindia.gov.in/assets/img/logo.png",
+    "labour-bureau.png": "https://labourbureau.gov.in/uploads/26c81b970f057aa23f83518bea07e714.png",
+    "fbil.jpg": "https://www.fbil.org.in/assets/images/fbil.jpg",
 }
 commons = {
     "rbi-commons.svg": "File:Reserve Bank of India logo.svg",
@@ -19,6 +23,9 @@ commons = {
     "moe.svg": "File:Ministry of Education India.svg",
     "mohfw.svg": "File:Ministry of Health India.svg",
     "pib-commons.jpg": "File:Press Information Bureau, Government of India.jpg",
+    "morth.svg": "File:Ministry of Road Transport and Highways.svg",
+    "mopr.png": "File:Ministry of Panchayati Raj (India).png",
+    "moci.svg": "File:Ministry of Commerce and Industry.svg",
 }
 def commons_url(title):
     q = urllib.parse.urlencode({"action": "query", "titles": title, "prop": "imageinfo", "iiprop": "url", "format": "json"})

@@ -42,5 +42,33 @@
   "mohfw": {
     "width": 266,
     "height": 128
+  },
+  "ncrb": {
+    "width": 126,
+    "height": 128
+  },
+  "ipindia": {
+    "width": 845,
+    "height": 128
+  },
+  "labour-bureau": {
+    "width": 439,
+    "height": 128
+  },
+  "fbil": {
+    "width": 472,
+    "height": 128
+  },
+  "morth": {
+    "width": 281,
+    "height": 128
+  },
+  "mopr": {
+    "width": 509,
+    "height": 128
+  },
+  "moci": {
+    "width": 249,
+    "height": 128
   }
 }

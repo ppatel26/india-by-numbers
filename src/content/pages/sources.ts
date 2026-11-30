@@ -135,7 +135,7 @@ const PUBLISHERS: readonly Publisher[] = [
   },
   {
     short: 'Labour Bureau',
-    logos: [],
+    logos: ['labour-bureau'],
     full: 'Labour Bureau, Ministry of Labour and Employment',
     topics: ['prices'],
     dataSets: [
@@ -299,7 +299,7 @@ const PUBLISHERS: readonly Publisher[] = [
   },
   {
     short: 'NCRB',
-    logos: [],
+    logos: ['ncrb'],
     full: 'National Crime Records Bureau, Ministry of Home Affairs',
     topics: ['crime-and-justice'],
     dataSets: [
@@ -313,7 +313,7 @@ const PUBLISHERS: readonly Publisher[] = [
   },
   {
     short: 'MoPR',
-    logos: [],
+    logos: ['mopr'],
     full: 'Ministry of Panchayati Raj',
     topics: ['elections'],
     dataSets: [
@@ -326,7 +326,7 @@ const PUBLISHERS: readonly Publisher[] = [
   },
   {
     short: 'IP India',
-    logos: [],
+    logos: ['ipindia'],
     full: 'Office of the Controller General of Patents, Designs, Trade Marks and Geographical Indications, Department for Promotion of Industry and Internal Trade',
     topics: ['science-and-technology'],
     dataSets: [
@@ -339,7 +339,7 @@ const PUBLISHERS: readonly Publisher[] = [
   },
   {
     short: 'MoRTH',
-    logos: [],
+    logos: ['morth'],
     full: 'Transport Research Wing, Ministry of Road Transport and Highways',
     topics: ['transport'],
     dataSets: [
