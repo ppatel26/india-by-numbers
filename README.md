@@ -7,8 +7,6 @@ health, education, science and technology, elections, crime and justice, defence
 states and 8 union territories, beside the national figure. The site follows the example of
 [UK by Numbers](https://ukbynumbers.org/) and [Our World in Data](https://ourworldindata.org/).
 
-Built by Parv ([@patel_parv](https://x.com/patel_parv)).
-
 ## How the numbers are checked
 
 - Every value comes from a release by a government office: MoSPI, RBI, the Registrar General (Census

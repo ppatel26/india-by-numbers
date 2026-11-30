@@ -18,6 +18,7 @@ import { isGated, GATED } from '~/content/gated'
 import releases from '~/content/pages/releases'
 import sourcesPage from '~/content/pages/sources'
 import { publisherOf } from '~/lib/sources'
+import { readFileSync } from 'node:fs'
 
 describe('topics', () => {
   it('has all sixteen, in order', () => {
@@ -144,5 +145,15 @@ describe('chart features', () => {
     const chart = placed('maternal-mortality-by-state').chart as Of<'states'>
     const [lo, hi] = statesOf(chart).india!.interval!
     expect(tableOf(chart).rows.find((r) => r.key === 'india')?.cells[1]?.shown.text).toBe(`${lo} to ${hi}`)
+  })
+})
+
+describe('README', () => {
+  // The README states the counts by hand; this keeps them true when a topic or chart is added.
+  const readme = readFileSync('README.md', 'utf8').replace(/\s+/g, ' ')
+  const WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
+  it('gives the number of topics and charts', () => {
+    expect(readme).toContain(`covers ${WORDS[topics.length]} topics`)
+    expect(readme).toContain(`It has ${charts.length} charts.`)
   })
 })
