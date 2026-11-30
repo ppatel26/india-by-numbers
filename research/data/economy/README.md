@@ -94,16 +94,16 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in` (`getNASData` 
 
 - Type: line, daily.
 - Unit: rupees per US dollar (FBIL reference rate).
-- Geography: India. Period: 1 Jan 2026 to 18 Nov 2026 (working days).
+- Geography: India. Period: 1 Jan 2026 to 20 Nov 2026 (working days).
 - CSV: `usd-inr-daily-2026.csv`
-- Sentence: "On 18 November 2026 a dollar cost ₹93.3558, up from ₹89.9792 on 1 January. The rupee was weakest on 20 May 2026, at ₹96.8441 per dollar."
-- Source: FBIL reference rates from the RBI Reference Rate Archive. The RBI home page confirms the 18 Nov 2026 rate as of 1:00 pm IST.
+- Sentence: "On 20 November 2026 a dollar cost ₹92.9699, up from ₹89.9792 on 1 January. The rupee was at its strongest since 17 April 2026, when a dollar cost ₹92.7235. It was weakest on 20 May 2026, at ₹96.8441 per dollar."
+- Source: FBIL reference rates from the RBI Reference Rate Archive, 1 Jan to 18 Nov 2026. The RBI home page confirms the 18 Nov 2026 rate as of 1:00 pm IST. The rates for 19 and 20 Nov 2026 are from the FBIL feed, read by `pipeline/refresh/refresh.py` (see the publisher check on 30 Nov 2026).
 
 ### E9. The rupee since 1998, month by month
 
 - Type: line, monthly. On the topic page, E8, E9 and E7 share one card with a period switch.
 - Unit: rupees per US dollar, monthly average of daily reference rates.
-- Geography: India. Period: September 1998 to November 2026 (November is 1 to 18 November).
+- Geography: India. Period: September 1998 to November 2026 (November is 1 to 20 November).
 - CSV: `usd-inr-monthly.csv`. The `days` column counts the working days in each average; `source` names the rate.
 - Source: RBI Reference Rate Archive (RBI reference rate, 25 Aug 1998 to 9 Jul 2018); FBIL reference rates from `https://www.fbil.org.in/wasdm/refrates/fetchfiltered` (10 Jul 2018 to 31 Dec 2025); `usd-inr-daily-2026.csv` (2026).
 - **Derived.** We compute each monthly average. RBI publishes monthly averages (Handbook Table 205), but only from 2022.
@@ -189,7 +189,7 @@ ASI covers registered factories: sections 2m(i) and 2m(ii) of the Factories Act,
 | Real GDP growth, latest quarter | 7.8% | Q1 2026-27 (April to June 2026) | MoSPI press note, 31 Aug 2026 |
 | Real GDP growth, latest year | 7.8% (Provisional Estimate) | 2025-26 | MoSPI eSankhyiki API, base 2022-23 |
 | Industrial production growth | 6.7% (quick estimate) | September 2026 | PIB/MoSPI release, 28 Oct 2026 |
-| Rupees per US dollar (FBIL reference rate) | 93.3558 | 18 Nov 2026, 1:00 pm IST | RBI home page and Reference Rate Archive |
+| Rupees per US dollar (FBIL reference rate) | 92.9699 | 20 Nov 2026 | FBIL reference rates feed |
 | Income per person, India (per capita NNI, base 2011-12, current prices) | ₹2,05,324 | 2024-25 | RBI Handbook 2025-26, Table 9 |
 | Highest and lowest state income per person | Sikkim ₹6,46,183; Bihar ₹69,211 | 2024-25 | MoSPI eSankhyiki API, base 2011-12 |
 
@@ -448,6 +448,15 @@ The eSankhyiki national accounts, state accounts and industrial production recor
 | MoSPI press release list, POST response | Live list | https://www.mospi.gov.in/api/latest-release/get-web-latest-release-list | 18 Nov 2026 | `7f3da46fedf29f0cb39396c7b2cc2896dab455ec01b10b6edccfc19649a80358` |
 | MoSPI Advance Release Calendar, 2026-27 | 6 Nov 2026 upload | https://www.mospi.gov.in/uploads/documents/releaseCalender/1793948871564-ARC%202026-27%20updated%20till%20October%202026.pdf | 18 Nov 2026 | `5640fc8661b3ac5a16e72f2621151503fd5bc59a6281b21187b7e18ff4cbd149` |
 | RBI Handbook list | 31 Jul 2026 edition | https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20Economy | 18 Nov 2026 | `a6b0d174566dd5e0b3f5af0bcb60c60a0732364f6831cc6254a63e550db6e485` |
+
+## Publisher check on 30 Nov 2026
+
+The data refresh of 30 Nov 2026 added FBIL rates of 93.3461 rupees per US dollar for 19 Nov and 92.9699 for 20 Nov. It rebuilt the November average from 14 days. A second read of the FBIL feed on 30 Nov at 2:25 pm IST gives the same two rates. That read ends at 23 Nov 2026 and has no rates for 24 to 27 Nov 2026.
+
+| Release or file checked | Release date | URL | Fetched | SHA-256 |
+| --- | --- | --- | --- | --- |
+| FBIL reference rates feed, refresh run | 19 and 20 Nov 2026 | https://www.fbil.org.in/wasdm/refrates/fetchfiltered?fromDate=2026-11-04&toDate=2026-11-30&authenticated=false | 30 Nov 2026 | `1eee87d80ce7b0247cefc2f94c3c9e5fb8f0f090c3ea0eb2b7485f1e6c4c962e` |
+| FBIL reference rates feed, second read | Latest rate in this response 23 Nov 2026 | https://www.fbil.org.in/wasdm/refrates/fetchfiltered?fromDate=2026-11-04&toDate=2026-11-30&authenticated=false | 30 Nov 2026 | `71fb635c1e98e0c66d83fd225d09ea4190ec6aa2f86c26c14fd9ab8285e967d0` |
 
 ## Factories and small firms (ASI and ASUSE) raw files
 
