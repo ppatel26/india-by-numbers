@@ -298,7 +298,7 @@ SOURCES = {
 NOT_AUTOMATED = [
     "CPI by division and group (`prices/cpi-inflation-by-division-*.csv`) and the food index (`prices/cfpi-inflation-2026.csv`, press release PDF)",
     "RBI repo rate (`prices/repo-rate.csv`): the MPC resolution is a press release",
-    "Every other topic: annual or rarer reports, mostly PDF. The calendar below lists the ones that are due",
+    "Every other topic: annual or rarer reports, mostly PDF. \"Releases due by today\" above lists the ones that are due",
 ]
 
 
