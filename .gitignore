@@ -30,3 +30,6 @@ __pycache__/
 
 # Data refresh outputs (pipeline/refresh/refresh.py, .github/workflows/refresh.yml)
 /refresh-*
+
+# Amp orb portal manifests
+.amp/portals/

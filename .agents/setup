@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb to build and test the site: dependencies from the lockfile, and the
+# Chromium that the Playwright end-to-end tests (pnpm test:e2e) launch. CI does the same steps.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+step() {
+  local name=$1
+  shift
+  local start=$SECONDS
+  echo "==> $name"
+  "$@"
+  echo "    $name took $((SECONDS - start))s"
+}
+
+step "pnpm install" pnpm install --frozen-lockfile
+# Skips the download when the browser for this Playwright version is already in ~/.cache/ms-playwright.
+step "playwright chromium" pnpm exec playwright install chromium
