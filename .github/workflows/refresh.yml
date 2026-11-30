@@ -1,0 +1,86 @@
+name: Data refresh
+# Each weekday after the Indian release times (FBIL 1:30 pm IST, MoSPI 4 pm IST), fetch the sources that have a
+# machine-readable feed and open or update one pull request with the new rows. A person merges it after the copy
+# is updated. Nothing publishes on its own (docs/build-exploration.md). A failed source or a failed run is fine:
+# the next run picks it up.
+on:
+  schedule:
+    - cron: '30 12 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: data-refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # Work on the open refresh pull request, so edits made on it stay; else start a new branch from main.
+      - name: Choose the branch
+        run: |
+          branch=$(gh pr list --state open --base main --json headRefName \
+            --jq '[.[].headRefName | select(startswith("data-refresh-"))][0] // empty')
+          if [ -n "$branch" ]; then
+            git switch "$branch"
+            git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com merge --no-edit origin/main || git merge --abort
+          else
+            branch="data-refresh-$(date -u +%F)-$GITHUB_RUN_NUMBER"
+            git switch -c "$branch"
+          fi
+          echo "BRANCH=$branch" >> "$GITHUB_ENV"
+      - name: Fetch the sources
+        run: python3 -I pipeline/refresh/refresh.py --raw raw/refresh --report refresh-report.md --changed refresh-files.txt
+      - name: Stop when nothing changed
+        id: changed
+        run: echo "any=$([ -s refresh-files.txt ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@v6
+        if: steps.changed.outputs.any == 'yes'
+      - uses: actions/setup-node@v7
+        if: steps.changed.outputs.any == 'yes'
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Commit
+        if: steps.changed.outputs.any == 'yes'
+        run: |
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
+            commit -m "Refresh data from FBIL and MoSPI, $(date -u +%F)" -- $(cat refresh-files.txt)
+          git diff --name-only origin/main...HEAD -- 'research/data/*.csv' > refresh-pr-files.txt
+      # A pull request made with the workflow token does not start test.yml, so the checks run here.
+      - name: Check
+        if: steps.changed.outputs.any == 'yes'
+        run: |
+          pnpm install --frozen-lockfile
+          REFRESH_FILES=refresh-pr-files.txt REFRESH_CHARTS=refresh-charts.md pnpm exec vitest run tests/unit/refresh-charts.test.ts
+          result() {
+            if "$@" > /tmp/out.txt 2>&1; then echo "- \`$*\`: passed"
+            else printf -- '- `%s`: **failed**\n\n```text\n%s\n```\n' "$*" "$(tail -n 30 /tmp/out.txt)"; fi
+          }
+          { result pnpm check; result pnpm test; result pnpm build; } > refresh-checks.md
+      # The body covers the whole pull request; each run's report, with its new rows and checksums, is a comment.
+      - name: Open or update the pull request
+        if: steps.changed.outputs.any == 'yes'
+        run: |
+          git push origin "$BRANCH"
+          {
+            printf 'Made by `.github/workflows/refresh.yml`. Each run adds a comment with its new and revised rows, the releases due and the files fetched.\n\n'
+            printf '## Charts that read a changed file\n\nUpdate each title, period punch, standfirst, lede, `know` line, `where: { period }` pin, timeline list, source release date and next release. Also check the home and topic tiles (`src/content/pages/home.ts`, `topics.ts`) and `SITE.checked`.\n\n'
+            cat refresh-charts.md
+            printf '\n## Checks on this branch\n\n'
+            cat refresh-checks.md
+          } > refresh-body.md
+          if gh pr view "$BRANCH" --json state --jq .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$BRANCH" --body-file refresh-body.md
+          else
+            gh pr create --head "$BRANCH" --base main --title "Data refresh, $(date -u +%F)" --body-file refresh-body.md
+          fi
+          gh pr comment "$BRANCH" --body-file refresh-report.md
+      - name: Report
+        if: always()
+        run: '[ -f refresh-report.md ] && cat refresh-report.md >> "$GITHUB_STEP_SUMMARY" || true'

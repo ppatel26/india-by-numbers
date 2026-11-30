@@ -27,3 +27,6 @@ research/reference/crawl-inventory.json
 
 .DS_Store
 __pycache__/
+
+# Data refresh outputs (pipeline/refresh/refresh.py, .github/workflows/refresh.yml)
+/refresh-*

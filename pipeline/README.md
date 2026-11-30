@@ -61,6 +61,34 @@ Exceptions:
 - `parse_d33.py`, `check_d33.py` and `parse_proj.py` take file paths. The `extract_text.sh` script of
   their topic runs them.
 
+### Automated refresh
+
+`.github/workflows/refresh.yml` runs `refresh/refresh.py` each weekday at 12:30 UTC (6 pm IST), and on demand
+from the Actions tab. The script reads the five sources with a machine-readable feed:
+
+| Source | Feed | CSVs it updates |
+| --- | --- | --- |
+| FBIL USD/INR reference rate | `fbil.org.in/wasdm/refrates/fetchfiltered` | `economy/usd-inr-daily-2026.csv`, and the 2026 months of `economy/usd-inr-monthly.csv` |
+| MoSPI CPI, base 2024=100 | eSankhyiki `cpi/getCPIData` | `prices/cpi-inflation-monthly.csv`, `cpi-inflation-rural-urban.csv`, `cpi-inflation-by-state.csv` |
+| MoSPI IIP, base 2022-23 | eSankhyiki `iip/getIIPData` | `economy/iip-growth-monthly.csv` |
+| MoSPI PLFS monthly bulletin | eSankhyiki `plfs/getData` | `jobs/jobs-monthly-lfpr-wpr-ur.csv` |
+| MoSPI quarterly GDP, base 2022-23 | eSankhyiki `nas/getNASData` | `economy/gdp-growth-quarterly.csv` |
+
+The script adds new periods and overwrites revised values (a provisional month becomes final). It never
+deletes a row, so rows typed from a press note stay. It stops on a source, and writes none of its files, if the
+feed fails, if a state name is unknown, or if a CSV is not in the order and format the script writes. The latest
+CPI month is `provisional`; the months before it are `final`. FBIL rates after 31 December are not added: a new
+year needs a new file and chart.
+
+The workflow commits the changed CSVs to the open pull request from a `data-refresh-*` branch, or opens a new
+one. The pull request body lists the charts that read a CSV the pull request changed
+(`tests/unit/refresh-charts.test.ts`) and the result of `pnpm check`, `pnpm test` and `pnpm build`. Each run adds a
+comment with its new and revised rows, the releases in `release-calendar.csv` that are due, and the URL and sha256
+of each file it fetched. Update the copy of each listed chart on that branch, then merge. Every other source is still
+updated by hand.
+
+Run it locally with `python3 -I pipeline/refresh/refresh.py --only cpi` (any of `fbil cpi iip plfs gdp`).
+
 ### Order of steps
 
 Some CSVs were made in more than one step. Run the steps in this order:
