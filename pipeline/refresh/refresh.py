@@ -10,6 +10,10 @@ overwrites revised values, and never deletes a row. A source that fails (blocked
 is a line in the report, not a failed run. The report also lists the releases in release-calendar.csv that are
 due, and the files the script does not update.
 
+Data checks put a run on hold when a value looks wrong: an empty value, a move far larger than the series has made
+before, a change to a value already marked final, or a new period with fewer rows than the one before. A hold is a
+line in the report for a person to judge. The rows are still written, so the pull request shows them.
+
 Every download is saved under --raw with its URL and sha256 in the report. Downloads are read only as data.
 """
 import argparse
@@ -18,6 +22,7 @@ import hashlib
 import io
 import json
 import re
+import subprocess
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -88,9 +93,10 @@ def ym(year, month: str) -> str:
 class Change:
     """The rows a merge adds and revises. `text` is the new file, written only when the whole source succeeds."""
 
-    def __init__(self, file: str):
-        self.file, self.added, self.revised, self.notes = file, [], [], []
+    def __init__(self, file: str, key: tuple):
+        self.file, self.key, self.added, self.revised, self.notes, self.holds = file, key, [], [], [], []
         self.rows: list[dict] = []
+        self.before: dict[tuple, dict] = {}  # revised rows as they were
         self.text: str | None = None
 
 
@@ -121,7 +127,7 @@ def merge(file: str, new: list[dict], key: tuple, update: tuple, order) -> Chang
     if len(index) != len(rows):
         raise SourceError(f"{file}: two rows share a key {key}")
 
-    change, seen = Change(file), set()
+    change, seen = Change(file, key), set()
     for n in new:
         if set(n) - set(header):
             raise SourceError(f"{file}: no column for {sorted(set(n) - set(header))}")
@@ -133,6 +139,7 @@ def merge(file: str, new: list[dict], key: tuple, update: tuple, order) -> Chang
             old = index[k]
             for c in update:
                 if n[c] != old[c]:
+                    change.before.setdefault(k, dict(old))
                     change.revised.append((k, c, old[c], n[c]))
                     old[c] = n[c]
         else:
@@ -144,6 +151,103 @@ def merge(file: str, new: list[dict], key: tuple, update: tuple, order) -> Chang
     if change.added or change.revised:
         change.text = dump(change.rows)
     return change
+
+
+# The checked CSVs: key, limit, relative, revisable. `limit` is the largest move from the previous period that passes,
+# in the value's own units (percentage points for rates), or in percent when `relative`. Each limit sits above the
+# largest move the series made before, leaving out 2020 and 2021. `revisable` False holds any revision; else a
+# revision holds when the row's status was final or the revision is larger than `limit`. The monthly FBIL average is
+# not checked: it is made from the daily file, which is.
+CPI_KEY = ("period", "sector", "base", "series")
+CHECKS = {
+    "economy/usd-inr-daily-2026.csv": (("date",), 2.5, True, False),
+    "prices/cpi-inflation-monthly.csv": (CPI_KEY, 4, False, True),
+    "prices/cpi-inflation-rural-urban.csv": (CPI_KEY, 4, False, True),
+    "prices/cpi-inflation-by-state.csv": (("geography", "period", "sector"), 5, False, True),
+    "economy/iip-growth-monthly.csv": (("period", "category", "base"), 15, False, True),
+    "jobs/jobs-monthly-lfpr-wpr-ur.csv": (("period", "indicator", "sector", "sex", "age_group"), 4, False, True),
+    "economy/gdp-growth-quarterly.csv": (("period", "base", "measure"), 5, False, True),
+}
+
+
+def check(change: Change) -> Change:
+    """Hold the run when a new or revised value looks wrong, with the limits in CHECKS."""
+    _, limit, relative, revisable = CHECKS[change.file]
+    per = "date" if "date" in change.key else "period"
+    series = lambda r: tuple(r[c] for c in change.key if c != per)
+    label = lambda k: " / ".join(k)
+    keyof = lambda r: tuple(r[c] for c in change.key)
+    rows = {keyof(r): r for r in change.rows}
+    count: dict[str, int] = {}
+    by_series: dict[tuple, list[dict]] = {}
+    for r in change.rows:
+        count[r[per]] = count.get(r[per], 0) + 1
+        by_series.setdefault(series(r), []).append(r)
+    prev = {}  # key -> the row of the period before, in the same series (periods sort by time as strings)
+    for rs in by_series.values():
+        rs.sort(key=lambda r: r[per])
+        for a, b in zip(rs, rs[1:]):
+            prev[keyof(b)] = a
+    move = lambda a, b: abs(b - a) / abs(a) * 100 if relative else abs(b - a)
+    unit = "%" if relative else " points"
+
+    def against_previous(k: tuple) -> None:
+        row, p = rows[k], prev.get(k)
+        if row["value"] == "":
+            change.holds.append(f"`{change.file}`: {label(k)} has no value")
+        elif p and p["value"] != "" and move(float(p["value"]), float(row["value"])) > limit:
+            change.holds.append(f"`{change.file}`: {label(k)} is {row['value']}, against {p['value']} for {p[per]} "
+                                f"(limit {limit}{unit})")
+
+    for k in change.added:
+        against_previous(k)
+    periods_sorted = sorted(count)
+    for p in sorted({rows[k][per] for k in change.added}):
+        i = periods_sorted.index(p)
+        if i and count[p] < count[periods_sorted[i - 1]]:
+            change.holds.append(f"`{change.file}`: {p} has {count[p]} rows, against {count[periods_sorted[i - 1]]} "
+                                f"for {periods_sorted[i - 1]}")
+    for k, col, old, new in change.revised:
+        if col != "value":
+            continue
+        was = change.before[k]
+        if old == "" or new == "":
+            against_previous(k)
+        elif not revisable or was.get("status") == "final":
+            change.holds.append(f"`{change.file}`: {label(k)} was revised from {old} to {new}, but "
+                                + ("this series is not revised" if not revisable else "it was final"))
+        elif move(float(old), float(new)) > limit:
+            change.holds.append(f"`{change.file}`: {label(k)} was revised from {old} to {new} (limit {limit}{unit})")
+    return change
+
+
+def holds_against(base: str) -> list[str]:
+    """The holds of every checked CSV as it is now, against the same CSV at the git revision `base`: the whole pull
+    request, not one run, so a hold stays until the data is fixed."""
+    out = []
+    for file, (key, *_) in CHECKS.items():
+        then = subprocess.run(["git", "show", f"{base}:{DATA / file}"], capture_output=True, check=True).stdout.decode("utf-8")
+        now = (DATA / file).read_bytes().decode("utf-8")
+        if then == now:
+            continue
+        keyof = lambda r: tuple(r[c] for c in key)
+        old = {keyof(r): r for r in csv.DictReader(io.StringIO(then, newline=""))}
+        change = Change(file, key)
+        change.rows = list(csv.DictReader(io.StringIO(now, newline="")))
+        for r in change.rows:
+            k = keyof(r)
+            if k not in old:
+                change.added.append(k)
+            elif r["value"] != old[k]["value"]:
+                change.revised.append((k, "value", old[k]["value"], r["value"]))
+                change.before[k] = old[k]
+        out += check(change).holds
+    return out
+
+
+def hold_lines(holds: list[str]) -> list[str]:
+    lines = [f"- **Hold:** {h}" for h in holds[:30]] or ["- Passed: no hold."]
+    return lines + ([f"- **Hold:** and {len(holds) - 30} more"] if len(holds) > 30 else [])
 
 
 def periods(file: str, column: str = "period") -> set[str]:
@@ -174,7 +278,7 @@ def fbil(raw: Path, today: date) -> list[Change]:
     later = sorted(d for d in rates if d > str(end))
     new = [{"geography": "india", "date": d, "value": v, "unit": "rupees per US dollar", "measure": "FBIL reference rate"}
            for d, v in sorted(rates.items()) if d <= str(end)]
-    daily = merge(DAILY, new, ("date",), ("value",), lambda r: r["date"])
+    daily = check(merge(DAILY, new, ("date",), ("value",), lambda r: r["date"]))
     if later:
         daily.notes.append(f"{len(later)} rates from {later[0]} are not added: a new year needs a new file and chart.")
 
@@ -215,12 +319,12 @@ def cpi(raw: Path, today: date) -> list[Change]:
              for r in api if r["state"] == "All India" and r["inflation"] is not None]
     if not india:
         raise SourceError("CPI: no all-India rows")
-    key, update = ("period", "sector", "base", "series"), ("value", "index", "status")
+    key, update = CPI_KEY, ("value", "index", "status")
     sector = {"rural": 0, "urban": 1, "combined": 2}
-    out = [merge("prices/cpi-inflation-monthly.csv", [r for r in india if r["sector"] == "combined"], key, update,
-                 lambda r: r["period"]),
-           merge("prices/cpi-inflation-rural-urban.csv", india, key, update,
-                 lambda r: (r["period"], sector[r["sector"]]))]
+    out = [check(merge("prices/cpi-inflation-monthly.csv", [r for r in india if r["sector"] == "combined"], key, update,
+                       lambda r: r["period"])),
+           check(merge("prices/cpi-inflation-rural-urban.csv", india, key, update,
+                       lambda r: (r["period"], sector[r["sector"]])))]
 
     states = []
     for r in api:
@@ -230,8 +334,8 @@ def cpi(raw: Path, today: date) -> list[Change]:
         p = ym(r["year"], r["month"])
         states.append({"geography": slugs[name], "period": p, "value": r["inflation"] or "", "unit": "percent",
                        "sector": r["sector"].lower(), "base": "2024=100", "index": r["index"] or "", "status": status(p)})
-    out.append(merge("prices/cpi-inflation-by-state.csv", states, ("geography", "period", "sector"), update,
-                     lambda r: (month_desc(r["period"]), r["sector"], r["geography"] != "india", r["geography"])))
+    out.append(check(merge("prices/cpi-inflation-by-state.csv", states, ("geography", "period", "sector"), update,
+                           lambda r: (month_desc(r["period"]), r["sector"], r["geography"] != "india", r["geography"]))))
     return out
 
 
@@ -244,8 +348,8 @@ def iip(raw: Path, today: date) -> list[Change]:
            for r in api if not r["sub_category"] and ym(r["year"], r["month"]) >= "2024-04" and r["growth_rate"] not in (None, "")]
     if not new:
         raise SourceError("IIP: the API returned no rows")
-    return [merge("economy/iip-growth-monthly.csv", new, ("period", "category", "base"), ("value", "index"),
-                  lambda r: (r["base"], r["category"] != "General", r["category"], r["period"]))]
+    return [check(merge("economy/iip-growth-monthly.csv", new, ("period", "category", "base"), ("value", "index"),
+                        lambda r: (r["base"], r["category"] != "General", r["category"], r["period"])))]
 
 
 def plfs(raw: Path, today: date) -> list[Change]:
@@ -263,8 +367,8 @@ def plfs(raw: Path, today: date) -> list[Change]:
                         "source_note": "MoSPI eSankhyiki API (PLFS monthly)"})
     if not new:
         raise SourceError("PLFS: the API returned no rows")
-    return [merge("jobs/jobs-monthly-lfpr-wpr-ur.csv", new, ("period", "indicator", "sector", "sex", "age_group"),
-                  ("value", "source_note"), lambda r: (r["indicator"], r["sector"], r["sex"], r["age_group"], r["period"]))]
+    return [check(merge("jobs/jobs-monthly-lfpr-wpr-ur.csv", new, ("period", "indicator", "sector", "sex", "age_group"),
+                        ("value", "source_note"), lambda r: (r["indicator"], r["sector"], r["sex"], r["age_group"], r["period"])))]
 
 
 def gdp(raw: Path, today: date) -> list[Change]:
@@ -281,8 +385,8 @@ def gdp(raw: Path, today: date) -> list[Change]:
         raise SourceError("GDP: the API gives two estimates for one quarter; choose the revision by hand")
     new = [{"geography": "india", "period": p, "value": real, "unit": "percent", "measure": "real (constant prices)",
             "base": "2022-23", "nominal_growth": nominal} for p, ((real, nominal),) in sorted(by_period.items())]
-    return [merge("economy/gdp-growth-quarterly.csv", new, ("period", "base", "measure"), ("value", "nominal_growth"),
-                  lambda r: (r["base"], r["period"]))]
+    return [check(merge("economy/gdp-growth-quarterly.csv", new, ("period", "base", "measure"), ("value", "nominal_growth"),
+                        lambda r: (r["base"], r["period"])))]
 
 
 # The release-calendar.csv name of each release a source covers, and the file and column that show whether its
@@ -335,6 +439,8 @@ def calendar(today: date) -> tuple[list[str], str]:
 
 def report(results: dict, today: date) -> str:
     out = [f"# Data refresh, {today}", "", "Made by `.github/workflows/refresh.yml` with `pipeline/refresh/refresh.py`.", ""]
+    holds = [h for res in results.values() if not isinstance(res, Exception) for c in res for h in c.holds]
+    out += ["## Data checks", ""] + hold_lines(holds) + [""]
     out += ["## Sources", ""]
     for name, res in results.items():
         if isinstance(res, Exception):
@@ -373,7 +479,14 @@ def main():
     ap.add_argument("--changed", default="refresh-files.txt", help="writes the changed CSVs, one per line")
     ap.add_argument("--only", nargs="*", choices=list(SOURCES), help="run some sources only")
     ap.add_argument("--today", type=date.fromisoformat, default=date.today())
+    ap.add_argument("--holds-against", metavar="REV", help="fetch nothing: write the data checks of the CSVs as they are "
+                    "now against git revision REV (such as origin/main) to --report")
     args = ap.parse_args()
+    if args.holds_against:
+        holds = holds_against(args.holds_against)
+        Path(args.report).write_text("\n".join(hold_lines(holds)) + "\n", encoding="utf-8")
+        print(f"{len(holds)} holds against {args.holds_against}; written to {args.report}")
+        return
 
     results = {}
     for name, (run, *_rest) in SOURCES.items():
@@ -390,7 +503,8 @@ def main():
                 (DATA / c.file).write_bytes(c.text.encode("utf-8"))
     Path(args.report).write_text(report(results, args.today), encoding="utf-8")
     Path(args.changed).write_text("".join(f"research/data/{f}\n" for f in changed), encoding="utf-8")
-    print(f"{len(changed)} files changed; report in {args.report}")
+    holds = sum(len(c.holds) for res in results.values() if not isinstance(res, Exception) for c in res)
+    print(f"{len(changed)} files changed, {holds} holds; report in {args.report}")
 
 
 if __name__ == "__main__":

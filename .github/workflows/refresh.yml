@@ -52,6 +52,7 @@ jobs:
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
             commit -m "Refresh data from FBIL and MoSPI, $(date -u +%F)" -- $(cat refresh-files.txt)
           git diff --name-only origin/main...HEAD -- 'research/data/*.csv' > refresh-pr-files.txt
+          python3 -I pipeline/refresh/refresh.py --holds-against origin/main --report refresh-holds.md
       # A pull request made with the workflow token does not start test.yml, so the checks run here.
       - name: Check
         if: steps.changed.outputs.any == 'yes'
@@ -70,7 +71,9 @@ jobs:
           git push origin "$BRANCH"
           {
             printf 'Made by `.github/workflows/refresh.yml`. Each run adds a comment with its new and revised rows, the releases due and the files fetched.\n\n'
-            printf '## Charts that read a changed file\n\nUpdate each title, period punch, standfirst, lede, `know` line, `where: { period }` pin, timeline list, source release date and next release. Also check the home and topic tiles (`src/content/pages/home.ts`, `topics.ts`) and `SITE.checked`.\n\n'
+            printf '## Data checks on this branch\n\nAgainst main, for every run on this pull request. A hold stays until the data on the branch is fixed.\n\n'
+            cat refresh-holds.md
+            printf '\n## Charts that read a changed file\n\nUpdate each title, period punch, standfirst, lede, `know` line, `where: { period }` pin, timeline list, source release date and next release. Also check the home and topic tiles (`src/content/pages/home.ts`, `topics.ts`) and `SITE.checked`.\n\n'
             cat refresh-charts.md
             printf '\n## Checks on this branch\n\n'
             cat refresh-checks.md

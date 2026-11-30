@@ -80,6 +80,20 @@ feed fails, if a state name is unknown, or if a CSV is not in the order and form
 CPI month is `provisional`; the months before it are `final`. FBIL rates after 31 December are not added: a new
 year needs a new file and chart.
 
+Data checks put a run on hold, as a "Hold" line at the top of its report, when:
+
+- a new row has no value;
+- a new value moves more than the limit from the period before: FBIL rate 2.5%, CPI all-India 4 points, CPI by
+  state 5 points, IIP 15 points, PLFS 4 points, quarterly GDP 5 points. Each limit is above the largest move in the
+  data, leaving out 2020 and 2021;
+- a value marked `final`, or an FBIL rate, is revised, or another revision is larger than the limit;
+- a new period has fewer rows than the period before it (a state or a series is missing).
+
+The rows are still written, so the pull request shows them. A person decides. Each run's report has the holds of
+that run. The pull request body has the holds of the whole branch against main, from
+`python3 -I pipeline/refresh/refresh.py --holds-against origin/main --report refresh-holds.md`, so a hold stays
+until the data on the branch is fixed. Run the same command to check a branch after you edit it.
+
 The workflow commits the changed CSVs to the open pull request from a `data-refresh-*` branch, or opens a new
 one. The pull request body lists the charts that read a CSV the pull request changed
 (`tests/unit/refresh-charts.test.ts`) and the result of `pnpm check`, `pnpm test` and `pnpm build`. Each run adds a
