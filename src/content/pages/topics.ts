@@ -78,7 +78,7 @@ const topics: TopicsPage = {
         'How is industry doing month by month?',
         'How many rupees does a US dollar cost, and how has that changed?',
       ],
-      latest: { date: '18 Nov 2026', label: 'FBIL reference rate, via RBI' },
+      latest: { date: '20 Nov 2026', label: 'FBIL reference rate' },
       next: { date: '30 Nov 2026', label: 'IIP for October 2026 and GDP for Q2 FY 2026-27' },
     },
     jobs: {

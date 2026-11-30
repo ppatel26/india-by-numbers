@@ -158,6 +158,13 @@ const FBIL_RATES: Source = {
   url: 'https://www.fbil.org.in/',
 }
 
+const FBIL_FEED: Source = {
+  publisher: 'RBI (FBIL)',
+  release: 'Reference rates feed, US dollar, working days 19 and 20 Nov 2026',
+  released: '2026-11-20',
+  url: 'https://www.fbil.org.in/',
+}
+
 const RBI_HOME: Source = {
   publisher: 'RBI',
   release: 'Home page, Current Rates: ₹93.3558 per US dollar at 1:00 pm (source FBIL)',
@@ -782,7 +789,7 @@ const topic: Topic = {
       title: 'How many rupees does a US dollar cost?',
       lede: 'A US dollar cost ₹88.31 on average in 2025-26, up from ₹4.76 in 1950. At the end of March 2026 it cost ₹94.65.',
       blocks: [
-        { text: 'On 18 November 2026 a dollar cost ₹93.3558. The rupee was weakest on 20 May 2026, at ₹96.8441.' },
+        { text: 'On 20 November 2026 a dollar cost ₹92.9699. The rupee was at its strongest since 17 April 2026, when a dollar cost ₹92.7235. It was weakest on 20 May 2026, at ₹96.8441.' },
         {
           periods: [
             {
@@ -793,8 +800,8 @@ const topic: Topic = {
                 slug: 'usd-inr-daily',
                 title: 'The rupee in 2026, day by day',
                 subtitle: 'FBIL reference rate on each working day. A higher line means a weaker rupee.',
-                punches: { office: 'FBIL', unit: '₹ per US$', period: '18 NOV 2026' },
-                sources: [FBIL_ARCHIVE, RBI_HOME],
+                punches: { office: 'FBIL', unit: '₹ per US$', period: '20 NOV 2026' },
+                sources: [FBIL_ARCHIVE, RBI_HOME, FBIL_FEED],
                 format: { unit: '₹', decimals: 2 },
                 series: [
                   { key: 'fbil', label: 'FBIL reference rate', color: 'ink', file: 'economy/usd-inr-daily-2026.csv', x: 'date' },
@@ -807,15 +814,17 @@ const topic: Topic = {
                 know: [
                   'The FBIL reference rate is the benchmark rate for the rupee against the US dollar, set by Financial Benchmarks India each working day.',
                   'A higher value means a weaker rupee: more rupees for one dollar.',
-                  'The rate for 18 November 2026 is as at 1:00 pm, from the RBI home page.',
+                  'The rate for 18 November 2026 is as at 1:00 pm, from the RBI home page. The rates for 19 and 20 November 2026 are from the FBIL feed.',
                   'Weekends and market holidays have no rate.',
                 ],
                 processing: [
                   'Read the US dollar rate for each working day from 1 January to 18 November 2026 in the RBI Reference Rate Archive (source FBIL).',
                   'Check 18 November 2026 against the "Current Rates" box on the RBI home page.',
+                  'Read the rates for 19 and 20 November 2026 from the FBIL reference rates feed (pipeline/refresh/refresh.py). Check them against a second read of the feed on 30 November 2026.',
                   "Keep the publisher's four decimals in the data. Days with no rate have no row.",
                 ],
-                nextRelease: '2026-11-18',
+                checked: '2026-11-30',
+                nextRelease: '2026-12-01 (estimated)',
               },
             },
 
@@ -829,8 +838,8 @@ const topic: Topic = {
                 subtitle: 'Monthly average of the daily reference rate. A higher line means a weaker rupee.',
                 punches: { office: 'RBI', unit: '₹ per US$', period: 'NOV 2026' },
                 status: ['Provisional'],
-                note: 'November 2026 covers 1 to 18 November. February 2021 averages only 8 days.',
-                sources: [RBI_ARCHIVE_LONG, FBIL_RATES, FBIL_ARCHIVE],
+                note: 'November 2026 covers 1 to 20 November. February 2021 averages only 8 days.',
+                sources: [RBI_ARCHIVE_LONG, FBIL_RATES, FBIL_ARCHIVE, FBIL_FEED],
                 format: { unit: '₹', decimals: 2 },
                 series: [{ key: 'monthly', label: 'Rupees per US dollar', color: 'ink', file: 'economy/usd-inr-monthly.csv' }],
                 y: { min: 0, max: 100, step: 20 },
@@ -852,7 +861,8 @@ const topic: Topic = {
                   'Take RBI rates to 9 July 2018 and FBIL rates after. Average the days of each month. Start in September 1998, the first full month.',
                   'Check each financial-year average of the days, 1999-00 to 2025-26, against RBI Handbook Table 133. All are within ₹0.08.',
                 ],
-                nextRelease: '2026-11-18',
+                checked: '2026-11-30',
+                nextRelease: '2026-12-01 (estimated)',
               },
             },
             {
@@ -1077,7 +1087,7 @@ const topic: Topic = {
     missing:
       'MoSPI has no 2024-25 income per person for four states and UTs, and no GSDP growth for six. It has no IIP rate for April 2021, and no ASI estimate for Lakshadweep. Monthly payment data start in June 2020: the RBI archive starts with the June 2021 release, which also prints June 2020. The RBI allows accurate reproduction without modification, with acknowledgement. MoSPI states no reuse licence.',
   },
-  sources: [GDP_PRESS_NOTE, ESANKHYIKI, IIP_RELEASE, ASI_SUMMARY, ASUSE_REPORT, RBI_HANDBOOK, RBI_TABLE_133_2002, IMF_IFS, FBIL_ARCHIVE, RBI_HOME, RBI_PSI, WDI.gdp],
+  sources: [GDP_PRESS_NOTE, ESANKHYIKI, IIP_RELEASE, ASI_SUMMARY, ASUSE_REPORT, RBI_HANDBOOK, RBI_TABLE_133_2002, IMF_IFS, FBIL_ARCHIVE, RBI_HOME, FBIL_FEED, RBI_PSI, WDI.gdp],
   related: [
     { label: 'Prices: Consumer price inflation since 2012', href: '/charts/cpi-inflation/' },
     { label: 'Prices: RBI repo rate since 2001', href: '/charts/repo-rate/' },
