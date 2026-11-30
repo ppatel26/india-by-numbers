@@ -627,18 +627,32 @@ const topic: Topic = {
   ],
   // LATER: the About band's side line ("How each prices figure is made, where it breaks, and what is missing.") has no field.
   about: {
-    publisher:
-      "MoSPI's National Statistics Office (NSO) compiles the Consumer Price Index (CPI). The RBI sets the repo rate and republishes the Labour Bureau's CPI for industrial workers (CPI-IW).",
-    frequency:
-      'CPI: monthly. MoSPI released October 2026 on 12 November and expects November on 14 December 2026. Repo rate: at each Monetary Policy Committee meeting. CPI-IW long-run table: yearly, in the RBI Handbook.',
-    revisions:
+    publisher: [
+      ['NSO, MoSPI', "MoSPI's National Statistics Office. Compiles the Consumer Price Index (CPI)."],
+      ['RBI', "Sets the repo rate. Republishes the Labour Bureau's CPI for industrial workers (CPI-IW)."],
+    ],
+    frequency: [
+      ['CPI', 'Monthly. MoSPI released October 2026 on 12 November and expects November on 14 December 2026.'],
+      ['Repo rate', 'At each Monetary Policy Committee meeting.'],
+      ['CPI-IW long-run table', 'Yearly, in the RBI Handbook.'],
+    ],
+    revisions: [
       'The latest month is provisional. MoSPI makes October 2026 final with the November release.',
-    breaks:
-      'Some months in 2013 use base 2010=100. Base 2012=100 ends in December 2025. Base 2024=100 starts in January 2026, with a new basket, new weights and 12 divisions. CPI-IW changed base in 2005-06 and 2020-21.',
-    coverage:
-      'All India, rural, urban and combined, and all 36 states and UTs. State indices use thinner samples than the national index. CPI-IW covers industrial workers only.',
-    missing:
-      'MoSPI gives no all-items inflation rate for April and May 2020. The RBI Handbook first records a repo rate for April 2001.',
+    ],
+    breaks: [
+      'Some months in 2013 use base 2010=100.',
+      'Base 2012=100 ends in December 2025.',
+      'Base 2024=100 starts in January 2026, with a new basket, new weights and 12 divisions.',
+      'CPI-IW changed base in 2005-06 and 2020-21.',
+    ],
+    coverage: [
+      ['CPI', 'All India, rural, urban and combined, and all 36 states and UTs. State indices use thinner samples than the national index.'],
+      ['CPI-IW', 'Industrial workers only.'],
+    ],
+    missing: [
+      'MoSPI gives no all-items inflation rate for April and May 2020.',
+      'The RBI Handbook first records a repo rate for April 2001.',
+    ],
   },
   sources: [CPI_RELEASE, CFPI_RELEASES, CPI_API, CPI_2010_PAPER, RBI_CPI_IW_2008, RBI_CPI_IW_2011, LABOUR_CPI_IW_2011, RBI_HANDBOOK, RBI_HIKE, RBI_TARGET],
   related: [

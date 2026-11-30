@@ -512,18 +512,38 @@ const topic: Topic = {
   about: {
     intro:
       'This topic is India only: no RBI table gives trade or the balance of payments by state. It covers goods, services, remittances, the current account and foreign exchange reserves. The rupee exchange rate is in the Economy topic.',
-    publisher:
-      'The Reserve Bank of India (RBI) publishes every figure here, in its Handbook of Statistics on Indian Economy 2025-26 (31 July 2026). The foreign trade tables (111 to 119) come from customs data of the Directorate General of Commercial Intelligence and Statistics (DGCI&S), Ministry of Commerce and Industry.',
-    frequency:
-      'The Handbook comes out once a year. The 2025-26 edition is dated 31 July 2026. RBI has not announced the date of the next edition.',
-    revisions:
-      'RBI marks 2025-26 as provisional or preliminary in every table, and 2024-25 as revised in most. The next Handbook will revise them. We use the word Provisional for both.',
-    breaks:
-      'The share of GDP uses the GDP series of its time, with new bases in 2004-05, 2011-12 and 2022-23, and the chart breaks at each. The Handbook gives no year in which RBI moved from the BPM5 to the BPM6 presentation, so the current account charts show no break for it.',
-    coverage:
-      'India only. Current account parts: 2006-07 to 2025-26. Current account share of GDP: 1987-88 to 2025-26. Goods trade: 1987-88 to 2025-26. Goods by commodity: 2020-21 to 2025-26, and by partner: 2021-22 to 2025-26. Reserves: end of March 1969 to end of March 2026. All values in US$, as RBI prints them (RBI also prints ₹ tables).',
-    missing:
-      'No figures by state. No services trade by partner country. Customs and balance of payments goods figures differ, so the trade charts and the current account charts do not match. Reuse: the RBI Copyright Policy says its material "may be reproduced accurately and without modification, subject to appropriate acknowledgement of the RBI as the source".',
+    publisher: [
+      ['RBI', 'The Reserve Bank of India publishes every figure here, in its Handbook of Statistics on Indian Economy 2025-26 (31 July 2026).'],
+      ['DGCI&S', 'The Directorate General of Commercial Intelligence and Statistics, Ministry of Commerce and Industry. Its customs data is the source of the foreign trade tables (111 to 119).'],
+    ],
+    frequency: [
+      ['RBI Handbook', 'Yearly. The 2025-26 edition is dated 31 July 2026. RBI has not announced the date of the next edition.'],
+    ],
+    revisions: [
+      'RBI marks 2025-26 as provisional or preliminary in every table, and 2024-25 as revised in most.',
+      'The next Handbook will revise them.',
+      'We use the word Provisional for both.',
+    ],
+    breaks: [
+      'The share of GDP uses the GDP series of its time, with new bases in 2004-05, 2011-12 and 2022-23. The chart breaks at each.',
+      'The Handbook gives no year in which RBI moved from the BPM5 to the BPM6 presentation, so the current account charts show no break for it.',
+    ],
+    coverage: [
+      ['Area', 'India only.'],
+      ['Current account parts', '2006-07 to 2025-26.'],
+      ['Current account share of GDP', '1987-88 to 2025-26.'],
+      ['Goods trade', '1987-88 to 2025-26.'],
+      ['Goods by commodity', '2020-21 to 2025-26.'],
+      ['Goods by partner', '2021-22 to 2025-26.'],
+      ['Reserves', 'End of March 1969 to end of March 2026.'],
+      ['Units', 'All values in US$, as RBI prints them. RBI also prints ₹ tables.'],
+    ],
+    missing: [
+      'No figures by state.',
+      'No services trade by partner country.',
+      'Customs and balance of payments goods figures differ, so the trade charts and the current account charts do not match.',
+      'Reuse: the RBI Copyright Policy says its material "may be reproduced accurately and without modification, subject to appropriate acknowledgement of the RBI as the source".',
+    ],
   },
   sources: [T241, T128, T130, T111, T113, T115, T119, T144, NOTES],
   related: [

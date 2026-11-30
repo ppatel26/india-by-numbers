@@ -791,18 +791,40 @@ const topic: Topic = {
   about: {
     intro:
       'NCRB counts the crimes that the police register, not all crimes. A higher recorded crime rate can mean better registration, not more crime. NCRB counts only the principal offence in each case, and computes rates with its own population base. These figures do not show which states are safer: NCRB says states should not be compared on crime figures alone.',
-    publisher:
-      'The National Crime Records Bureau (NCRB), Ministry of Home Affairs, publishes Crime in India and Prison Statistics India.',
-    frequency:
-      'Crime in India and Prison Statistics India: once a year. NCRB gives no release date for Crime in India 2024. Prison Statistics India 2024 came out on 6 May 2026 and was revised on 15 Sep 2026. No date published for the next releases.',
-    revisions:
-      "NCRB revises counts in later editions, so the national trend uses the latest edition that prints each year. This page uses the revised Prison Statistics India 2024, with West Bengal's 2024 data.",
-    breaks:
-      'The Bharatiya Nyaya Sanhita (BNS) replaced the Indian Penal Code (IPC) on 1 July 2024, and NCRB links part of the fall in 2024 to it: simple hurt and criminal intimidation are no longer cognizable. NCRB also changed the population base of its rates in 2018 and in 2020. The national crime rate chart breaks at each change. NCRB rates of crimes against Scheduled Castes and Scheduled Tribes use the Census 2011 population of each group, not a projection.',
-    coverage:
-      'India and all 36 states and UTs. Crime: calendar year 2024, with national rates from 2015. Prisons: 31 December 2024, with India from 2014. Crimes against Scheduled Castes and Scheduled Tribes, deaths in police custody and in prisons, trafficking and missing children: 2024. Deaths by cause and cases against police for human right violation are shown for India only.',
-    missing:
-      'No crime figures for cities. No trend in the charge-sheeting or conviction rate. No data on how long undertrials are held. Murder and crimes against women rates start in 2017. No court pendency: the Department of Justice gives it in answers to questions in Parliament, and sansad.in, which holds the answers, allows reuse only with the permission of Parliament. The figures wait for that permission. No custody death counts from the National Human Rights Commission (NHRC): they differ from NCRB counts, and this page does not combine the two. No trend in deaths in custody before 2024. No publisher states a reuse licence. NCRB pages say "All Rights Reserved".',
+    publisher: [
+      ['NCRB', 'The National Crime Records Bureau, Ministry of Home Affairs. Publishes Crime in India and Prison Statistics India.'],
+    ],
+    frequency: [
+      ['Crime in India', 'Once a year. NCRB gives no release date for Crime in India 2024.'],
+      ['Prison Statistics India', 'Once a year. The 2024 edition came out on 6 May 2026 and was revised on 15 Sep 2026.'],
+      ['Next releases', 'No date published.'],
+    ],
+    revisions: [
+      'NCRB revises counts in later editions, so the national trend uses the latest edition that prints each year.',
+      "This page uses the revised Prison Statistics India 2024, with West Bengal's 2024 data.",
+    ],
+    breaks: [
+      'The Bharatiya Nyaya Sanhita (BNS) replaced the Indian Penal Code (IPC) on 1 July 2024. NCRB links part of the fall in 2024 to it: simple hurt and criminal intimidation are no longer cognizable.',
+      'NCRB changed the population base of its rates in 2018 and in 2020. The national crime rate chart breaks at each change.',
+      'NCRB rates of crimes against Scheduled Castes and Scheduled Tribes use the Census 2011 population of each group, not a projection.',
+    ],
+    coverage: [
+      ['Area', 'India and all 36 states and UTs.'],
+      ['Crime', 'Calendar year 2024, with national rates from 2015.'],
+      ['Prisons', '31 December 2024, with India from 2014.'],
+      ['Other 2024 data', 'Crimes against Scheduled Castes and Scheduled Tribes, deaths in police custody and in prisons, trafficking and missing children.'],
+      ['India only', 'Deaths by cause, and cases against police for human right violation.'],
+    ],
+    missing: [
+      'No crime figures for cities.',
+      'No trend in the charge-sheeting or conviction rate.',
+      'No data on how long undertrials are held.',
+      'Murder and crimes against women rates start in 2017.',
+      'No court pendency. The Department of Justice gives it in answers to questions in Parliament. sansad.in, which holds the answers, allows reuse only with the permission of Parliament. The figures wait for that permission.',
+      'No custody death counts from the National Human Rights Commission (NHRC). They differ from NCRB counts, and this page does not combine the two.',
+      'No trend in deaths in custody before 2024.',
+      'No publisher states a reuse licence. NCRB pages say "All Rights Reserved".',
+    ],
   },
   sources: [cii2024v1, cii2024v2, cii2024v3, ...CII_EDITIONS, psi2024, ...PSI_SUMMARIES],
   related: [

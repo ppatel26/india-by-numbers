@@ -32,8 +32,8 @@ export const WDI = {
   armedForces: wdiSource('MS.MIL.TOTL.TF.ZS', 'Armed forces personnel (% of total labor force), from IISS, The Military Balance'),
 } as const
 
-/** For "About the data": the publisher sentence each topic adds. */
-export const WDI_ABOUT = 'The World Bank publishes the World Development Indicators (WDI). This page uses WDI only to compare India with other countries.'
+/** For "About the data": the publisher row each topic adds. */
+export const WDI_ABOUT = ['World Bank', 'World Development Indicators (WDI), used only to compare India with other countries.'] as const
 
 export const UN_MIGRANT_STOCK: Source = {
   publisher: 'United Nations Population Division (UN DESA)',

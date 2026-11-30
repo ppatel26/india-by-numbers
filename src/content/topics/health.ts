@@ -1306,18 +1306,49 @@ const topic: Topic = {
   ],
   // LATER: the About band's side line ("How each health measure is made, which are surveys, where the series break, and what is missing.") has no field.
   about: {
-    publisher:
-      ['The Registrar General of India (ORGI) runs the Sample Registration System (SRS), a survey of births and deaths, and compiles the Civil Registration System (CRS) of registered births and deaths. IIPS runs the National Family Health Survey (NFHS) for MoHFW. NHSRC compiles the National Health Accounts. The National Statistics Office (NSO) of MoSPI ran the survey of persons with disabilities in NSS round 76.', WDI_ABOUT].join(' '),
-    frequency:
-      'SRS Bulletin: yearly, latest 20 May 2026. Maternal mortality, life tables and causes of death: pooled periods, with the bulletin. CRS: yearly, 2024 report on 1 Jul 2026. NFHS: every few years, NFHS-6 on 29 May 2026. Health accounts: yearly, latest November 2026. Disability: one NSS round, July to December 2018, report of November 2019.',
-    revisions:
-      'NFHS-6 results are provisional, as the fact sheets say. The NFHS-5 values shown are as printed in the NFHS-6 fact sheets. The National Health Accounts added new data sources in 2022-23.',
-    breaks:
-      'Infant mortality excludes J&K in 1991 to 1997, life expectancy in 1987-91 to 1997-01. Life expectancy periods overlap from 1987-91. Maternal mortality skips 2012-14 and 2013-15. Health accounts break in 2017-18 and 2022-23.',
-    coverage:
-      'Infant mortality: all 36 states and UTs. Life tables: India and 22 states. Maternal mortality: 19 states and one group for the rest. Causes of death: India only. CRS: all 36 states and UTs. NFHS-6: 35 states and UTs, not Manipur. Health accounts: 21 states. Disability: 34 states and UTs as they were in 2018.',
-    missing:
-      'NFHS-6 reports no anaemia and no infant or child mortality. SRS gives no life expectancy, under-5 or neonatal mortality for smaller states and UTs, and causes of death for no state. No publisher states a reuse licence.',
+    publisher: [
+      ['ORGI', 'The Registrar General of India. Runs the Sample Registration System (SRS), a survey of births and deaths. Compiles the Civil Registration System (CRS) of registered births and deaths.'],
+      ['IIPS', 'Runs the National Family Health Survey (NFHS) for MoHFW.'],
+      ['NHSRC', 'Compiles the National Health Accounts.'],
+      ['NSO, MoSPI', 'The National Statistics Office. Ran the survey of persons with disabilities in NSS round 76.'],
+      WDI_ABOUT,
+    ],
+    frequency: [
+      ['SRS Bulletin', 'Yearly. Latest on 20 May 2026.'],
+      ['SRS pooled data', 'Maternal mortality, life tables and causes of death, for pooled periods. They come with the bulletin.'],
+      ['CRS', 'Yearly. 2024 report on 1 Jul 2026.'],
+      ['NFHS', 'Every few years. NFHS-6 on 29 May 2026.'],
+      ['Health accounts', 'Yearly. Latest November 2026.'],
+      ['Disability', 'One NSS round, July to December 2018. Report of November 2019.'],
+    ],
+    revisions: [
+      ['NFHS-6', 'Results are provisional, as the fact sheets say.'],
+      ['NFHS-5', 'Values shown are as printed in the NFHS-6 fact sheets.'],
+      ['Health accounts', 'Added new data sources in 2022-23.'],
+    ],
+    breaks: [
+      'Infant mortality excludes J&K in 1991 to 1997.',
+      'Life expectancy excludes J&K in 1987-91 to 1997-01.',
+      'Life expectancy periods overlap from 1987-91.',
+      'Maternal mortality skips 2012-14 and 2013-15.',
+      'Health accounts break in 2017-18 and 2022-23.',
+    ],
+    coverage: [
+      ['Infant mortality', 'All 36 states and UTs.'],
+      ['Life tables', 'India and 22 states.'],
+      ['Maternal mortality', '19 states and one group for the rest.'],
+      ['Causes of death', 'India only.'],
+      ['CRS', 'All 36 states and UTs.'],
+      ['NFHS-6', '35 states and UTs, not Manipur.'],
+      ['Health accounts', '21 states.'],
+      ['Disability', '34 states and UTs as they were in 2018.'],
+    ],
+    missing: [
+      'NFHS-6 reports no anaemia and no infant or child mortality.',
+      'SRS gives no life expectancy, under-5 or neonatal mortality for smaller states and UTs.',
+      'SRS gives causes of death for no state.',
+      'No publisher states a reuse licence.',
+    ],
   },
   sources: [
     SRS_BULLETIN_2024, SRS_MMR_2022_24, SRS_LIFE_TABLES, SRS_COD_2022_24, SRS_COD_2021_23, CRS_2024, SRS_COMPENDIUM, ...SRS_BIRTH_RATIO_REPORTS,

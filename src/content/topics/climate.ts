@@ -477,18 +477,36 @@ const topic: Topic = {
   ],
   // LATER: the About band's side line ("How each climate figure is made, where it breaks, and what is missing.") has no field.
   about: {
-    publisher:
-      ['The India Meteorological Department (IMD) measures rainfall and temperature. The Central Electricity Authority (CEA) counts utility power capacity. The Ministry of New and Renewable Energy (MNRE) publishes renewable capacity by state.', WDI_ABOUT].join(' '),
-    frequency:
-      'Monsoon: daily in the season, with a season report after 30 September. Temperature: one statement each January. CEA and MNRE capacity: monthly, latest as on 31 Oct 2026.',
-    revisions:
-      'IMD may revise the 2026 monsoon figures in its final report. In 2017 MNRE revised 2014 to 2017 capacity, mainly by adding about 3,000 MW of captive bagasse cogeneration. We use the revised values.',
-    breaks:
-      'CEA moved small hydro into renewables in March 2008, used revised renewable totals from March 2014, counted lignite under coal before March 2019, and added off-grid renewables from August 2021.',
-    coverage:
-      'Rainfall: India, 4 regions and 36 subdivisions, which do not follow state lines. Capacity: utilities from 1947, selected dates to 1997, then each March. MNRE: all 36 states and UTs.',
-    missing:
-      'IMD publishes 2026 monsoon rain by subdivision, not by state. IMD, CEA and MNRE state no reuse licence.',
+    publisher: [
+      ['IMD', 'The India Meteorological Department. Measures rainfall and temperature.'],
+      ['CEA', 'The Central Electricity Authority. Counts utility power capacity.'],
+      ['MNRE', 'The Ministry of New and Renewable Energy. Publishes renewable capacity by state.'],
+      WDI_ABOUT,
+    ],
+    frequency: [
+      ['Monsoon', 'Daily in the season, with a season report after 30 September.'],
+      ['Temperature', 'One statement each January.'],
+      ['CEA and MNRE capacity', 'Monthly. Latest as on 31 Oct 2026.'],
+    ],
+    revisions: [
+      ['IMD', 'May revise the 2026 monsoon figures in its final report.'],
+      ['MNRE', 'In 2017 it revised 2014 to 2017 capacity, mainly by adding about 3,000 MW of captive bagasse cogeneration. We use the revised values.'],
+    ],
+    breaks: [
+      'CEA moved small hydro into renewables in March 2008.',
+      'CEA used revised renewable totals from March 2014.',
+      'CEA counted lignite under coal before March 2019.',
+      'CEA added off-grid renewables from August 2021.',
+    ],
+    coverage: [
+      ['Rainfall', 'India, 4 regions and 36 subdivisions. The subdivisions do not follow state lines.'],
+      ['CEA capacity', 'Utilities from 1947, selected dates to 1997, then each March.'],
+      ['MNRE capacity', 'All 36 states and UTs.'],
+    ],
+    missing: [
+      'IMD publishes 2026 monsoon rain by subdivision, not by state.',
+      'IMD, CEA and MNRE state no reuse licence.',
+    ],
   },
   sources: [
     IMD_SEASON_2026,

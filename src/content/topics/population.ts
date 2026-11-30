@@ -1036,21 +1036,38 @@ const topic: Topic = {
   about: {
     intro:
       'Census 2011 is a count of every person. The SRS is a sample survey. The 2026 and 2036 values are projections.',
-    publisher:
-      ['The Office of the Registrar General and Census Commissioner, India (ORGI), Ministry of Home Affairs, runs the Census and the Sample Registration System (SRS). The National Commission on Population (MoHFW) publishes the projections.', WDI_ABOUT].join(' '),
-    frequency:
-      'Census: latest full count 2011. Census 2027 is under way, reference date 1 March 2027 in most states. SRS: yearly. The 2024 report came out on 20 May 2026. Projections: one report, July 2020.',
-    revisions:
-      'Census 2011 tables are final. Census 2027 counts will replace them. ORGI has announced no date. SRS rates are rounded to one decimal. The SRS bulletin gives 95% confidence limits.',
-    breaks:
-      'Census figures are counts on the reference date. The projections start from Census 2011 and SRS trends. They do not use SRS estimates from 2020. We never join projections and counts as one series.',
-    coverage:
-      'Census 2011 had 35 units: Andhra Pradesh includes Telangana, and Jammu and Kashmir includes Ladakh. We sum Dadra and Nagar Haveli and Daman and Diu. The SRS and projections use the present 36 units.',
-    // The report's Daman and Diu 2036 figures (19.69 lakh people, 16.70 lakh male) look odd. No CSV
-    // holds them (the file has the merged dnh-dd total only), so "Small-UT projections can look odd"
-    // names the oddity without the numbers.
-    missing:
-      'No count exists after 2011. The SRS gives no fertility rate or sex ratio at birth for 14 smaller states and UTs. Small-UT projections can look odd. Neither publisher states an open licence.',
+    publisher: [
+      ['ORGI', 'The Office of the Registrar General and Census Commissioner, India, Ministry of Home Affairs. Runs the Census and the Sample Registration System (SRS).'],
+      ['National Commission on Population', 'MoHFW. Publishes the projections.'],
+      WDI_ABOUT,
+    ],
+    frequency: [
+      ['Census', 'Latest full count 2011. Census 2027 is under way, reference date 1 March 2027 in most states.'],
+      ['SRS', 'Yearly. The 2024 report came out on 20 May 2026.'],
+      ['Projections', 'One report, July 2020.'],
+    ],
+    revisions: [
+      ['Census', 'Census 2011 tables are final. Census 2027 counts will replace them. ORGI has announced no date.'],
+      ['SRS', 'Rates are rounded to one decimal. The bulletin gives 95% confidence limits.'],
+    ],
+    breaks: [
+      'Census figures are counts on the reference date.',
+      'The projections start from Census 2011 and SRS trends. They do not use SRS estimates from 2020.',
+      'We never join projections and counts as one series.',
+    ],
+    coverage: [
+      ['Census 2011', '35 units: Andhra Pradesh includes Telangana, and Jammu and Kashmir includes Ladakh. We sum Dadra and Nagar Haveli and Daman and Diu.'],
+      ['SRS and projections', 'The present 36 units.'],
+    ],
+    missing: [
+      'No count exists after 2011.',
+      'The SRS gives no fertility rate or sex ratio at birth for 14 smaller states and UTs.',
+      // The report's Daman and Diu 2036 figures (19.69 lakh people, 16.70 lakh male) look odd. No CSV
+      // holds them (the file has the merged dnh-dd total only), so "Small-UT projections can look odd"
+      // names the oddity without the numbers.
+      'Small-UT projections can look odd.',
+      'Neither publisher states an open licence.',
+    ],
   },
   // The board lists the SRS report and bulletin on one line; they are two releases with two URLs.
   sources: [censusA02, censusA01, censusC14, census1961, censusUrbanHistory, census1991Urban, census2001Pca, srsCompendium, srsReport2018, srsReport, srsBulletin, projections, wpp, wppAge, ...gazettes, WDI.fertility],

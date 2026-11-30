@@ -856,17 +856,37 @@ const topic: Topic = {
   about: {
     intro:
       'Every figure here comes from a household survey. This topic has no income, poverty line or housing stock data: the surveys measure spending, household amenities, and household assets and debt, not income or the houses people live in.',
-    publisher:
-      "NSO, MoSPI, publishes all four surveys: the Household Consumption Expenditure Survey (HCES) 2022-23 and 2023-24, the CAMS 2022-23 survey (NSS round 79), NSS round 76 (2018) on drinking water and housing, and the All India Debt & Investment Survey (AIDIS) 2019 (NSS round 77).",
-    frequency:
-      'HCES: 2022-23 and 2023-24, with the round before in 2011-12. The 2023-24 report came out on 30 Jan 2025. CAMS: 2022-23, report on 9 Oct 2024. NSS round 76: report on 22 Nov 2019. AIDIS 2019: assets and debt as on 30 June 2018, report on 10 Sep 2021, with the round before in 2013. No release date published for the next rounds.',
-    revisions: 'This page uses the first published edition of each report.',
-    breaks:
-      'HCES 2022-23 changed the method from the 2011-12 round: about 405 items instead of about 347, three questionnaires instead of one, three monthly visits instead of one, and computer-assisted interviews instead of pen and paper. A second break sits between 2004-05 and 2009-10, when the recall period changed. Drinking water uses one definition in 2018 and 2022-23, but the 2018 round ran for six months. AIDIS debt counts all households, so it does not compare with the debt of agricultural households in NSS Report No. 587.',
-    coverage:
-      'India and all 36 states and UTs, rural and urban. Spending is in rupees per person per month, at current prices, and only India has values at 2011-12 prices. Internet and skills cover ages 15 and over, bank accounts ages 18 and over. State series start in 2022-23, except drinking water (2018) and household debt (30 June 2018). AIDIS covers the 34 states and UTs of 2018, with Ladakh inside Jammu and Kashmir.',
-    missing:
-      'No income, poverty line or housing stock. No ownership of durable goods such as fridges or vehicles: HCES publishes no table on it. Small states and UTs have small samples and wide errors. AIDIS gives no state value for Dadra and Nagar Haveli and Daman and Diu, two UTs in 2018. No publisher states a reuse licence.',
+    publisher: [
+      ['NSO, MoSPI', 'Publishes all four surveys: the Household Consumption Expenditure Survey (HCES) 2022-23 and 2023-24, the CAMS 2022-23 survey (NSS round 79), NSS round 76 (2018) on drinking water and housing, and the All India Debt & Investment Survey (AIDIS) 2019 (NSS round 77).'],
+    ],
+    frequency: [
+      ['HCES', '2022-23 and 2023-24. The round before was in 2011-12. The 2023-24 report came out on 30 Jan 2025.'],
+      ['CAMS', '2022-23. Report on 9 Oct 2024.'],
+      ['NSS round 76', 'Report on 22 Nov 2019.'],
+      ['AIDIS 2019', 'Assets and debt as on 30 June 2018. Report on 10 Sep 2021. The round before was in 2013.'],
+      ['Next rounds', 'No release date published.'],
+    ],
+    revisions: ['This page uses the first published edition of each report.'],
+    breaks: [
+      'HCES 2022-23 changed the method from the 2011-12 round: about 405 items instead of about 347, three questionnaires instead of one, three monthly visits instead of one, and computer-assisted interviews instead of pen and paper.',
+      'Spending has a second break between 2004-05 and 2009-10, when the recall period changed.',
+      'Drinking water uses one definition in 2018 and 2022-23, but the 2018 round ran for six months.',
+      'AIDIS debt counts all households, so it does not compare with the debt of agricultural households in NSS Report No. 587.',
+    ],
+    coverage: [
+      'India and all 36 states and UTs, rural and urban.',
+      'Spending is in rupees per person per month, at current prices. Only India has values at 2011-12 prices.',
+      'Internet and skills cover ages 15 and over, bank accounts ages 18 and over.',
+      'State series start in 2022-23, except drinking water (2018) and household debt (30 June 2018).',
+      'AIDIS covers the 34 states and UTs of 2018, with Ladakh inside Jammu and Kashmir.',
+    ],
+    missing: [
+      'No income, poverty line or housing stock.',
+      'No ownership of durable goods such as fridges or vehicles: HCES publishes no table on it.',
+      'Small states and UTs have small samples and wide errors.',
+      'AIDIS gives no state value for Dadra and Nagar Haveli and Daman and Diu, two UTs in 2018.',
+      'No publisher states a reuse licence.',
+    ],
   },
   sources: [hces2023_24, hcesPress2023_24, hces2022_23, hcesApi(1), hcesApi(4), hcesApi(9), cams2022_23, camsApi('indicators 14, 19, 21 to 23, 27 and 28', 14), nss76, nss76Api, aidis2019, aidisPress],
   related: [

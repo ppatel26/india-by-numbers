@@ -647,18 +647,39 @@ const topic: Topic = {
   about: {
     intro:
       "ECI's reports are the source. We read archived copies of the original ECI pages.",
-    publisher:
-      'The Election Commission of India (ECI) runs elections and publishes the results. MoSPI republishes the Lok Sabha series by sex and the women elected to state assemblies. The Lok Sabha Secretariat counts women MPs. The Ministry of Panchayati Raj (MoPR) counts elected panchayat representatives.',
-    frequency:
-      'Lok Sabha elections are every five years, most recently in 2024. Each state assembly has its own five-year term. Women and Men in India is annual, and the 2025 edition came out on 29 April 2026.',
-    revisions:
-      'Results are final when ECI declares them. Poll-day turnout for assembly elections is provisional: it excludes postal ballots and service voters. The Lok Sabha counts on this page are final.',
-    breaks:
-      'Counts have no base year. The state charts use 2024 boundaries, so no state series goes back before 2024. MoSPI dates the first general election, held October 1951 to February 1952, as 1952.',
-    coverage:
-      'All 543 Lok Sabha seats. Surat was won unopposed in 2024, so turnout and votes cover 542 constituencies. Assembly elections: Delhi and Bihar (2025), and Assam, Kerala, Puducherry, Tamil Nadu and West Bengal (2026).',
-    missing:
-      'No turnout or electors by sex for 1952 and 1957, and no turnout by sex for 1971. No assembly vote shares, and no Delhi 2025 turnout. No women in the Union Council of Ministers: MoSPI Table 5.1 does not add up (it gives 1 woman minister and a total of 0 for 1996). No comparison of women in parliaments: the World Bank series comes from the IPU, whose terms do not allow commercial reuse. No figures on how Parliament works: the Ministry of Parliamentary Affairs and sansad.in ask for permission before reuse. No ECI or MoSPI file states a reuse licence. MoPR allows reproduction with acknowledgement.',
+    publisher: [
+      ['ECI', 'The Election Commission of India. Runs elections and publishes the results.'],
+      ['MoSPI', 'Republishes the Lok Sabha series by sex and the women elected to state assemblies.'],
+      ['Lok Sabha Secretariat', 'Counts women MPs.'],
+      ['MoPR', 'The Ministry of Panchayati Raj. Counts elected panchayat representatives.'],
+    ],
+    frequency: [
+      ['Lok Sabha', 'Elections every five years. Most recent in 2024.'],
+      ['State assemblies', 'Each has its own five-year term.'],
+      ['Women and Men in India', 'Yearly. The 2025 edition came out on 29 April 2026.'],
+    ],
+    revisions: [
+      'Results are final when ECI declares them.',
+      'Poll-day turnout for assembly elections is provisional: it excludes postal ballots and service voters.',
+      'The Lok Sabha counts on this page are final.',
+    ],
+    breaks: [
+      'Counts have no base year.',
+      'The state charts use 2024 boundaries, so no state series goes back before 2024.',
+      'MoSPI dates the first general election, held October 1951 to February 1952, as 1952.',
+    ],
+    coverage: [
+      ['Lok Sabha', 'All 543 seats. Surat was won unopposed in 2024, so turnout and votes cover 542 constituencies.'],
+      ['Assembly elections', 'Delhi and Bihar (2025), and Assam, Kerala, Puducherry, Tamil Nadu and West Bengal (2026).'],
+    ],
+    missing: [
+      'No turnout or electors by sex for 1952 and 1957, and no turnout by sex for 1971.',
+      'No assembly vote shares, and no Delhi 2025 turnout.',
+      'No women in the Union Council of Ministers: MoSPI Table 5.1 does not add up (it gives 1 woman minister and a total of 0 for 1996).',
+      'No comparison of women in parliaments: the World Bank series comes from the IPU, whose terms do not allow commercial reuse.',
+      'No figures on how Parliament works: the Ministry of Parliamentary Affairs and sansad.in ask for permission before reuse.',
+      'No ECI or MoSPI file states a reuse licence. MoPR allows reproduction with acknowledgement.',
+    ],
   },
   // The board has six rows; rows that name two releases are split so each has its own link and date.
   sources: [

@@ -1074,18 +1074,48 @@ const topic: Topic = {
   ],
   // LATER: the About band's side line ("How each economy figure is made, where it breaks, and what is missing.") has no field.
   about: {
-    publisher:
-      ["MoSPI's National Statistics Office (NSO) publishes the national and state accounts, the Index of Industrial Production (IIP), the Annual Survey of Industries (ASI) and the Annual Survey of Unincorporated Sector Enterprises (ASUSE). The RBI publishes exchange rate tables and the monthly Payment System Indicators. Financial Benchmarks India (FBIL) sets the daily reference rate.", WDI_ABOUT].join(' '),
-    frequency:
-      'GDP: quarterly (latest 31 August 2026). IIP: monthly, with October 2026 due on 30 November 2026. State accounts: as states report. ASI and ASUSE: yearly. RBI Handbook: yearly. RBI Payment System Indicators: monthly, with no release date stated. FBIL rate: each working day.',
-    revisions:
-      'MoSPI revised 2022-23 to 2025-26 on 31 August 2026. This page uses the new rates, not the older RBI Handbook rates. 2025-26 is a Provisional Estimate. MoSPI revises each IIP quick estimate the next month. RBI marks all payment data as provisional and revises some earlier months, so we use the latest print.',
-    breaks:
-      'GDP moved to base 2022-23 on 27 February 2026. State accounts stay on base 2011-12. IIP growth on base 2022-23 starts in April 2024. We derive annual growth before 2023-24, and sector shares. ASUSE moved from October to September rounds to the calendar year in 2025.',
-    coverage:
-      'All India for GDP, GVA, IIP and the exchange rate. For 2024-25, income per person covers 32 of 36 states and UTs, and GSDP growth covers 30. Jammu and Kashmir excludes Ladakh from 2019-20. ASI covers registered factories, and ASUSE covers small unincorporated firms outside farming and construction. Payment data are all India only, and count domestic transactions.',
-    missing:
-      'MoSPI has no 2024-25 income per person for four states and UTs, and no GSDP growth for six. It has no IIP rate for April 2021, and no ASI estimate for Lakshadweep. Monthly payment data start in June 2020: the RBI archive starts with the June 2021 release, which also prints June 2020. The RBI allows accurate reproduction without modification, with acknowledgement. MoSPI states no reuse licence.',
+    publisher: [
+      ['NSO, MoSPI', "MoSPI's National Statistics Office. Publishes the national and state accounts, the Index of Industrial Production (IIP), the Annual Survey of Industries (ASI) and the Annual Survey of Unincorporated Sector Enterprises (ASUSE)."],
+      ['RBI', 'Publishes exchange rate tables and the monthly Payment System Indicators.'],
+      ['FBIL', 'Financial Benchmarks India. Sets the daily reference rate.'],
+      WDI_ABOUT,
+    ],
+    frequency: [
+      ['GDP', 'Quarterly. Latest 31 August 2026.'],
+      ['IIP', 'Monthly. October 2026 is due on 30 November 2026.'],
+      ['State accounts', 'As states report.'],
+      ['ASI and ASUSE', 'Yearly.'],
+      ['RBI Handbook', 'Yearly.'],
+      ['RBI Payment System Indicators', 'Monthly. No release date stated.'],
+      ['FBIL rate', 'Each working day.'],
+    ],
+    revisions: [
+      ['GDP', 'MoSPI revised 2022-23 to 2025-26 on 31 August 2026. This page uses the new rates, not the older RBI Handbook rates. 2025-26 is a Provisional Estimate.'],
+      ['IIP', 'MoSPI revises each quick estimate the next month.'],
+      ['Payments', 'RBI marks all payment data as provisional and revises some earlier months, so we use the latest print.'],
+    ],
+    breaks: [
+      'GDP moved to base 2022-23 on 27 February 2026.',
+      'State accounts stay on base 2011-12.',
+      'IIP growth on base 2022-23 starts in April 2024.',
+      'We derive annual growth before 2023-24, and sector shares.',
+      'ASUSE moved from October to September rounds to the calendar year in 2025.',
+    ],
+    coverage: [
+      ['GDP, GVA, IIP, exchange rate', 'All India.'],
+      ['States, 2024-25', 'Income per person covers 32 of 36 states and UTs. GSDP growth covers 30.'],
+      ['Jammu and Kashmir', 'Excludes Ladakh from 2019-20.'],
+      ['ASI', 'Registered factories.'],
+      ['ASUSE', 'Small unincorporated firms outside farming and construction.'],
+      ['Payments', 'All India only. Counts domestic transactions.'],
+    ],
+    missing: [
+      'MoSPI has no 2024-25 income per person for four states and UTs, and no GSDP growth for six.',
+      'MoSPI has no IIP rate for April 2021, and no ASI estimate for Lakshadweep.',
+      'Monthly payment data start in June 2020. The RBI archive starts with the June 2021 release, which also prints June 2020.',
+      'The RBI allows accurate reproduction without modification, with acknowledgement.',
+      'MoSPI states no reuse licence.',
+    ],
   },
   sources: [GDP_PRESS_NOTE, ESANKHYIKI, IIP_RELEASE, ASI_SUMMARY, ASUSE_REPORT, RBI_HANDBOOK, RBI_TABLE_133_2002, IMF_IFS, FBIL_ARCHIVE, RBI_HOME, FBIL_FEED, RBI_PSI, WDI.gdp],
   related: [

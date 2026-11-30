@@ -535,18 +535,36 @@ const topic: Topic = {
   about: {
     intro:
       'Every figure here comes from one survey of rural India: NSS round 77, 2019. It covers agricultural households: those that received more than ₹4,000 from agricultural activities in the last 365 days and had at least one member self-employed in agriculture. Households that live only on farm labour are not agricultural households, so their income and debt are not here. Crop area, production and yields will follow, from the Ministry of Agriculture and Farmers Welfare.',
-    publisher:
-      'The National Statistics Office (NSO), MoSPI, publishes NSS Report No. 587, Situation Assessment of Agricultural Households and Land and Livestock Holdings of Households in Rural India, 2019 (NSS round 77), and part of the same data on its eSankhyiki API.',
-    frequency:
-      'One survey round, January to December 2019, with two visits to each household. The report cover is dated September 2021. The earlier rounds were NSS round 70 (2013) and round 59 (2003). No date published for the next round.',
-    revisions:
-      'MoSPI has one edition of Report 587. The PDF was created on 10 Mar 2023, after the cover date, and MoSPI does not say what changed.',
-    breaks:
-      'Round 77 counts rent from land leased out, which round 70 did not collect, and adds a set of incomes after imputed expenses. MoSPI asks for due care in any comparison with round 70, so this topic shows no income trend. The 2012-13 and 2002-03 holdings come from NSS Report No. 571, as Report 587 reprints them.',
-    coverage:
-      'Rural India only. India and 28 states one by one, with Jammu and Kashmir including Ladakh. Income is for July 2018 to June 2019, in rupees at current prices. Debt is the loan outstanding on the day of the first visit, January to August 2019. Land possessed is for July to December 2018.',
-    missing:
-      'No crop area, production or yield yet: they come from the yearly crop statistics of the Ministry of Agriculture and Farmers Welfare, which asks for permission before reuse, and will follow. No value for Goa, Delhi or the UTs other than Jammu and Kashmir. No livestock, crop sales, crop insurance or MSP figures yet: the API has them, but they are not built. MoSPI states no reuse licence.',
+    publisher: [
+      ['NSO, MoSPI', 'The National Statistics Office (NSO), MoSPI. It publishes NSS Report No. 587, Situation Assessment of Agricultural Households and Land and Livestock Holdings of Households in Rural India, 2019 (NSS round 77). Its eSankhyiki API gives part of the same data.'],
+    ],
+    frequency: [
+      ['NSS round 77', 'One survey round, January to December 2019, with two visits to each household. Report cover dated September 2021.'],
+      ['Earlier rounds', 'NSS round 70 (2013) and round 59 (2003).'],
+      ['Next round', 'No date published.'],
+    ],
+    revisions: [
+      'MoSPI has one edition of Report 587.',
+      'The PDF was created on 10 Mar 2023, after the cover date. MoSPI does not say what changed.',
+    ],
+    breaks: [
+      'Round 77 counts rent from land leased out. Round 70 did not collect it.',
+      'Round 77 adds a set of incomes after imputed expenses.',
+      'MoSPI asks for due care in any comparison with round 70, so this topic shows no income trend.',
+      'The 2012-13 and 2002-03 holdings come from NSS Report No. 571, as Report 587 reprints them.',
+    ],
+    coverage: [
+      ['Area', 'Rural India only. India and 28 states one by one, with Jammu and Kashmir including Ladakh.'],
+      ['Income', 'July 2018 to June 2019, in rupees at current prices.'],
+      ['Debt', 'Loan outstanding on the day of the first visit, January to August 2019.'],
+      ['Land possessed', 'July to December 2018.'],
+    ],
+    missing: [
+      'No crop area, production or yield yet. They come from the yearly crop statistics of the Ministry of Agriculture and Farmers Welfare, which asks for permission before reuse. They will follow.',
+      'No value for Goa, Delhi or the UTs other than Jammu and Kashmir.',
+      'No livestock, crop sales, crop insurance or MSP figures yet. The API has them, but they are not built.',
+      'MoSPI states no reuse licence.',
+    ],
   },
   sources: [report587, nss77Api(16), nss77Api(24)],
   related: [

@@ -835,18 +835,41 @@ const topic: Topic = {
   about: {
     intro:
       'Schools report their own counts. Colleges answer a survey of institutions. Literacy, schooling and household spending on school come from household surveys and the Census.',
-    publisher:
-      'The Ministry of Education publishes school data (UDISE+) and college data (AISHE). NSO, MoSPI, publishes the PLFS literacy estimate and the NSS surveys of school spending (CMS: Education 2025) and schooling (CAMS 2022-23). The Registrar General of India (ORGI) runs the Census.',
-    frequency:
-      'UDISE+: yearly, latest on 7 Jul 2026. AISHE: yearly, about two years behind, latest on 8 Jul 2026. PLFS: yearly. NSS education surveys: one-off rounds, latest on 26 Aug 2025. Census: last full count in 2011.',
-    revisions:
-      'AISHE and Census figures are final as published. MoSPI revised the PLFS 2025 report on 29 May 2026.',
-    breaks:
-      'UDISE+ replaced UDISE in 2018-19. From 2022-23 it counts each student and uses new population projections, so do not compare ratios across this break. Literacy: 2011 is a full count, 2025 a survey. School spending in 2025 does not compare with NSS round 75 (2017-18).',
-    coverage:
-      'India and all 36 states and UTs. School levels use the existing structure, not NEP 2020. College ratios cover ages 18 to 23. Literacy covers ages 7 and over. School spending covers students from pre-primary to class 12.',
-    missing:
-      'UDISE dropout rates for 2017-18 could not be checked by cohort year. AISHE gives no SC or ST ratio for several UTs. NSS state values for small states and UTs have wide errors. No publisher states a reuse licence.',
+    publisher: [
+      ['Ministry of Education', 'Publishes school data (UDISE+) and college data (AISHE).'],
+      ['NSO, MoSPI', 'Publishes the PLFS literacy estimate and the NSS surveys of school spending (CMS: Education 2025) and schooling (CAMS 2022-23).'],
+      ['ORGI', 'The Registrar General of India. Runs the Census.'],
+    ],
+    frequency: [
+      ['UDISE+', 'Yearly. Latest on 7 Jul 2026.'],
+      ['AISHE', 'Yearly, about two years behind. Latest on 8 Jul 2026.'],
+      ['PLFS', 'Yearly.'],
+      ['NSS education surveys', 'One-off rounds. Latest on 26 Aug 2025.'],
+      ['Census', 'Last full count in 2011.'],
+    ],
+    revisions: [
+      ['AISHE and Census', 'Final as published.'],
+      ['PLFS', 'MoSPI revised the 2025 report on 29 May 2026.'],
+    ],
+    breaks: [
+      'UDISE+ replaced UDISE in 2018-19.',
+      'From 2022-23 UDISE+ counts each student and uses new population projections. Do not compare ratios across this break.',
+      'Literacy: 2011 is a full count, 2025 a survey.',
+      'School spending in 2025 does not compare with NSS round 75 (2017-18).',
+    ],
+    coverage: [
+      ['Area', 'India and all 36 states and UTs.'],
+      ['School levels', 'The existing structure, not NEP 2020.'],
+      ['College ratios', 'Ages 18 to 23.'],
+      ['Literacy', 'Ages 7 and over.'],
+      ['School spending', 'Students from pre-primary to class 12.'],
+    ],
+    missing: [
+      'UDISE dropout rates for 2017-18 could not be checked by cohort year.',
+      'AISHE gives no SC or ST ratio for several UTs.',
+      'NSS state values for small states and UTs have wide errors.',
+      'No publisher states a reuse licence.',
+    ],
   },
   sources: [
     ...SCHOOL_TREND_SOURCES,

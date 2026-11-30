@@ -491,18 +491,31 @@ const topic: Topic = {
   about: {
     intro:
       'Religion and mother tongue are what each person told the census. We use the Census category names. Shares are derived from the published counts.',
-    publisher:
-      'The Office of the Registrar General and Census Commissioner, India (ORGI), Ministry of Home Affairs, runs the Census. Religion comes from Table C-01, mother tongue from Table C-16.',
-    frequency:
-      'Each census. Census 2011 is the latest. Census 2027 asks about religion and mother tongue again. In most states its count runs from 25 January to 28 February 2027.',
-    revisions:
-      'Census 2011 tables are final. Census 2027 tables will replace them when ORGI publishes them, with no date announced.',
-    breaks:
-      'The 1981 Census used the household head’s religion for most people. Before and after 1981, the returns give each person’s religion. The population covered also changes between censuses.',
-    coverage:
-      'Census 2011 had 35 units: Andhra Pradesh includes Telangana, and Jammu and Kashmir includes Ladakh. We sum Dadra and Nagar Haveli and Daman and Diu, so the data has 34 units.',
-    missing:
-      'No official count of religion or language exists after 2011. NFHS-5 (2019-21) reports household heads’ religion, but it is a sample survey. ORGI states no open licence.',
+    publisher: [
+      ['ORGI', 'The Office of the Registrar General and Census Commissioner, India, Ministry of Home Affairs. Runs the Census. Religion comes from Table C-01, mother tongue from Table C-16.'],
+    ],
+    frequency: [
+      ['Census', 'Each census. Census 2011 is the latest.'],
+      ['Census 2027', 'Asks about religion and mother tongue again. In most states its count runs from 25 January to 28 February 2027.'],
+    ],
+    revisions: [
+      'Census 2011 tables are final.',
+      'Census 2027 tables will replace them when ORGI publishes them. No date is announced.',
+    ],
+    breaks: [
+      'The 1981 Census used the household head’s religion for most people.',
+      'Before and after 1981, the returns give each person’s religion.',
+      'The population covered also changes between censuses.',
+    ],
+    coverage: [
+      'Census 2011 had 35 units: Andhra Pradesh includes Telangana, and Jammu and Kashmir includes Ladakh.',
+      'We sum Dadra and Nagar Haveli and Daman and Diu, so the data has 34 units.',
+    ],
+    missing: [
+      'No official count of religion or language exists after 2011.',
+      'NFHS-5 (2019-21) reports household heads’ religion, but it is a sample survey.',
+      'ORGI states no open licence.',
+    ],
   },
   // The board lists Table C-01 and its Appendix on one line; they are two files with two URLs.
   sources: [c01States, c01Appendix, c01Census2001, ...historicalReligion, c16, gazette4505, gazette5913],

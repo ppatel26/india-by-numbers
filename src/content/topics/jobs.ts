@@ -939,18 +939,40 @@ const topic: Topic = {
   ],
   // LATER: the About band's side line ("How each jobs figure is made, where it breaks, and what is missing.") has no field.
   about: {
-    publisher:
-      ['The National Statistics Office (NSO), MoSPI, runs the Periodic Labour Force Survey (PLFS) and the Time Use Survey (TUS). The National Sample Survey (NSS) measured employment before PLFS.', WDI_ABOUT].join(' '),
-    frequency:
-      'Monthly bulletin (weekly status): latest on 16 Nov 2026. Quarterly bulletin: latest on 10 Nov 2026. Annual report (usual status, all states and UTs): latest on 27 Mar 2026. Time Use Survey: 2019 and 2024, report on 28 Mar 2025.',
-    revisions:
-      'MoSPI revised the 2025 annual report on 29 May 2026 and the March 2026 press note on 15 Apr 2026. This page uses both.',
-    breaks:
-      'A new sample design started in January 2025. Monthly rates and rural quarterly rates began in April 2025. Annual reports moved to calendar years. Weekly and yearly rates are different measures. The Time Use Survey records one 24-hour day per person, so its measures of work do not compare with PLFS rates.',
-    coverage:
-      'India, rural and urban, ages 15 and over and 15 to 29. The annual report covers all 36 states and UTs. Counts of workers use MoHFW population projections, not a census. The Time Use Survey covers people aged 6 and over, and its state values are for 2024 only.',
-    missing:
-      'No rural rate for March 2026. No quarterly estimate for January to March 2025. No earnings or EPFO data. No stated reuse licence.',
+    publisher: [
+      ['NSO, MoSPI', 'The National Statistics Office. Runs the Periodic Labour Force Survey (PLFS) and the Time Use Survey (TUS).'],
+      ['NSS', 'The National Sample Survey. Measured employment before PLFS.'],
+      WDI_ABOUT,
+    ],
+    frequency: [
+      ['Monthly bulletin', 'Weekly status. Latest on 16 Nov 2026.'],
+      ['Quarterly bulletin', 'Latest on 10 Nov 2026.'],
+      ['Annual report', 'Usual status, all states and UTs. Latest on 27 Mar 2026.'],
+      ['Time Use Survey', '2019 and 2024. Report on 28 Mar 2025.'],
+    ],
+    revisions: [
+      ['2025 annual report', 'MoSPI revised it on 29 May 2026. This page uses the revised report.'],
+      ['March 2026 press note', 'MoSPI revised it on 15 Apr 2026. This page uses the revised note.'],
+    ],
+    breaks: [
+      'A new sample design started in January 2025.',
+      'Monthly rates and rural quarterly rates began in April 2025.',
+      'Annual reports moved to calendar years.',
+      'Weekly and yearly rates are different measures.',
+      'The Time Use Survey records one 24-hour day per person, so its measures of work do not compare with PLFS rates.',
+    ],
+    coverage: [
+      'India, rural and urban, ages 15 and over and 15 to 29.',
+      'The annual report covers all 36 states and UTs.',
+      'Counts of workers use MoHFW population projections, not a census.',
+      'The Time Use Survey covers people aged 6 and over. Its state values are for 2024 only.',
+    ],
+    missing: [
+      'No rural rate for March 2026.',
+      'No quarterly estimate for January to March 2025.',
+      'No earnings or EPFO data.',
+      'No stated reuse licence.',
+    ],
   },
   sources: [
     plfsMonthlyOct2026,

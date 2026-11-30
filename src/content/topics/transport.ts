@@ -809,19 +809,40 @@ const topic: Topic = {
   ],
   about: {
     intro:
-      'Road safety figures are police records, not survey estimates. MoRTH counts the road accidents that the police record, and police counts are lower than survey-based estimates of road deaths. Deaths per lakh people use MoRTH\'s own population figures, and a state comparison also compares how well each state records accidents. Travel figures come from the first National Household Travel Survey, a sample survey. Tourism figures come from the Domestic Tourism Expenditure Survey, another sample survey of the same year, with its own definition of a trip: MoSPI says the two do not compare. Railways, aviation, freight and vehicle registrations are not covered yet: rail appears only as a mode of travel in the survey.',
-    publisher:
-      'The Transport Research Wing of the Ministry of Road Transport and Highways (MoRTH) publishes Road Accidents in India, from the records of the police of each state and UT. The National Statistics Office (NSO), MoSPI, publishes the National Household Travel Survey (NHTS) 2025-26, and the Domestic Tourism Expenditure Survey (DTES) in NSS Report 597.',
-    frequency:
-      'Road Accidents in India: once a year. MoRTH gives no release date for the 2024 edition, and says the report was late because of the move to the e-DAR system. NHTS: first round, July 2025 to June 2026, fact sheet released on 5 Oct 2026. DTES: NSS round 80, July 2025 to June 2026, released on 23 Sep 2026 (earlier rounds were in 2008-09 and 2014-15). No date published for the next releases.',
-    revisions:
-      'Every 2023 count and rate in the 2024 edition equals the 2023 edition, except Lakshadweep deaths: "-" in 2023, 0 in 2024. MoRTH notes that it reconciled West Bengal data for 2015 to 2017, 2019 and 2020, and Tamil Nadu data for 2017 to 2020.',
-    breaks:
-      "West Bengal did not send its 2024 data in MoRTH's formats. MoRTH recast it from e-DAR totals: the totals are valid, but the 2024 breakdowns by road user, helmet and seat belt follow West Bengal's 2023 pattern. From 2021, MoRTH computes rates with the Registrar General's population projections of July 2020.",
-    coverage:
-      'Road safety: India and all 36 states and UTs, calendar years 2023 and 2024, with India from 1970. MoRTH gives 1970, 1980 and 1990, then every year from 1995. Travel: India and all 36 states and UTs, July 2025 to June 2026, trips of 1 km or more. Tourism: India and all 36 states and UTs, July 2025 to June 2026, with trips and spending for India only. Chandigarh has no rural sample in either survey.',
-    missing:
-      'No railways, aviation, freight or vehicle registrations yet. No accidents by road type, cause or time of day, and no city figures: MoRTH prints them, but they are not built yet. No road length or vehicle count after 2022. No trip distance: the NHTS does not publish one. No road accident data for 2025: a dated MoRTH report comes first. No tourism comparison with the 2014-15 round, which counted pilgrimage trips over 30 days. Neither publisher states a reuse licence.',
+      'Road safety figures are police records, not survey estimates. MoRTH counts the road accidents that the police record, and police counts are lower than survey-based estimates of road deaths. Deaths per lakh people use MoRTH\'s own population figures, and a state comparison also compares how well each state records accidents. Travel figures come from the first National Household Travel Survey, a sample survey. Tourism figures come from the Domestic Tourism Expenditure Survey, another sample survey of the same year, with its own definition of a trip: MoSPI says the two do not compare.',
+    publisher: [
+      ['MoRTH', 'The Transport Research Wing of the Ministry of Road Transport and Highways. Publishes Road Accidents in India, from the records of the police of each state and UT.'],
+      ['NSO, MoSPI', 'The National Statistics Office. Publishes the National Household Travel Survey (NHTS) 2025-26, and the Domestic Tourism Expenditure Survey (DTES) in NSS Report 597.'],
+    ],
+    frequency: [
+      ['Road Accidents in India', 'Yearly. MoRTH gives no release date for the 2024 edition. It says the report was late because of the move to the e-DAR system.'],
+      ['NHTS', 'First round, July 2025 to June 2026. Fact sheet released on 5 Oct 2026. No date published for the next release.'],
+      ['DTES', 'NSS round 80, July 2025 to June 2026, released on 23 Sep 2026. Earlier rounds were in 2008-09 and 2014-15. No date published for the next release.'],
+    ],
+    revisions: [
+      'Every 2023 count and rate in the 2024 edition equals the 2023 edition, except Lakshadweep deaths: "-" in 2023, 0 in 2024.',
+      'MoRTH notes that it reconciled West Bengal data for 2015 to 2017, 2019 and 2020, and Tamil Nadu data for 2017 to 2020.',
+    ],
+    breaks: [
+      "West Bengal did not send its 2024 data in MoRTH's formats. MoRTH recast it from e-DAR totals.",
+      "West Bengal's 2024 totals are valid, but its 2024 breakdowns by road user, helmet and seat belt follow its 2023 pattern.",
+      "From 2021, MoRTH computes rates with the Registrar General's population projections of July 2020.",
+    ],
+    coverage: [
+      ['Road safety', 'India and all 36 states and UTs, calendar years 2023 and 2024. India from 1970: MoRTH gives 1970, 1980 and 1990, then every year from 1995.'],
+      ['Travel', 'India and all 36 states and UTs, July 2025 to June 2026, trips of 1 km or more.'],
+      ['Tourism', 'India and all 36 states and UTs, July 2025 to June 2026. Trips and spending for India only.'],
+      ['Chandigarh', 'No rural sample in either survey.'],
+    ],
+    missing: [
+      'No railways, aviation, freight or vehicle registrations yet. Rail appears only as a mode of travel in the travel survey.',
+      'No accidents by road type, cause or time of day, and no city figures. MoRTH prints them, but they are not built yet.',
+      'No road length or vehicle count after 2022.',
+      'No trip distance: the NHTS does not publish one.',
+      'No road accident data for 2025: a dated MoRTH report comes first.',
+      'No tourism comparison with the 2014-15 round, which counted pilgrimage trips over 30 days.',
+      'Neither publisher states a reuse licence.',
+    ],
   },
   sources: [rai2024, raiMetadata, nhtsFactSheet, nhtsPressNote, nhtsA3, nhtsA5, nhtsB2, nhtsB4, dtesReport, dtesPressNote, dtesT1, dtesT15],
   related: [

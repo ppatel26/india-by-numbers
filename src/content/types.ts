@@ -381,15 +381,22 @@ export interface Part {
   blocks: readonly Block[]
 }
 
+/**
+ * One line in an "About the data" row: one short fact, or a name and what applies to it, such as
+ * ['SRS', 'Yearly. Latest on 20 May 2026.']. A row of names alone shows as a table, else as bullets.
+ */
+export type AboutLine = string | readonly [name: string, text: string]
+
 export interface AboutTheData {
   /** One paragraph above the six rows. */
   intro?: string
-  publisher: string
-  frequency: string
-  revisions: string
-  breaks: string
-  coverage: string
-  missing: string
+  /** Who publishes what: one [publisher, what it publishes] pair each. */
+  publisher: readonly (readonly [name: string, text: string])[]
+  frequency: readonly AboutLine[]
+  revisions: readonly AboutLine[]
+  breaks: readonly AboutLine[]
+  coverage: readonly AboutLine[]
+  missing: readonly AboutLine[]
 }
 
 export interface Topic {

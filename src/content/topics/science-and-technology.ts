@@ -520,19 +520,34 @@ const topic: Topic = {
   ],
   about: {
     intro:
-      'Patents here come from the annual reports of the Indian patent office. Research spending and researchers come from the World Bank, for comparison with other countries. India\'s own research spending figures, from the Department of Science and Technology, and the price of mobile data, from TRAI, will follow: both publishers ask for permission before reuse.',
-    publisher:
-      ['The Office of the Controller General of Patents, Designs, Trade Marks and Geographical Indications (CGPDTM, "IP India"), Department for Promotion of Industry and Internal Trade, publishes an annual report with the year\'s patent, design and trade mark figures.', WDI_ABOUT].join(' '),
-    frequency:
-      'IP India: one annual report each financial year, April to March, published some months after the year ends. The report for 2024-25 is the latest. WDI: updated several times a year, and this page uses the update of 11 Nov 2026.',
-    revisions:
-      'IP India reprints ten years of filings and grants in each report. The years that overlap in the 2014-15, 2022-23 and 2024-25 reports agree. WDI revises whole series at each update.',
-    breaks:
-      'From 2022-23 the office counts pharmaceutical applications with chemical. Educational institutions became a category of applicant in 2021-22. In WDI, India\'s research spending stops at 2020, before DST\'s new survey.',
-    coverage:
-      'All India, with filings by state for 2023-24 and 2024-25. The state is the address of the Indian applicant. Grants and patents in force are for India only, by Indian or foreign patentee.',
-    missing:
-      'India\'s own research spending, researchers and mobile data prices are not here yet: DST and TRAI ask for permission by mail before reuse. No grants by state. No values for Lakshadweep. Bangladesh, Nepal and Pakistan have no research spending or researcher values for the comparison years.',
+      'Patents come from the annual reports of the Indian patent office. Research spending and researchers come from the World Bank, to compare India with other countries.',
+    publisher: [
+      ['IP India', 'The Office of the Controller General of Patents, Designs, Trade Marks and Geographical Indications (CGPDTM), DPIIT. Its annual report gives the year\'s patent, design and trade mark figures.'],
+      WDI_ABOUT,
+    ],
+    frequency: [
+      ['IP India annual report', 'Yearly, for the financial year April to March, some months after the year ends. Latest: 2024-25.'],
+      ['WDI', 'Several updates a year. This page uses the update of 11 Nov 2026.'],
+    ],
+    revisions: [
+      ['IP India', 'Each report reprints ten years of filings and grants. The years that overlap in the 2014-15, 2022-23 and 2024-25 reports agree.'],
+      ['WDI', 'Revises whole series at each update.'],
+    ],
+    breaks: [
+      'From 2022-23 the office counts pharmaceutical applications with chemical.',
+      'Educational institutions became a category of applicant in 2021-22.',
+      'In WDI, India\'s research spending stops at 2020, before the new DST survey.',
+    ],
+    coverage: [
+      ['Applications', 'All India. By state for 2023-24 and 2024-25, from the address of the Indian applicant.'],
+      ['Grants and patents in force', 'India only, by Indian or foreign patentee.'],
+    ],
+    missing: [
+      'India\'s own research spending and researchers (DST), and mobile data prices (TRAI). Both ask for permission by mail before reuse. The figures will follow.',
+      'No grants by state.',
+      'No values for Lakshadweep.',
+      'Bangladesh, Nepal and Pakistan have no research spending or researcher values for the comparison years.',
+    ],
   },
   sources: [ar2425, ar1415, WDI.rd, WDI.researchers, WDI.articles],
   related: [

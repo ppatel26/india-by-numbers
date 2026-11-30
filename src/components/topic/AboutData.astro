@@ -1,7 +1,8 @@
 ---
 /** The last part of every topic page, on kajal: six fixed rows, sources, related charts. */
-import type { Topic } from '~/content/types'
-import { releasedText } from '~/lib/sources'
+import type { AboutLine, Topic } from '~/content/types'
+import { aboutLogos, releasedText } from '~/lib/sources'
+import logoSize from '~/content/logos.json'
 
 interface Props {
   topic: Topic
@@ -17,6 +18,11 @@ const rows = [
   ['What is missing', topic.about.missing],
 ] as const
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
+/** Logos only beside who publishes and when: the other rows name subjects, not publishers. */
+const LOGO_ROWS = new Set(['Publisher', 'Frequency'])
+const LOGO_H = 28
+const logoW = (l: string) => Math.round((logoSize[l as keyof typeof logoSize].width / logoSize[l as keyof typeof logoSize].height) * LOGO_H)
+const allPairs = (lines: readonly AboutLine[]): lines is readonly (readonly [string, string])[] => lines.every((l) => typeof l !== 'string')
 ---
 
 <section class="about on-dark" id="about-the-data" aria-labelledby="about-title">
@@ -30,12 +36,39 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
         {rows.map(([k, v]) => (
           <div class="row">
             <dt class="label muted">{k}</dt>
-            <dd>{v}</dd>
+            <dd>
+              {allPairs(v) ? (
+                <table class="pairs">
+                  <tbody>
+                    {v.map(([name, text]) => {
+                      const logos = LOGO_ROWS.has(k) ? aboutLogos(name) : []
+                      return (
+                        <tr>
+                          <th scope="row">
+                            {logos.length > 0 && (
+                              <span class="logos">
+                                {logos.map((l) => <img src={`/logos/${l}.webp`} alt="" width={logoW(l)} height={LOGO_H} loading="lazy" decoding="async" />)}
+                              </span>
+                            )}
+                            {name}
+                          </th>
+                          <td>{text}</td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              ) : (
+                <ul>
+                  {v.map((l) => (typeof l === 'string' ? <li>{l}</li> : <li><strong>{l[0]}:</strong> {l[1]}</li>))}
+                </ul>
+              )}
+            </dd>
           </div>
         ))}
       </dl>
       <h3 class="label muted sub">Sources</h3>
-      <table class="ruled">
+      <table class="ruled sources">
         <thead>
           <tr><th>Publisher</th><th>Release</th><th>Release date</th><th>Link</th></tr>
         </thead>
@@ -84,9 +117,9 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
   }
   .row {
     display: grid;
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 200px 1fr;
     gap: 24px;
-    padding-block: 20px;
+    padding-block: 18px;
     border-top: 1px solid var(--kajal-rule);
   }
   .row:last-child {
@@ -97,8 +130,63 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
   }
   dd {
     margin: 0;
-    font-size: 16px;
-    line-height: 25px;
+    font-size: 15px;
+    line-height: 23px;
+  }
+  dd ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  dd li + li {
+    margin-top: 6px;
+  }
+  dd li::marker {
+    color: var(--silver-dim);
+  }
+  dd strong {
+    font-weight: 600;
+  }
+  /* Name and text pairs: the name in a narrow column, a hairline between pairs. */
+  .pairs {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .pairs th {
+    width: 32%;
+    padding: 0 20px 0 0;
+    font-weight: 600;
+    text-align: left;
+    vertical-align: top;
+  }
+  .pairs td {
+    padding: 0;
+  }
+  /* Most logos are dark ink, so each sits on a small paper chip to read on kajal. */
+  .logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .logos img {
+    box-sizing: content-box;
+    max-width: calc(100% - 12px);
+    height: 28px;
+    width: auto;
+    object-fit: contain;
+    object-position: left center;
+    padding: 4px 6px;
+    background: var(--paper);
+    border-radius: 3px;
+  }
+  .pairs tr + tr th,
+  .pairs tr + tr td {
+    padding-top: 10px;
+  }
+  .pairs tr:not(:last-child) th,
+  .pairs tr:not(:last-child) td {
+    padding-bottom: 10px;
+    border-bottom: 1px dotted var(--kajal-rule);
   }
   .sub {
     margin: 56px 0 16px;
@@ -126,28 +214,44 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
     .sub {
       margin-top: 40px;
     }
+    /* A name sits above its text. */
+    .pairs,
+    .pairs tbody,
+    .pairs tr,
+    .pairs th,
+    .pairs td {
+      display: block;
+      width: auto;
+    }
+    .pairs tr:not(:last-child) th {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .pairs tr + tr td {
+      padding-top: 2px;
+    }
     /* Each source is a stacked block: publisher, release, then the link, which may break. */
-    table,
-    tbody,
-    tr,
-    td {
+    .sources,
+    .sources tbody,
+    .sources tr,
+    .sources td {
       display: block;
     }
-    thead {
+    .sources thead {
       display: none;
     }
-    tr {
+    .sources tr {
       padding-block: 12px;
       border-bottom: 1px solid var(--kajal-rule);
     }
-    .about table td {
+    .about .sources td {
       padding: 0;
       border: 0;
     }
-    table td:nth-child(3) {
+    .sources td:nth-child(3) {
       display: none;
     }
-    td a {
+    .sources td a {
       overflow-wrap: anywhere;
     }
   }
