@@ -35,9 +35,9 @@ const months = (from: string, to: string): string[] => {
 
 const GDP_PRESS_NOTE: Source = {
   publisher: 'MoSPI (NSO)',
-  release: 'Press Note on Quarterly Estimates of GDP for Q1 (April-June) 2026-27',
-  released: '2026-08-31',
-  url: 'https://www.mospi.gov.in/uploads/latestReleases/latest_release_1788172583113_d65a77cf-240e-4491-82ee-59f78618fa41_Press_Note_on_GDP_Estimates_for_Q1_2026-27.pdf',
+  release: 'Press Note on Quarterly Estimates of GDP for Q2 (July-September) 2026-27',
+  released: '2026-11-30',
+  url: 'https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf',
 }
 
 // One board row for the whole eSankhyiki API (national accounts, state accounts,
@@ -46,7 +46,7 @@ const GDP_PRESS_NOTE: Source = {
 const ESANKHYIKI: Source = {
   publisher: 'MoSPI (NSO)',
   release: 'eSankhyiki API: National Accounts (base 2011-12 and base 2022-23), state accounts, IIP',
-  released: '2026-10-28',
+  released: '2026-11-30',
   url: 'https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current',
 }
 
@@ -56,7 +56,7 @@ const ESANKHYIKI: Source = {
 const NAS_API: Source = {
   publisher: 'MoSPI (NSO)',
   release: 'eSankhyiki API, National Accounts, base 2011-12 and base 2022-23',
-  released: '2026-08-31',
+  released: '2026-11-30',
   url: 'https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current',
 }
 
@@ -72,7 +72,7 @@ const STATE_API: Source = {
 const IIP_API: Source = {
   publisher: 'MoSPI (NSO)',
   release: 'eSankhyiki API, Index of Industrial Production (base 2011-12 and base 2022-23), monthly',
-  released: '2026-10-28',
+  released: '2026-11-30',
   url: 'https://api.mospi.gov.in/api/iip/getIIPData',
 }
 
@@ -85,9 +85,9 @@ const IIP_2004_API: Source = {
 
 const IIP_RELEASE: Source = {
   publisher: 'PIB for MoSPI',
-  release: 'Quick Estimates of IIP and Use-Based Index for September 2026 (base 2022-23=100)',
-  released: '2026-10-28',
-  url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2329475',
+  release: 'Quick Estimates of IIP and Use-Based Index for October 2026 (base 2022-23=100)',
+  released: '2026-11-30',
+  url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2343772',
 }
 
 // The board row covers Tables 9, 10 and 133. Its link is the Handbook page named
@@ -139,8 +139,8 @@ const IMF_IFS: Source = {
 
 const FBIL_ARCHIVE: Source = {
   publisher: 'RBI (FBIL)',
-  release: 'Reference Rate Archive, US dollar, working days 1 Jan to 18 Nov 2026',
-  released: '2026-11-18',
+  release: 'Reference Rate Archive, US dollar, working days 1 Jan to 1 Dec 2026',
+  released: '2026-12-01',
   url: 'https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx',
 }
 
@@ -158,17 +158,10 @@ const FBIL_RATES: Source = {
   url: 'https://www.fbil.org.in/',
 }
 
-const FBIL_FEED: Source = {
-  publisher: 'RBI (FBIL)',
-  release: 'Reference rates feed, US dollar, working days 19 and 20 Nov 2026',
-  released: '2026-11-20',
-  url: 'https://www.fbil.org.in/',
-}
-
 const RBI_HOME: Source = {
   publisher: 'RBI',
-  release: 'Home page, Current Rates: ₹93.3558 per US dollar at 1:00 pm (source FBIL)',
-  released: '2026-11-18',
+  release: 'Home page, Current Rates: ₹92.0456 per US dollar at 1:00 pm (source FBIL)',
+  released: '2026-12-01',
   url: 'https://www.rbi.org.in/',
 }
 
@@ -243,7 +236,7 @@ const QUARTERLY = 'economy/gdp-growth-quarterly.csv'
 const ANNUAL = 'economy/gdp-growth-annual.csv'
 const SHARES = 'economy/gva-sector-shares.csv'
 const IIP = 'economy/iip-growth-monthly.csv'
-const IIP_NEXT = '2026-11-30'
+const IIP_NEXT = '2026-12-28'
 const USD_ANNUAL = 'economy/usd-inr-annual.csv'
 
 /** Financial years 1950-51 to 2021-22: the 2011-12 base rows before the 2022-23 base starts. */
@@ -256,14 +249,14 @@ const topic: Topic = {
   name: 'Economy',
   hindi: 'अर्थव्यवस्था',
   question: "How fast is India's economy growing now, and how does that compare with the past 75 years?",
-  standfirst: 'Real GDP grew by 7.8% in April to June 2026, up from 6.9% a year earlier.',
+  standfirst: 'Real GDP grew by 7.9% in July to September 2026, down from 8.1% a year earlier.',
   figures: [
     { chart: 'gdp-growth-quarterly', series: 'base-2022-23', label: 'Real GDP growth' },
     { chart: 'iip-growth', series: 'base-2022-23', label: 'Industrial output (quick estimate)' },
     // LATER: the board's figure punch reads "FBIL via RBI"; a Figure has no office of its own.
     { chart: 'usd-inr-daily', label: 'Rupees per US dollar' },
   ],
-  nextRelease: 'IIP for October 2026 and GDP for Q2 FY 2026-27, both 30 Nov 2026',
+  nextRelease: 'IIP for November 2026, 28 Dec 2026',
   parts: [
     {
       title: 'How fast is the economy growing?',
@@ -273,9 +266,9 @@ const topic: Topic = {
           chart: {
             kind: 'columns',
             slug: 'gdp-growth-quarterly',
-            title: 'Quarterly GDP growth in India, Q1 2012-13 to Q1 2026-27',
+            title: 'Quarterly GDP growth in India, Q1 2012-13 to Q2 2026-27',
             subtitle: 'Real GDP, all India. Financial-year quarters: Q1 is April to June.',
-            punches: { office: 'MoSPI', unit: '% y/y', period: 'Q1 2026-27' },
+            punches: { office: 'MoSPI', unit: '% y/y', period: 'Q2 2026-27' },
             status: ['Method break'],
             sources: [GDP_PRESS_NOTE, NAS_API],
             format: { unit: '%', decimals: 1 },
@@ -283,7 +276,7 @@ const topic: Topic = {
               { series: 'base-2011-12', x: '2020-21 Q1' },
               { series: 'base-2011-12', x: '2021-22 Q1' },
             ],
-            // LATER: the board also labels 8.6% (Q4 2025-26) and 7.8% (Q1 2026-27); callouts at the right edge are cut off.
+            // LATER: the board also labels 8.6% (Q4 2025-26) and 7.9% (Q2 2026-27); callouts at the right edge are cut off.
             series: [
               {
                 key: 'base-2011-12',
@@ -300,15 +293,16 @@ const topic: Topic = {
               'Real GDP is output at constant prices, so growth excludes inflation. Each bar compares a quarter with the same quarter a year earlier.',
               'MoSPI moved GDP to base 2022-23 on 27 February 2026. Its growth rates start in Q1 2023-24. Earlier quarters use base 2011-12.',
               'The bases overlap from Q1 2023-24 to Q2 2025-26 and differ. Q1 2025-26 is 7.8% on base 2011-12 and 6.9% on base 2022-23.',
-              'MoSPI revises recent quarters with each release. The release of 31 August 2026 revised Q1 2022-23 to Q4 2025-26.',
+              'MoSPI revises recent quarters with each release. The release of 31 August 2026 revised Q1 2022-23 to Q4 2025-26. The release of 30 November 2026 revised no earlier quarter.',
             ],
             processing: [
               'Fetch the quarterly real GDP growth rate (indicator 22) for both bases from the MoSPI eSankhyiki API.',
-              'Check Q1 2026-27 against the press note of 31 Aug 2026.',
+              'Check Q2 2026-27 against the press note of 30 Nov 2026.',
               'Draw base 2011-12 to Q4 2022-23 and base 2022-23 from Q1 2023-24, and mark the break.',
               'Keep the overlapping quarters on base 2011-12 in the data, and leave them off the chart.',
             ],
-            nextRelease: '2026-11-30',
+            checked: '2026-12-01',
+            nextRelease: '2027-02-26',
           },
         },
         { text: "India's economy grew 7.8% in 2025-26. It shrank in six years since 1951, most in 2020-21, during COVID-19." },
@@ -469,15 +463,15 @@ const topic: Topic = {
     },
     {
       title: 'How is industry doing month by month?',
-      lede: 'Industrial output grew 6.7% in September 2026. Manufacturing rose 7.6%, and mining fell 6.2%.',
+      lede: 'Industrial output grew 13.2% in October 2026, the fastest on base 2022-23, whose rates start in April 2024. A year earlier it fell 0.9%. Manufacturing rose 14.3%, and mining fell 0.6%.',
       blocks: [
         {
           chart: {
             kind: 'line',
             slug: 'iip-growth',
-            title: 'Industrial production growth in India, April 2006 to September 2026',
+            title: 'Industrial production growth in India, April 2006 to October 2026',
             subtitle: 'Index of Industrial Production (IIP), all India. Each base has its own line.',
-            punches: { office: 'MoSPI', unit: '% y/y', period: 'SEP 2026' },
+            punches: { office: 'MoSPI', unit: '% y/y', period: 'OCT 2026' },
             status: ['Provisional', 'Method break'],
             note: 'MoSPI gives no rate for April 2021, so the line has a gap.',
             sources: [IIP_2004_API, IIP_API, IIP_RELEASE],
@@ -509,40 +503,41 @@ const topic: Topic = {
             callouts: [
               { series: 'base-2011-12', x: '2020-04' },
               { series: 'base-2011-12', x: '2021-05' },
-              { series: 'base-2022-23', x: '2026-09' },
+              { series: 'base-2022-23', x: '2026-10' },
             ],
             know: [
               'The IIP measures output volume in mining, manufacturing, and electricity and gas. Each point compares a month with the same month a year earlier.',
-              'September 2026 is a quick estimate. MoSPI revises it with the next release: August 2026 went from 8.0% to 7.8%.',
+              'October 2026 is a quick estimate. MoSPI revises it with the next release: September 2026 went from 6.7% to 6.3%.',
               'The published year-on-year rates on base 2004-05 and base 2011-12 differ in all 48 months that overlap.',
               'The 2011-12 and 2022-23 bases overlap from April 2024 to March 2026 and give different rates.',
               'Output fell 57.3% in April 2020 during the COVID-19 lockdown. It grew 27.6% in May 2021 from a low level.',
             ],
             processing: [
               'Read the monthly general index and growth rate for each base from the MoSPI eSankhyiki API.',
-              'Check September 2026 against the PIB release of 28 Oct 2026.',
+              'Check October 2026 against the PIB release of 30 Nov 2026.',
               'Omit the first year of rates on each base because the API compares those months with the base-year average.',
               'Compare the rates where the bases overlap. Use the latest base that has a year-on-year rate and mark each switch.',
             ],
+            checked: '2026-12-01',
             nextRelease: IIP_NEXT,
           },
         },
-        { text: 'MoSPI revised August 2026 from 8.0% to 7.8%. Mining fell in both months.' },
+        { text: 'Electricity and gas grew 21.0% in October 2026, the fastest on base 2022-23. MoSPI revised September 2026 from 6.7% to 6.3%. Mining fell in both months.' },
         {
           chart: {
             kind: 'bars',
             slug: 'iip-growth-by-sector',
-            title: 'Industrial production growth by sector, August and September 2026',
+            title: 'Industrial production growth by sector, September and October 2026',
             subtitle: 'Index of Industrial Production (IIP), all India, base 2022-23.',
-            punches: { office: 'MoSPI', unit: '% y/y', period: 'SEP 2026' },
+            punches: { office: 'MoSPI', unit: '% y/y', period: 'OCT 2026' },
             status: ['Provisional'],
             note: 'The general index comes first. The three sectors are not ranked.',
             sources: [IIP_RELEASE],
             format: { unit: '%', decimals: 1 },
             by: 'category',
             series: [
-              { key: 'sep-2026', label: 'Sep 2026 (quick estimate)', color: 'ink', file: IIP, where: { base: '2022-23', period: '2026-09' } },
-              { key: 'aug-2026', label: 'Aug 2026 (final)', color: 'other', file: IIP, where: { base: '2022-23', period: '2026-08' } },
+              { key: 'oct-2026', label: 'Oct 2026 (quick estimate)', color: 'ink', file: IIP, where: { base: '2022-23', period: '2026-10' } },
+              { key: 'sep-2026', label: 'Sep 2026 (final)', color: 'other', file: IIP, where: { base: '2022-23', period: '2026-09' } },
             ],
             order: ['General', 'Manufacturing', 'Electricity & Gas Supply', 'Mining & Quarrying'],
             labels: {
@@ -553,14 +548,15 @@ const topic: Topic = {
             },
             know: [
               'Each bar compares a month with the same month a year earlier, on base 2022-23.',
-              'September 2026 is a quick estimate and will be revised with the October release. August 2026 is final.',
+              'October 2026 is a quick estimate and will be revised with the November release. September 2026 is final.',
               'The new base, 2022-23, gives valid growth rates from April 2024. Older months are on base 2011-12.',
             ],
             processing: [
-              'Fetch the sector indices and growth rates for August and September 2026 from the MoSPI eSankhyiki API (getIIPData, base 2022-23).',
-              'Check them against the PIB release of 28 Oct 2026.',
-              'Show September and August side by side for each sector, with the general index first.',
+              'Fetch the sector indices and growth rates for September and October 2026 from the MoSPI eSankhyiki API (getIIPData, base 2022-23).',
+              'Check them against the PIB release of 30 Nov 2026.',
+              'Show October and September side by side for each sector, with the general index first.',
             ],
+            checked: '2026-12-01',
             nextRelease: IIP_NEXT,
           },
         },
@@ -789,7 +785,7 @@ const topic: Topic = {
       title: 'How many rupees does a US dollar cost?',
       lede: 'A US dollar cost ₹88.31 on average in 2025-26, up from ₹4.76 in 1950. At the end of March 2026 it cost ₹94.65.',
       blocks: [
-        { text: 'On 20 November 2026 a dollar cost ₹92.9699. The rupee was at its strongest since 17 April 2026, when a dollar cost ₹92.7235. It was weakest on 20 May 2026, at ₹96.8441.' },
+        { text: 'On 1 December 2026 a dollar cost ₹92.0456. The rupee was at its strongest since 11 March 2026, when a dollar cost ₹91.9257. It was weakest on 20 May 2026, at ₹96.8441.' },
         {
           periods: [
             {
@@ -800,8 +796,8 @@ const topic: Topic = {
                 slug: 'usd-inr-daily',
                 title: 'The rupee in 2026, day by day',
                 subtitle: 'FBIL reference rate on each working day. A higher line means a weaker rupee.',
-                punches: { office: 'FBIL', unit: '₹ per US$', period: '20 NOV 2026' },
-                sources: [FBIL_ARCHIVE, RBI_HOME, FBIL_FEED],
+                punches: { office: 'FBIL', unit: '₹ per US$', period: '1 DEC 2026' },
+                sources: [FBIL_ARCHIVE, RBI_HOME],
                 format: { unit: '₹', decimals: 2 },
                 series: [
                   { key: 'fbil', label: 'FBIL reference rate', color: 'ink', file: 'economy/usd-inr-daily-2026.csv', x: 'date' },
@@ -814,17 +810,16 @@ const topic: Topic = {
                 know: [
                   'The FBIL reference rate is the benchmark rate for the rupee against the US dollar, set by Financial Benchmarks India each working day.',
                   'A higher value means a weaker rupee: more rupees for one dollar.',
-                  'The rate for 18 November 2026 is as at 1:00 pm, from the RBI home page. The rates for 19 and 20 November 2026 are from the FBIL feed.',
+                  'The rate for 1 December 2026 is as at 1:00 pm, from the RBI home page.',
                   'Weekends and market holidays have no rate.',
                 ],
                 processing: [
-                  'Read the US dollar rate for each working day from 1 January to 18 November 2026 in the RBI Reference Rate Archive (source FBIL).',
-                  'Check 18 November 2026 against the "Current Rates" box on the RBI home page.',
-                  'Read the rates for 19 and 20 November 2026 from the FBIL reference rates feed (pipeline/refresh/refresh.py). Check them against a second read of the feed on 30 November 2026.',
+                  'Read the US dollar rate for each working day from 1 January to 1 December 2026 in the RBI Reference Rate Archive (source FBIL). pipeline/refresh/refresh.py reads the archive each weekday.',
+                  'Check 1 December 2026 against the "Current Rates" box on the RBI home page.',
                   "Keep the publisher's four decimals in the data. Days with no rate have no row.",
                 ],
-                checked: '2026-11-30',
-                nextRelease: '2026-12-01 (estimated)',
+                checked: '2026-12-01',
+                nextRelease: '2026-12-02 (estimated)',
               },
             },
 
@@ -836,10 +831,10 @@ const topic: Topic = {
                 slug: 'usd-inr-monthly',
                 title: 'The rupee since 1998, month by month',
                 subtitle: 'Monthly average of the daily reference rate. A higher line means a weaker rupee.',
-                punches: { office: 'RBI', unit: '₹ per US$', period: 'NOV 2026' },
+                punches: { office: 'RBI', unit: '₹ per US$', period: 'DEC 2026' },
                 status: ['Provisional'],
-                note: 'November 2026 covers 1 to 20 November. February 2021 averages only 8 days.',
-                sources: [RBI_ARCHIVE_LONG, FBIL_RATES, FBIL_ARCHIVE, FBIL_FEED],
+                note: 'December 2026 covers 1 December only. February 2021 averages only 8 days.',
+                sources: [RBI_ARCHIVE_LONG, FBIL_RATES, FBIL_ARCHIVE],
                 format: { unit: '₹', decimals: 2 },
                 series: [{ key: 'monthly', label: 'Rupees per US dollar', color: 'ink', file: 'economy/usd-inr-monthly.csv' }],
                 y: { min: 0, max: 100, step: 20 },
@@ -852,7 +847,7 @@ const topic: Topic = {
                   'Each value is the average of the reference rates for the working days of that month. A higher value means a weaker rupee.',
                   'The rupee was strongest in January 2008, at an average of ₹39.37 per dollar, and weakest in July 2026, at ₹95.82.',
                   'RBI set the reference rate until 9 July 2018. Financial Benchmarks India (FBIL) has set it since 10 July 2018.',
-                  'November 2026 is a part month and can change.',
+                  'December 2026 is a part month and can change.',
                   'FBIL gives no rate for 1 to 15 or 19 February 2021, so that month averages 8 days.',
                 ],
                 processing: [
@@ -861,8 +856,8 @@ const topic: Topic = {
                   'Take RBI rates to 9 July 2018 and FBIL rates after. Average the days of each month. Start in September 1998, the first full month.',
                   'Check each financial-year average of the days, 1999-00 to 2025-26, against RBI Handbook Table 133. All are within ₹0.08.',
                 ],
-                checked: '2026-11-30',
-                nextRelease: '2026-12-01 (estimated)',
+                checked: '2026-12-01',
+                nextRelease: '2026-12-02 (estimated)',
               },
             },
             {
@@ -1117,7 +1112,7 @@ const topic: Topic = {
       'MoSPI states no reuse licence.',
     ],
   },
-  sources: [GDP_PRESS_NOTE, ESANKHYIKI, IIP_RELEASE, ASI_SUMMARY, ASUSE_REPORT, RBI_HANDBOOK, RBI_TABLE_133_2002, IMF_IFS, FBIL_ARCHIVE, RBI_HOME, FBIL_FEED, RBI_PSI, WDI.gdp],
+  sources: [GDP_PRESS_NOTE, ESANKHYIKI, IIP_RELEASE, ASI_SUMMARY, ASUSE_REPORT, RBI_HANDBOOK, RBI_TABLE_133_2002, IMF_IFS, FBIL_ARCHIVE, RBI_HOME, RBI_PSI, WDI.gdp],
   related: [
     { label: 'Prices: Consumer price inflation since 2012', href: '/charts/cpi-inflation/' },
     { label: 'Prices: RBI repo rate since 2001', href: '/charts/repo-rate/' },

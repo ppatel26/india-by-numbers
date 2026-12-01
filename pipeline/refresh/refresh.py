@@ -4,11 +4,11 @@ into their CSVs, then write a report for the data refresh pull request.
 Usage, from the repository root:
   python3 -I pipeline/refresh/refresh.py --raw raw/refresh --report refresh-report.md --changed refresh-files.txt
 
-Sources: FBIL USD/INR reference rate, MoSPI CPI (base 2024=100), IIP (base 2022-23), PLFS monthly bulletin and
-quarterly GDP (base 2022-23). Each one rewrites only rows the publisher still serves: it adds new periods and
-overwrites revised values, and never deletes a row. A source that fails (blocked, timed out, changed format)
-is a line in the report, not a failed run. The report also lists the releases in release-calendar.csv that are
-due, and the files the script does not update.
+Sources: FBIL USD/INR reference rate (from the RBI Reference Rate Archive), MoSPI CPI (base 2024=100), IIP (base
+2022-23), PLFS monthly bulletin and quarterly GDP (base 2022-23). Each one rewrites only rows the publisher still
+serves: it adds new periods and overwrites revised values, and never deletes a row. A source that fails (blocked,
+timed out, changed format) is a line in the report, not a failed run. The report also lists the releases in
+release-calendar.csv that are due, and the files the script does not update.
 
 Data checks put a run on hold when a value looks wrong: an empty value, a move far larger than the series has made
 before, a change to a value already marked final, or a new period with fewer rows than the one before. A hold is a
@@ -19,6 +19,7 @@ Every download is saved under --raw with its URL and sha256 in the report. Downl
 import argparse
 import csv
 import hashlib
+import html
 import io
 import json
 import re
@@ -44,8 +45,11 @@ class SourceError(Exception):
 
 # ---------------------------------------------------------------- fetch
 
-def get(url: str, raw: Path, name: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+def get(url: str, raw: Path, name: str, form: dict | None = None) -> bytes:
+    """GET `url`, or POST `form` to it."""
+    data = urllib.parse.urlencode(form).encode() if form else None
+    headers = {"User-Agent": UA} | ({"Content-Type": "application/x-www-form-urlencoded", "Referer": url} if form else {})
+    req = urllib.request.Request(url, data=data, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             body = r.read()
@@ -55,7 +59,7 @@ def get(url: str, raw: Path, name: str) -> bytes:
         raise SourceError(f"{url}: {e}") from None
     raw.mkdir(parents=True, exist_ok=True)
     (raw / name).write_bytes(body)
-    FETCHED.append((url, hashlib.sha256(body).hexdigest()))
+    FETCHED.append((url + (f" (POST {name})" if form else ""), hashlib.sha256(body).hexdigest()))
     return body
 
 
@@ -265,16 +269,27 @@ DAILY = "economy/usd-inr-daily-2026.csv"
 
 
 def fbil(raw: Path, today: date) -> list[Change]:
-    """FBIL USD/INR reference rate, from the FBIL date-range feed. Rebuilds the 2026 months of the monthly average."""
+    """FBIL USD/INR reference rate, from the RBI Reference Rate Archive. FBIL's own feed stopped at 23 Nov 2026 while
+    RBI kept publishing the rate. Rebuilds the 2026 months of the monthly average."""
     year = int(re.search(r"(\d{4})\.csv$", DAILY)[1])
     have = sorted(periods(DAILY, "date"))
     start = date.fromisoformat(have[-1]) - timedelta(days=14)
     end = min(today, date(year, 12, 31))
-    url = f"https://www.fbil.org.in/wasdm/refrates/fetchfiltered?fromDate={start}&toDate={today}&authenticated=false"
-    feed = get_json(url, raw, "fbil-refrates.json")
-    rates = {r["processRunDate"][:10]: f"{r['rate']:.4f}" for r in feed if r["subProdName"] == "INR / 1 USD"}
+    url = "https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx"
+    page = get(url, raw, "rbi-archive-form.html").decode("utf-8", "replace")
+    form = {}
+    for name in ("__VIEWSTATE", "__VIEWSTATEGENERATOR", "__EVENTVALIDATION"):
+        m = re.search(rf'name="{name}"[^>]*value="([^"]*)"', page)
+        if not m:
+            raise SourceError(f"{url}: the form has no {name} (a challenge page?)")
+        form[name] = html.unescape(m[1])
+    form |= {"__EVENTTARGET": "", "__EVENTARGUMENT": "", "txtFromDate": f"{start:%d/%m/%Y}", "txtToDate": f"{today:%d/%m/%Y}",
+             "chkUSD": "on", "btnSubmit": "Submit"}
+    result = get(url, raw, f"rbi-archive-usd-{start}-to-{today}.html", form).decode("utf-8", "replace")
+    rates = {f"{y}-{m}-{d}": f"{Decimal(v):.4f}"
+             for d, m, y, v in re.findall(r"<td[^>]*>\s*(\d\d)/(\d\d)/(\d{4})\s*</td>\s*<td[^>]*>\s*(\d+\.\d+)\s*</td>", result)}
     if not rates:
-        raise SourceError(f"{url}: no INR / 1 USD rates")
+        raise SourceError(f"{url}: no US dollar rates from {start} to {today}")
     later = sorted(d for d in rates if d > str(end))
     new = [{"geography": "india", "date": d, "value": v, "unit": "rupees per US dollar", "measure": "FBIL reference rate"}
            for d, v in sorted(rates.items()) if d <= str(end)]

@@ -68,7 +68,7 @@ from the Actions tab. The script reads the five sources with a machine-readable 
 
 | Source | Feed | CSVs it updates |
 | --- | --- | --- |
-| FBIL USD/INR reference rate | `fbil.org.in/wasdm/refrates/fetchfiltered` | `economy/usd-inr-daily-2026.csv`, and the 2026 months of `economy/usd-inr-monthly.csv` |
+| FBIL USD/INR reference rate | RBI Reference Rate Archive form (`rbi.org.in/Scripts/ReferenceRateArchive.aspx`). FBIL's own feed stopped at 23 Nov 2026 | `economy/usd-inr-daily-2026.csv`, and the 2026 months of `economy/usd-inr-monthly.csv` |
 | MoSPI CPI, base 2024=100 | eSankhyiki `cpi/getCPIData` | `prices/cpi-inflation-monthly.csv`, `cpi-inflation-rural-urban.csv`, `cpi-inflation-by-state.csv` |
 | MoSPI IIP, base 2022-23 | eSankhyiki `iip/getIIPData` | `economy/iip-growth-monthly.csv` |
 | MoSPI PLFS monthly bulletin | eSankhyiki `plfs/getData` | `jobs/jobs-monthly-lfpr-wpr-ur.csv` |

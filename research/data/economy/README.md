@@ -19,10 +19,10 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in` (`getNASData` 
 
 - Type: column chart, one bar per quarter. Show the two bases as two colours, with a method break.
 - Unit: % change in real GDP on the same quarter a year earlier.
-- Geography: India. Period: Q1 2012-13 to Q2 2025-26 (base 2011-12) and Q1 2023-24 to Q1 2026-27 (base 2022-23).
+- Geography: India. Period: Q1 2012-13 to Q2 2025-26 (base 2011-12) and Q1 2023-24 to Q2 2026-27 (base 2022-23).
 - CSV: `gdp-growth-quarterly.csv` (column `nominal_growth` gives growth at current prices).
-- Sentence: "Real GDP grew by 7.8% in April to June 2026 (Q1 of 2026-27), up from 6.9% a year earlier. The fastest quarter on the new 2022-23 base was January to March 2026, at 8.6%."
-- Source: MoSPI, National Accounts, quarterly GDP growth rate (indicator 22), `getNASData`; press note "Quarterly Estimates of GDP for Q1 2026-27", 31 Aug 2026.
+- Sentence: "Real GDP grew by 7.9% in July to September 2026 (Q2 of 2026-27), down from 8.1% a year earlier. The fastest quarter on the new 2022-23 base was January to March 2026, at 8.6%."
+- Source: MoSPI, National Accounts, quarterly GDP growth rate (indicator 22), `getNASData`; press note "Quarterly Estimates of GDP for Q2 2026-27", 30 Nov 2026.
 - Notes: the two bases overlap from 2023-24 to Q2 2025-26 and give different numbers for the same quarter (for example Q1 2025-26: 7.8% on base 2011-12, 6.9% on base 2022-23). Draw the new base where it exists. The old base shows the COVID-19 fall: -23.1% in Q1 2020-21.
 
 ### E2. Annual GDP growth since 1951-52
@@ -69,11 +69,11 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in` (`getNASData` 
 
 - Type: monthly line, with breaks at April 2013 and April 2024.
 - Unit: % change in the Index of Industrial Production (IIP) on the same month a year earlier.
-- Geography: India. The chart covers April 2006 to March 2013 on base 2004-05, April 2013 to March 2024 on base 2011-12, and April 2024 to September 2026 on base 2022-23.
+- Geography: India. The chart covers April 2006 to March 2013 on base 2004-05, April 2013 to March 2024 on base 2011-12, and April 2024 to October 2026 on base 2022-23.
 - CSVs: `iip-growth-base-2004-05.csv` holds 132 published year-on-year rates from April 2006 to March 2017. `iip-growth-monthly.csv` holds base 2011-12 and base 2022-23, with mining, manufacturing, and electricity and gas for the latest base.
-- Sentence: "Industrial output grew by 6.7% in September 2026, with manufacturing up 7.6% and electricity and gas up 11.2%. Mining fell by 6.2%."
-- Source: MoSPI eSankhyiki `getIIPData`, all three bases. PIB published the latest release for MoSPI on 28 October 2026.
-- The first 12 API growth rates on each base equal the index minus 100. Exclude those rates because they compare with the base-year average. Base 2004-05 supplies year-on-year rates for April 2012 to March 2013. The three bases give different rates in the overlap. September 2026 is a quick estimate. The final rate for August 2026 is 7.8%. The base 2011-12 series gives a fall of 57.3% in April 2020 during the lockdown.
+- Sentence: "Industrial output grew by 13.2% in October 2026, the fastest on base 2022-23, with manufacturing up 14.3% and electricity and gas up 21.0%. Mining fell by 0.6%."
+- Source: MoSPI eSankhyiki `getIIPData`, all three bases. PIB published the latest release for MoSPI on 30 November 2026.
+- The first 12 API growth rates on each base equal the index minus 100. Exclude those rates because they compare with the base-year average. Base 2004-05 supplies year-on-year rates for April 2012 to March 2013. The three bases give different rates in the overlap. October 2026 is a quick estimate. The final rate for September 2026 is 6.3% (quick estimate 6.7%). The base 2011-12 series gives a fall of 57.3% in April 2020 during the lockdown.
 
 ### E7. Rupees per US dollar, yearly average, 1950 to 2025-26
 
@@ -94,16 +94,16 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in` (`getNASData` 
 
 - Type: line, daily.
 - Unit: rupees per US dollar (FBIL reference rate).
-- Geography: India. Period: 1 Jan 2026 to 20 Nov 2026 (working days).
+- Geography: India. Period: 1 Jan 2026 to 1 Dec 2026 (working days).
 - CSV: `usd-inr-daily-2026.csv`
-- Sentence: "On 20 November 2026 a dollar cost ₹92.9699, up from ₹89.9792 on 1 January. The rupee was at its strongest since 17 April 2026, when a dollar cost ₹92.7235. It was weakest on 20 May 2026, at ₹96.8441 per dollar."
-- Source: FBIL reference rates from the RBI Reference Rate Archive, 1 Jan to 18 Nov 2026. The RBI home page confirms the 18 Nov 2026 rate as of 1:00 pm IST. The rates for 19 and 20 Nov 2026 are from the FBIL feed, read by `pipeline/refresh/refresh.py` (see the publisher check on 30 Nov 2026).
+- Sentence: "On 1 December 2026 a dollar cost ₹92.0456, up from ₹89.9792 on 1 January. The rupee was at its strongest since 11 March 2026, when a dollar cost ₹91.9257. It was weakest on 20 May 2026, at ₹96.8441 per dollar."
+- Source: FBIL reference rates from the RBI Reference Rate Archive, read each weekday by `pipeline/refresh/refresh.py` since 1 Dec 2026. The RBI home page confirms the 1 Dec 2026 rate as of 1:00 pm IST. FBIL gives no rate on market holidays, such as 10 and 24 Nov 2026.
 
 ### E9. The rupee since 1998, month by month
 
 - Type: line, monthly. On the topic page, E8, E9 and E7 share one card with a period switch.
 - Unit: rupees per US dollar, monthly average of daily reference rates.
-- Geography: India. Period: September 1998 to November 2026 (November is 1 to 20 November).
+- Geography: India. Period: September 1998 to December 2026 (December is 1 December only).
 - CSV: `usd-inr-monthly.csv`. The `days` column counts the working days in each average; `source` names the rate.
 - Source: RBI Reference Rate Archive (RBI reference rate, 25 Aug 1998 to 9 Jul 2018); FBIL reference rates from `https://www.fbil.org.in/wasdm/refrates/fetchfiltered` (10 Jul 2018 to 31 Dec 2025); `usd-inr-daily-2026.csv` (2026).
 - **Derived.** We compute each monthly average. RBI publishes monthly averages (Handbook Table 205), but only from 2022.
@@ -186,10 +186,10 @@ ASI covers registered factories: sections 2m(i) and 2m(ii) of the Factories Act,
 
 | Figure | Value | Period | Source |
 | --- | --- | --- | --- |
-| Real GDP growth, latest quarter | 7.8% | Q1 2026-27 (April to June 2026) | MoSPI press note, 31 Aug 2026 |
+| Real GDP growth, latest quarter | 7.9% | Q2 2026-27 (July to September 2026) | MoSPI press note, 30 Nov 2026 |
 | Real GDP growth, latest year | 7.8% (Provisional Estimate) | 2025-26 | MoSPI eSankhyiki API, base 2022-23 |
-| Industrial production growth | 6.7% (quick estimate) | September 2026 | PIB/MoSPI release, 28 Oct 2026 |
-| Rupees per US dollar (FBIL reference rate) | 92.9699 | 20 Nov 2026 | FBIL reference rates feed |
+| Industrial production growth | 13.2% (quick estimate) | October 2026 | PIB/MoSPI release, 30 Nov 2026 |
+| Rupees per US dollar (FBIL reference rate) | 92.0456 | 1 Dec 2026, 1:00 pm IST | RBI home page and Reference Rate Archive |
 | Income per person, India (per capita NNI, base 2011-12, current prices) | ₹2,05,324 | 2024-25 | RBI Handbook 2025-26, Table 9 |
 | Highest and lowest state income per person | Sikkim ₹6,46,183; Bihar ₹69,211 | 2024-25 | MoSPI eSankhyiki API, base 2011-12 |
 
@@ -457,6 +457,20 @@ The data refresh of 30 Nov 2026 added FBIL rates of 93.3461 rupees per US dollar
 | --- | --- | --- | --- | --- |
 | FBIL reference rates feed, refresh run | 19 and 20 Nov 2026 | https://www.fbil.org.in/wasdm/refrates/fetchfiltered?fromDate=2026-11-04&toDate=2026-11-30&authenticated=false | 30 Nov 2026 | `1eee87d80ce7b0247cefc2f94c3c9e5fb8f0f090c3ea0eb2b7485f1e6c4c962e` |
 | FBIL reference rates feed, second read | Latest rate in this response 23 Nov 2026 | https://www.fbil.org.in/wasdm/refrates/fetchfiltered?fromDate=2026-11-04&toDate=2026-11-30&authenticated=false | 30 Nov 2026 | `71fb635c1e98e0c66d83fd225d09ea4190ec6aa2f86c26c14fd9ab8285e967d0` |
+
+## Publisher check on 1 Dec 2026
+
+FBIL's public feed stopped at 23 Nov 2026, while RBI kept publishing the rate. `pipeline/refresh/refresh.py` now reads the RBI Reference Rate Archive. The archive gives the same rate as the CSV for every working day from 9 to 23 Nov 2026, and adds 25, 26, 27 and 30 Nov and 1 Dec. It has no rate for 24 Nov 2026 (Guru Nanak Jayanti), a market holiday. The RBI home page gives 92.0456 for 1 Dec at 1:00 pm IST, the same as the archive.
+
+The refresh of 1 Dec 2026 added GDP for Q2 2026-27 (7.9%) and IIP for October 2026 (13.2%), and revised IIP for September 2026 from 6.7% to 6.3% (final). Each value matches the press note or release below. MoSPI revised no earlier quarter of GDP.
+
+| Release or file checked | Release date | URL | Fetched | SHA-256 |
+| --- | --- | --- | --- | --- |
+| RBI Reference Rate Archive, USD, 9 Nov to 1 Dec 2026 | Daily through 1 Dec 2026 | https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx | 1 Dec 2026 | `94621c78d7b754fdcf2c9a6bcf6b9988f0cf99b6d66aa6e36b86c4f45031b6fa` |
+| RBI Current Rates, source FBIL | 1 Dec 2026, 1:00 pm IST | https://www.rbi.org.in/ | 1 Dec 2026 | `a753c79d175814e1487d2d4c3e572f1260f3444f7f248c62aedf6d1ea73d1840` |
+| FBIL reference rates feed | Latest rate in this response 23 Nov 2026 | https://www.fbil.org.in/wasdm/refrates/fetchfiltered?fromDate=2026-11-18&toDate=2026-12-01&authenticated=false | 1 Dec 2026 | `5ec792cdeec6e4ae05474cbb9c81d5c267f8578af0ada7d0ffc6fc17babbaad0` |
+| MoSPI Press Note on Quarterly Estimates of GDP for Q2 (July-September) 2026-27 | 30 Nov 2026, 4:00 pm | https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf | 1 Dec 2026 | `38d4f22a494648a076ece7a494f6eb0b647a0ac1b86ccaf007c0256eb7ac2e89` |
+| MoSPI Press Release, Quick Estimates of IIP for October 2026 (also PIB PRID 2343772) | 30 Nov 2026, 4:00 pm | https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf | 1 Dec 2026 | `f7b87c114ba70eea8a751e14b8771d448e64ae036a65ee093aabef34a1142b04` |
 
 ## Factories and small firms (ASI and ASUSE) raw files
 
