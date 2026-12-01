@@ -79,6 +79,29 @@ const historicalReligion: Source[] = [
   },
 ]
 
+const h01: Source = {
+  publisher: 'ORGI',
+  release: 'Census of India 2011, Table H-01, Census houses and the uses to which they are put, India and States',
+  released: '2021-01-19',
+  url: 'https://censusindia.gov.in/nada/index.php/catalog/9939/download/13051/DDW-HL0101-0000.xls',
+}
+
+const h01Census2001: Source = {
+  publisher: 'ORGI',
+  release: 'Census of India 2001, Table H-01, Census houses and the uses to which they are put, 35 state files',
+  released: '2021-02-13',
+  url: 'https://censusindia.gov.in/nada/index.php/catalog/?sk=PC01_H01',
+}
+
+const a02States: Source = {
+  publisher: 'ORGI',
+  release: 'Census of India 2011, Table A-02, Decadal variation in population 1901-2011, India and States',
+  released: '2022-06-01',
+  url: 'https://censusindia.gov.in/nada/index.php/catalog/43333/download/47001/00%20A%202-India.xls',
+}
+
+const CHECKED = '2026-11-30'
+
 const c16: Source = {
   publisher: 'ORGI',
   release: 'Census of India 2011, Table C-16, Population by mother tongue (language statement)',
@@ -151,6 +174,8 @@ const religionOthers1951: Series = {
 const religionTrendKeys = (label: string) => religionTrend.filter((s) => s.label === label).map((s) => s.key)
 
 const RELIGION_BY_STATE = 'religion-culture/religion-by-state-2011.csv'
+
+const PLACES_OF_WORSHIP = 'religion-culture/places-of-worship-by-state-2001-2011.csv'
 
 const religionSeries = (
   religion: (typeof RELIGIONS)[number],
@@ -340,6 +365,88 @@ const topic: Topic = {
       ],
     },
     {
+      title: 'How many buildings are places of worship?',
+      lede: 'In 2011, the Census counted {{3013315 lakh 2}} buildings used only as a place of worship. That is 249 for every lakh people.',
+      blocks: [
+        {
+          chart: {
+            kind: 'states',
+            slug: 'places-of-worship-by-state',
+            checked: CHECKED,
+            title: 'Places of worship per lakh people by state and UT, 2011',
+            subtitle: 'Census houses used only as a temple, mosque, church, gurudwara or other place of worship, per lakh people.',
+            punches: { office: 'ORGI', unit: 'per lakh people', period: '2011' },
+            note: 'A census house is a building or part of one with its own entrance. In 2011, Telangana was part of Andhra Pradesh and Ladakh part of Jammu and Kashmir.',
+            sources: [h01, a02States],
+            format: { decimals: 0 },
+            data: { file: PLACES_OF_WORSHIP, where: { period: '2011', residence: 'total' }, x: 'geography', y: 'per_lakh_people' },
+            open: 'map',
+            scale: 'seq',
+            short: 'Places of worship',
+            missing: { telangana: 'In Andhra Pradesh in 2011', ladakh: 'In Jammu and Kashmir in 2011' },
+            know: [
+              'The Census counts census houses: a building, or part of one, with its own main entrance. A temple complex with several entrances can count more than once.',
+              'A house counts only when it is used only for worship. A building used as both a home and a temple counts as residence-cum-other use.',
+              'The count comes from the houselisting, the first phase of Census 2011. The table does not split places of worship by religion.',
+              'Small UTs swing the rate. Lakshadweep, with 466 places of worship, has the highest rate.',
+              'ORGI publishes counts. The rate per lakh people is our calculation, marked Derived.',
+            ],
+            processing: [
+              'Read the India and state rows of Table H-01 (Excel): occupied census houses by use, total, rural and urban.',
+              'Check that every row adds up, and that the state counts sum to the India count.',
+              'Map each Census 2011 unit to a present-day state or UT. Leave Telangana and Ladakh empty.',
+              'Add the counts of Dadra and Nagar Haveli and of Daman and Diu.',
+              'Divide each count by the Census 2011 population of the unit (Table A-02), times one lakh, to two decimals.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+        {
+          text: 'Himachal Pradesh had 556 places of worship for every lakh people and Assam had 512. Delhi had 52.',
+        },
+        {
+          text: 'From 2001 to 2011, places of worship per lakh people rose from 233 to 249 across India. Assam rose most, from 338 to 512. Tripura fell from 402 to 282.',
+        },
+        {
+          chart: {
+            kind: 'slope',
+            slug: 'places-of-worship-change-by-state',
+            checked: CHECKED,
+            title: 'Places of worship per lakh people by state and UT, 2001 and 2011',
+            subtitle: 'Census houses used only as a place of worship, per lakh people, at Census 2001 and Census 2011.',
+            punches: { office: 'ORGI', unit: 'per lakh people', period: '2001 and 2011' },
+            note: 'Both censuses used the same units and the same definition. The 2001 India value adds the 35 state tables, marked Derived.',
+            sources: [h01Census2001, c01Census2001, h01, a02States],
+            format: { decimals: 0 },
+            series: [
+              { key: '2001', label: '2001', color: 'slate', file: PLACES_OF_WORSHIP, where: { period: '2001', residence: 'total' }, x: 'geography', y: 'per_lakh_people' },
+              { key: '2011', label: '2011', color: 'ink', file: PLACES_OF_WORSHIP, where: { period: '2011', residence: 'total' }, x: 'geography', y: 'per_lakh_people' },
+            ],
+            labels: ['himachal-pradesh', 'kerala'],
+            missing: {
+              telangana: 'In Andhra Pradesh in 2001 and 2011',
+              ladakh: 'In Jammu and Kashmir in 2001 and 2011',
+              manipur: 'No 2001 rate: the 2001 population count leaves out three sub-divisions of Senapati district',
+            },
+            know: [
+              'Census 2001 and Census 2011 had the same 35 states and UTs, and the same rule: a census house used only for worship.',
+              'ORGI published the 2001 table one state at a time, with no India row. The 2001 India count is the sum of the 35 state counts, marked Derived.',
+              'A rate can fall while the count rises, when the population grows faster. Tripura is the only state where the count fell.',
+              'Census 2001 population tables leave out the Mao-Maram, Paomata and Purul sub-divisions of Senapati district, Manipur. The 2001 house table does not say whether it does, so Manipur has no 2001 rate.',
+              'The rates are our calculation from published counts, marked Derived.',
+            ],
+            processing: [
+              'Read the state rows (Total) of the 35 Census 2001 H-01 files, and the India and state rows of the 2011 file.',
+              'Check that each row adds up: houses equal vacant plus occupied, and occupied equals the nine uses.',
+              'Add the 35 state counts for the 2001 India value. Add Dadra and Nagar Haveli and Daman and Diu in both years.',
+              'Divide each 2001 count by the Census 2001 population in Table C-01, and each 2011 count by the Census 2011 population in Table A-02, times one lakh.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+      ],
+    },
+    {
       title: 'Which mother tongues do people report?',
       lede: 'In 2011, 43.63% of people gave a mother tongue grouped under Hindi. Bengali came second (8.03%), then Marathi (6.86%).',
       blocks: [
@@ -492,7 +599,7 @@ const topic: Topic = {
     intro:
       'Religion and mother tongue are what each person told the census. We use the Census category names. Shares are derived from the published counts.',
     publisher: [
-      ['ORGI', 'The Office of the Registrar General and Census Commissioner, India, Ministry of Home Affairs. Runs the Census. Religion comes from Table C-01, mother tongue from Table C-16.'],
+      ['ORGI', 'The Office of the Registrar General and Census Commissioner, India, Ministry of Home Affairs. Runs the Census. Religion comes from Table C-01, mother tongue from Table C-16, and places of worship from Table H-01.'],
     ],
     frequency: [
       ['Census', 'Each census. Census 2011 is the latest.'],
@@ -514,11 +621,12 @@ const topic: Topic = {
     missing: [
       'No official count of religion or language exists after 2011.',
       'NFHS-5 (2019-21) reports household heads’ religion, but it is a sample survey.',
+      'No official table counts religious organisations, such as trusts, societies or waqfs, by state.',
       'ORGI states no open licence.',
     ],
   },
   // The board lists Table C-01 and its Appendix on one line; they are two files with two URLs.
-  sources: [c01States, c01Appendix, c01Census2001, ...historicalReligion, c16, gazette4505, gazette5913],
+  sources: [c01States, c01Appendix, c01Census2001, ...historicalReligion, h01, h01Census2001, a02States, c16, gazette4505, gazette5913],
   rail: [
     {
       title: 'Census 2027',

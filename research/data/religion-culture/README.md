@@ -16,6 +16,7 @@ of the household head. The shares use published counts and cover the population 
 3. How did the shares change between 1951 and 2011?
 4. Which languages do people speak as their mother tongue?
 5. What is the main language in each state?
+6. How many buildings serve as places of worship in each state, and how did that change from 2001 to 2011?
 
 ## Charts
 
@@ -69,6 +70,53 @@ Source blocks give publisher, table and period. See "Sources" for URLs and check
 | 2001 | C-01 excludes Mao-Maram, Paomata and Purul sub-divisions of Senapati district, Manipur. Its total of 1,028,610,328 is 127,108 below Table A-02, which includes estimates for those areas. The 2011 drop-in article gives rounded 2001 shares plus approximate counts. The article rounds Hindu, Muslim, Christian, Sikh, Buddhist and Jain shares to the same one-decimal values as the C-01 counts. Its Other religions share is 0.6% from the unrounded counts (0.65% at two decimals). |
 | 2011 | Use the national C-01 total of 1,210,854,977. All eight counts sum to that total. |
 
+### rel-04: Places of worship by state, 2011
+
+Added 30 Nov 2026.
+
+- Type: states (map, ranked bars, table). Rate per lakh people; the CSV also keeps the counts.
+- Unit: census houses; census houses per lakh people (derived).
+- Geography: India and 35 Census 2011 units mapped to geography.csv slugs. Period: Census 2011
+  (houselisting phase, held in 2010).
+- CSV: `places-of-worship-by-state-2001-2011.csv`. One row per census, unit and residence (total,
+  rural, urban). `value` is the published count of occupied census houses used as a "Place of
+  worship". `census_houses` is the published count of all census houses. `population` and
+  `per_lakh_people` (total rows only): the 2011 rate divides `value` by the Census 2011 population in
+  `population/population-by-state-2011.csv` (Table A-02). The 2001 rate divides by the Census 2001
+  population in Table C-01 (the same file as `religion-india-2001-2011.csv`).
+- Run `uv run --with xlrd python -I pipeline/religion-culture/build_places_of_worship.py` from the
+  repository root. The script stops unless each row adds up (houses = vacant + occupied; occupied =
+  nine uses, plus locked in 2011), Total = Rural + Urban in every unit, the 2011 units sum to India,
+  each 2001 file has its three state rows, and the 2001 C-01 India total is 1,028,610,328.
+- Sentence: "In 2011, the Census counted 3,013,315 census houses used only as a place of worship
+  (2,419,875 rural, 593,440 urban), 248.86 per lakh people."
+- Source: ORGI, Census of India 2011, Table H-01 "Census houses and the uses to which they are put",
+  India and States.
+- Notes: a census house is "a building or part of a building used or recognized as a separate unit
+  because of having a separate main entrance" (2011 Houselisting Instruction Manual, para 3.6). Use
+  code 8 applies only when the house is used exclusively as a place of worship. A residence-cum-temple
+  goes under residence-cum-other use. The table gives no split by religion and prints no rates.
+  The catalogue's column list leaves out "Place of worship", but the file has it.
+- Census 1991 Table H-1 (catalogue 35001) gives 1,782,873 for India excluding Jammu and Kashmir.
+  Not used: it leaves out a state, and its large-state values look rounded.
+
+### rel-05: Places of worship by state, 2001 and 2011
+
+Added 30 Nov 2026.
+
+- Type: slope chart, one line per state and UT from 2001 to 2011. Unit: census houses per lakh people (derived).
+- CSV: `places-of-worship-by-state-2001-2011.csv` (see rel-04).
+- Census 2001 publishes H-01 only as 35 state files (catalogue IDs 17339 to 17373, `PC01_H01-01` to
+  `-35`), with no India file. The catalogue search for `PC01_H01` returns exactly these 35 entries.
+  The 2001 India row (2,398,650; 233.19 per lakh people) is our sum of the 35 state rows, marked Derived.
+- Both censuses use the same 35 units and the same use code ("exclusively" a place of worship).
+  2001 has no "locked" column.
+- Manipur 2001 has no rate. Census 2001 population tables (C-01) leave out the Mao-Maram, Paomata
+  and Purul sub-divisions of Senapati district. The H-01 state file does not say whether it does too.
+- Sentence: "From 2001 to 2011, places of worship per lakh people rose from 233.19 to 248.86 across
+  India. Assam rose from 338.37 to 512.15. Tripura fell from 402.35 to 282.15; it is the only unit
+  where the count fell (12,872 to 10,366)."
+
 ### lang-01: Languages by mother-tongue speakers, India, 2011
 
 - Type: ranked bar (22 scheduled languages; option to show the largest non-scheduled ones).
@@ -119,7 +167,52 @@ Parsing script: pipeline/religion-culture/build_religion.py (run with `python3 -
 | ORGI, Census of India | Census 2011 Table C-01 Appendix, communities under "Other religions and persuasions" | Catalog entry 21 Jan 2021 | 2011 | https://censusindia.gov.in/nada/index.php/catalog/11398/download/14511/DDW00C-01%20Appendix%20MDDS.xlsx | As above | e82148f2c8e2b7c757efcbcf8940169941b7b718627ed43210341e291022a79b |
 | ORGI, Census of India | Census 2001 Table C-01, Population by religious community, India and States | Catalog entry 13 Feb 2021 | 2001 | https://censusindia.gov.in/nada/index.php/catalog/21462/download/24594/PC01_C01_00.xls | As above | b459efe12563a9a11650de36fa13570b619c9df4c136f07624593e59c745cc4e |
 | ORGI, Census of India | Census 2011 Table C-16, Population by mother tongue, India and States (language statement) | Catalog entry 4 Jul 2022 | 2011 | https://censusindia.gov.in/nada/index.php/catalog/10191/download/13303/DDW-C16-STMT-MDDS-0000.XLSX | As above | b800cd544d7196c9bbc3c88ec1814138b8b7c8d4ccb7a5a2263a84e4bbf28f83 |
+| ORGI, Census of India | Census 2011 Table H-01, Census houses and the uses to which they are put, India and States (Excel). Read 30 Nov 2026 | Catalog entry 19 Jan 2021 | 2011 | https://censusindia.gov.in/nada/index.php/catalog/9939/download/13051/DDW-HL0101-0000.xls | As above | 093eacf1d815631cef59c0843fb63600382377854bc0a57e3a7445c07a75c734 |
+| ORGI, Census of India | Census 2001 Table H-01, Census houses and the uses to which they are put, 35 state files (Excel). Read 30 Nov 2026 | Catalog entries 13 Feb 2021 | 2001 | https://censusindia.gov.in/nada/index.php/catalog/?sk=PC01_H01 (files `.../catalog/<17338+SS>/download/<20470+SS>/PC01_H01_<SS>.xls`) | As above | One per file: see "Census 2001 H-01 state files" below |
 | ORGI | Gazette S.O. 4505(E): questions for Census 2027 phase II (includes religion, SC/ST/caste, mother tongue) | 14 Aug 2026 | Census 2027 | https://censusindia.gov.in/nada/index.php/catalog/47163/download/51410/GAZ_NOTIFICATION_15.pdf | As above | 02a1273c2f61c2f29f01969d801a6d66436225a28f581341df4c4058d8ae2170 |
+
+### Census 2001 H-01 state files
+
+ORGI, Census of India 2001, Table H-01, one file per state (catalogue entries created 13 Feb 2021).
+Read on 30 Nov 2026. Local path: `raw/religion-culture/census-h01-2001/`.
+
+| File | URL | SHA-256 |
+| --- | --- | --- |
+| `PC01_H01_01.xls` | https://censusindia.gov.in/nada/index.php/catalog/17339/download/20471/PC01_H01_01.xls | `76cca46043d624161aab97b8e1b15ac3068d666415ea580cbcb64a40c7f69be8` |
+| `PC01_H01_02.xls` | https://censusindia.gov.in/nada/index.php/catalog/17340/download/20472/PC01_H01_02.xls | `7781388d44ca4c65be9da9714b74c87aeae83dc99660115a9282cb655eb7adc9` |
+| `PC01_H01_03.xls` | https://censusindia.gov.in/nada/index.php/catalog/17341/download/20473/PC01_H01_03.xls | `2b3cd34e145644394e5f723524698a624b835cc96fc2ffa6ae48450fcebed9a1` |
+| `PC01_H01_04.xls` | https://censusindia.gov.in/nada/index.php/catalog/17342/download/20474/PC01_H01_04.xls | `db2de685d6d146930417f6a0e149f6be772cd24b848e6db1924697b1ac9bea10` |
+| `PC01_H01_05.xls` | https://censusindia.gov.in/nada/index.php/catalog/17343/download/20475/PC01_H01_05.xls | `35e7f4d630a1da5f8c350608acd5700fc1c427d8294136f4f1cae774f854a30d` |
+| `PC01_H01_06.xls` | https://censusindia.gov.in/nada/index.php/catalog/17344/download/20476/PC01_H01_06.xls | `4792377049e108ebf782222c636d1862cdb594cf94fb527c153a9107de33b001` |
+| `PC01_H01_07.xls` | https://censusindia.gov.in/nada/index.php/catalog/17345/download/20477/PC01_H01_07.xls | `e936f4b4b2f63a552091dde37e55b06520ea5dbc9ce455d27d22c9c118921fb6` |
+| `PC01_H01_08.xls` | https://censusindia.gov.in/nada/index.php/catalog/17346/download/20478/PC01_H01_08.xls | `134bd54b23d7b315c242cf248cd2e14d403f7caf51c55aeaa1ee4920c9ef7eb6` |
+| `PC01_H01_09.xls` | https://censusindia.gov.in/nada/index.php/catalog/17347/download/20479/PC01_H01_09.xls | `4166d0c91edcd24dd91f98f28878ae4b7dad5fa038a1a1acd02d26923a61d301` |
+| `PC01_H01_10.xls` | https://censusindia.gov.in/nada/index.php/catalog/17348/download/20480/PC01_H01_10.xls | `b88687fb585f86d35bb3eced86f207dccbc16c20c5979810a70c39bd58a3a5ff` |
+| `PC01_H01_11.xls` | https://censusindia.gov.in/nada/index.php/catalog/17349/download/20481/PC01_H01_11.xls | `88a69341c331f96ea91acde5d9f65821a0e02c76cb446849a732af129706bd17` |
+| `PC01_H01_12.xls` | https://censusindia.gov.in/nada/index.php/catalog/17350/download/20482/PC01_H01_12.xls | `6ca1223c8955c3e83db5b2959da44fa536ae595fd62e9ece61fbbe396d351072` |
+| `PC01_H01_13.xls` | https://censusindia.gov.in/nada/index.php/catalog/17351/download/20483/PC01_H01_13.xls | `baa7802ae6e8b38abce148f3b19f1811d5bd936ea482f2e46bf9be83c5eaf0d4` |
+| `PC01_H01_14.xls` | https://censusindia.gov.in/nada/index.php/catalog/17352/download/20484/PC01_H01_14.xls | `0cfb5c848ee1a2bc55eb955df75ccf0a07f2136859b0ade5cc18a4c7d97f59f0` |
+| `PC01_H01_15.xls` | https://censusindia.gov.in/nada/index.php/catalog/17353/download/20485/PC01_H01_15.xls | `0fffb114bd9db0f7a765e940e921b4c1b94656f94503132c5586d23fb843866e` |
+| `PC01_H01_16.xls` | https://censusindia.gov.in/nada/index.php/catalog/17354/download/20486/PC01_H01_16.xls | `6cb810f1269eb76b4c9ef9ebca26bfd76a3a15ff4b9f638d79d262103b72b473` |
+| `PC01_H01_17.xls` | https://censusindia.gov.in/nada/index.php/catalog/17355/download/20487/PC01_H01_17.xls | `ff8ea87aa75ac57a80fcd822f8f4c664d1b60e4d97a30d8fb7715d94c6976ac9` |
+| `PC01_H01_18.xls` | https://censusindia.gov.in/nada/index.php/catalog/17356/download/20488/PC01_H01_18.xls | `f32caef0e3c2cd6562a7b4a2aaa8668ed078dccfbbc1ac40950d66e7491cadf4` |
+| `PC01_H01_19.xls` | https://censusindia.gov.in/nada/index.php/catalog/17357/download/20489/PC01_H01_19.xls | `9cb9e6a13ef1e58984f37afc200dbe5d8ff1eed7848f99d79399be40f5d87c9a` |
+| `PC01_H01_20.xls` | https://censusindia.gov.in/nada/index.php/catalog/17358/download/20490/PC01_H01_20.xls | `102e7839ee8bbd1601778bb5acb16c2751c34dccde77ba6cb5b281294b6ad932` |
+| `PC01_H01_21.xls` | https://censusindia.gov.in/nada/index.php/catalog/17359/download/20491/PC01_H01_21.xls | `af7a0f4cab668edfce2ec29ae54313430aa9b05fbe2bad6dc57d71f29a0c12a1` |
+| `PC01_H01_22.xls` | https://censusindia.gov.in/nada/index.php/catalog/17360/download/20492/PC01_H01_22.xls | `e6ed7ee176d8bbc2e7e49ac21a45db7bc96c72d9cb5e37f56c2ffed6ad54e96f` |
+| `PC01_H01_23.xls` | https://censusindia.gov.in/nada/index.php/catalog/17361/download/20493/PC01_H01_23.xls | `d4cb6f3803bea74f69726815363dcc83ca4f4ecabe01012c660f677d3f0b27a9` |
+| `PC01_H01_24.xls` | https://censusindia.gov.in/nada/index.php/catalog/17362/download/20494/PC01_H01_24.xls | `cf2057f65ec344164d956ad47bd7c79e9963ab3c5972200f6a7c3ad5928c6117` |
+| `PC01_H01_25.xls` | https://censusindia.gov.in/nada/index.php/catalog/17363/download/20495/PC01_H01_25.xls | `5765c5a725559ed33f6a627c41e6c509601e4c62d2883d6612311abf59aa9982` |
+| `PC01_H01_26.xls` | https://censusindia.gov.in/nada/index.php/catalog/17364/download/20496/PC01_H01_26.xls | `e35bc3b37b281e24a24d7f6bb14beb876eaf5b7a721b45db537a5ce70079c471` |
+| `PC01_H01_27.xls` | https://censusindia.gov.in/nada/index.php/catalog/17365/download/20497/PC01_H01_27.xls | `b4bafad42ee2d01d89dd2b515e66399c626ff8293a51fffa1c75e3c72515a08e` |
+| `PC01_H01_28.xls` | https://censusindia.gov.in/nada/index.php/catalog/17366/download/20498/PC01_H01_28.xls | `e4040a1ed60cd2cdb94273764ffc4ad0ffa4ec75471e67dd784b80fb9ef89d63` |
+| `PC01_H01_29.xls` | https://censusindia.gov.in/nada/index.php/catalog/17367/download/20499/PC01_H01_29.xls | `214704ae3bf7c8e4a6c178d3bf50d4a1c24807029754ded075e3de84c56a4713` |
+| `PC01_H01_30.xls` | https://censusindia.gov.in/nada/index.php/catalog/17368/download/20500/PC01_H01_30.xls | `01d657925cabca24ab00d05b075b5f6c5343761fb44dcb1bb4986139ed6171fb` |
+| `PC01_H01_31.xls` | https://censusindia.gov.in/nada/index.php/catalog/17369/download/20501/PC01_H01_31.xls | `48915cacdad42dbf893cbc0904dad32a49135890433f2c5238f9c44daac990d0` |
+| `PC01_H01_32.xls` | https://censusindia.gov.in/nada/index.php/catalog/17370/download/20502/PC01_H01_32.xls | `3c4a83936cb76014741c882d70c1e160366651dfacc4cd9ce1521fde0508c489` |
+| `PC01_H01_33.xls` | https://censusindia.gov.in/nada/index.php/catalog/17371/download/20503/PC01_H01_33.xls | `86f11c0f26294e5a2e0086f7b76eccd22bb89b9a6825eaa36d868707109ec329` |
+| `PC01_H01_34.xls` | https://censusindia.gov.in/nada/index.php/catalog/17372/download/20504/PC01_H01_34.xls | `0abeafa552b64fbca6967fc55901a448dcdb6e235ab09ddc19e331b2d85d9025` |
+| `PC01_H01_35.xls` | https://censusindia.gov.in/nada/index.php/catalog/17373/download/20505/PC01_H01_35.xls | `48c112f132fad5797d6157fec6fcf708527994a0eeadc7da852af125caed6428` |
 
 ### National religion trend inputs
 
@@ -154,6 +247,14 @@ ORGI published all the files below. Read on 18 Nov 2026. Paths are under `raw/re
   spoken". Bilingual and trilingual counts are in Table C-17, which I did not process.
 - Religion 2001 to 2011: the 2001 C-01 total excludes three Manipur sub-divisions. Uttarakhand
   (Uttaranchal), Odisha (Orissa) and Puducherry (Pondicherry) appear under older names in 2001.
+- Religious organisations (checked 30 Nov 2026). No official table counts religious bodies by
+  state. The MoSPI Economic Census 2013-14 codes activity at NIC 3 digits only (949 mixes religious,
+  political and other membership bodies). The Seventh Economic Census was not published. The MoSPI
+  non-profit institutions study (March 2012) counts 1,52,288 registered societies for religion, to
+  March 2008, but only for India. FCRA (MHA) gives no dated count by nature, and its dashboard needs
+  permission to reuse. Waqf properties by board (PIB, 3 Apr 2025) come from WAMSI, which the
+  Ministry of Minority Affairs closed as unreliable (PIB, 9 Dec 2025). NGO Darpan has no public counts
+  by sector. See `research/source-discovery.md`.
 - Licence: no open licence is stated. The catalog pages say "Rights Reserved". Confirm reuse terms
   before publishing.
 

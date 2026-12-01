@@ -1,0 +1,223 @@
+geography,name,name_as_published,period,residence,value,unit,census_houses,population,per_lakh_people,note
+india,India,,2001,total,2398650,census houses,249095869,1028610328,233.19,"Derived: sum of the 35 state rows of the 2001 H-01 state files; ORGI publishes no India row. Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+india,India,,2001,rural,1982515,census houses,177537513,,,Derived: sum of the 35 state rows of the 2001 H-01 state files; ORGI publishes no India row
+india,India,,2001,urban,416135,census houses,71558356,,,Derived: sum of the 35 state rows of the 2001 H-01 state files; ORGI publishes no India row
+andhra-pradesh,Andhra Pradesh,ANDHRA PRADESH,2001,total,159025,census houses,20010344,76210007,208.67,"Census unit: undivided Andhra Pradesh, includes present-day Telangana. Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+andhra-pradesh,Andhra Pradesh,ANDHRA PRADESH,2001,rural,140243,census houses,15030641,,,"Census unit: undivided Andhra Pradesh, includes present-day Telangana"
+andhra-pradesh,Andhra Pradesh,ANDHRA PRADESH,2001,urban,18782,census houses,4979703,,,"Census unit: undivided Andhra Pradesh, includes present-day Telangana"
+arunachal-pradesh,Arunachal Pradesh,ARUNACHAL PRADESH,2001,total,2363,census houses,283760,1097968,215.22,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+arunachal-pradesh,Arunachal Pradesh,ARUNACHAL PRADESH,2001,rural,2162,census houses,217766,,,
+arunachal-pradesh,Arunachal Pradesh,ARUNACHAL PRADESH,2001,urban,201,census houses,65994,,,
+assam,Assam,ASSAM,2001,total,90194,census houses,6168994,26655528,338.37,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+assam,Assam,ASSAM,2001,rural,82182,census houses,5194290,,,
+assam,Assam,ASSAM,2001,urban,8012,census houses,974704,,,
+bihar,Bihar,BIHAR,2001,total,138493,census houses,16316527,82998509,166.86,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+bihar,Bihar,BIHAR,2001,rural,125479,census houses,14575906,,,
+bihar,Bihar,BIHAR,2001,urban,13014,census houses,1740621,,,
+chhattisgarh,Chhattisgarh,CHHATTISGARH,2001,total,46095,census houses,4998726,20833803,221.25,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+chhattisgarh,Chhattisgarh,CHHATTISGARH,2001,rural,40007,census houses,4017722,,,
+chhattisgarh,Chhattisgarh,CHHATTISGARH,2001,urban,6088,census houses,981004,,,
+goa,Goa,GOA,2001,total,5686,census houses,458868,1347668,421.91,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+goa,Goa,GOA,2001,rural,3985,census houses,224683,,,
+goa,Goa,GOA,2001,urban,1701,census houses,234185,,,
+gujarat,Gujarat,GUJARAT,2001,total,142135,census houses,12446995,50671017,280.51,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+gujarat,Gujarat,GUJARAT,2001,rural,110078,census houses,7525173,,,
+gujarat,Gujarat,GUJARAT,2001,urban,32057,census houses,4921822,,,
+haryana,Haryana,HARYANA,2001,total,24519,census houses,5106275,21144564,115.96,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+haryana,Haryana,HARYANA,2001,rural,18137,census houses,3544484,,,
+haryana,Haryana,HARYANA,2001,urban,6382,census houses,1561791,,,
+himachal-pradesh,Himachal Pradesh,HIMACHAL PRADESH,2001,total,26526,census houses,2408922,6077900,436.43,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+himachal-pradesh,Himachal Pradesh,HIMACHAL PRADESH,2001,rural,25105,census houses,2168339,,,
+himachal-pradesh,Himachal Pradesh,HIMACHAL PRADESH,2001,urban,1421,census houses,240583,,,
+jharkhand,Jharkhand,JHARKHAND,2001,total,50110,census houses,5838522,26945829,185.97,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+jharkhand,Jharkhand,JHARKHAND,2001,rural,42617,census houses,4489207,,,
+jharkhand,Jharkhand,JHARKHAND,2001,urban,7493,census houses,1349315,,,
+karnataka,Karnataka,KARNATAKA,2001,total,207332,census houses,13830096,52850562,392.30,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+karnataka,Karnataka,KARNATAKA,2001,rural,174035,census houses,8998481,,,
+karnataka,Karnataka,KARNATAKA,2001,urban,33297,census houses,4831615,,,
+kerala,Kerala,KERALA,2001,total,101140,census houses,9356874,31841374,317.64,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+kerala,Kerala,KERALA,2001,rural,81402,census houses,6894776,,,
+kerala,Kerala,KERALA,2001,urban,19738,census houses,2462098,,,
+madhya-pradesh,Madhya Pradesh,MADHYA PRADESH,2001,total,142452,census houses,14019346,60348023,236.05,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+madhya-pradesh,Madhya Pradesh,MADHYA PRADESH,2001,rural,114828,census houses,10392537,,,
+madhya-pradesh,Madhya Pradesh,MADHYA PRADESH,2001,urban,27624,census houses,3626809,,,
+maharashtra,Maharashtra,MAHARASHTRA,2001,total,220458,census houses,25601389,96878627,227.56,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+maharashtra,Maharashtra,MAHARASHTRA,2001,rural,169052,census houses,14408995,,,
+maharashtra,Maharashtra,MAHARASHTRA,2001,urban,51406,census houses,11192394,,,
+manipur,Manipur,MANIPUR,2001,total,5251,census houses,492371,,,"No rate: Census 2001 population tables leave out Mao-Maram, Paomata and Purul sub-divisions of Senapati district; H-01 does not state its coverage"
+manipur,Manipur,MANIPUR,2001,rural,4116,census houses,362029,,,
+manipur,Manipur,MANIPUR,2001,urban,1135,census houses,130342,,,
+meghalaya,Meghalaya,MEGHALAYA,2001,total,5771,census houses,520602,2318822,248.88,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+meghalaya,Meghalaya,MEGHALAYA,2001,rural,5289,census houses,401392,,,
+meghalaya,Meghalaya,MEGHALAYA,2001,urban,482,census houses,119210,,,
+mizoram,Mizoram,MIZORAM,2001,total,3154,census houses,190069,888573,354.95,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+mizoram,Mizoram,MIZORAM,2001,rural,2062,census houses,91188,,,
+mizoram,Mizoram,MIZORAM,2001,urban,1092,census houses,98881,,,
+nagaland,Nagaland,NAGALAND,2001,total,2360,census houses,380345,1990036,118.59,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+nagaland,Nagaland,NAGALAND,2001,rural,1978,census houses,294918,,,
+nagaland,Nagaland,NAGALAND,2001,urban,382,census houses,85427,,,
+odisha,Odisha,ORISSA,2001,total,103350,census houses,9873029,36804660,280.81,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+odisha,Odisha,ORISSA,2001,rural,92119,census houses,8378507,,,
+odisha,Odisha,ORISSA,2001,urban,11231,census houses,1494522,,,
+punjab,Punjab,PUNJAB,2001,total,46493,census houses,5967476,24358999,190.87,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+punjab,Punjab,PUNJAB,2001,rural,37307,census houses,3805075,,,
+punjab,Punjab,PUNJAB,2001,urban,9186,census houses,2162401,,,
+rajasthan,Rajasthan,RAJASTHAN,2001,total,166766,census houses,12937733,56507188,295.12,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+rajasthan,Rajasthan,RAJASTHAN,2001,rural,140030,census houses,9737544,,,
+rajasthan,Rajasthan,RAJASTHAN,2001,urban,26736,census houses,3200189,,,
+sikkim,Sikkim,SIKKIM,2001,total,1049,census houses,128843,540851,193.95,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+sikkim,Sikkim,SIKKIM,2001,rural,977,census houses,109955,,,
+sikkim,Sikkim,SIKKIM,2001,urban,72,census houses,18888,,,
+tamil-nadu,Tamil Nadu,TAMIL NADU,2001,total,130346,census houses,16996604,62405679,208.87,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+tamil-nadu,Tamil Nadu,TAMIL NADU,2001,rural,94770,census houses,9724711,,,
+tamil-nadu,Tamil Nadu,TAMIL NADU,2001,urban,35576,census houses,7271893,,,
+telangana,Telangana,,2001,total,,census houses,,,,Not a separate unit in Census 2001 or 2011 tables; counted in andhra-pradesh
+telangana,Telangana,,2001,rural,,census houses,,,,Not a separate unit in Census 2001 or 2011 tables; counted in andhra-pradesh
+telangana,Telangana,,2001,urban,,census houses,,,,Not a separate unit in Census 2001 or 2011 tables; counted in andhra-pradesh
+tripura,Tripura,TRIPURA,2001,total,12872,census houses,863183,3199203,402.35,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+tripura,Tripura,TRIPURA,2001,rural,11240,census houses,701155,,,
+tripura,Tripura,TRIPURA,2001,urban,1632,census houses,162028,,,
+uttar-pradesh,Uttar Pradesh,UTTAR PRADESH,2001,total,265270,census houses,34301455,166197921,159.61,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+uttar-pradesh,Uttar Pradesh,UTTAR PRADESH,2001,rural,218851,census houses,27178983,,,
+uttar-pradesh,Uttar Pradesh,UTTAR PRADESH,2001,urban,46419,census houses,7122472,,,
+uttarakhand,Uttarakhand,UTTARANCHAL,2001,total,25959,census houses,2566282,8489349,305.78,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+uttarakhand,Uttarakhand,UTTARANCHAL,2001,rural,23289,census houses,2012630,,,
+uttarakhand,Uttarakhand,UTTARANCHAL,2001,urban,2670,census houses,553652,,,
+west-bengal,West Bengal,WEST BENGAL,2001,total,228452,census houses,20140157,80176197,284.94,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+west-bengal,West Bengal,WEST BENGAL,2001,rural,190072,census houses,14413311,,,
+west-bengal,West Bengal,WEST BENGAL,2001,urban,38380,census houses,5726846,,,
+andaman-nicobar,Andaman and Nicobar Islands,ANDAMAN & NICOBAR ISLANDS,2001,total,1121,census houses,104222,356152,314.75,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+andaman-nicobar,Andaman and Nicobar Islands,ANDAMAN & NICOBAR ISLANDS,2001,rural,928,census houses,71836,,,
+andaman-nicobar,Andaman and Nicobar Islands,ANDAMAN & NICOBAR ISLANDS,2001,urban,193,census houses,32386,,,
+chandigarh,Chandigarh,CHANDIGARH,2001,total,340,census houses,244134,900635,37.75,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+chandigarh,Chandigarh,CHANDIGARH,2001,rural,80,census houses,26428,,,
+chandigarh,Chandigarh,CHANDIGARH,2001,urban,260,census houses,217706,,,
+dnh-dd,Dadra and Nagar Haveli and Daman and Diu,DAMAN & DIU + DADRA & NAGAR HAVELI,2001,total,718,census houses,111405,378694,189.60,"Derived: sum of Dadra and Nagar Haveli and Daman and Diu as published. Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+dnh-dd,Dadra and Nagar Haveli and Daman and Diu,DAMAN & DIU + DADRA & NAGAR HAVELI,2001,rural,436,census houses,75239,,,Derived: sum of Dadra and Nagar Haveli and Daman and Diu as published
+dnh-dd,Dadra and Nagar Haveli and Daman and Diu,DAMAN & DIU + DADRA & NAGAR HAVELI,2001,urban,282,census houses,36166,,,Derived: sum of Dadra and Nagar Haveli and Daman and Diu as published
+delhi,Delhi,DELHI,2001,total,8249,census houses,3379956,13850507,59.56,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+delhi,Delhi,DELHI,2001,rural,719,census houses,244688,,,
+delhi,Delhi,DELHI,2001,urban,7530,census houses,3135268,,,
+jammu-kashmir,Jammu and Kashmir,JAMMU & KASHMIR,2001,total,32025,census houses,2768552,10143700,315.71,"Census unit: former state of Jammu and Kashmir, includes present-day Ladakh. Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+jammu-kashmir,Jammu and Kashmir,JAMMU & KASHMIR,2001,rural,27593,census houses,2125486,,,"Census unit: former state of Jammu and Kashmir, includes present-day Ladakh"
+jammu-kashmir,Jammu and Kashmir,JAMMU & KASHMIR,2001,urban,4432,census houses,643066,,,"Census unit: former state of Jammu and Kashmir, includes present-day Ladakh"
+ladakh,Ladakh,,2001,total,,census houses,,,,Not a separate unit in Census 2001 or 2011 tables; counted in jammu-kashmir
+ladakh,Ladakh,,2001,rural,,census houses,,,,Not a separate unit in Census 2001 or 2011 tables; counted in jammu-kashmir
+ladakh,Ladakh,,2001,urban,,census houses,,,,Not a separate unit in Census 2001 or 2011 tables; counted in jammu-kashmir
+lakshadweep,Lakshadweep,LAKSHADWEEP,2001,total,430,census houses,16607,60650,708.99,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+lakshadweep,Lakshadweep,LAKSHADWEEP,2001,rural,303,census houses,9459,,,
+lakshadweep,Lakshadweep,LAKSHADWEEP,2001,urban,127,census houses,7148,,,
+puducherry,Puducherry,PONDICHERRY,2001,total,2146,census houses,267206,974345,220.25,"Per lakh people derived: count / Census 2001 population (Table C-01) x 100,000"
+puducherry,Puducherry,PONDICHERRY,2001,rural,1044,census houses,89979,,,
+puducherry,Puducherry,PONDICHERRY,2001,urban,1102,census houses,177227,,,
+india,India,INDIA,2011,total,3013315,census houses,330886373,1210854977,248.86,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+india,India,INDIA,2011,rural,2419875,census houses,220746520,,,
+india,India,INDIA,2011,urban,593440,census houses,110139853,,,
+andhra-pradesh,Andhra Pradesh,ANDHRA PRADESH,2011,total,191418,census houses,25594996,84580777,226.31,"Census unit: undivided Andhra Pradesh, includes present-day Telangana. Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+andhra-pradesh,Andhra Pradesh,ANDHRA PRADESH,2011,rural,164825,census houses,17174077,,,"Census unit: undivided Andhra Pradesh, includes present-day Telangana"
+andhra-pradesh,Andhra Pradesh,ANDHRA PRADESH,2011,urban,26593,census houses,8420919,,,"Census unit: undivided Andhra Pradesh, includes present-day Telangana"
+arunachal-pradesh,Arunachal Pradesh,ARUNACHAL PRADESH,2011,total,3427,census houses,375960,1383727,247.66,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+arunachal-pradesh,Arunachal Pradesh,ARUNACHAL PRADESH,2011,rural,2960,census houses,270546,,,
+arunachal-pradesh,Arunachal Pradesh,ARUNACHAL PRADESH,2011,urban,467,census houses,105414,,,
+assam,Assam,ASSAM,2011,total,159818,census houses,9074503,31205576,512.15,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+assam,Assam,ASSAM,2011,rural,142210,census houses,7588998,,,
+assam,Assam,ASSAM,2011,urban,17608,census houses,1485505,,,
+bihar,Bihar,BIHAR,2011,total,166560,census houses,23414674,104099452,160.00,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+bihar,Bihar,BIHAR,2011,rural,150338,census houses,20713342,,,
+bihar,Bihar,BIHAR,2011,urban,16222,census houses,2701332,,,
+chhattisgarh,Chhattisgarh,CHATTISGARH,2011,total,62015,census houses,6799689,25545198,242.77,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+chhattisgarh,Chhattisgarh,CHATTISGARH,2011,rural,50539,census houses,5164079,,,
+chhattisgarh,Chhattisgarh,CHATTISGARH,2011,urban,11476,census houses,1635610,,,
+goa,Goa,GOA,2011,total,5964,census houses,576582,1458545,408.90,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+goa,Goa,GOA,2011,rural,3264,census houses,204479,,,
+goa,Goa,GOA,2011,urban,2700,census houses,372103,,,
+gujarat,Gujarat,GUJARAT,2011,total,181854,census houses,17524030,60439692,300.89,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+gujarat,Gujarat,GUJARAT,2011,rural,137615,census houses,9293240,,,
+gujarat,Gujarat,GUJARAT,2011,urban,44239,census houses,8230790,,,
+haryana,Haryana,HARYANA,2011,total,33315,census houses,7088008,25351462,131.41,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+haryana,Haryana,HARYANA,2011,rural,24873,census houses,4444365,,,
+haryana,Haryana,HARYANA,2011,urban,8442,census houses,2643643,,,
+himachal-pradesh,Himachal Pradesh,HIMACHAL PRADESH,2011,total,38199,census houses,2933663,6864602,556.46,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+himachal-pradesh,Himachal Pradesh,HIMACHAL PRADESH,2011,rural,36244,census houses,2612611,,,
+himachal-pradesh,Himachal Pradesh,HIMACHAL PRADESH,2011,urban,1955,census houses,321052,,,
+jharkhand,Jharkhand,JHARKHAND,2011,total,64336,census houses,7796033,32988134,195.03,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+jharkhand,Jharkhand,JHARKHAND,2011,rural,53115,census houses,5746528,,,
+jharkhand,Jharkhand,JHARKHAND,2011,urban,11221,census houses,2049505,,,
+karnataka,Karnataka,KARNATAKA,2011,total,219915,census houses,17999066,61095297,359.95,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+karnataka,Karnataka,KARNATAKA,2011,rural,179036,census houses,10620687,,,
+karnataka,Karnataka,KARNATAKA,2011,urban,40879,census houses,7378379,,,
+kerala,Kerala,KERALA,2011,total,105562,census houses,11217853,33406061,316.00,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+kerala,Kerala,KERALA,2011,rural,62057,census houses,5857785,,,
+kerala,Kerala,KERALA,2011,urban,43505,census houses,5360068,,,
+madhya-pradesh,Madhya Pradesh,MADHYA PRADESH,2011,total,170240,census houses,18498763,72626809,234.40,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+madhya-pradesh,Madhya Pradesh,MADHYA PRADESH,2011,rural,135495,census houses,13453987,,,
+madhya-pradesh,Madhya Pradesh,MADHYA PRADESH,2011,urban,34745,census houses,5044776,,,
+maharashtra,Maharashtra,MAHARASHTRA,2011,total,278768,census houses,33569762,112374333,248.07,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+maharashtra,Maharashtra,MAHARASHTRA,2011,rural,205496,census houses,17519193,,,
+maharashtra,Maharashtra,MAHARASHTRA,2011,urban,73272,census houses,16050569,,,
+manipur,Manipur,MANIPUR,2011,total,5724,census houses,660570,2855794,200.43,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+manipur,Manipur,MANIPUR,2011,rural,4040,census houses,448443,,,
+manipur,Manipur,MANIPUR,2011,urban,1684,census houses,212127,,,
+meghalaya,Meghalaya,MEGHALAYA,2011,total,7005,census houses,721467,2966889,236.11,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+meghalaya,Meghalaya,MEGHALAYA,2011,rural,6377,census houses,553593,,,
+meghalaya,Meghalaya,MEGHALAYA,2011,urban,628,census houses,167874,,,
+mizoram,Mizoram,MIZORAM,2011,total,3875,census houses,269431,1097206,353.17,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+mizoram,Mizoram,MIZORAM,2011,rural,2375,census houses,123347,,,
+mizoram,Mizoram,MIZORAM,2011,urban,1500,census houses,146084,,,
+nagaland,Nagaland,NAGALAND,2011,total,3168,census houses,534424,1978502,160.12,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+nagaland,Nagaland,NAGALAND,2011,rural,2354,census houses,360385,,,
+nagaland,Nagaland,NAGALAND,2011,urban,814,census houses,174039,,,
+odisha,Odisha,ODISHA,2011,total,133789,census houses,12759133,41974218,318.74,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+odisha,Odisha,ODISHA,2011,rural,116996,census houses,10554975,,,
+odisha,Odisha,ODISHA,2011,urban,16793,census houses,2204158,,,
+punjab,Punjab,PUNJAB,2011,total,63244,census houses,7847447,27743338,227.96,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+punjab,Punjab,PUNJAB,2011,rural,49931,census houses,4668757,,,
+punjab,Punjab,PUNJAB,2011,urban,13313,census houses,3178690,,,
+rajasthan,Rajasthan,RAJASTHAN,2011,total,224269,census houses,18070963,68548437,327.17,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+rajasthan,Rajasthan,RAJASTHAN,2011,rural,187799,census houses,13296654,,,
+rajasthan,Rajasthan,RAJASTHAN,2011,urban,36470,census houses,4774309,,,
+sikkim,Sikkim,SIKKIM,2011,total,1407,census houses,169022,610577,230.44,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+sikkim,Sikkim,SIKKIM,2011,rural,1185,census houses,115395,,,
+sikkim,Sikkim,SIKKIM,2011,urban,222,census houses,53627,,,
+tamil-nadu,Tamil Nadu,TAMIL NADU,2011,total,170553,census houses,23166721,72147030,236.40,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+tamil-nadu,Tamil Nadu,TAMIL NADU,2011,rural,123973,census houses,11937264,,,
+tamil-nadu,Tamil Nadu,TAMIL NADU,2011,urban,46580,census houses,11229457,,,
+telangana,Telangana,,2011,total,,census houses,,,,Not a separate unit in Census 2001 or 2011 tables; counted in andhra-pradesh
+telangana,Telangana,,2011,rural,,census houses,,,,Not a separate unit in Census 2001 or 2011 tables; counted in andhra-pradesh
+telangana,Telangana,,2011,urban,,census houses,,,,Not a separate unit in Census 2001 or 2011 tables; counted in andhra-pradesh
+tripura,Tripura,TRIPURA,2011,total,10366,census houses,1066863,3673917,282.15,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+tripura,Tripura,TRIPURA,2011,rural,8034,census houses,748686,,,
+tripura,Tripura,TRIPURA,2011,urban,2332,census houses,318177,,,
+uttar-pradesh,Uttar Pradesh,UTTAR PRADESH,2011,total,354421,census houses,45172443,199812341,177.38,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+uttar-pradesh,Uttar Pradesh,UTTAR PRADESH,2011,rural,295399,census houses,34726215,,,
+uttar-pradesh,Uttar Pradesh,UTTAR PRADESH,2011,urban,59022,census houses,10446228,,,
+uttarakhand,Uttarakhand,UTTARAKHAND,2011,total,33503,census houses,3383410,10086292,332.16,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+uttarakhand,Uttarakhand,UTTARAKHAND,2011,rural,29510,census houses,2512569,,,
+uttarakhand,Uttarakhand,UTTARAKHAND,2011,urban,3993,census houses,870841,,,
+west-bengal,West Bengal,WEST BENGAL,2011,total,257125,census houses,25343715,91276115,281.70,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+west-bengal,West Bengal,WEST BENGAL,2011,rural,200027,census houses,16953359,,,
+west-bengal,West Bengal,WEST BENGAL,2011,urban,57098,census houses,8390356,,,
+andaman-nicobar,Andaman and Nicobar Islands,ANDAMAN & NICOBAR ISLANDS,2011,total,1494,census houses,141675,380581,392.56,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+andaman-nicobar,Andaman and Nicobar Islands,ANDAMAN & NICOBAR ISLANDS,2011,rural,1111,census houses,89950,,,
+andaman-nicobar,Andaman and Nicobar Islands,ANDAMAN & NICOBAR ISLANDS,2011,urban,383,census houses,51725,,,
+chandigarh,Chandigarh,CHANDIGARH,2011,total,450,census houses,298367,1055450,42.64,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+chandigarh,Chandigarh,CHANDIGARH,2011,rural,44,census houses,8911,,,
+chandigarh,Chandigarh,CHANDIGARH,2011,urban,406,census houses,289456,,,
+dnh-dd,Dadra and Nagar Haveli and Daman and Diu,DAMAN & DIU + DADRA & NAGAR HAVELI,2011,total,980,census houses,198712,586956,166.96,"Derived: sum of Dadra and Nagar Haveli and Daman and Diu as published. Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+dnh-dd,Dadra and Nagar Haveli and Daman and Diu,DAMAN & DIU + DADRA & NAGAR HAVELI,2011,rural,517,census houses,68015,,,Derived: sum of Dadra and Nagar Haveli and Daman and Diu as published
+dnh-dd,Dadra and Nagar Haveli and Daman and Diu,DAMAN & DIU + DADRA & NAGAR HAVELI,2011,urban,463,census houses,130697,,,Derived: sum of Dadra and Nagar Haveli and Daman and Diu as published
+delhi,Delhi,NCT OF DELHI,2011,total,8668,census houses,4605555,16787941,51.63,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+delhi,Delhi,NCT OF DELHI,2011,rural,354,census houses,124422,,,
+delhi,Delhi,NCT OF DELHI,2011,urban,8314,census houses,4481133,,,
+jammu-kashmir,Jammu and Kashmir,JAMMU & KASHMIR,2011,total,49135,census houses,3603632,12541302,391.79,"Census unit: former state of Jammu and Kashmir, includes present-day Ladakh. Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+jammu-kashmir,Jammu and Kashmir,JAMMU & KASHMIR,2011,rural,40500,census houses,2663460,,,"Census unit: former state of Jammu and Kashmir, includes present-day Ladakh"
+jammu-kashmir,Jammu and Kashmir,JAMMU & KASHMIR,2011,urban,8635,census houses,940172,,,"Census unit: former state of Jammu and Kashmir, includes present-day Ladakh"
+ladakh,Ladakh,,2011,total,,census houses,,,,Not a separate unit in Census 2001 or 2011 tables; counted in jammu-kashmir
+ladakh,Ladakh,,2011,rural,,census houses,,,,Not a separate unit in Census 2001 or 2011 tables; counted in jammu-kashmir
+ladakh,Ladakh,,2011,urban,,census houses,,,,Not a separate unit in Census 2001 or 2011 tables; counted in jammu-kashmir
+lakshadweep,Lakshadweep,LAKSHADWEEP,2011,total,466,census houses,21242,64473,722.78,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+lakshadweep,Lakshadweep,LAKSHADWEEP,2011,rural,183,census houses,5289,,,
+lakshadweep,Lakshadweep,LAKSHADWEEP,2011,urban,283,census houses,15953,,,
+puducherry,Puducherry,PUDUCHERRY,2011,total,2282,census houses,387999,1247953,182.86,"Per lakh people derived: count / Census 2011 population (Table A-02) x 100,000"
+puducherry,Puducherry,PUDUCHERRY,2011,rural,1099,census houses,122914,,,
+puducherry,Puducherry,PUDUCHERRY,2011,urban,1183,census houses,265085,,,
