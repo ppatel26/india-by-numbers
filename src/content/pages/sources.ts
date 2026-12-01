@@ -69,7 +69,7 @@ const PUBLISHERS: readonly Publisher[] = [
     short: 'MoSPI',
     logos: ['mospi'],
     full: 'National Statistics Office (NSO), Ministry of Statistics and Programme Implementation',
-    topics: ['prices', 'economy', 'jobs', 'living-standards', 'agriculture', 'health', 'education', 'elections', 'transport'],
+    topics: ['prices', 'economy', 'jobs', 'living-standards', 'agriculture', 'health', 'education', 'elections', 'transport', 'religion-and-culture'],
     dataSets: [
       { name: 'Consumer Price Index', detail: 'Base 2012=100 to Dec 2025, base 2024=100 from Jan 2026', rhythm: 'Monthly, on the 12th', match: /Consumer Price Index|CPI/ },
       { name: 'National Accounts', detail: 'GDP, GVA and state income', rhythm: 'Quarterly, with annual revisions', match: /National Accounts|GDP|state accounts/ },
@@ -349,6 +349,45 @@ const PUBLISHERS: readonly Publisher[] = [
     access: ['Reports as PDF (morth.gov.in)'],
     note: 'Counts are police records of accidents, not a survey. MoRTH gives no release date for Road Accidents in India 2024. Its site opens in Hindi.',
     site: 'https://morth.gov.in',
+  },
+  {
+    short: 'SMVDSB',
+    logos: [],
+    full: 'Shri Mata Vaishno Devi Shrine Board, a statutory board under the Jammu and Kashmir Shri Mata Vaishno Devi Shrine Act, 1988',
+    topics: ['religion-and-culture'],
+    dataSets: [
+      { name: 'Administrative Report', detail: 'Pilgrims to the shrine by calendar year, 1986 to 2023', rhythm: 'Yearly, for the financial year', match: /Administrative Report/ },
+    ],
+    licence: '"All Rights Reserved" on its website',
+    access: ['Administrative reports as PDF (maavaishnodevi.org)'],
+    note: 'The report gives no release date. Each report repeats the whole series from 1986.',
+    site: 'https://www.maavaishnodevi.org',
+  },
+  {
+    short: 'DES J&K',
+    logos: [],
+    full: 'Directorate of Economics and Statistics, Government of Jammu and Kashmir',
+    topics: ['religion-and-culture'],
+    dataSets: [
+      { name: 'Digest of Statistics', detail: 'Table 27.03: Amarnath yatris by year, in lakh, from the Tourism Department', rhythm: 'Yearly', match: /Digest of Statistics/ },
+    ],
+    licence: '"All Rights Reserved" on its website',
+    access: ['Publications as PDF (ecostatjk.nic.in)'],
+    note: 'The Shri Amarnathji Shrine Board site did not load, so the Amarnath counts come from this digest.',
+    site: 'https://ecostatjk.nic.in',
+  },
+  {
+    short: 'HCoI',
+    logos: [],
+    full: 'Haj Committee of India, a statutory body under the Haj Committee Act, 2002, Ministry of Minority Affairs',
+    topics: ['religion-and-culture'],
+    dataSets: [
+      { name: 'Previous record', detail: 'Haj quota and pilgrims who went through the Haj Committee, 1990 to 2026', rhythm: 'Updated after each Haj', match: /Previous record/ },
+    ],
+    licence: '"All rights reserved" on its website',
+    access: ['Web page (hajcommittee.gov.in/previous-record)'],
+    note: 'The page gives no date, so its figures carry the Snapshot status word, with the time we read it.',
+    site: 'https://hajcommittee.gov.in',
   },
 ]
 

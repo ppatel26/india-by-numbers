@@ -17,6 +17,7 @@ of the household head. The shares use published counts and cover the population 
 4. Which languages do people speak as their mother tongue?
 5. What is the main language in each state?
 6. How many buildings serve as places of worship in each state, and how did that change from 2001 to 2011?
+7. How many people go on pilgrimage?
 
 ## Charts
 
@@ -116,6 +117,35 @@ Added 30 Nov 2026.
 - Sentence: "From 2001 to 2011, places of worship per lakh people rose from 233.19 to 248.86 across
   India. Assam rose from 338.37 to 512.15. Tripura fell from 402.35 to 282.15; it is the only unit
   where the count fell (12,872 to 10,366)."
+
+### pil-01 to pil-04: Pilgrimage
+
+Added 30 Nov 2026. Build: `pipeline/religion-culture/extract_text.sh`, then
+`uv run --with beautifulsoup4 python -I pipeline/religion-culture/build_pilgrims.py`.
+
+- `pilgrimage-trips`: reads `transport/tourism-india-2025-26.csv` (NSS Report 597, Statement 3.2), the
+  four purposes with a 365-day period. Pilgrimage and religious: 16.1 trips per 100 households (rural
+  15.5, urban 17.2). No new CSV.
+- `vaishno-devi-pilgrims-1986-2023.csv`: Shri Mata Vaishno Devi Shrine Board, Administrative Report
+  2023-24, section 6.1, calendar years 1986 to 2023. The script stops unless the rows are numbered 1 to
+  38 for 1986 to 2023. Reports 2016-17 to 2023-24 print the same values for shared years. The J&K
+  Digest Table 27.03 differs in some years (2021: 58.33 lakh against 5,588,174). The website gives
+  9484182 for 2024 and 6978806 for 2025; not used until a report prints them.
+- `amarnath-yatris-1963-2024.csv`: J&K DES, Digest of Statistics 2024-25, Table 27.03, Amarnath column,
+  in lakh as printed. 2020 and 2021 are empty: the table prints 0 and notes the yatra was not allowed.
+  The 1960-61 row prints \"0.04 (1963)\"; the CSV puts it at 1963. The chart shows 1995 to 2024.
+- `haj-pilgrims-1990-2026.csv`: Haj Committee of India, \"Previous Record\" page, quota and pilgrims
+  proceeded by Haj. 2006 had two Hajs (`season` I and II). 2020 and 2021 cancelled. The page is undated,
+  so every row is a `Snapshot` read at 22:34 IST on 30 Nov 2026. The script checks every printed sum
+  (such as 139871+116) and the ship and air split of 1990 to 1994.
+
+| Publisher | Release | Read | URL | sha256 |
+| --- | --- | --- | --- | --- |
+| SMVDSB | Administrative Report 2023-24 (no release date; PDF dated 3 Feb 2025) | 30 Nov 2026 | https://www.maavaishnodevi.org/sites/default/files/2023-08/Administrative_Report_2023-24.pdf | `41b4b7c7219950bfd594accdb95f2f746eb2092bf188f4a30ff47777c1c4db78` |
+| DES J&K | Digest of Statistics 2024-25 (no release date; PDF dated 20 Feb 2026) | 30 Nov 2026 | https://ecostatjk.nic.in/pdf/publications/digeststat/Digest%20of%20Statistics%202024-25.pdf | `87490f4239325ceaab840d353b71497a7780f89d403157da76d95f100a26bab0` |
+| Haj Committee of India | Previous record (live page, undated) | 30 Nov 2026, 17:04 UTC | https://hajcommittee.gov.in/previous-record/ | `ee8eac6860e59a5beabfde034e00551db953a04854723a22a2b89eda2a8b48ae` |
+
+Licence: SMVDSB, DES J&K and the Haj Committee each say \"All Rights Reserved\" and give no reuse terms.
 
 ### lang-01: Languages by mother-tongue speakers, India, 2011
 

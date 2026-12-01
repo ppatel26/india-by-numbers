@@ -179,6 +179,12 @@ const howWeCheck: HowWeCheck = {
         changes: 'Never dropped. Changes when the body runs its model again.',
       },
       {
+        status: 'Snapshot',
+        hallmark: { office: 'HCoI', unit: 'pilgrims', period: '2026' },
+        means: 'From a live web page that gives no release date. We save the page and give the date and time we read it. Example: 1,22,464 pilgrims went on Haj through the Haj Committee of India in 2026, as its page showed at 22:34 IST on 30 November 2026.',
+        changes: 'Kept as a dated record. Replaced when the publisher puts the figure in a dated release.',
+      },
+      {
         status: 'Method break',
         hallmark: { office: 'MoSPI', unit: '% y/y', period: 'JAN 2026' },
         means: "The base, method or coverage changed, so the two sides don't compare. Example: CPI moved to base 2024=100 in January 2026.",
@@ -197,6 +203,7 @@ const howWeCheck: HowWeCheck = {
         { word: 'Survey estimate', series: 'PLFS, SRS, NFHS-5, NFHS-6' },
         { word: 'Projection', series: 'Population projections' },
         { word: 'Modelled estimate', series: 'ILO modelled estimates, from the World Bank WDI' },
+        { word: 'Snapshot', series: 'Haj pilgrims, from the Haj Committee of India web page' },
         { word: 'No status word', series: 'GDP, the repo rate, the FBIL rate, Census 2011, UDISE+, AISHE, ECI 2024, CEA, MNRE' },
         { word: 'Derived', series: 'A value we compute, such as a gap from India. Shown in the chart note.' },
       ],

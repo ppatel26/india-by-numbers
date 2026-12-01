@@ -102,6 +102,52 @@ const a02States: Source = {
 
 const CHECKED = '2026-11-30'
 
+const nss597: Source = {
+  publisher: 'NSO, MoSPI',
+  release: 'NSS Report 597, Domestic Tourism in India (NSS round 80, July 2025 to June 2026), Statement 3.2',
+  released: '2026-09-23',
+  url: 'https://www.mospi.gov.in/uploads/publications_reports/publications_reports1790160086463_10b96a4e-35b0-416b-83b7-9cb3b364ca8c_DomesticTourism_report_597_(1).pdf',
+}
+
+const smvdsbReport: Source = {
+  publisher: 'Shri Mata Vaishno Devi Shrine Board',
+  release: 'Administrative Report 2023-24, section 6.1, number of pilgrims by year',
+  released: 'not stated',
+  url: 'https://www.maavaishnodevi.org/sites/default/files/2023-08/Administrative_Report_2023-24.pdf',
+}
+
+const jkDigest: Source = {
+  publisher: 'Directorate of Economics and Statistics, Jammu and Kashmir',
+  release: 'Digest of Statistics 2024-25, Table 27.03, yatris to the Vaishno Devi and Amarnath holy caves',
+  released: 'not stated',
+  url: 'https://ecostatjk.nic.in/pdf/publications/digeststat/Digest%20of%20Statistics%202024-25.pdf',
+}
+
+const hajRecord: Source = {
+  publisher: 'Haj Committee of India',
+  release: 'Previous record: Haj quota and pilgrims proceeded, 1990 to 2026 (web page, read 30 Nov 2026)',
+  released: 'not stated',
+  url: 'https://hajcommittee.gov.in/previous-record/',
+}
+
+const PILGRIM_PURPOSES = [
+  ['pilgrimage-religious', 'Pilgrimage and religious'],
+  ['health-medical', 'Health and medical'],
+  ['holidaying-leisure-recreation', 'Holiday, leisure and recreation'],
+  ['shopping', 'Shopping'],
+] as const
+
+const tripSeries = (sector: string, label: string, color: Series['color']): Series => ({
+  key: sector,
+  label,
+  color,
+  file: 'transport/tourism-india-2025-26.csv',
+  where: { measure: 'overnight-trips-per-100-households', reference_period: '365-days', sector, purpose: PILGRIM_PURPOSES.map(([k]) => k) },
+  x: 'purpose',
+})
+
+const AMARNATH_YEARS = Array.from({ length: 30 }, (_, i) => String(1995 + i))
+
 const c16: Source = {
   publisher: 'ORGI',
   release: 'Census of India 2011, Table C-16, Population by mother tongue (language statement)',
@@ -447,6 +493,132 @@ const topic: Topic = {
       ],
     },
     {
+      title: 'How many people go on pilgrimage?',
+      lede: 'In 2025-26, households made 16.1 overnight trips for pilgrimage or religion for every 100 households in a year. That is more than for health (10.0) or holidays (7.5).',
+      blocks: [
+        {
+          chart: {
+            kind: 'bars',
+            slug: 'pilgrimage-trips',
+            checked: CHECKED,
+            title: 'Overnight trips for pilgrimage and other purposes in India, 2025-26',
+            subtitle: 'Overnight trips in the last 365 days for every 100 households, by the leading purpose of the trip, rural and urban, India.',
+            punches: { office: 'MoSPI', unit: 'trips per 100 households', period: '2025-26' },
+            status: ['Survey estimate'],
+            note: 'Denominator: all households, with or without a trip. The survey does not split trips by religion.',
+            sources: [nss597],
+            format: { decimals: 1 },
+            by: 'purpose',
+            rowHead: 'Leading purpose',
+            order: PILGRIM_PURPOSES.map(([k]) => k),
+            labels: Object.fromEntries(PILGRIM_PURPOSES),
+            series: [tripSeries('rural+urban', 'Rural and urban', 'ink'), tripSeries('rural', 'Rural', 's4'), tripSeries('urban', 'Urban', 's5')],
+            related: ['overnight-trips-by-purpose'],
+            know: [
+              'The Domestic Tourism Expenditure Survey asked households about overnight trips that ended in the last 365 days. Each trip has one leading purpose.',
+              'A trip counts once, however many household members travel together on it.',
+              'The survey covers trips of every faith. It is the only national measure of pilgrimage.',
+              'Business, social, education and other trips use a 30-day period, so they are not in this chart. The Transport topic shows them.',
+            ],
+            processing: [
+              'Read Statement 3.2 of NSS Report 597: overnight trips per 100 households, by leading purpose, rural, urban and rural and urban.',
+              'Keep the four purposes with a 365-day reference period.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+        {
+          text: 'Pilgrims to the Vaishno Devi shrine rose from {{1395832 lakh 2}} in 1986 to {{9522225 lakh 2}} in 2023. In 2020 the yatra stopped for five months.',
+        },
+        {
+          chart: {
+            kind: 'line',
+            slug: 'vaishno-devi-pilgrims',
+            checked: CHECKED,
+            title: 'Pilgrims to the Vaishno Devi shrine, 1986 to 2023',
+            subtitle: 'Pilgrims who registered for the yatra to the Vaishno Devi shrine, Jammu and Kashmir, each calendar year.',
+            punches: { office: 'SMVDSB', unit: 'pilgrims', period: '1986 to 2023' },
+            note: 'The yatra was suspended from 18 March to 16 August 2020 (COVID-19).',
+            sources: [smvdsbReport],
+            series: [{ key: 'pilgrims', label: 'Vaishno Devi', color: 'ink', file: 'religion-culture/vaishno-devi-pilgrims-1986-2023.csv' }],
+            know: [
+              'The Shri Mata Vaishno Devi Shrine Board is a statutory board under a 1988 Act of Jammu and Kashmir. It counts pilgrims as they register for the yatra.',
+              'Each yearly report repeats the whole series from 1986. Every report from 2016-17 to 2023-24 prints the same figures.',
+              'The J&K Digest of Statistics, from the Tourism Department, prints different values for some years. For 2021 it gives 58.33 lakh.',
+              'The board publishes 2024 and 2025 only on its website. The chart waits for the 2024-25 report.',
+            ],
+            processing: [
+              'Read section 6.1 of Administrative Report 2023-24 (PDF): number of pilgrims by calendar year, 1986 to 2023.',
+              'Check that the report numbers the rows 1 to 38, one for each year.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+        {
+          text: 'The Amarnath yatra had {{512000 lakh 2}} yatris in 2024. It was not held in 2020 or 2021.',
+        },
+        {
+          chart: {
+            kind: 'line',
+            slug: 'amarnath-yatris',
+            checked: CHECKED,
+            title: 'Yatris to the Amarnath cave, 1995 to 2024',
+            subtitle: 'Yatris who visited the Amarnath holy cave, Jammu and Kashmir, each year.',
+            punches: { office: 'DES J&K', unit: 'yatris', period: '1995 to 2024' },
+            note: 'The yatra was not held in 2020 or 2021 (COVID-19). The gap shows those years.',
+            sources: [jkDigest],
+            format: { multiply: 1e5, scale: 'lakh', decimals: 2 },
+            series: [{ key: 'yatris', label: 'Amarnath', color: 'ink', file: 'religion-culture/amarnath-yatris-1963-2024.csv', where: { period: AMARNATH_YEARS } }],
+            know: [
+              'The Directorate of Economics and Statistics, Jammu and Kashmir, takes the count from the Tourism Department and prints it in lakh, to two decimals.',
+              'The table prints 0 for 2020 and 2021 and notes that the yatra was not allowed. The chart shows no value for those years.',
+              'The table also gives some years from 1963 to 1990. They are in the data file, not on the chart.',
+              'A Rajya Sabha summary of 2012 gives different counts for 2009 to 2012. The Shri Amarnathji Shrine Board site did not load when we checked.',
+            ],
+            processing: [
+              'Read the Amarnath column of Table 27.03 in the Digest of Statistics 2024-25 (PDF).',
+              'Leave 2020 and 2021 empty, as the yatra was not held.',
+              'Show the yearly series from 1995.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+        {
+          text: 'Through the Haj Committee, {{122464 lakh 2}} pilgrims went on Haj in 2026, against 24,227 in 1990. Haj was cancelled in 2020 and 2021.',
+        },
+        {
+          chart: {
+            kind: 'columns',
+            slug: 'haj-pilgrims',
+            checked: CHECKED,
+            title: 'Haj pilgrims through the Haj Committee of India, 1990 to 2026',
+            subtitle: 'Pilgrims who went on Haj through the Haj Committee of India, each Haj. 2006 had two Hajs.',
+            punches: { office: 'HCoI', unit: 'pilgrims', period: '1990 to 2026' },
+            status: ['Snapshot'],
+            note: 'Read from the Haj Committee web page at 22:34 IST on 30 Nov 2026. It leaves out pilgrims who go with private tour operators.',
+            sources: [hajRecord],
+            series: [
+              { key: 'pilgrims', label: 'Pilgrims', color: 'ink', file: 'religion-culture/haj-pilgrims-1990-2026.csv', x: 'haj' },
+              { key: 'quota', label: 'Quota', color: 'slate', hidden: true, file: 'religion-culture/haj-pilgrims-1990-2026.csv', x: 'haj', y: 'quota' },
+            ],
+            know: [
+              'The Haj Committee of India is a statutory body under the Haj Committee Act, 2002. India\'s Haj quota is shared between the committee and private Haj group organisers.',
+              'The chart counts only pilgrims through the committee. No dated release gives the pilgrims who went with private organisers.',
+              'The page gives no date. We saved it and give the time we read it, so the figures carry the Snapshot status word.',
+              'Ministry of Minority Affairs reports and PIB releases print the quota, not the pilgrims who went. The table shows both.',
+              'Haj was cancelled in 2020 and 2021 (COVID-19). In 2006 the Haj fell twice in one calendar year.',
+            ],
+            processing: [
+              'Save the \"Previous record\" page of the Haj Committee and record its sha256 and the time we read it.',
+              'Read the first table: quota and pilgrims proceeded, by Haj.',
+              'Check that each printed sum, such as 139871+116, adds up to the printed total.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+      ],
+    },
+    {
       title: 'Which mother tongues do people report?',
       lede: 'In 2011, 43.63% of people gave a mother tongue grouped under Hindi. Bengali came second (8.03%), then Marathi (6.86%).',
       blocks: [
@@ -600,10 +772,15 @@ const topic: Topic = {
       'Religion and mother tongue are what each person told the census. We use the Census category names. Shares are derived from the published counts.',
     publisher: [
       ['ORGI', 'The Office of the Registrar General and Census Commissioner, India, Ministry of Home Affairs. Runs the Census. Religion comes from Table C-01, mother tongue from Table C-16, and places of worship from Table H-01.'],
+      ['NSO, MoSPI', 'The National Statistics Office. Pilgrimage trips come from the Domestic Tourism Expenditure Survey (NSS Report 597).'],
+      ['SMVDSB', 'The Shri Mata Vaishno Devi Shrine Board, a statutory board in Jammu and Kashmir. Counts pilgrims to the shrine.'],
+      ['DES J&K', 'The Directorate of Economics and Statistics, Jammu and Kashmir. Prints Amarnath yatris in its Digest of Statistics.'],
+      ['HCoI', 'The Haj Committee of India, a statutory body under the Ministry of Minority Affairs. Lists Haj pilgrims by year.'],
     ],
     frequency: [
       ['Census', 'Each census. Census 2011 is the latest.'],
       ['Census 2027', 'Asks about religion and mother tongue again. In most states its count runs from 25 January to 28 February 2027.'],
+      ['Shrine boards and the Haj Committee', 'Yearly. The Vaishno Devi report runs about a year behind.'],
     ],
     revisions: [
       'Census 2011 tables are final.',
@@ -622,11 +799,12 @@ const topic: Topic = {
       'No official count of religion or language exists after 2011.',
       'NFHS-5 (2019-21) reports household heads’ religion, but it is a sample survey.',
       'No official table counts religious organisations, such as trusts, societies or waqfs, by state.',
+      'No national count of pilgrims to temples, mosques, churches or gurdwaras exists. Most shrine boards publish no figures.',
       'ORGI states no open licence.',
     ],
   },
   // The board lists Table C-01 and its Appendix on one line; they are two files with two URLs.
-  sources: [c01States, c01Appendix, c01Census2001, ...historicalReligion, h01, h01Census2001, a02States, c16, gazette4505, gazette5913],
+  sources: [c01States, c01Appendix, c01Census2001, ...historicalReligion, h01, h01Census2001, a02States, c16, nss597, smvdsbReport, jkDigest, hajRecord, gazette4505, gazette5913],
   rail: [
     {
       title: 'Census 2027',

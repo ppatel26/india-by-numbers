@@ -19,6 +19,7 @@ const mark: Record<Status, string> = {
   Projection: 'projection',
   'Survey estimate': 'survey',
   'Modelled estimate': 'modelled',
+  Snapshot: 'snapshot',
   'Method break': 'break',
 }
 ---
@@ -103,6 +104,12 @@ const mark: Record<Status, string> = {
     height: 8px;
     border-style: dashed;
     transform: rotate(45deg);
+  }
+  .snapshot::before {
+    width: 10px;
+    height: 10px;
+    border-width: 3px;
+    border-style: double;
   }
   .break::before {
     width: 0;

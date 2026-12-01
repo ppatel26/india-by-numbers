@@ -67,6 +67,9 @@ const PUBLISHER_RULES: readonly (readonly [RegExp, string])[] = [
   [/\bMoRTH\b/, 'MoRTH'],
   [/\bCGPDTM\b/, 'IP India'],
   [/Panchayati Raj/, 'MoPR'],
+  [/Vaishno Devi Shrine Board/, 'SMVDSB'],
+  [/Economics and Statistics, Jammu and Kashmir/, 'DES J&K'],
+  [/Haj Committee of India/, 'HCoI'],
 ]
 
 /** The short name of the publisher on a source line, as the Sources page lists it. */
