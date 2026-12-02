@@ -131,8 +131,12 @@ identifies the copy read.
   only scattered years (2014-15, 2019-20, 2020-21, 2023-24, 2024-25, 2025-26), with changing values.
 - **Promotional wording.** PIB releases say "record", "skyrocket" and "all-time high". The site prints
   the figures only.
-- **Held back.** The WDI military expenditure and arms trade series (`MS.MIL.XPND.*`, `MS.MIL.MPRT.KD`,
-  `MS.MIL.XPRT.KD`) carry "SIPRI terms and conditions", which need authorisation. The Ministry of
+- **SIPRI.** The WDI military expenditure and arms trade series carry "SIPRI terms and conditions".
+  SIPRI gave conditional permission on 2 Dec 2026: charts and tables only, no data download, SIPRI's
+  credit line and terms on each chart, and no revenue. Three charts use `MS.MIL.XPND.GD.ZS`,
+  `MS.MIL.MPRT.KD` and `MS.MIL.XPRT.KD`. Their CSVs are kept only encrypted, in
+  `research/licensed/` (README there), because this repository is public.
+- **Held back.** The Ministry of
   Defence (mod.gov.in) and the Department of Defence Production (ddpmod.gov.in) websites allow reuse
   only "after taking proper permission by sending a mail to us". indiabudget.gov.in refused scripts.
 - **No states.** Defence is a central subject; there is no state breakdown.

@@ -207,7 +207,7 @@ These are the "Later" topics in `docs/site-spec.md`.
 | Science and technology | World Bank WDI: R&D spending (UNESCO UIS), researchers per million (UIS), journal articles (NSF) | Updated 11 Nov 2026. India's R&D values stop at 2020 | `in use` in Science and technology (3 charts). CC BY 4.0. Bangladesh has no R&D or researcher values, and Nepal and Pakistan none for 2020 | No |
 | Defence | RBI Handbook 2025-26, Table 89 (major heads of central government expenditure) | 31 Jul 2026; 1987-88 to 2026-27 BE | `in use` in Defence (2 charts). Leaves out defence pensions | No |
 | Defence | PIB releases for the Ministry of Defence: exports 2016-17 to 2025-26; budget backgrounder 2026-27 | 2 Apr 2026 and 3 Feb 2026. pib.gov.in refuses scripts; read from Internet Archive copies | `in use` in Defence (2 charts). Production is in scattered years with revised values: `later` | No |
-| Defence | World Bank WDI, armed forces personnel (% of labour force), IISS | Updated 11 Nov 2026; to 2020 | `in use` in Defence (1 chart). CC BY 4.0. The military spending and arms trade series carry SIPRI terms: `rejected` until authorised | No |
+| Defence | World Bank WDI, armed forces personnel (% of labour force), IISS | Updated 11 Nov 2026; to 2020 | `in use` in Defence (1 chart). CC BY 4.0. The military spending and arms trade series carry SIPRI terms: `in use` in Defence (3 charts) since SIPRI's permission of 2 Dec 2026, kept encrypted (`research/licensed/`) | No |
 | Defence | Ministry of Defence and Department of Defence Production websites (annual reports, production data) | DDP annual reports to 2024-25 | `later`. Reuse needs permission by mail | No |
 | Human rights | NHRC annual reports (cases by state), NCW, NCPCR | NHRC 2023-24 | `later`. NHRC and NCW ask for permission by mail; NCPCR allows reuse, but its report is an image PDF. NCRB tables give the part in Crime and justice | No |
 | Religion and culture | ORGI Census 2011 Table H-01, Census houses and the uses to which they are put (catalogue 9939) | 2011, catalogue entry 19 Jan 2021. XLS, India and States, total, rural and urban | `in use` (30 Nov 2026): `places-of-worship-by-state`, and `places-of-worship-change-by-state` with the 2001 state files (India 2001 derived). 1991 excludes Jammu and Kashmir | No |
@@ -292,7 +292,7 @@ the licence for the data it covers. Until a grant arrives, the data stays off th
 | DST NSTMIS: R&D Statistics at a Glance and S&T Indicators Tables 2025-26 | arvind.kumar71@nic.in (rabindra.p@gov.in, pk.arya@nic.in) | None yet |
 | TRAI: Yearly Performance Indicators 2023-24 to 2025-26 | ap@trai.gov.in | None yet |
 | Department of Defence Production and MoD: defence production | dir-coord@ddpmod.gov.in (jse@nic.in) | None yet |
-| SIPRI: India's military expenditure and arms transfers | milex@sipri.org (atp@sipri.org), and the SIPRI contact form to the Editors (permissions) | None yet |
+| SIPRI: India's military expenditure and arms transfers | milex@sipri.org (atp@sipri.org), and the SIPRI contact form to the Editors (permissions) | Granted 2 Dec 2026 by Mathew George, with conditions: no data download, credit line and terms on each chart, no revenue. Agreed the same day. In use (`research/licensed/README.md`) |
 | NHRC: complaints by state and category, deaths in custody | jst.nhrc@nic.in (cr.nhrc@nic.in) | None yet |
 | NCW: complaints by category and state | as-ncw@gov.in, Web Information Manager (neeraj.ncw@gov.in, bhavaani.ncw@gov.in) | None yet |
 | DGCI&S: trade by commodity and partner (tradestat), under 1000 records | dg.dgcis@nic.in (shubhojit.r.dgcis@nic.in, itcell-doc@gov.in; subhajit.r.dgcis@gov.in bounced) | None yet |
@@ -320,8 +320,8 @@ What to do when a grant arrives:
 - **R&D and telecom.** Build the CSVs from the raw files listed in
   `research/data/science-technology/README.md` ("Held back") and chart India's own research
   spending and the price of mobile data in Science and technology.
-- **Defence production and SIPRI.** Chart defence production by year, and India's military
-  expenditure and arms transfers, in Defence. Use SIPRI's credit line on each SIPRI chart.
+- **Defence production.** Chart defence production by year in Defence. (SIPRI: done on
+  2 Dec 2026.)
 - **NHRC and NCW.** Data for a Human rights topic. Never add NHRC custody deaths to NCRB counts.
 - **DGCI&S.** Chart exports and imports by commodity group and by partner in Trade. Stay under
   1000 records.

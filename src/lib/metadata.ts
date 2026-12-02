@@ -86,9 +86,11 @@ export function metadataOf(p: Placed) {
     sources: chart.sources,
     checked: checkedOf(chart),
     nextRelease: nextReleaseText(chart),
-    licence: 'CC BY 4.0 for our charts and text. Publisher data stays under each publisher’s terms.',
+    licence: chart.licence
+      ? `${chart.licence.credit} Shown with the publisher's permission, under its terms (${chart.licence.terms}). Not under CC BY, and the data is not offered for download.`
+      : 'CC BY 4.0 for our charts and text. Publisher data stays under each publisher’s terms.',
     files: {
-      csv: `/charts/${chart.slug}.csv`,
+      ...(chart.licence ? {} : { csv: `/charts/${chart.slug}.csv` }),
       ...(chart.kind === 'table' ? {} : { png: `/charts/${chart.slug}.png`, svg: `/charts/${chart.slug}.svg` }),
     },
   }

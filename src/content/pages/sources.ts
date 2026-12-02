@@ -274,6 +274,30 @@ const PUBLISHERS: readonly Publisher[] = [
     site: 'https://data.worldbank.org',
   },
   {
+    short: 'SIPRI',
+    logos: [],
+    full: 'Stockholm International Peace Research Institute',
+    topics: ['defence'],
+    dataSets: [
+      {
+        name: 'Military Expenditure Database',
+        detail: 'Military spending as a share of GDP: India from 1960, and India, six other countries and the world in 1990 and 2025',
+        rhythm: 'Yearly, each April. This site reads it through World Bank WDI, update of 11 Nov 2026',
+        match: /Military Expenditure Database/,
+      },
+      {
+        name: 'Arms Transfers Database',
+        detail: 'India\'s arms imports and exports in trend-indicator values, from 1960',
+        rhythm: 'Yearly, each March. Read through WDI',
+        match: /Arms Transfers Database/,
+      },
+    ],
+    licence: 'SIPRI terms and conditions. SIPRI gave permission on 2 Dec 2026 to show its data in charts and tables on this free site. The data is not under CC BY, and we do not offer it for download; the chart images may be downloaded.',
+    access: ['Through the World Bank WDI API, which carries the SIPRI series'],
+    note: 'Trend-indicator values measure the volume of arms transferred, not their price.',
+    site: 'https://www.sipri.org',
+  },
+  {
     short: 'IMF',
     logos: [],
     full: 'International Monetary Fund',

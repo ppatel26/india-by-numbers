@@ -115,7 +115,7 @@ const steps = page && chart.kind === 'states' ? timelineOf(chart) : []
     <Hallmark {...chart.punches} status={chart.status} checked={chart.checked} />
     <p class="files">
       <span class="label muted">Download</span>
-      <a href={`/charts/${chart.slug}.csv`} download title="The values in this chart, with unit and source on every row">CSV</a>
+      {!chart.licence && <a href={`/charts/${chart.slug}.csv`} download title="The values in this chart, with unit and source on every row">CSV</a>}
       {chart.kind !== 'table' && (
         <>
           <a href={`/charts/${chart.slug}.png`} download title="Image with title, hallmark and source line">PNG</a>
@@ -123,6 +123,9 @@ const steps = page && chart.kind === 'states' ? timelineOf(chart) : []
         </>
       )}
     </p>
+    {chart.licence && (
+      <p class="source licence">{chart.licence.credit} Shown with permission: not under CC BY, and no data download. <a href={chart.licence.terms} rel="external">Terms</a></p>
+    )}
     <p class="source">{sourceBrief(chart.sources)}. <a href={page ? '#sources' : `${href}#sources`}>{page ? 'Full sources' : 'Details'}</a></p>
   </figcaption>
 </figure>

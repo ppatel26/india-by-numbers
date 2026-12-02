@@ -31,7 +31,7 @@ const facts = [
   ['Geography', geographyOf(placed)],
 ] as const
 // The whole source files this chart reads, for the Files row.
-const files = [...new Set(picksOf(chart).map((p) => p.file))]
+const files = chart.licence ? [] : [...new Set(picksOf(chart).map((p) => p.file))]
 const named = (chart.related ?? []).map((slug) => {
   const c = charts.find((c) => c.chart.slug === slug)
   if (!c) throw new Error(`${chart.slug}: related chart ${slug} does not exist`)
@@ -83,7 +83,14 @@ const related = [
             </>
           ))}
           <tr><th scope="row">Retrieved and checked</th><td>{formatDate(checkedOf(chart))}</td></tr>
-          <tr><th scope="row">Licence</th><td>{SITE.licence.replace(/^Licence: /, '')}</td></tr>
+          <tr>
+            <th scope="row">Licence</th>
+            <td>
+              {chart.licence ? (
+                <>{chart.licence.credit} Shown with the publisher's permission, under <a href={chart.licence.terms} rel="external">its terms and conditions</a>. This data is not under our CC BY licence, and we do not offer it for download. You may download the chart image.</>
+              ) : SITE.licence.replace(/^Licence: /, '')}
+            </td>
+          </tr>
           <tr>
             <th scope="row">Files</th>
             <td>

@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
+      # Decrypts the licensed data in research/licensed (README there).
+      LICENSED_DATA_KEY: ${{ secrets.LICENSED_DATA_KEY }}
     steps:
       - uses: actions/checkout@v7
         with:

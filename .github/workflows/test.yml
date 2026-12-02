@@ -8,6 +8,9 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      # Decrypts the licensed data in research/licensed (README there).
+      LICENSED_DATA_KEY: ${{ secrets.LICENSED_DATA_KEY }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6

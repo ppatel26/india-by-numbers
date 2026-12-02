@@ -8,7 +8,7 @@ import type { Topic } from '~/content/types'
 import { picksOf } from '~/lib/metadata'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { DATA_DIR, rows } from '~/lib/data'
+import { DATA_DIR, LICENSED_DIR, rows } from '~/lib/data'
 import { isGated } from '~/content/gated'
 import { proseIndian, strayMarker } from '~/lib/prose'
 
@@ -29,12 +29,14 @@ function pool(t: Topic): Set<string> {
   // a file the site may show also has them, so prose cannot quote them, even through a README.
   const gated = new Set<string>()
   const shown = new Set<string>()
+  // Licensed files (research/licensed/README.md) are read decrypted, under 'licensed/<name>.csv'.
+  const listing = (dir: string) => (dir === 'licensed' ? readdirSync(LICENSED_DIR).filter((f) => f.endsWith('.csv.enc')).map((f) => f.slice(0, -4)) : readdirSync(join(DATA_DIR, dir)))
   for (const dir of dirs)
-    for (const f of readdirSync(join(DATA_DIR, dir)))
+    for (const f of listing(dir))
       if (f.endsWith('.csv'))
         for (const r of rows(`${dir}/${f}`)) for (const v of Object.values(r)) numbersIn(v.replace(/,/g, '')).forEach((n) => (isGated(`${dir}/${f}`) ? gated : shown).add(n.replace(/^-/, '')))
   for (const dir of dirs)
-    for (const f of readdirSync(join(DATA_DIR, dir))) {
+    for (const f of listing(dir)) {
       if (f.endsWith('.csv') && isGated(`${dir}/${f}`)) continue
       if (f.endsWith('.csv'))
         for (const r of rows(`${dir}/${f}`)) {
