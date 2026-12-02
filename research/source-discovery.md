@@ -270,8 +270,7 @@ rules above). It does not wait for the owner.
    - Farm households (NSS Report 587): a new Agriculture topic, 2 of 3 (Muse voted to wait for a
      second agriculture source). It comes after the parts, with its own design council.
      Done on 25 Nov 2026: 8 charts from NSS round 77 only. The crop charts from Agricultural
-     Statistics at a Glance wait for the publisher's permission, which the owner must request by
-     mail. `src/content/gated.ts` keeps those files off the site, and two tests enforce it. Data ready on
+     Statistics at a Glance wait for the publisher's permission, requested by mail on 2 Dec 2026. `src/content/gated.ts` keeps those files off the site, and two tests enforce it. Data ready on
      25 Nov 2026 in `research/data/agriculture/`, with Agricultural Statistics at a Glance 2024-25 as
      the second source. Done on 25 Nov 2026 with the NSS charts only: 8 charts and 3 state-profile
      rows. The crop charts wait for the ministry's permission.
@@ -281,25 +280,50 @@ rules above). It does not wait for the owner.
 
 ## Waiting on the owner
 
-- **Crop data permission.** Mail the Directorate of Economics and Statistics, Ministry of
-  Agriculture and Farmers Welfare, for permission to reuse Agricultural Statistics at a Glance
-  (desagri.gov.in Website Policies). Then remove its four files from `src/content/gated.ts` and
-  chart them.
+All requests below were sent on 2 Dec 2026 from parvpatel@gmail.com. Keep every reply: a grant is
+the licence for the data it covers. Until a grant arrives, the data stays off the site.
+
+| Request | Sent to (Cc) | Reply |
+| --- | --- | --- |
+| Agricultural Statistics at a Glance 2024-25: crop area, production and yield, holdings | santosh.kumar01@gov.in, Web Information Manager (dddes.it-agri@nic.in bounced). Forwarded to ruchika.gupta@nic.in | None from the ministry. Ruchika Gupta replied that she left DA&FW two years ago; asked her who handles it now |
+| sansad.in answers on court pendency | computercentrelss@sansad.nic.in | None yet |
+| Department of Justice: the same NJDG pendency figures | jsapp-doj@gov.in, Web Information Manager (js.ecourts-doj@gov.in, dir-ecourts-doj@gov.in) | None yet |
+| Ministry of Parliamentary Affairs: Statistical Handbook 2026 | mukesh.kumar.mopa@nic.in, Web Information Manager (Research Cell: anil.kumar.mopa@nic.in, rajesh.ks@nic.in) | None yet |
+| DST NSTMIS: R&D Statistics at a Glance and S&T Indicators Tables 2025-26 | arvind.kumar71@nic.in (rabindra.p@gov.in, pk.arya@nic.in) | None yet |
+| TRAI: Yearly Performance Indicators 2023-24 to 2025-26 | ap@trai.gov.in | None yet |
+| Department of Defence Production and MoD: defence production | dir-coord@ddpmod.gov.in (jse@nic.in) | None yet |
+| SIPRI: India's military expenditure and arms transfers | milex@sipri.org (atp@sipri.org), and the SIPRI contact form to the Editors (permissions) | None yet |
+| NHRC: complaints by state and category, deaths in custody | jst.nhrc@nic.in (cr.nhrc@nic.in) | None yet |
+| NCW: complaints by category and state | as-ncw@gov.in, Web Information Manager (neeraj.ncw@gov.in, bhavaani.ncw@gov.in) | None yet |
+| DGCI&S: trade by commodity and partner (tradestat), under 1000 records | dg.dgcis@nic.in (shubhojit.r.dgcis@nic.in, itcell-doc@gov.in; subhajit.r.dgcis@gov.in bounced) | None yet |
+| World Bank logo on the Sources and topic pages | legalhelpdesk@worldbank.org | None yet |
+| IMF seal on the Sources page | copyright@imf.org (COMPD-Clearance@IMF.org) | None yet |
+
+If the ministry does not answer the Agriculture request by mid-December, write to the Adviser
+(Agriculture Census) named on the current desagri.gov.in Who's Who page. The copy of that page
+from 15 Oct 2026 is out of date.
+
+What to do when a grant arrives:
+
+- **Crop data.** Remove the four Agricultural Statistics at a Glance files from
+  `src/content/gated.ts` and chart them in Agriculture.
   data.gov.in (checked 25 Nov 2026) carries only part of the same data under the Government Open
   Data License - India, which needs no request: state yields for rice, wheat, gram and lentil,
   2021-22 to 2023-24, and Agriculture Census holdings for 2005-06 and 2010-11 (plus 1970-71 to
   2015-16 counts in a Rajya Sabha answer file). It has no long crop series from 1950-51 and no state
   production for 2023-24 or 2024-25. Its data files need a data.gov.in API key.
-- **Parliament permission for court pendency.** Mail the Lok Sabha and Rajya Sabha Secretariats and
-  NIC for permission to reuse answers from sansad.in (its Copyright Policy). Then remove the two
-  pendency files from `src/content/gated.ts` and restore the part "How many cases wait in the
-  courts?" from git history (commit e2756a0 has it). In parallel, ask the Department of Justice for
-  the same NJDG figures under its own terms.
-- **Parliamentary Affairs permission.** Mail the Ministry of Parliamentary Affairs for its
-  Statistical Handbook (sittings, bills, ordinances, disruptions since 1952): the data for a
-  Parliament topic.
-- **R&D and telecom permission.** Mail NSTMIS, Department of Science and Technology
-  (nstmis-dst.org Copyrights Policy), and TRAI (trai.gov.in Website Policy) for permission to reuse
-  R&D Statistics 2025-26 and the Yearly Performance Indicators. Then build their CSVs from the raw
-  files listed in `research/data/science-technology/README.md` ("Held back") and chart India's own
-  research spending and the price of mobile data in Science and technology.
+- **Court pendency** (sansad.in or the Department of Justice). Remove the two pendency files from
+  `src/content/gated.ts` and restore the part "How many cases wait in the courts?" from git history
+  (commit e2756a0 has it).
+- **Parliamentary Affairs.** Build a Parliament topic from the Statistical Handbook 2026: sittings,
+  bills, ordinances and time lost to interruptions since 1952.
+- **R&D and telecom.** Build the CSVs from the raw files listed in
+  `research/data/science-technology/README.md` ("Held back") and chart India's own research
+  spending and the price of mobile data in Science and technology.
+- **Defence production and SIPRI.** Chart defence production by year, and India's military
+  expenditure and arms transfers, in Defence. Use SIPRI's credit line on each SIPRI chart.
+- **NHRC and NCW.** Data for a Human rights topic. Never add NHRC custody deaths to NCRB counts.
+- **DGCI&S.** Chart exports and imports by commodity group and by partner in Trade. Stay under
+  1000 records.
+- **Logos.** Add the World Bank logo and the IMF seal next to their names, as the request
+  described.

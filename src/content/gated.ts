@@ -12,10 +12,10 @@ export interface GatedFile {
 }
 
 const ASG =
-  'Agricultural Statistics at a Glance 2024-25: the publisher allows reuse only "after taking proper permission by sending a mail to us" (desagri.gov.in Website Policies). The owner has not asked yet.'
+  'Agricultural Statistics at a Glance 2024-25: the publisher allows reuse only "after taking proper permission by sending a mail to us" (desagri.gov.in Website Policies). Requested by mail on 2 Dec 2026; no grant yet.'
 
 const SANSAD =
-  'Answers to Lok Sabha and Rajya Sabha questions downloaded from sansad.in. Its Copyright Policy says: "Contents of this portal may not be reproduced partially or fully, without due permission from the Parliament of India and National Informatics Centre." The owner has not asked yet (council, 27 Nov 2026, 3 of 3).'
+  'Answers to Lok Sabha and Rajya Sabha questions downloaded from sansad.in. Its Copyright Policy says: "Contents of this portal may not be reproduced partially or fully, without due permission from the Parliament of India and National Informatics Centre." Requested by mail on 2 Dec 2026; no grant yet (council, 27 Nov 2026, 3 of 3).'
 
 export const GATED: readonly GatedFile[] = [
   { file: 'crime/court-pendency-district-by-state.csv', reason: SANSAD },
