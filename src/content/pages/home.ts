@@ -69,9 +69,23 @@ const home: Home = {
       {
         topic: 'economy',
         chart: 'usd-inr-daily',
-        measure: 'Rupees per US dollar, 20 November 2026',
-        compare: 'Down from ₹93.35 on 19 November · FBIL reference rate',
-        released: 'Released 20 Nov 2026',
+        measure: 'Rupees per US dollar, 1 December 2026',
+        compare: 'Down from ₹92.57 on 30 November · FBIL reference rate',
+        released: 'Released 1 Dec 2026',
+      },
+      {
+        topic: 'economy',
+        chart: 'iip-growth',
+        measure: 'Industrial production growth, October 2026',
+        compare: 'Up from 6.3% in September 2026 · quick estimate, base 2022-23',
+        released: 'Released 30 Nov 2026',
+      },
+      {
+        topic: 'economy',
+        chart: 'gdp-growth-quarterly',
+        measure: 'Real GDP growth, Q2 FY 2026-27 (Jul to Sep 2026)',
+        compare: 'Down from 8.1% a year earlier · base 2022-23',
+        released: 'Released 30 Nov 2026',
       },
       {
         topic: 'jobs',
@@ -88,13 +102,6 @@ const home: Home = {
         released: 'Released 12 Nov 2026',
       },
       {
-        topic: 'economy',
-        chart: 'iip-growth',
-        measure: 'Industrial production growth, September 2026',
-        compare: 'Down from 7.8% in August 2026 · quick estimate, base 2022-23',
-        released: 'Released 28 Oct 2026',
-      },
-      {
         topic: 'prices',
         chart: 'repo-rate',
         measure: 'RBI policy repo rate, from 7 October 2026',
@@ -107,13 +114,6 @@ const home: Home = {
         measure: 'Monsoon rainfall, June to September 2026',
         compare: '759.4 mm against a long-period average of 868.6 mm (1971 to 2020) · 13th lowest since 1901',
         released: 'Released 30 Sep 2026',
-      },
-      {
-        topic: 'economy',
-        chart: 'gdp-growth-quarterly',
-        measure: 'Real GDP growth, Q1 FY 2026-27 (Apr to Jun 2026)',
-        compare: 'Up from 6.9% a year earlier · base 2022-23',
-        released: 'Released 31 Aug 2026',
       },
       {
         topic: 'health',

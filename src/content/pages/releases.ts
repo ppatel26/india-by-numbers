@@ -55,29 +55,13 @@ const releases: ReleasesPage = {
   hindi: 'रिलीज़ और सुधार',
   description: 'New publisher releases, the releases due next, and our corrections, for India by Numbers.',
   feed: 'Feed (RSS)',
-  checked: 'Page checked 18 Nov 2026',
+  checked: 'Page checked 1 Dec 2026',
   dueNext: {
     eyebrow: 'Upcoming',
     heading: 'Due next',
     key: "Announced: the publisher gave the date. Expected: the publisher has a fixed monthly day but hasn't announced this date.",
     heads: { date: 'Date', release: 'Release', charts: 'Charts it will update' },
     rows: [
-      {
-        date: '30 Nov 2026',
-        certainty: 'Announced',
-        release: 'MoSPI · IIP for October 2026',
-        detail: "MoSPI's calendar gives 28 Nov, a Saturday, so it moves to the next working day.",
-        charts: 'Industrial production growth · Industrial production by sector',
-        topics: ['economy'],
-      },
-      {
-        date: '30 Nov 2026',
-        certainty: 'Announced',
-        release: 'MoSPI · GDP for Q2 FY 2026-27 (Jul to Sep 2026)',
-        detail: 'The second quarterly estimate of the year.',
-        charts: 'Quarterly GDP growth',
-        topics: ['economy'],
-      },
       {
         date: '4 Dec 2026',
         certainty: 'Announced',
@@ -103,6 +87,14 @@ const releases: ReleasesPage = {
         charts: 'Unemployment rate, month by month',
         topics: ['jobs'],
       },
+      {
+        date: '28 Dec 2026',
+        certainty: 'Announced',
+        release: 'MoSPI · IIP for November 2026',
+        detail: 'Also makes October 2026 (13.2%) final.',
+        charts: 'Industrial production growth · Industrial production by sector',
+        topics: ['economy'],
+      },
     ],
   },
   changeLog: {
@@ -118,6 +110,22 @@ const releases: ReleasesPage = {
     count: (n, from, to) => `${n} releases, ${from} to ${to}`,
     heads: { released: 'Released', release: 'Publisher and release', kind: 'Kind', charts: 'Charts updated' },
     rows: [
+      {
+        released: '30 Nov 2026',
+        release: 'MoSPI (via PIB) · IIP for October 2026, quick estimate',
+        detail: 'Growth 13.2%. September 2026 revised from 6.7% to 6.3%.',
+        kind: 'Revision',
+        charts: 'Industrial production, month by month · Industrial production by sector',
+        topics: ['economy'],
+      },
+      {
+        released: '30 Nov 2026',
+        release: 'MoSPI · GDP for Q2 FY 2026-27',
+        detail: 'Growth 7.9%, from 7.8% in Q1. No earlier quarter revised.',
+        kind: 'New period',
+        charts: 'Quarterly GDP growth',
+        topics: ['economy'],
+      },
       {
         released: '16 Nov 2026',
         release: 'MoSPI · PLFS Monthly Bulletin, October 2026',
