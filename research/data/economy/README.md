@@ -94,16 +94,16 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in` (`getNASData` 
 
 - Type: line, daily.
 - Unit: rupees per US dollar (FBIL reference rate).
-- Geography: India. Period: 1 Jan 2026 to 1 Dec 2026 (working days).
+- Geography: India. Period: 1 Jan 2026 to 2 Dec 2026 (working days).
 - CSV: `usd-inr-daily-2026.csv`
-- Sentence: "On 1 December 2026 a dollar cost ₹92.0456, up from ₹89.9792 on 1 January. The rupee was at its strongest since 11 March 2026, when a dollar cost ₹91.9257. It was weakest on 20 May 2026, at ₹96.8441 per dollar."
-- Source: FBIL reference rates from the RBI Reference Rate Archive, read each weekday by `pipeline/refresh/refresh.py` since 1 Dec 2026. The RBI home page confirms the 1 Dec 2026 rate as of 1:00 pm IST. FBIL gives no rate on market holidays, such as 10 and 24 Nov 2026.
+- Sentence: "On 2 December 2026 a dollar cost ₹92.9318, up from ₹92.0456 on 1 December, the rupee's largest fall in one day since 20 March 2026. It was weakest on 20 May 2026, at ₹96.8441 per dollar."
+- Source: FBIL reference rates from the RBI Reference Rate Archive, read each weekday by `pipeline/refresh/refresh.py` since 1 Dec 2026. The RBI home page confirms the 2 Dec 2026 rate as of 1:00 pm IST. FBIL gives no rate on market holidays, such as 10 and 24 Nov 2026.
 
 ### E9. The rupee since 1998, month by month
 
 - Type: line, monthly. On the topic page, E8, E9 and E7 share one card with a period switch.
 - Unit: rupees per US dollar, monthly average of daily reference rates.
-- Geography: India. Period: September 1998 to December 2026 (December is 1 December only).
+- Geography: India. Period: September 1998 to December 2026 (December is 1 and 2 December).
 - CSV: `usd-inr-monthly.csv`. The `days` column counts the working days in each average; `source` names the rate.
 - Source: RBI Reference Rate Archive (RBI reference rate, 25 Aug 1998 to 9 Jul 2018); FBIL reference rates from `https://www.fbil.org.in/wasdm/refrates/fetchfiltered` (10 Jul 2018 to 31 Dec 2025); `usd-inr-daily-2026.csv` (2026).
 - **Derived.** We compute each monthly average. RBI publishes monthly averages (Handbook Table 205), but only from 2022.
@@ -189,7 +189,7 @@ ASI covers registered factories: sections 2m(i) and 2m(ii) of the Factories Act,
 | Real GDP growth, latest quarter | 7.9% | Q2 2026-27 (July to September 2026) | MoSPI press note, 30 Nov 2026 |
 | Real GDP growth, latest year | 7.8% (Provisional Estimate) | 2025-26 | MoSPI eSankhyiki API, base 2022-23 |
 | Industrial production growth | 13.2% (quick estimate) | October 2026 | PIB/MoSPI release, 30 Nov 2026 |
-| Rupees per US dollar (FBIL reference rate) | 92.0456 | 1 Dec 2026, 1:00 pm IST | RBI home page and Reference Rate Archive |
+| Rupees per US dollar (FBIL reference rate) | 92.9318 | 2 Dec 2026, 1:00 pm IST | RBI home page and Reference Rate Archive |
 | Income per person, India (per capita NNI, base 2011-12, current prices) | ₹2,05,324 | 2024-25 | RBI Handbook 2025-26, Table 9 |
 | Highest and lowest state income per person | Sikkim ₹6,46,183; Bihar ₹69,211 | 2024-25 | MoSPI eSankhyiki API, base 2011-12 |
 
@@ -471,6 +471,15 @@ The refresh of 1 Dec 2026 added GDP for Q2 2026-27 (7.9%) and IIP for October 20
 | FBIL reference rates feed | Latest rate in this response 23 Nov 2026 | https://www.fbil.org.in/wasdm/refrates/fetchfiltered?fromDate=2026-11-18&toDate=2026-12-01&authenticated=false | 1 Dec 2026 | `5ec792cdeec6e4ae05474cbb9c81d5c267f8578af0ada7d0ffc6fc17babbaad0` |
 | MoSPI Press Note on Quarterly Estimates of GDP for Q2 (July-September) 2026-27 | 30 Nov 2026, 4:00 pm | https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf | 1 Dec 2026 | `38d4f22a494648a076ece7a494f6eb0b647a0ac1b86ccaf007c0256eb7ac2e89` |
 | MoSPI Press Release, Quick Estimates of IIP for October 2026 (also PIB PRID 2343772) | 30 Nov 2026, 4:00 pm | https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf | 1 Dec 2026 | `f7b87c114ba70eea8a751e14b8771d448e64ae036a65ee093aabef34a1142b04` |
+
+## Publisher check on 2 Dec 2026
+
+The data refresh of 2 Dec 2026 read the RBI Reference Rate Archive from a GitHub runner and added 92.9318 rupees per US dollar for 2 Dec. The RBI home page gives the same rate at 1:00 pm IST. The rise of 0.8862 from 1 Dec is the largest in 2026 after 20 Mar (0.8969).
+
+| Release or file checked | Release date | URL | Fetched | SHA-256 |
+| --- | --- | --- | --- | --- |
+| RBI Reference Rate Archive, USD, 17 Nov to 2 Dec 2026, refresh run | Daily through 2 Dec 2026 | https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx | 2 Dec 2026 | `c49b8bfff65e11956c7c509a7cbbcafc0101010b2e518a131e6efcdb02f92e15` |
+| RBI Current Rates, source FBIL | 2 Dec 2026, 1:00 pm IST | https://www.rbi.org.in/ | 2 Dec 2026 | `c963cbc01702af85a9bd218e1a59deeda0f0f55503914c1c2cac3a9492a9fa95` |
 
 ## Factories and small firms (ASI and ASUSE) raw files
 
