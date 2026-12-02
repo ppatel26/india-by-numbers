@@ -4,8 +4,8 @@ import type { Color, Series, Source, Topic } from '../types'
 // tests/unit/prose.test.ts checks every number in the prose.
 //
 // Licence: chart only the NSS round 77 CSVs. Agricultural Statistics at a Glance (the crop and
-// Agriculture Census CSVs) asks for permission by mail before reuse, and the owner has not asked
-// yet. No figure from those CSVs goes on this page until the reply is kept.
+// Agriculture Census CSVs) asks for permission by mail before reuse. It was requested on 2 Dec 2026;
+// no grant yet. No figure from those CSVs goes on this page until the reply is kept.
 
 // ---------------------------------------------------------------- Sources
 

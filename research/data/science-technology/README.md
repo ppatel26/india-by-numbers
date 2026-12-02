@@ -235,8 +235,8 @@ Each known difference is checked too, so the script stops if a later report corr
 
 Both of these were read on 27 Nov 2026, and both websites allow reuse only "after taking proper
 permission by sending a mail to us": the same terms as Agricultural Statistics at a Glance in
-Agriculture. No CSV is built from them yet, and no page quotes them. The owner must send the request
-and keep the reply.
+Agriculture. No CSV is built from them yet, and no page quotes them. Permission was requested by mail
+on 2 Dec 2026 (see "Waiting on the owner" in `research/source-discovery.md`).
 
 | Publisher | Release | Pages | What it has | SHA-256 |
 | --- | --- | --- | --- | --- |

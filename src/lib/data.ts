@@ -1,4 +1,5 @@
 /** Read the CSVs in research/data and pick rows from them. Build time only. */
+import { createDecipheriv } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { csvParse } from 'd3-dsv'
@@ -18,18 +19,36 @@ export type Row = Readonly<Record<string, string>>
 
 export const DATA_DIR = join(process.cwd(), 'research/data')
 
+/**
+ * Data the site may show but never offer for download (research/licensed/README.md). A pick names
+ * it as 'licensed/<name>.csv'; the file is research/licensed/<name>.csv.enc, decrypted here in memory.
+ */
+export const LICENSED_DIR = join(process.cwd(), 'research/licensed')
+export const isLicensed = (file: string): boolean => file.startsWith('licensed/')
+
+function licensedText(file: string): string {
+  const hex = process.env.LICENSED_DATA_KEY ?? ''
+  if (!/^[0-9a-f]{64}$/.test(hex)) throw new Error(`${file}: set LICENSED_DATA_KEY (research/licensed/README.md)`)
+  const sealed = readFileSync(join(LICENSED_DIR, `${file.slice('licensed/'.length)}.enc`))
+  const d = createDecipheriv('aes-256-gcm', Buffer.from(hex, 'hex'), sealed.subarray(0, 12))
+  d.setAuthTag(sealed.subarray(12, 28))
+  return Buffer.concat([d.update(sealed.subarray(28)), d.final()]).toString('utf8')
+}
+
 const cache = new Map<string, readonly Row[]>()
 
 export function rows(file: string): readonly Row[] {
   let hit = cache.get(file)
   if (!hit) {
-    hit = csvParse(readFileSync(join(DATA_DIR, file), 'utf8'))
+    hit = csvParse(isLicensed(file) ? licensedText(file) : readFileSync(join(DATA_DIR, file), 'utf8'))
     cache.set(file, hit)
   }
   return hit
 }
 
+/** A whole source file, for download. Never a licensed file. */
 export function csvText(file: string): string {
+  if (isLicensed(file)) throw new Error(`${file}: licensed data is never offered for download`)
   return readFileSync(join(DATA_DIR, file), 'utf8')
 }
 

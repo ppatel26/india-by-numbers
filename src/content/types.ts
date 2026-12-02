@@ -157,6 +157,19 @@ interface ChartBase {
   checked?: string
   /** YYYY-MM-DD from the publisher's calendar, 'YYYY-MM-DD (estimated)' when we infer it from past releases, or 'not announced'. */
   nextRelease?: string
+  /**
+   * Required when the chart reads licensed data (research/licensed/README.md): the publisher lets us
+   * show it but not offer it for download. The chart then has no CSV and no source file.
+   */
+  licence?: Licence
+}
+
+/** A publisher's own terms for a chart's data, in place of the site's CC BY licence. */
+export interface Licence {
+  /** The credit line the publisher asks for, verbatim. */
+  credit: string
+  /** The publisher's terms and conditions. */
+  terms: string
 }
 
 export type Chart =

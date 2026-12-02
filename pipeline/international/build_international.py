@@ -6,7 +6,9 @@ Run pipeline/international/fetch.sh first. Then, from the repository root:
 
 Reads the World Bank WDI API responses (nine series, one panel of countries, one WDI update) and
 the UN DESA International Migrant Stock 2024 workbooks. Writes eleven CSVs to
-research/data/international/. Every value keeps the publisher's digits: WDI values are copied from
+research/data/international/. Also writes three SIPRI CSVs to work/licensed/ (not committed):
+encrypt them with pipeline/licensed/seal.mjs (research/licensed/README.md). Build only those with
+--sipri-only. Every value keeps the publisher's digits: WDI values are copied from
 the JSON text, UN DESA counts from the cells.
 
 The script stops with an error if a checked value (CHECKS) or a cross-check differs:
@@ -36,6 +38,23 @@ SERIES = [
     ("wdi-journal-articles.csv", "IP.JRN.ARTC.SC", "articles", None, ""),
     ("wdi-armed-forces-share-of-labour-force.csv", "MS.MIL.TOTL.TF.ZS", "% of labour force", None, ""),
 ]
+# SIPRI series in WDI: (file, WDI code, unit, countries kept, keep empty years). Arms exports keep the
+# years WDI leaves empty, so the chart shows a gap for each year without exports.
+# SIPRI's permission of 2 Dec 2026 forbids
+# any download of the data, so these go to --licensed (work/licensed/), never to research/data.
+SIPRI_SERIES = [
+    ("sipri-military-spending-share-of-gdp.csv", "MS.MIL.XPND.GD.ZS", "% of GDP", PANEL, False),
+    ("sipri-arms-imports-india.csv", "MS.MIL.MPRT.KD", "SIPRI trend-indicator value", ["IND"], False),
+    ("sipri-arms-exports-india.csv", "MS.MIL.XPRT.KD", "SIPRI trend-indicator value", ["IND"], True),
+]
+SIPRI_CHECKS = [  # (csv, {column: value}, published value, where the publisher prints it)
+    ("sipri-military-spending-share-of-gdp.csv", dict(iso3="IND", period="2025"), "2.2951791794", "WDI API, MS.MIL.XPND.GD.ZS"),
+    ("sipri-military-spending-share-of-gdp.csv", dict(iso3="IND", period="1990"), "3.1462146103", "WDI API, MS.MIL.XPND.GD.ZS"),
+    ("sipri-military-spending-share-of-gdp.csv", dict(iso3="WLD", period="2025"), "2.47893026852095", "WDI API, MS.MIL.XPND.GD.ZS"),
+    ("sipri-arms-imports-india.csv", dict(period="2025"), "2863000000", "WDI API, MS.MIL.MPRT.KD"),
+    ("sipri-arms-exports-india.csv", dict(period="2025"), "81000000", "WDI API, MS.MIL.XPRT.KD"),
+]
+WDI_HEADER = ["country", "iso3", "period", "value", "unit", "indicator", "status", "release"]
 # Panel countries with no value at all in a series (UNESCO UIS has no R&D survey for Bangladesh).
 MISSING = {
     "GB.XPD.RSDV.GD.ZS": {"BGD"},
@@ -119,38 +138,64 @@ def metadata(raw, code):
 
 
 def build_wdi(raw, out):
+    check_source(raw)
+    for name, code, unit, proj_from, status in SERIES:
+        rows = wdi_rows(raw, code, unit, "CC BY-4.0", proj_from, status)
+        if {r[1] for r in rows} != set(PANEL) - MISSING.get(code, set()):
+            fail("%s: panel is %s" % (code, sorted({r[1] for r in rows})))
+        write(out, name, WDI_HEADER, rows)
+
+
+def check_source(raw):
     src = load(os.path.join(raw, "wdi", "source.json"))[1][0]
     if src["code"] != "WDI" or src["lastupdated"] != WDI_RELEASE:
         fail("WDI source record: %s, last updated %s" % (src["code"], src["lastupdated"]))
+
+
+def wdi_rows(raw, code, unit, licence, proj_from=None, status="", keep=PANEL, empty=False):
+    """The rows of one WDI series for the countries in `keep`, in panel order, with the publisher's digits."""
+    meta = metadata(raw, code)
+    if meta.get("License_Type") != licence:
+        fail("%s: licence is %r" % (code, meta.get("License_Type")))
+    page, data = load(os.path.join(raw, "wdi", code + ".data.json"))
+    if page["lastupdated"] != WDI_RELEASE or page["pages"] != "1":
+        fail("%s: page %s" % (code, page))
     release = "WDI, last updated " + WDI_RELEASE
-    for name, code, unit, proj_from, status in SERIES:
-        meta = metadata(raw, code)
-        if meta.get("License_Type") != "CC BY-4.0":
-            fail("%s: licence is %r" % (code, meta.get("License_Type")))
-        page, data = load(os.path.join(raw, "wdi", code + ".data.json"))
-        if page["lastupdated"] != WDI_RELEASE or page["pages"] != "1":
-            fail("%s: page %s" % (code, page))
-        rows = []
-        for r in data:
-            if r["indicator"]["id"] != code:
-                fail("%s: row for %s" % (code, r["indicator"]["id"]))
-            iso3 = r["countryiso3code"]
-            if iso3 not in PANEL:
-                fail("%s: country %s is not in the panel" % (code, iso3))
-            if r["obs_status"]:
-                fail("%s: %s %s has status %r" % (code, iso3, r["date"], r["obs_status"]))
-            value = r["value"] or ""
-            if value == "":
-                continue
-            row_status = status
-            if proj_from and int(r["date"]) >= proj_from:
-                row_status = "projection"
-            country = "india" if iso3 == "IND" else r["country"]["value"]
-            rows.append([country, iso3, r["date"], value, unit, code, row_status, release])
-        if {r[1] for r in rows} != set(PANEL) - MISSING.get(code, set()):
-            fail("%s: panel is %s" % (code, sorted({r[1] for r in rows})))
-        rows.sort(key=lambda r: (PANEL.index(r[1]), r[2]))
-        write(out, name, ["country", "iso3", "period", "value", "unit", "indicator", "status", "release"], rows)
+    rows = []
+    for r in data:
+        if r["indicator"]["id"] != code:
+            fail("%s: row for %s" % (code, r["indicator"]["id"]))
+        iso3 = r["countryiso3code"]
+        if iso3 not in PANEL:
+            fail("%s: country %s is not in the panel" % (code, iso3))
+        if r["obs_status"]:
+            fail("%s: %s %s has status %r" % (code, iso3, r["date"], r["obs_status"]))
+        value = r["value"] or ""
+        if (value == "" and not empty) or iso3 not in keep:
+            continue
+        row_status = status
+        if proj_from and int(r["date"]) >= proj_from:
+            row_status = "projection"
+        country = "india" if iso3 == "IND" else r["country"]["value"]
+        rows.append([country, iso3, r["date"], value, unit, code, row_status, release])
+    rows.sort(key=lambda r: (PANEL.index(r[1]), r[2]))
+    return rows
+
+
+def build_sipri(raw, out):
+    """The SIPRI series, under SIPRI's terms. Written to `out` (work/licensed/, not committed) for
+    pipeline/licensed/seal.mjs to encrypt into research/licensed/."""
+    for name, code, unit, keep, empty in SIPRI_SERIES:
+        rows = wdi_rows(raw, code, unit, "SIPRI terms and conditions", keep=keep, empty=empty)
+        if {r[1] for r in rows} != set(keep):
+            fail("%s: countries are %s" % (code, sorted({r[1] for r in rows})))
+        write(out, name, WDI_HEADER, rows)
+    data = [(name, [r for r in csv.DictReader(open(os.path.join(out, name), encoding="utf-8"))]) for name, *_ in SIPRI_SERIES]
+    for name, where, want, table in SIPRI_CHECKS:
+        hits = [r for n, rs in data if n == name for r in rs if all(r[k] == v for k, v in where.items())]
+        if len(hits) != 1 or hits[0]["value"] != want:
+            fail("%s %s: %r, expected %s (%s)" % (name, where, [h["value"] for h in hits], want, table))
+    print("%d checked SIPRI values match" % len(SIPRI_CHECKS))
 
 
 def check_wpp(raw, out):
@@ -260,13 +305,21 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--raw", default="raw/international")
     ap.add_argument("--out", default="research/data/international")
+    ap.add_argument("--licensed", default="work/licensed", help="where the SIPRI CSVs go; never research/data")
+    ap.add_argument("--sipri-only", action="store_true", help="build only the SIPRI CSVs")
     a = ap.parse_args()
+    os.makedirs(a.licensed, exist_ok=True)
+    if a.sipri_only:
+        check_source(a.raw)
+        build_sipri(a.raw, a.licensed)
+        return
     os.makedirs(a.out, exist_ok=True)
     build_wdi(a.raw, a.out)
     check_wpp(a.raw, a.out)
     check_ilostat(a.raw, a.out)
     build_migrants(a.raw, a.out)
     run_checks(a.out)
+    build_sipri(a.raw, a.licensed)
 
 
 if __name__ == "__main__":

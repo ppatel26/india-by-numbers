@@ -1,5 +1,5 @@
-import type { Source, Topic } from '../types'
-import { WDI, WDI_ABOUT, comparison } from '../international'
+import type { Licence, Source, Topic } from '../types'
+import { WDI, WDI_ABOUT, WDI_UPDATED, comparison } from '../international'
 
 // Data: research/data/defence (README) and research/data/international (the WDI comparison).
 // tests/unit/prose.test.ts checks every number in the prose.
@@ -8,6 +8,9 @@ import { WDI, WDI_ABOUT, comparison } from '../international'
 // defence pensions, is the only long series of spending. The PIB budget split, which counts
 // pensions, stands alone in its own chart. Never join the two. Print PIB's figures only, not its
 // words such as "record" or "skyrocket".
+//
+// SIPRI data: shown with SIPRI's permission of 2 Dec 2026, which forbids any download of the data
+// (research/licensed/README.md). Each SIPRI chart carries a `licence`, so it has no CSV.
 
 // ---------------------------------------------------------------- Sources
 
@@ -36,11 +39,44 @@ const BUDGET_2026: Source = {
   url: 'https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc202623778301.pdf',
 }
 
+const SIPRI_TERMS = 'https://www.sipri.org/about/terms-and-conditions'
+
+const SIPRI_MILEX: Source = {
+  publisher: 'SIPRI',
+  release: 'SIPRI Military Expenditure Database, through World Bank WDI: Military expenditure (% of GDP) (MS.MIL.XPND.GD.ZS)',
+  released: WDI_UPDATED,
+  url: 'https://doi.org/10.55163/CQGC9685',
+}
+
+const SIPRI_ARMS: Source = {
+  publisher: 'SIPRI',
+  release: 'SIPRI Arms Transfers Database, through World Bank WDI: Arms imports and Arms exports (SIPRI trend indicator values) (MS.MIL.MPRT.KD, MS.MIL.XPRT.KD)',
+  released: WDI_UPDATED,
+  url: 'https://doi.org/10.55163/SAFC1241',
+}
+
+const MILEX_LICENCE: Licence = {
+  credit: 'Information from the Stockholm International Peace Research Institute (SIPRI) Military Expenditure Database, https://doi.org/10.55163/CQGC9685.',
+  terms: SIPRI_TERMS,
+}
+
+const ARMS_LICENCE: Licence = {
+  credit: 'Information from the Stockholm International Peace Research Institute (SIPRI) Arms Transfers Database, https://doi.org/10.55163/SAFC1241.',
+  terms: SIPRI_TERMS,
+}
+
+const SIPRI_KNOW =
+  'SIPRI counts spending on the armed forces, including military pensions, and on paramilitary forces it judges trained and equipped for military operations. Its total for India is not the same as the RBI series above, which leaves out pensions.'
+
 // ---------------------------------------------------------------- Data
 
 const SPEND = 'defence/defence-spending-1987-2027.csv'
 const EXPORTS = 'defence/defence-exports.csv'
 const SPLIT = 'defence/defence-budget-split-2026-27.csv'
+const MILEX = 'licensed/sipri-military-spending-share-of-gdp.csv'
+const IMPORTS = 'licensed/sipri-arms-imports-india.csv'
+const EXPORTS_TIV = 'licensed/sipri-arms-exports-india.csv'
+const CHECKED_SIPRI = '2026-12-02'
 
 const CHECKED = '2026-11-27'
 const LAKH_CRORE = { unit: '₹', multiply: 1e7, scale: 'lakh crore', decimals: 2 } as const
@@ -209,6 +245,94 @@ const topic: Topic = {
       ],
     },
     {
+      title: 'How does India\'s military spending compare with other countries?',
+      lede: 'By SIPRI\'s measure, India\'s military spending was 2.30% of GDP in 2025, down from 3.15% in 1990. The figure for the world was 2.48%, and for Pakistan 2.91%.',
+      blocks: [
+        {
+          chart: comparison({
+            slug: 'military-spending-comparison',
+            checked: CHECKED_SIPRI,
+            file: MILEX,
+            office: 'SIPRI',
+            licence: MILEX_LICENCE,
+            title: 'Military spending as a share of GDP, India and other countries, 1990 and 2025',
+            subtitle: 'Military expenditure as a share of gross domestic product, by SIPRI\'s definition, which counts military pensions.',
+            unit: '% of GDP',
+            latest: '2025',
+            format: { unit: '%', decimals: 2 },
+            sources: [SIPRI_MILEX],
+            know: [
+              SIPRI_KNOW,
+              'SIPRI builds each country\'s figure from its government\'s budget and accounts, on one definition for every country. WDI carries the SIPRI series unchanged.',
+            ],
+            processing: ['Show each value to two decimals.', 'Rank the rows by the 2025 value.'],
+          }),
+        },
+        {
+          chart: {
+            kind: 'line',
+            slug: 'military-spending-share-of-gdp',
+            checked: CHECKED_SIPRI,
+            title: 'India\'s military spending as a share of GDP, 1960 to 2025',
+            subtitle: 'Military expenditure as a share of gross domestic product each calendar year, by SIPRI\'s definition, which counts military pensions.',
+            punches: { office: 'SIPRI', unit: '% of GDP', period: '2025' },
+            note: 'SIPRI\'s total counts military pensions, unlike the RBI series in the first chart.',
+            sources: [SIPRI_MILEX],
+            licence: MILEX_LICENCE,
+            format: { unit: '%', decimals: 2 },
+            series: [{ key: 'india', label: 'India', color: 'ink', file: MILEX, where: { iso3: 'IND' } }],
+            know: [
+              SIPRI_KNOW,
+              'The share falls when GDP grows faster than military spending, even if spending rises.',
+            ],
+            processing: [
+              "Take India's values from one World Bank WDI API response, update of 11 Nov 2026. Keep every digit WDI prints.",
+              'Show each value to two decimals.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+      ],
+    },
+    {
+      title: 'How many arms does India import and export?',
+      lede: 'SIPRI measures arms transfers by volume, not by price. India\'s arms imports were highest in 2013. Its exports are small beside them, and were highest in 2020.',
+      blocks: [
+        {
+          chart: {
+            kind: 'columns',
+            slug: 'arms-imports-exports',
+            checked: CHECKED_SIPRI,
+            title: 'India\'s arms imports and exports, 1960 to 2025',
+            subtitle: 'Volume of major arms delivered to and from India each calendar year, in SIPRI trend-indicator values (TIV), million.',
+            punches: { office: 'SIPRI', unit: 'TIV, million', period: '2025' },
+            note: 'A TIV measures the volume of arms transferred, not what was paid for them. The two panels have different scales. A gap in exports means SIPRI records no exports that year.',
+            sources: [SIPRI_ARMS],
+            licence: ARMS_LICENCE,
+            format: { unit: '', multiply: 1e-6, decimals: 0, scale: 'none' },
+            series: [
+              { key: 'imports', label: 'Arms imports', color: 's5', file: IMPORTS, where: { iso3: 'IND' } },
+              { key: 'exports', label: 'Arms exports', color: 's6', file: EXPORTS_TIV, where: { iso3: 'IND' } },
+            ],
+            // Exports are about a thirtieth of imports, so they get their own scale.
+            panels: [
+              { label: 'Arms imports', series: ['imports'] },
+              { label: 'Arms exports', series: ['exports'], own: true },
+            ],
+            know: [
+              'SIPRI counts deliveries of major conventional arms, such as aircraft, ships, armoured vehicles, missiles and air defence systems. Small arms and most ammunition are not counted.',
+              'SIPRI gives each weapon a trend-indicator value from its production cost and capabilities, so that transfers can be compared over time. A TIV is not a price, and it is not comparable with the rupee values of exports in the chart above.',
+              'The years are calendar years, the year of delivery.',
+            ],
+            processing: [
+              'Take India\'s values from one World Bank WDI API response for each series, update of 11 Nov 2026. WDI prints TIV in units; we show them in million.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+      ],
+    },
+    {
       title: 'How large are India\'s armed forces?',
       lede: 'Armed forces were 0.58% of India\'s labour force in 2020, by the World Bank\'s figures, against 0.79% for the world and 1.25% for Pakistan.',
       blocks: [
@@ -236,16 +360,18 @@ const topic: Topic = {
   ],
   about: {
     intro:
-      'Spending here comes from the RBI, which reprints the central government\'s budget accounts and leaves out defence pensions. Exports and the budget split come from Ministry of Defence releases on PIB. The armed forces comparison comes from the World Bank. No state figures exist for defence.',
+      'Spending here comes from the RBI, which reprints the central government\'s budget accounts and leaves out defence pensions. Exports and the budget split come from Ministry of Defence releases on PIB. Military spending as a share of GDP, and arms imports and exports, come from SIPRI, shown with its permission. The armed forces comparison comes from the World Bank. No state figures exist for defence.',
     publisher: [
       ['RBI', 'Publishes the Handbook of Statistics on Indian Economy each year. Its Table 89 gives the major heads of central government spending from the Union Budget documents.'],
       ['PIB', 'Publishes Ministry of Defence press releases and backgrounders.'],
+      ['SIPRI', 'The Stockholm International Peace Research Institute keeps the Military Expenditure Database and the Arms Transfers Database. We read both through World Bank WDI. SIPRI lets us show the data in charts and tables only: it is not under CC BY and has no data download.'],
       WDI_ABOUT,
     ],
     frequency: [
       ['RBI Handbook', 'Yearly. Latest 31 Jul 2026.'],
       ['Union Budget', 'Each February.'],
       ['Defence exports', 'A release each April for the year just ended.'],
+      ['SIPRI', 'Military spending each April and arms transfers each March, carried into WDI later.'],
       ['WDI', 'Several updates a year. This page uses the update of 11 Nov 2026.'],
     ],
     revisions: [
@@ -263,13 +389,12 @@ const topic: Topic = {
     ],
     missing: [
       'No spending at constant prices.',
-      'No military spending comparison between countries. The World Bank series for it carries SIPRI terms that need permission.',
       'No defence production series. PIB gives only scattered years.',
-      'No imports.',
+      'No arms imports by value. SIPRI\'s trend-indicator values measure volume.',
       'The Ministry of Defence and the Department of Defence Production websites ask for permission by mail before reuse.',
     ],
   },
-  sources: [T89, BUDGET_2026, EXPORTS_2023, EXPORTS_2025, EXPORTS_2026, WDI.armedForces],
+  sources: [T89, BUDGET_2026, EXPORTS_2023, EXPORTS_2025, EXPORTS_2026, SIPRI_MILEX, SIPRI_ARMS, WDI.armedForces],
   related: [
     { label: 'Economy: GDP growth', href: '/charts/gdp-growth-annual/' },
     { label: 'Trade: Merchandise trade', href: '/trade/' },

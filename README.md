@@ -3,7 +3,7 @@
 **[indiabynumbers.org](https://indiabynumbers.org)**: India's official statistics, checked and charted.
 
 The site covers sixteen topics: prices, the economy, trade, jobs, living standards, agriculture, population,
-health, education, science and technology, elections, crime and justice, defence, transport, climate, and religion and culture. It has 213 charts. It also has a profile for each of India's 28
+health, education, science and technology, elections, crime and justice, defence, transport, climate, and religion and culture. It has 216 charts. It also has a profile for each of India's 28
 states and 8 union territories, beside the national figure. The site follows the example of
 [UK by Numbers](https://ukbynumbers.org/) and [Our World in Data](https://ourworldindata.org/).
 
@@ -22,7 +22,7 @@ states and 8 union territories, beside the national figure. The site follows the
 - The site shows base-year changes as a break. The CPI on base 2012=100 and on 2024=100 are two
   lines with a break. The site does not splice them into one line.
 - A test fails the build if the text quotes a number that is not in the data.
-- Every chart has a table. Every chart also has CSV, PNG, SVG and JSON downloads.
+- Every chart has a table. Every chart also has CSV, PNG, SVG and JSON downloads, except the SIPRI charts: SIPRI lets us show its data but not offer it for download, so those charts have no CSV.
 
 ## Contribute
 
@@ -54,6 +54,7 @@ pnpm deploy                   # Cloudflare, personal profile
 | Path | What it holds |
 | --- | --- |
 | [`research/data/`](research/data/) | The data: one folder per topic, with CSVs and a README of sources. Also the 36 states and UTs, their official languages, and the release calendar. |
+| [`research/licensed/`](research/licensed/) | Data a publisher lets us show but not offer for download, encrypted. The build decrypts it with `LICENSED_DATA_KEY`. |
 | [`pipeline/`](pipeline/) | The scripts that turned each publisher file into its CSV. |
 | [`src/content/`](src/content/) | The copy and the chart definitions, as typed data (`types.ts`). |
 | [`src/lib/`](src/lib/) | Build-time code: CSV reading, periods and number formats, the chart engine (`charts/`), state pages, chart files and social images. |
@@ -69,4 +70,6 @@ downloads and its social image. The site is static HTML on Cloudflare Workers.
 
 Code: [MIT](LICENSE). Text, charts and processed data files: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
 credit "India by Numbers" and link to the page. Publisher data stays under each publisher's terms.
+SIPRI data is not under CC BY: it is shown with SIPRI's permission, and the repository keeps it only
+encrypted ([`research/licensed/`](research/licensed/)).
 Fonts: SIL Open Font License.

@@ -1,4 +1,4 @@
-import type { Chart, Format, Source, Status, ValueRef } from './types'
+import type { Chart, Format, Licence, Source, Status, ValueRef } from './types'
 
 // Charts that compare India with other countries. Data: research/data/international.
 // Rule R6 (research/source-discovery.md): every country, India included, comes from one WDI
@@ -44,8 +44,12 @@ export const UN_MIGRANT_STOCK: Source = {
 
 interface Comparison {
   slug: string
-  /** CSV file name in research/data/international. */
+  /** CSV file name in research/data/international, or a licensed file ('licensed/<name>.csv'). */
   file: string
+  /** The office on the hallmark. Default 'World Bank'. */
+  office?: string
+  /** For a licensed file: the publisher's credit line and terms. */
+  licence?: Licence
   title: string
   subtitle: string
   unit: string
@@ -71,7 +75,7 @@ interface Comparison {
 
 /** A dots chart of the panel: rings for 1990 (or `base`), filled dots for the latest year, ranked by the latest year. */
 export function comparison(c: Comparison): Chart {
-  const file = `international/${c.file}`
+  const file = c.file.startsWith('licensed/') ? c.file : `international/${c.file}`
   const base = c.base ?? '1990'
   const rows: Record<string, readonly string[]> = c.countries ? { iso3: c.countries } : {}
   return {
@@ -80,7 +84,8 @@ export function comparison(c: Comparison): Chart {
     checked: c.checked ?? '2026-11-25',
     title: c.title,
     subtitle: c.subtitle,
-    punches: { office: 'World Bank', unit: c.unit, period: c.latest },
+    punches: { office: c.office ?? 'World Bank', unit: c.unit, period: c.latest },
+    ...(c.licence ? { licence: c.licence } : {}),
     ...(c.status ? { status: c.status } : {}),
     note: `Rings: ${base}. Dots: ${c.latest}. Every value comes from one WDI series, updated 11 Nov 2026.${c.note ? ` ${c.note}` : ''}`,
     sources: c.sources,

@@ -169,7 +169,8 @@ the WDI API prints. Years with no value are left out.
 - `MS.MIL.TOTL.TF.ZS`, % of the labour force, 1990 to 2020, all eight rows. India: 0.409225569547725
   in 1990 and 0.576119558133425 in 2020. 2020: Pakistan 1.25177962110476, World 0.790974868577098.
 - WDI has no value after 2020 for any panel country. The other WDI military series (spending and
-  arms trade) carry SIPRI terms and are not used (see `../defence/README.md`).
+  arms trade) carry SIPRI terms. Three of them are used with SIPRI's permission, from encrypted files
+  in `research/licensed/` (see `../defence/README.md`).
 
 ### `migrants-from-india-1990-2024.csv` (24 rows)
 
