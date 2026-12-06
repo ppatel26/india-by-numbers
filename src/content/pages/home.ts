@@ -69,9 +69,16 @@ const home: Home = {
       {
         topic: 'economy',
         chart: 'usd-inr-daily',
-        measure: 'Rupees per US dollar, 3 December 2026',
-        compare: 'Down from ₹92.93 on 2 December · FBIL reference rate',
-        released: 'Released 3 Dec 2026',
+        measure: 'Rupees per US dollar, 4 December 2026',
+        compare: 'Up from ₹92.86 on 3 December · FBIL reference rate',
+        released: 'Released 4 Dec 2026',
+      },
+      {
+        topic: 'prices',
+        chart: 'repo-rate',
+        measure: 'RBI policy repo rate, from 4 December 2026',
+        compare: 'Up 0.50 percentage points from 5.50%',
+        released: 'Announced 4 Dec 2026',
       },
       {
         topic: 'economy',
@@ -100,13 +107,6 @@ const home: Home = {
         measure: 'Consumer price inflation, October 2026',
         compare: 'Up from 5.54% in September 2026',
         released: 'Released 12 Nov 2026',
-      },
-      {
-        topic: 'prices',
-        chart: 'repo-rate',
-        measure: 'RBI policy repo rate, from 7 October 2026',
-        compare: 'Up 0.25 percentage points from 5.25%',
-        released: 'Announced 7 Oct 2026',
       },
       {
         topic: 'climate',

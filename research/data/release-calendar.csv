@@ -13,8 +13,8 @@ MoSPI,Quarterly GDP estimates,2026-27 Q2,2026-11-30,released,https://www.mospi.g
 FBIL,USD/INR reference rate,2026-12-01,2026-12-01,released,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
 FBIL,USD/INR reference rate,2026-12-02,2026-12-02,released,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
 FBIL,USD/INR reference rate,2026-12-03,2026-12-03,released,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
-FBIL,USD/INR reference rate,2026-12-04,2026-12-04,estimated,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
-RBI,Monetary Policy Committee meeting (final day),2026-12-02/2026-12-04,2026-12-04,announced,https://www.rbi.org.in/scripts/annualpolicy.aspx,prices
+FBIL,USD/INR reference rate,2026-12-04,2026-12-04,released,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
+RBI,Monetary Policy Committee meeting (final day),2026-12-02/2026-12-04,2026-12-04,released,https://www.rbi.org.in/scripts/annualpolicy.aspx,prices
 FBIL,USD/INR reference rate,2026-12-07,2026-12-07,estimated,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
 IMD,Monthly climate statement,2026-11,2026-12-07,estimated,https://imdpune.gov.in/mcs.php,climate
 FBIL,USD/INR reference rate,2026-12-08,2026-12-08,estimated,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
@@ -57,4 +57,5 @@ FBIL,USD/INR reference rate,2027-01-14,2027-01-14,estimated,https://www.rbi.org.
 CEA,Installed power capacity,2026-12-31,2027-01-15,estimated,https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003&subSubHeadingId=10014&lang=en,climate
 FBIL,USD/INR reference rate,2027-01-15,2027-01-15,estimated,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
 MoSPI,PLFS monthly bulletin,2026-12,2027-01-15,announced,https://www.mospi.gov.in/uploads/documents/releaseCalender/1793948871564-ARC%202026-27%20updated%20till%20October%202026.pdf,jobs
+RBI,Monetary Policy Committee meeting (final day),2027-02-03/2027-02-05,2027-02-05,announced,https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116,prices
 MoSPI,Quarterly GDP estimates,2026-27 Q3,2027-02-26,announced,https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf,economy

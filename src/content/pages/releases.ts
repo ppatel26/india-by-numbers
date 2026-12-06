@@ -55,21 +55,13 @@ const releases: ReleasesPage = {
   hindi: 'रिलीज़ और सुधार',
   description: 'New publisher releases, the releases due next, and our corrections, for India by Numbers.',
   feed: 'Feed (RSS)',
-  checked: 'Page checked 1 Dec 2026',
+  checked: 'Page checked 6 Dec 2026',
   dueNext: {
     eyebrow: 'Upcoming',
     heading: 'Due next',
     key: "Announced: the publisher gave the date. Expected: the publisher has a fixed monthly day but hasn't announced this date.",
     heads: { date: 'Date', release: 'Release', charts: 'Charts it will update' },
     rows: [
-      {
-        date: '4 Dec 2026',
-        certainty: 'Announced',
-        release: 'RBI · Monetary Policy Committee decision',
-        detail: 'The committee meets from 2 to 4 Dec 2026.',
-        charts: 'RBI policy repo rate',
-        topics: ['prices'],
-      },
       {
         date: '14 Dec 2026',
         certainty: 'Announced',
@@ -110,6 +102,14 @@ const releases: ReleasesPage = {
     count: (n, from, to) => `${n} releases, ${from} to ${to}`,
     heads: { released: 'Released', release: 'Publisher and release', kind: 'Kind', charts: 'Charts updated' },
     rows: [
+      {
+        released: '4 Dec 2026',
+        release: 'RBI · Monetary Policy Committee resolution',
+        detail: 'Repo rate raised from 5.50% to 6.00%.',
+        kind: 'New period',
+        charts: 'The RBI policy repo rate since 2008',
+        topics: ['prices'],
+      },
       {
         released: '30 Nov 2026',
         release: 'MoSPI (via PIB) · IIP for October 2026, quick estimate',

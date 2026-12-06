@@ -104,9 +104,9 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in`. It serves the
 
 - Type: step line.
 - Unit: % a year.
-- Geography: India. Period: 27 April 2001 to 18 November 2026. The latest change took effect on 7 October 2026.
+- Geography: India. Period: 27 April 2001 to 4 December 2026. The latest change took effect on 4 December 2026.
 - CSV: `repo-rate.csv`. The `regime` column separates the variable-auction and fixed-rate periods. The `change_bps` column gives the calculated change from the previous rate in the same period. The `status` column marks the derived 28 March 2004 endpoint and the 18 November 2026 snapshot.
-- Sources: RBI Handbook 2010-11, Table 46, and RBI Handbook 2025-26, Table 40. The 2004 policy statement supplies the first fixed rate and its effective date. RBI policy statements and minutes confirm decisions from April 2025. The October 2026 MPC resolution supplies the latest change.
+- Sources: RBI Handbook 2010-11, Table 46, and RBI Handbook 2025-26, Table 40. The 2004 policy statement supplies the first fixed rate and its effective date. RBI policy statements and minutes confirm decisions from April 2025. The October and December 2026 MPC resolutions supply the latest changes.
 - The RBI launched the Liquidity Adjustment Facility on 5 June 2000 with variable auctions. Table 46 first reports a lending rate on 27 April 2001. The RBI switched to fixed rates on 29 March 2004. The chart marks this break and separates the lines. The Handbook uses the current term for the lending rate throughout, including before the October 2004 swap of the terms repo and reverse repo. The repo rate became the single independently varying policy rate on 3 May 2011.
 
 ### P8. Inflation over the long run, 1993-94 to 2025-26
@@ -138,7 +138,7 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in`. It serves the
 | Food inflation (Consumer Food Price Index) | 8.94% | October 2026, provisional | MoSPI CPI press release, 12 Nov 2026 |
 | Rural / urban inflation | 6.63% / 5.41% | October 2026, provisional | MoSPI CPI press release, 12 Nov 2026 |
 | Highest and lowest state inflation | Puducherry 7.96%; Mizoram 2.85% | October 2026, provisional | MoSPI eSankhyiki, CPI base 2024 |
-| RBI policy repo rate | 5.50% (raised by 0.25 points) | from 7 Oct 2026 | RBI Governor's Statement, 7 Oct 2026; RBI home page, 17 Nov 2026 |
+| RBI policy repo rate | 6.00% (raised by 0.50 points) | from 4 Dec 2026 | RBI MPC resolution, 4 Dec 2026; RBI home page, 6 Dec 2026 |
 | RBI inflation target | 4%, tolerance 2% to 6% | 1 Apr 2026 to 31 Mar 2031 | RBI, Monetary Policy Framework page (fs_overview.aspx?fn=2752) |
 
 ## Sources
@@ -151,6 +151,7 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in`. It serves the
 | MoSPI | Home page data (tiles and latest releases) | Live | Tiles: CPI Oct 2026, IIP Sep 2026, GDP Q1 2026-27 | https://www.mospi.gov.in/api/main-site/get-home-main-site-data | 17 Nov 2026 | Not stated | `prices/mospi_main-site_get-home-main-site-data.json` |
 | RBI | Handbook of Statistics on Indian Economy 2025-26, Table 40: Major Monetary Policy Rates and Reserve Requirements | 31 Jul 2026 (file date in name) | 26 Apr 2008 to 5 Dec 2025 | https://rbidocs.rbi.org.in/rdocs/Publications/DOCs/40T_HBIE31072026FF3E894445944DA8A3C011F1653F999A.XLSX | 17 Nov 2026 | Not stated | `prices/rbi/40T_*.XLSX` |
 | RBI | Governor's Statement, 7 Oct 2026 (repo rate raised to 5.50%) | 7 Oct 2026 | MPC meeting 5 to 7 Oct 2026 | https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63744 | 17 Nov 2026 | Not stated | `prices/rbi/pr63744.html` |
+| RBI | MPC resolution, 4 Dec 2026 (repo rate raised to 6.00%) | 4 Dec 2026 | MPC meeting 2 to 4 Dec 2026 | https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116 | 4 Dec 2026 | Not stated | Not kept; see "Publisher check on 6 Dec 2026" |
 | RBI | Governor's Statements, 8 Apr, 5 Jun and 5 Aug 2026 (repo rate unchanged at 5.25%) | 8 Apr, 5 Jun, 5 Aug 2026 | MPC meetings 2026 | https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62515 ; ...prid=62864 ; ...prid=63288 | 17 Nov 2026 | Not stated | `prices/rbi/pr62515.html`, `pr62864.html`, `pr63288.html` |
 | RBI | Monetary Policy Framework overview (inflation target retained on 25 Mar 2026 for 1 Apr 2026 to 31 Mar 2031) | Live page | 2016 to 2031 | https://www.rbi.org.in/scripts/fs_overview.aspx?fn=2752 | 17 Nov 2026 | Not stated | `prices/rbi/fs_overview_2752.html` |
 | RBI | Handbook of Statistics on Indian Economy 2025-26, Table 236: Consumer Price Index (Average of Months) - Annual Variation | 31 Jul 2026 | 1993-94 to 2025-26 | https://rbidocs.rbi.org.in/rdocs/Publications/DOCs/236T_HBIE310720260380CC1834364289AF00337B7FFD8336.XLSX | 17 Nov 2026 | Not stated | `prices/rbi/236T_*.XLSX` |
@@ -332,6 +333,16 @@ MoSPI still lists the 12 Nov October CPI release. The eSankhyiki current and bac
 | eSankhyiki CPI base 2012, final month sample | December 2025 data | https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&state_code=99&year=2025&month_code=12&limit=100&page=1 | 18 Nov 2026 | `c3830c74c1b4cf247feb367dc91eb87ae1381128ac1adc5b45093bcea0069f1d` |
 | RBI monetary policy list | Live list | https://www.rbi.org.in/scripts/annualpolicy.aspx | 18 Nov 2026 | `0d00f9a881a9c029bc9f9a994adfb379dbe735831f0b352cac5cd8f41e746f7e` |
 | RBI Current Rates | 18 Nov 2026 snapshot | https://www.rbi.org.in/ | 18 Nov 2026 | `2bc7550260255980fbc76339318b614f6b3a70a9056261ec044373eefc4f4b23` |
+
+## Publisher check on 6 Dec 2026
+
+The Monetary Policy Committee met from 2 to 4 Dec 2026 and raised the policy repo rate by 50 basis points, from 5.50% to 6.00%. Five members voted for 50 basis points and one for 25. The SDF rate is now 5.75%, and the MSF rate and the Bank Rate are 6.25%. `repo-rate.csv` adds the 4 Dec 2026 row. The RBI home page gave 6.00% on 4 Dec and again on 6 Dec. The resolution sets the next meeting for 3 to 5 Feb 2027 and the minutes for 18 Dec 2026.
+
+| Release or file checked | Release date | URL | Fetched | SHA-256 |
+| --- | --- | --- | --- | --- |
+| RBI MPC resolution, 2 to 4 Dec 2026 (press release 2026-2027/1638) | 4 Dec 2026 | https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116 | 4 Dec 2026 | `8b640aecbf33de8c332aedaf69cf501072bad697173cf5fe98445a51134458e0` |
+| RBI Current Rates | Live | https://www.rbi.org.in/ | 4 Dec 2026 | `0ddb8ec06b6ba23fe0363b91aaef114c44d4cb2950e1359cddd9698e653cbb27` |
+| RBI Current Rates | Live | https://www.rbi.org.in/ | 6 Dec 2026 | `b8f722441597a17ae9f3cc52d9fde8aed4db76c8f4bf5f3701088fb377e3e185` |
 
 ## Repo rate history source files
 

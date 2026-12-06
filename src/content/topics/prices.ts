@@ -129,6 +129,13 @@ const RBI_HIKE: Source = {
   url: 'https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63742',
 }
 
+const RBI_HIKE_DEC: Source = {
+  publisher: 'RBI',
+  release: 'Monetary Policy Committee resolution, 4 December 2026, repo rate at 6.00%',
+  released: '2026-12-04',
+  url: 'https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116',
+}
+
 const RBI_HOLDS: Source = {
   publisher: 'RBI',
   release: "Governor's statements and Monetary Policy Committee minutes",
@@ -174,7 +181,7 @@ const topic: Topic = {
   figures: [
     { chart: 'cpi-inflation', series: 'base-2024', label: 'Consumer price inflation' },
     { chart: 'cpi-inflation-by-division-2026', series: 'cfpi', label: 'Consumer Food Price Index (CFPI)' },
-    { chart: 'repo-rate', series: 'repo', label: 'RBI policy repo rate', period: 'From 7 Oct 2026' },
+    { chart: 'repo-rate', series: 'repo', label: 'RBI policy repo rate', period: 'From 4 Dec 2026' },
   ],
   nextRelease: 'CPI for November 2026, expected 14 Dec 2026',
   parts: [
@@ -597,18 +604,18 @@ const topic: Topic = {
     },
     {
       title: 'How has the RBI responded?',
-      lede: 'The RBI raised the repo rate to 5.50% on 7 October 2026, its first rise since February 2023. During 2025 it cut the rate from 6.50% to 5.25%.',
+      lede: 'The RBI raised the repo rate by 0.50 percentage points to 6.00% on 4 December 2026, its largest rise since September 2022. In October it had raised the rate to 5.50%, its first rise since February 2023.',
       blocks: [
         {
           chart: {
             kind: 'line',
             slug: 'repo-rate',
-            title: 'RBI repo rate, April 2001 to November 2026',
+            title: 'RBI repo rate, April 2001 to December 2026',
             subtitle: 'RBI lending rate under the Liquidity Adjustment Facility.',
-            punches: { office: 'RBI', unit: '% a year', period: '7 OCT 2026' },
+            punches: { office: 'RBI', unit: '% a year', period: '4 DEC 2026' },
             status: ['Method break'],
             note: "From 3 May 2011 the repo rate is the RBI's single policy rate.",
-            sources: [RBI_TABLE_46, RBI_FIXED_REPO, RBI_TABLE_40, RBI_HIKE, RBI_HOLDS],
+            sources: [RBI_TABLE_46, RBI_FIXED_REPO, RBI_TABLE_40, RBI_HIKE, RBI_HIKE_DEC, RBI_HOLDS],
             format: { unit: '%', decimals: 2 },
             step: true,
             breaks: [{ x: '2004-03-29', before: 'Auctions', label: 'Fixed rate' }],
@@ -627,14 +634,15 @@ const topic: Topic = {
               'The RBI started the Liquidity Adjustment Facility in June 2000 with variable auctions. The Handbook first records a lending rate for 27 April 2001.',
               'The RBI switched from variable auctions to a fixed rate on 29 March 2004. The fixed rate holds until the next change.',
               'In October 2004 the RBI switched the names repo and reverse repo. The Handbook uses the current name for the lending rate throughout.',
-              'The Monetary Policy Committee kept the rate at 5.25% in February, April, June and August 2026. It raised the rate to 5.50% in October.',
+              'The Monetary Policy Committee kept the rate at 5.25% in February, April, June and August 2026. It raised the rate to 5.50% in October and to 6.00% in December, the highest since June 2025.',
             ],
             processing: [
               'Compare Table 46 of the 2010-11 Handbook with Table 40 of the 2025-26 Handbook. The rates agree on all overlapping dates.',
               'Use the 2004 policy statement for the effective date of the first fixed rate.',
               'Check the 2025 and 2026 decisions against RBI statements. Check the latest rate against the RBI home page.',
             ],
-            nextRelease: '2026-12-04',
+            checked: '2026-12-06',
+            nextRelease: '2027-02-05',
           },
         },
       ],
@@ -669,7 +677,7 @@ const topic: Topic = {
       'The RBI Handbook first records a repo rate for April 2001.',
     ],
   },
-  sources: [CPI_RELEASE, CFPI_RELEASES, CPI_API, CPI_2010_PAPER, RBI_CPI_IW_2008, RBI_CPI_IW_2011, LABOUR_CPI_IW_2011, RBI_HANDBOOK, RBI_HIKE, RBI_TARGET],
+  sources: [CPI_RELEASE, CFPI_RELEASES, CPI_API, CPI_2010_PAPER, RBI_CPI_IW_2008, RBI_CPI_IW_2011, LABOUR_CPI_IW_2011, RBI_HANDBOOK, RBI_HIKE, RBI_HIKE_DEC, RBI_TARGET],
   related: [
     { label: 'Economy: Industrial production, month by month', href: '/charts/iip-growth/' },
     { label: 'Economy: Rupees per US dollar since 1986-87', href: '/charts/usd-inr-annual/' },
