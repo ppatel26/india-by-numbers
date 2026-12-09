@@ -94,16 +94,16 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in` (`getNASData` 
 
 - Type: line, daily.
 - Unit: rupees per US dollar (FBIL reference rate).
-- Geography: India. Period: 1 Jan 2026 to 4 Dec 2026 (working days).
+- Geography: India. Period: 1 Jan 2026 to 8 Dec 2026 (working days).
 - CSV: `usd-inr-daily-2026.csv`
-- Sentence: "On 4 December 2026 a dollar cost ₹93.0431, up from ₹92.8649 on 3 December, the rupee's weakest since 19 November 2026 (₹93.3461). It was weakest on 20 May 2026, at ₹96.8441 per dollar."
+- Sentence: "On 8 December 2026 a dollar cost ₹92.5540, down from ₹92.6882 on 7 December, the rupee's strongest since 1 December 2026 (₹92.0456). It was weakest on 20 May 2026, at ₹96.8441 per dollar."
 - Source: FBIL reference rates from the RBI Reference Rate Archive, read each weekday by `pipeline/refresh/refresh.py` since 1 Dec 2026. The RBI home page confirms the 4 Dec 2026 rate as of 1:00 pm IST. FBIL gives no rate on market holidays, such as 10 and 24 Nov 2026.
 
 ### E9. The rupee since 1998, month by month
 
 - Type: line, monthly. On the topic page, E8, E9 and E7 share one card with a period switch.
 - Unit: rupees per US dollar, monthly average of daily reference rates.
-- Geography: India. Period: September 1998 to December 2026 (December is 1 to 4 December).
+- Geography: India. Period: September 1998 to December 2026 (December is 1 to 8 December).
 - CSV: `usd-inr-monthly.csv`. The `days` column counts the working days in each average; `source` names the rate.
 - Source: RBI Reference Rate Archive (RBI reference rate, 25 Aug 1998 to 9 Jul 2018); FBIL reference rates from `https://www.fbil.org.in/wasdm/refrates/fetchfiltered` (10 Jul 2018 to 31 Dec 2025); `usd-inr-daily-2026.csv` (2026).
 - **Derived.** We compute each monthly average. RBI publishes monthly averages (Handbook Table 205), but only from 2022.
@@ -189,7 +189,7 @@ ASI covers registered factories: sections 2m(i) and 2m(ii) of the Factories Act,
 | Real GDP growth, latest quarter | 7.9% | Q2 2026-27 (July to September 2026) | MoSPI press note, 30 Nov 2026 |
 | Real GDP growth, latest year | 7.8% (Provisional Estimate) | 2025-26 | MoSPI eSankhyiki API, base 2022-23 |
 | Industrial production growth | 13.2% (quick estimate) | October 2026 | PIB/MoSPI release, 30 Nov 2026 |
-| Rupees per US dollar (FBIL reference rate) | 93.0431 | 4 Dec 2026, 1:00 pm IST | RBI home page and Reference Rate Archive |
+| Rupees per US dollar (FBIL reference rate) | 92.5540 | 8 Dec 2026 | RBI Reference Rate Archive |
 | Income per person, India (per capita NNI, base 2011-12, current prices) | ₹2,05,324 | 2024-25 | RBI Handbook 2025-26, Table 9 |
 | Highest and lowest state income per person | Sikkim ₹6,46,183; Bihar ₹69,211 | 2024-25 | MoSPI eSankhyiki API, base 2011-12 |
 
@@ -499,6 +499,15 @@ The data refresh of 4 Dec 2026 added 93.0431 rupees per US dollar for 4 Dec from
 | RBI Reference Rate Archive, USD, 19 Nov to 4 Dec 2026, refresh run | Daily through 4 Dec 2026 | https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx | 4 Dec 2026 | `5088c77d8603dd061ab6fffe6d128c50bd5b5ae6d982e51b06842e2a08311e73` |
 | RBI Current Rates, source FBIL | 4 Dec 2026, 1:00 pm IST | https://www.rbi.org.in/ | 4 Dec 2026 | `0ddb8ec06b6ba23fe0363b91aaef114c44d4cb2950e1359cddd9698e653cbb27` |
 | RBI Reference Rate Archive, USD, 1 to 6 Dec 2026, second read | Daily through 4 Dec 2026 | https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx | 6 Dec 2026 | `2c460a81fe5856683e4a6700daa25321401d0dcffd0891f398ab76f00fa5c29a` |
+
+## Publisher check on 9 Dec 2026
+
+The data refresh of 8 Dec 2026 added 92.6882 rupees per US dollar for 7 Dec and 92.5540 for 8 Dec from the RBI Reference Rate Archive. A second read of the archive on 9 Dec gives the same rates for 1 to 8 Dec. The refresh run that started at 7:57 am IST on 8 Dec added no rows; the next run added both days.
+
+| Release or file checked | Release date | URL | Fetched | SHA-256 |
+| --- | --- | --- | --- | --- |
+| RBI Reference Rate Archive, USD, 20 Nov to 8 Dec 2026, refresh run | Daily through 8 Dec 2026 | https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx | 9 Dec 2026 | `e5ed91ad6df327312b0070fe45ded7b65c345fdffad3ee3d172d7441643468b1` |
+| RBI Reference Rate Archive, USD, 24 Nov to 9 Dec 2026, second read | Daily through 9 Dec 2026 | https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx | 9 Dec 2026 | `2e75f03b075c3c2f826c6a1f7cbfcd95f98f7fad29fa735beaa21e4fc1789013` |
 
 ## Factories and small firms (ASI and ASUSE) raw files
 
