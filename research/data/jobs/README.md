@@ -27,7 +27,7 @@ Read on 17 Nov 2026.
 - Unit: per cent of the labour force. Geography: India. Period: Apr 2025 to Oct 2026 (19 months).
 - File: `jobs-monthly-lfpr-wpr-ur.csv` (filter `indicator=UR`, `age_group=15+`). The same file holds LFPR and WPR.
 - Sentence: "In October 2026, 4.9% of people aged 15 and over who were working or looking for work were unemployed, down from 5.2% a year earlier."
-- Source: MoSPI NSO, PLFS Monthly Bulletins, April 2025 to October 2026 (CWS, age 15+). Latest release 16 Nov 2026. Values from the MoSPI eSankhyiki API; March 2026 from the March 2026 press note.
+- Source: MoSPI NSO, PLFS Monthly Bulletins, April 2025 to October 2026 (CWS, age 15+). Latest release 16 Nov 2026. Values from the MoSPI eSankhyiki API, which added March 2026 in December 2026. Its March 2026 overall and urban rates match the March 2026 press note.
 
 ### jobs-2 Urban unemployment since 2018, quarter by quarter
 
@@ -281,7 +281,7 @@ Raw downloads are not kept in the repository; the URL and sha256 above identify 
 
 ## Gaps and cautions
 
-- **March 2026 is missing from the eSankhyiki API** (the month list skips March). I took the March 2026 values from sentences in the March 2026 press note: overall, rural and urban LFPR and WPR, female LFPR (overall and rural), overall UR (5.1%) and urban UR (6.8%). Rural UR and the male, female and youth splits for March 2026 are not in the file. The full March 2026 bulletin (with tables) was not found; the archive lists only bulletins up to October 2025.
+- **March 2026 came late to the eSankhyiki API.** Until December 2026 the month list skipped March, so the file took the March 2026 values from sentences in the March 2026 press note: overall, rural and urban LFPR and WPR, female LFPR (overall and rural), overall UR (5.1%) and urban UR (6.8%). The refresh of 8 Dec 2026 added the full month from the API, including rural UR and the male, female and youth splits. The API values match the press note values (see the publisher check on 9 Dec 2026).
 - **The API's historical quarterly series has errors.** For April to June 2019, the API gives 21.6% for urban persons aged 15+, which is the 15-29 value. The bulletin gives 8.8%. The API also gives 8.1% for July to September 2019, against 8.3% in two bulletins. For this reason the quarterly chart uses bulletin tables, not the API.
 - **No quarterly estimate for January to March 2025.** The old urban series ends with October to December 2024. The new series starts with April to June 2025.
 - **Youth (15-29) quarterly urban rows for October 2020 to December 2021** come from the Apr-Jun 2021 and Jan-Mar 2022 bulletins (added 18 Nov 2026). The Oct-Dec 2021 press note gives age 15+ only. Where these bulletins overlap the others, all 33 values agree.
@@ -302,6 +302,14 @@ Raw downloads are not kept in the repository; the URL and sha256 above identify 
 - **EPFO net payroll additions: not collected.** It is administrative data, not a measure of new jobs. I did not fetch it in this pass.
 - **Wages.** PLFS also publishes average earnings (eSankhyiki indicators 6 to 8). Not collected in this pass.
 - **Licence.** None of the pages read states a reuse licence.
+
+## Publisher check on 9 Dec 2026
+
+The data refresh of 8 Dec 2026 found March 2026 in the eSankhyiki PLFS monthly API for the first time. It added 44 rows: the rural rates, and the rates by sex and for ages 15-29. The 10 rows already in the file from the revised March 2026 press note keep their values; only their `source_note` changed. The March 2026 rural unemployment rate is 4.3%. No new value moves more than 1.4 points from February or April 2026. A read on 9 Dec gives the same file.
+
+| Release or file checked | Release date | URL | Fetched | SHA-256 |
+| --- | --- | --- | --- | --- |
+| eSankhyiki PLFS monthly, unemployment rate (indicator 3), page 1 | Live | https://api.mospi.gov.in/api/plfs/getData?indicator_code=3&frequency_code=3&limit=100&page=1 | 9 Dec 2026 | `c468aa504cb7c9a5db00887579baa2ccc8a0f3c59948d6d14ef633cfaacca611` |
 
 ## Publisher check on 18 Nov 2026
 
