@@ -131,6 +131,7 @@ const PTR = 'education/education-ptr-by-state.csv'
 const FACILITIES = 'education/education-school-facilities-by-state.csv'
 const GER_HE_STATE = 'education/education-higher-ed-ger-by-state.csv'
 const GER_HE_INDIA = 'education/education-higher-ed-ger-india.csv'
+const GPI_HE = 'education/education-higher-ed-gpi.csv'
 const LITERACY = 'education/education-literacy-by-state.csv'
 const SPEND = 'education/education-spending-per-student.csv'
 const SCHOOL_TYPE = 'education/education-school-type-by-state.csv'
@@ -611,6 +612,7 @@ const topic: Topic = {
             format: { decimals: 1 },
             y: { min: 0 },
             markers: [{ x: '2017-18', label: '2017-18: women overtake men' }],
+            related: ['college-gender-parity-index'],
             series: [
               {
                 key: 'women',
@@ -687,6 +689,80 @@ const topic: Topic = {
             processing: [
               'Read Table 19 of the AISHE 2023-24 final report, all categories, based on the 2011 population.',
               'Keep the rows for all social groups only.',
+              'Match state names to the site geography table.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+        {
+          text: "AISHE measures what people call the college sex ratio with the gender parity index: the women's enrolment ratio divided by the men's. It was 1.06 in 2019-20, fell to 1.01 in 2021-22 and rose to 1.08 in 2023-24.",
+        },
+        {
+          chart: {
+            kind: 'line',
+            slug: 'college-gender-parity-index',
+            checked: '2026-12-10',
+            title: 'College gender parity index in India, 2019-20 to 2023-24',
+            subtitle: "Often called the college sex ratio: women's college enrolment ratio divided by men's, India. Above 1, women are ahead.",
+            punches: { office: 'MoE', unit: 'GPI 18-23', period: '2023-24' },
+            note: 'The dotted line marks 1: the same enrolment ratio for women and men.',
+            sources: [aishe2023_24],
+            format: { decimals: 2 },
+            y: { min: 0.9, max: 1.15 },
+            refs: [{ y: 1, label: 'Parity' }],
+            series: [
+              { key: 'all', label: 'All students', color: 'ink', file: GPI_HE, where: { geography: 'india', social_group: 'all categories' } },
+              { key: 'sc', label: 'Scheduled Castes', color: 's5', file: GPI_HE, where: { geography: 'india', social_group: 'scheduled castes' } },
+              { key: 'st', label: 'Scheduled Tribes', color: 's8', file: GPI_HE, where: { geography: 'india', social_group: 'scheduled tribes' } },
+            ],
+            related: ['college-gender-parity-index-by-state', 'college-enrolment-ratio'],
+            know: [
+              "Each enrolment ratio counts students of one sex, of any age, and divides by that sex's population aged 18 to 23.",
+              'This is not a head count of students. It compares enrolment rates, so it allows for there being fewer women than men aged 18 to 23. A head-count ratio would compare the numbers of women and men enrolled directly.',
+              'An index of 1 means parity. Above 1, women are ahead; below 1, men are.',
+              'In 2023-24 the index was 1.08 for all students, 1.11 for Scheduled Caste students and 1.08 for Scheduled Tribe students.',
+              "AISHE also publishes a separate index series from 2011-12. Its values for 2013-14 to 2019-20 do not match AISHE's own enrolment ratios for women and men, so this chart starts in 2019-20. The college enrolment ratio chart has the longer history.",
+              'Universities and colleges submit data to AISHE voluntarily. The 2023-24 report came out on 8 July 2026.',
+            ],
+            processing: [
+              'Read Table 48 of the AISHE 2023-24 final report: the All India rows for all categories, Scheduled Castes and Scheduled Tribes.',
+              'Check the 2023-24 values for all three groups against Table 20 of the same report.',
+              "Check each year of the all-students line against the women's and men's enrolment ratios on the college enrolment ratio chart. They agree within rounding.",
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+        {
+          text: "In 2023-24 the index was below 1 in four states: Odisha (0.96), Gujarat (0.97), Arunachal Pradesh and Maharashtra (0.98). Small UTs swing the most: Lakshadweep's index ranged from 1.85 to 6.33 between 2019-20 and 2023-24.",
+        },
+        {
+          chart: {
+            kind: 'states',
+            slug: 'college-gender-parity-index-by-state',
+            checked: '2026-12-10',
+            title: 'College gender parity index by state, 2023-24',
+            subtitle: "Often called the college sex ratio: women's college enrolment ratio divided by men's, by state and UT. Above 1, women are ahead.",
+            punches: { office: 'MoE', unit: 'GPI', period: '2023-24' },
+            note: 'An index of 1 means the same enrolment ratio for women and men. The slider steps through 2019-20 to 2023-24.',
+            sources: [aishe2023_24],
+            format: { decimals: 2 },
+            data: { file: GPI_HE, where: { period: '2023-24', social_group: 'all categories' }, x: 'geography' },
+            open: 'map',
+            scale: 'seq',
+            bins: [1, 1.05, 1.15, 1.3, 1.5],
+            short: 'College gender parity index',
+            timeline: { column: 'period', values: ['2019-20', '2020-21', '2021-22', '2022-23', '2023-24'] },
+            related: ['college-gender-parity-index', 'college-enrolment-ratio-by-state'],
+            know: [
+              "The index divides the women's college enrolment ratio by the men's. Each ratio counts students of any age and divides by the population aged 18 to 23. An index of 1 means parity.",
+              'This is not a head count of students. It compares enrolment rates, so it allows for there being fewer women than men aged 18 to 23.',
+              'In 2023-24 four states were below 1, so men were ahead: Odisha, Gujarat, Arunachal Pradesh and Maharashtra.',
+              'Students who study in another state count where they study. Small UTs have few people aged 18 to 23, so a small change in students moves their index a lot.',
+              'Universities and colleges submit data to AISHE voluntarily.',
+            ],
+            processing: [
+              'Read Table 48 of the AISHE 2023-24 final report, all categories, for every state and UT, 2019-20 to 2023-24.',
+              'Check the 2023-24 values against Table 20 of the same report. All 37 agree.',
               'Match state names to the site geography table.',
             ],
             nextRelease: 'not announced',

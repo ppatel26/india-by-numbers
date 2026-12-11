@@ -34,6 +34,8 @@ export const SYNONYMS: Record<string, string> = {
 const VITAL = 'crude birth rate cbr crude death rate cdr janm dar जन्म दर mrityu dar मृत्यु दर'
 const IMR = 'infant death rate imr shishu mrityu dar शिशु मृत्यु दर'
 const FACILITY = 'institutional births institutional delivery deliveries hospital births'
+const COLLEGE = 'college sex ratio gender gap gender parity index gpi women men higher education ger gross enrolment ratio university'
+const VOTERS = 'voters number of voters registered voters electoral roll matdata मतदाता'
 
 /** Words people type for one chart, beside its topic's words. */
 export const CHART_SYNONYMS: Record<string, string> = {
@@ -44,6 +46,11 @@ export const CHART_SYNONYMS: Record<string, string> = {
   'infant-mortality-by-state': IMR,
   'births-in-health-facilities': FACILITY,
   'facility-births-by-state': FACILITY,
+  'college-enrolment-ratio': COLLEGE,
+  'college-enrolment-ratio-by-state': COLLEGE,
+  'college-gender-parity-index': COLLEGE,
+  'college-gender-parity-index-by-state': COLLEGE,
+  'lok-sabha-electors': VOTERS,
 }
 
 export function normalise(s: string): string {

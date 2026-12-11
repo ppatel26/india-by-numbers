@@ -30,6 +30,7 @@ ALIASES = {
     "daman & diu and dadra & nagar haveli": "dnh-dd", "dadra & nagar haveli & daman & diu": "dnh-dd",
     "d & n haveli and daman & diu": "dnh-dd",
     "jammu & kashmir": "jammu-kashmir", "jammu and kashmir": "jammu-kashmir",
+    "chhatisgarh": "chhattisgarh",  # AISHE 2023-24, Table 20
 }
 
 
@@ -201,6 +202,39 @@ for l in AL[i0 + 6:i0 + 13]:
                          "AISHE 2023-24, Table 47 (All India)"])
 rows.sort(key=lambda r: (r[2], r[1]))
 write("education-higher-ed-ger-india.csv", ["geography", "period", "sex", "value", "unit", "table"], rows)
+
+# ---------- AISHE: gender parity index, India and states (Table 48), checked against Table 20 ----------
+# Table 48 has three pages: All, SC and ST. Keep every state for All; SC and ST leave some
+# states blank, so keep only their All India rows. The separate "Time series for GPI" file is
+# not used: it disagrees with the GER time series in 2013-14 to 2019-20 (README).
+GPI_YEARS = ("2019-20", "2020-21", "2021-22", "2022-23", "2023-24")
+GPI_UNIT = "ratio (female GER to male GER, ages 18-23)"
+heads = [i for i, l in enumerate(AL) if l.strip().startswith("Table 48. Gender Parity Index")] + [len(AL)]
+rows = []
+for a, b in zip(heads, heads[1:]):
+    group = next(l.strip() for l in AL[a + 1:b] if l.strip())
+    if group not in ("All", "SC", "ST"):
+        raise SystemExit(f"Table 48: unexpected group {group!r}")
+    t = state_rows(AL[a:b], "Table 48. Gender Parity Index", stop=("AISHE 20",), serial=True)
+    if group == "All":
+        need_all(t, "AISHE T48")
+    for sl, name, v in t:
+        if group != "All" and sl != "india":
+            continue
+        if len(v) != 5:
+            raise SystemExit(f"Table 48 {group} {name}: {v}")
+        for y, x in zip(GPI_YEARS, v):
+            rows.append([sl, y, {"All": "all categories", "SC": "scheduled castes", "ST": "scheduled tribes"}[group], x,
+                         GPI_UNIT, "AISHE 2023-24, Table 48"])
+# Table 20 columns: all categories, SC, ST. SC and ST are blank for some states, so check them for India only.
+t20 = {sl: v for sl, _, v in state_rows(AL, "Table 20. States/UTs-wise Gender Parity Index", stop=("AISHE 20",), serial=True)}
+COL = {"all categories": 0, "scheduled castes": 1, "scheduled tribes": 2}
+for r in rows:
+    if r[1] == "2023-24" and (r[2] == "all categories" or r[0] == "india"):
+        want = t20[r[0]][COL[r[2]]]
+        if want != r[3]:
+            raise SystemExit(f"Table 48 and Table 20 differ for {r[0]} {r[2]}: {r[3]} and {want}")
+write("education-higher-ed-gpi.csv", ["geography", "period", "social_group", "value", "unit", "table"], rows)
 
 # ---------- Literacy: PLFS 2025 (survey) and Census 2011 (count) ----------
 rows = []

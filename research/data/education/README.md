@@ -127,6 +127,16 @@ Read on 17 Nov 2026.
 - Sentence: "In 2022-23 adults aged 25 and over had spent 7.5 years in school or college on average. Goa had 11.6 years. Andhra Pradesh and Rajasthan had 6.1."
 - Source: eSankhyiki API, NSS round 79, survey code 1, indicator 3. Checked against NSS Report No. 590 (CAMS 2022-23), Table 3.
 
+### edu-14 College gender parity index, India and states
+
+- Type: line for India (`college-gender-parity-index`): all students, Scheduled Castes and Scheduled Tribes. Ranked bars and tile map by state (`college-gender-parity-index-by-state`): 2023-24, with a slider through 2019-20 to 2023-24.
+- Unit: gender parity index (GPI), the female GER divided by the male GER, ages 18-23. 1 is parity. Geography: all 36 states and UTs plus India. Period: 2019-20 to 2023-24.
+- File: `education-higher-ed-gpi.csv`. Every state and UT for all categories. India only for Scheduled Castes and Scheduled Tribes, because the SC and ST pages leave some states blank.
+- Sentence: "AISHE's gender parity index was 1.06 in 2019-20, fell to 1.01 in 2021-22 and rose to 1.08 in 2023-24. In 2023-24 it was below 1 in four states: Odisha (0.96), Gujarat (0.97), Arunachal Pradesh and Maharashtra (0.98)."
+- Source: AISHE 2023-24 final report, Table 48 (GPI trends over the last 5 years, All, SC and ST pages). The 2023-24 values are checked against Table 20.
+- Decisions (council of three models, 11 Dec 2026): use Table 48 only, not the GPI time series file (3 of 3); keep the AISHE name in titles and say "often called the college sex ratio" in the subtitles (3 of 3); no derived head-count ratio (3 of 3); one state chart for 2023-24 with a year slider (best-argued of a three-way split: two periods as dots overlapped, and 2019-20 put Lakshadweep at 3.46 and squeezed every other state); keep the SC and ST lines (3 of 3).
+- Why: Search Console shows people reach the site with "college sex ratio", "college sex ratio 2021 india" and "college sex ratio 2022". The GPI is the official measure that answers them.
+
 ## Headline figures
 
 | Figure | Value | Period | Source |
@@ -136,6 +146,7 @@ Read on 17 Nov 2026.
 | Dropout rate, secondary (classes 9-10) | 9.5% | 2025-26 | UDISE+ 2025-26, Table 1 |
 | Schools with internet | 67.4% | 2025-26 | UDISE+ 2025-26, Table 1 |
 | Higher education GER, age 18-23 | 30.0 (women 31.2, men 28.9) | 2023-24 | AISHE 2023-24, Table 19 |
+| Higher education gender parity index, age 18-23 | 1.08 (SC 1.11, ST 1.08) | 2023-24 | AISHE 2023-24, Tables 20 and 48 |
 | Literacy rate, age 7+ | 81.1% (survey estimate) | 2025 | PLFS Annual Report 2025, Table (7) |
 | GER, secondary (classes 9-12), NEP structure (reference only, a different measure) | 71.7 | 2025-26 | Ministry of Education, UDISE+ 2025-26 booklet, NEP structure, 7 Jul 2026, Table 1 "National Highlights of UDISE+ data, 2025-26", row "Gross Enrolment Ratio (GER) – Secondary" (PDF page 28). Checked 18 Nov 2026 |
 | GER, Scheduled Tribes, 2022-23 (two values in one report; not charted) | 23.5 and 22.6 | 2022-23 | Ministry of Education, AISHE Final Report 2023-24, 8 Jul 2026: highlights, "This was 23.5 in 2022-23" (PDF page 20); text on ST GER, "from 22.6 in 2022-23" (PDF page 79). Checked 18 Nov 2026 |
@@ -151,8 +162,9 @@ Read on 17 Nov 2026.
 | Ministry of Education, DoSE&L | UDISE+ 2022-23 booklet, existing structure | 30 Dec 2024 (PDF date, checked 18 Nov 2026; released with the 2023-24 booklet) | 2022-23 | https://dashboard.udiseplus.gov.in/report2026/static/media/UDISE+2022_23_Booklet_existing.d209e7c7516d77939da9.pdf | 17 Nov 2026 | Not stated | 59884f936772bc79ac7f007ae0f8330311c85b4f5cf748d6834672c0be8f08e6 |
 | Ministry of Education, DoSE&L | UDISE+ 2021-22 booklet | 3 Nov 2022 (PIB release 1873307, checked 18 Nov 2026; PDF dated the same day) | 2020-21 and 2021-22 | https://dashboard.udiseplus.gov.in/report2026/static/media/UDISE+2021_22_Booklet.f55c1a60ed700e6c7892.pdf | 17 Nov 2026 | Not stated | eeac0c2dcb98b224604c291b080935d98b26c119142dd98163a4c5b6182db6b5 |
 | PIB (Ministry of Education) | UDISE+ 2025-26 release, PRID 2282141 | 7 Jul 2026, 6:10 PM | 2025-26 | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2282141 | 17 Nov 2026 | Not stated | b9f6f12d35101a7b0e519d87419ed6c4757aaa360e1e5e690a092861279eeb18 |
-| Ministry of Education, DoHE | AISHE Final Report 2023-24 | 8 Jul 2026 | 2023-24, with 2019-20 to 2022-23 in Table 47 | https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/uploads/2026/07/202607131602421770.pdf (linked from https://aishe.gov.in/) | 17 Nov 2026 | Not stated | 2f99b6cfd00c1131620be85f41ed3f57a433b81cb0ce0906dbf5ac11874b7fa9 |
+| Ministry of Education, DoHE | AISHE Final Report 2023-24 | 8 Jul 2026 | 2023-24, with 2019-20 to 2022-23 in Tables 47 and 48 | https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/uploads/2026/07/202607131602421770.pdf (linked from https://aishe.gov.in/) | 17 Nov 2026 | Not stated | 2f99b6cfd00c1131620be85f41ed3f57a433b81cb0ce0906dbf5ac11874b7fa9 |
 | Ministry of Education, DoHE | AISHE time series for GER based on 2011 population projection | File uploaded Jun 2025 | 2011-12 to 2021-22 | https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/uploads/2025/06/202506041164303308.pdf | 17 Nov 2026 | Not stated | b542dc154153376fd349901968294622bb4f1c8fd3b335dc1837e32ba2eb21b0 |
+| Ministry of Education, DoHE | AISHE time series for GPI based on 2011 population projection (checked, not used in CSVs) | Not stated (file path dated Jun 2025) | 2011-12 to 2021-22 | https://cdnbbsr.s3waas.gov.in/s392049debbe566ca5782a3045cf300a3c/uploads/2025/06/20250604850977088.pdf | 10 Dec 2026 | Not stated | af1a9edc4fcd07c46bedd93b326a5b18f00adcc7f91fedc97b2a59fba081f8fe |
 | PIB (Ministry of Education) | AISHE 2022-23 and 2023-24 release, PRID 2282525 | 8 Jul 2026, 5:56 PM | 2022-23, 2023-24 | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2282525 | 17 Nov 2026 | Not stated | 4ec92bdef633ebc80434029b57eff7007f7f0d92e6c0e7dcd7209e283aa32d74 |
 | MoSPI NSO | PLFS Annual Report 2025, Appendix A, Table (7), literacy | 27 Mar 2026 (revised file dated 29 May 2026) | Jan to Dec 2025 | https://www.mospi.gov.in/uploads/publications_reports/publications_reports1780040415321_0624fb13-fb47-40bc-b470-7c7e9635c3ef_PLFS_2025_F_REV_29052026.pdf | 17 Nov 2026 | Not stated | 134bf2de5e4b1142d3bae4899c90ec5be3bf5ec03a2ff4b3f7b0bba34eee0da7 (same raw file as the jobs topic, `raw/jobs/`) |
 | ORGI, Census of India | Census 2011 Primary Census Abstract, India, states and districts (DDW_PCA0000_2011_Indiastatedist.xlsx) | 30 Apr 2013 (PIB release 95372, "Census 2011: Abstract- Primary Data Released", checked 18 Nov 2026) | 1 Mar 2011 | https://censusindia.gov.in/nada/index.php/catalog/6191/download/9268/DDW_PCA0000_2011_Indiastatedist.xlsx | 17 Nov 2026 | Not stated | 7a8f70d46c43b5dd30eefe920f251752f69f6af8589594c21ac06499074646f5 |
@@ -430,6 +442,7 @@ split, so its rows carry `person`. Indicator 31's "All" rows equal indicator 30'
 - Derived internet share for India (989,191 of 1,466,682 schools, 67.4%) equals the published share in Table 1. The PIB release also gives 67.4%.
 - Census 2011 literacy derived from counts gives 72.98% for India, 94.00% for Kerala and 61.80% for Bihar. These match the published Census 2011 rates.
 - AISHE Table 47 (All India, 2019-20 to 2021-22) matches the 2011-population time series file.
+- AISHE Table 48 (GPI, all categories, 2023-24) matches Table 20 for all 37 rows (10 Dec 2026). Table 20 spells Chhattisgarh "Chhatisgarh". Each Table 48 All India value agrees, within rounding, with the female GER divided by the male GER in `education-higher-ed-ger-india.csv`.
 - Meghalaya's low share for functional electricity (28.7%) and West Bengal's for internet (19.7%) were checked against the counts in Table 2.5.
 
 ## Gaps and cautions
@@ -445,6 +458,7 @@ split, so its rows carry `person`. Indicator 31's "All" rows equal indicator 30'
 - **AISHE is two years behind.** The latest AISHE report is 2023-24, released 8 Jul 2026. AISHE 2024-25 was not found. AISHE GER uses projections from Census 2011.
 - **AISHE internal inconsistency.** The AISHE 2023-24 highlights give ST GER of 23.5 for 2022-23 in one sentence and 22.6 in another. Table 47 gives 22.6. The CSVs do not include ST rows.
 - **AISHE small UTs.** Ladakh SC GER is 0.0 and several UTs have no SC or ST value. The state CSV has the all-categories rows only.
+- **Two AISHE GPI series disagree.** The "Time series for GPI based on 2011 Pop Projection" file gives 0.92, 0.92, 0.92, 0.94, 0.97, 1.00 and 1.01 for 2013-14 to 2019-20. The female GER divided by the male GER in AISHE's own GER time series gives 0.928, 0.935, 0.95, 0.979, 1.004, 1.045 and 1.065 for the same years. The two agree within rounding for 2011-12, 2012-13, 2020-21 and 2021-22. Table 48 of the 2023-24 report gives 1.06 for 2019-20, in line with the GER series. The GPI file also puts women behind men in 2017-18, when the GER series puts them ahead. The CSV uses Table 48 only, so the GPI starts in 2019-20. The GPI file is not used.
 - **Literacy, two different measures.** Census 2011 is a full count and the latest one. PLFS 2025 is a sample survey estimate. The gap between 72.98% (2011) and 81.1% (2025) mixes real change with a change of method. Do not draw a line between them; show them as separate markers.
 - **Census 2011 boundaries.** Andhra Pradesh in 2011 includes present Telangana. Jammu and Kashmir includes present Ladakh. So Telangana and Ladakh have no 2011 row, and the 2011 Andhra Pradesh and Jammu and Kashmir rows are not comparable with 2025. Dadra and Nagar Haveli and Daman and Diu were separate UTs in 2011; the 2011 dnh-dd row adds their counts.
 - **Census 2011 literacy rates are derived.** They are literates divided by (total population minus population aged 0 to 6), from the PCA counts. Values are shown to 2 decimals, the same precision as published Census rates.
