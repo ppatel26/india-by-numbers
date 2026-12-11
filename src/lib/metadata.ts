@@ -1,7 +1,8 @@
 /** What a chart is, where it comes from and how to cite it: the chart page and its JSON file. */
 import type { Placed } from '~/content'
 import type { Chart, Pick, Source } from '~/content/types'
-import { select } from './data'
+import { byState, drawn, ranked, show, statesOf } from './charts/model'
+import { latest, select, type Point } from './data'
 import { INDIA, places, type Place } from './geography'
 import { formatDate, parsePeriod, yyMmOf } from './period'
 import { SITE, checkedOf } from './site'
@@ -58,6 +59,103 @@ export function nextReleaseText(chart: Chart): string {
 /** The latest release among a chart's sources. */
 export const latestSource = (chart: Chart): Source | undefined =>
   [...chart.sources].filter((s) => /^\d{4}/.test(s.released)).sort((a, b) => b.released.localeCompare(a.released))[0] ?? chart.sources[0]
+
+/** A row's own period ("2024", "2022-24"), as a label. */
+const periodLabel = (p: string | undefined): string | undefined => {
+  if (!p) return undefined
+  try {
+    return parsePeriod(p).label
+  } catch {
+    return p
+  }
+}
+
+/**
+ * The chart's latest figures in one line, for search snippets and answer engines: "India 917,
+ * highest Kerala 966, lowest Haryana 870 (2022-24)." or "Women 30.2, Men 29.8 (2023-24)."
+ * Undefined for chart kinds with no single latest value.
+ */
+export function answerOf(chart: Chart): string | undefined {
+  if (byState(chart)) {
+    // Each measure a by-state chart draws, but not an earlier period beside the latest one.
+    const series = chart.kind === 'dots' || chart.kind === 'bars' ? chart.series.filter((s) => !s.hidden) : [undefined]
+    const measures = series.flatMap((s) => {
+      const st = byState(chart, s?.key)!
+      const data = statesOf(st)
+      const has = ranked(data).filter((v) => v.pt?.y != null)
+      const top = has[0]
+      const bottom = has.at(-1)
+      if (!top || !bottom || top === bottom) return []
+      return [{ st, s, data, top: top.place.name, topPt: top.pt!, bottom: bottom.place.name, bottomPt: bottom.pt!, period: periodLabel(top.pt!.row.period) }]
+    })
+    const end = measures.at(-1)?.period
+    const now = measures.filter((m) => m.period === end)
+    if (now.length === 0) return undefined
+    const lines = now.map(({ st, s, data, top, topPt, bottom, bottomPt }) => {
+      const v = (pt: Point) => show(st, pt, s).text
+      const india = data.india?.y != null ? `India ${v(data.india)}, ` : ''
+      return `${now.length > 1 ? `${st.short}: ` : ''}${india}highest ${top} ${v(topPt)}, lowest ${bottom} ${v(bottomPt)}`
+    })
+    return `${lines.join('; ')}${end ? ` (${end})` : ''}.`
+  }
+  if (chart.kind !== 'line' && chart.kind !== 'columns' && chart.kind !== 'area') return undefined
+  // Only the series that reach the latest period: an old base or a finished projection would mislead.
+  const lasts = drawn(chart).flatMap((s) => {
+    const pt = latest(s.points)
+    return pt && pt.y !== null ? [{ s, pt }] : []
+  })
+  const end = Math.max(...lasts.map((l) => l.pt.t))
+  // Panels repeat labels (women in towns, women in villages): keep the first panel's.
+  const now = lasts.filter((l, i) => l.pt.t === end && lasts.findIndex((x) => x.s.label === l.s.label) === i).slice(0, 4)
+  if (now.length === 0) return undefined
+  const values = now.map(({ s, pt }) => (now.length === 1 ? show(chart, pt, s).text : `${s.label} ${show(chart, pt, s).text}`))
+  return `${values.join(', ')} (${now[0]!.pt.label}).`
+}
+
+/** Search description: the latest figures, then what the chart shows. */
+export const descriptionOf = (chart: Chart): string => {
+  const a = answerOf(chart)
+  return a ? `${a.charAt(0).toUpperCase()}${a.slice(1)} ${chart.subtitle}` : chart.subtitle
+}
+
+/** Schema.org Dataset and breadcrumbs for a chart page, so search engines can list it as data. */
+export function structuredData(p: Placed, origin: string) {
+  const { chart, topic } = p
+  const url = `${origin}/charts/${chart.slug}/`
+  const files = chart.licence ? [] : [...new Set(picksOf(chart).map((k) => k.file))]
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Dataset',
+        name: chart.title,
+        description: descriptionOf(chart),
+        url,
+        identifier: chart.slug,
+        keywords: [topic.name, 'India', ...placesOf(chart).map((pl) => pl.name)],
+        isAccessibleForFree: true,
+        license: chart.licence?.terms ?? 'https://creativecommons.org/licenses/by/4.0/',
+        creator: [...new Set(chart.sources.map((s) => s.publisher))].map((name) => ({ '@type': 'Organization', name })),
+        isBasedOn: chart.sources.map((s) => s.url),
+        dateModified: checkedOf(chart),
+        spatialCoverage: { '@type': 'Place', name: 'India' },
+        includedInDataCatalog: { '@type': 'DataCatalog', name: SITE.name, url: `${origin}/` },
+        distribution: [
+          ...files.map((f) => ({ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${origin}/data/${f}` })),
+          { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${origin}/charts/${chart.slug}.json` },
+        ],
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: SITE.name, item: `${origin}/` },
+          { '@type': 'ListItem', position: 2, name: topic.name, item: `${origin}/${topic.slug}/` },
+          { '@type': 'ListItem', position: 3, name: chart.title, item: url },
+        ],
+      },
+    ],
+  }
+}
 
 export function citation(p: Placed, origin: string): { inline: string; full: string } {
   const src = p.chart.sources[0]

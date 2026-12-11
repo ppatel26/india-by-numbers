@@ -5,7 +5,7 @@ import ChartFrame from '~/components/ChartFrame.astro'
 import StateSelect from '~/components/StateSelect.astro'
 import TopicTag from '~/components/TopicTag.astro'
 import { charts, partId, type Placed } from '~/content'
-import { citation, dateRange, geographyOf, latestSource, nextReleaseText, picksOf } from '~/lib/metadata'
+import { citation, dateRange, descriptionOf, geographyOf, latestSource, nextReleaseText, picksOf, structuredData } from '~/lib/metadata'
 import { formatDate } from '~/lib/period'
 import { SITE, checkedOf } from '~/lib/site'
 import { releasedText } from '~/lib/sources'
@@ -20,7 +20,8 @@ interface Props {
 const { placed } = Astro.props
 const { chart, topic } = placed
 const byState = chart.kind === 'states' || (chart.kind === 'dots' && !!chart.map)
-const cite = citation(placed, (Astro.site?.origin ?? '').replace(/\/$/, ''))
+const origin = (Astro.site?.origin ?? '').replace(/\/$/, '')
+const cite = citation(placed, origin)
 const facts = [
   ['Source', [...new Set(chart.sources.map((s) => s.publisher))].join('; ')],
   ['Unit', chart.punches.unit],
@@ -47,7 +48,8 @@ const related = [
 
 ---
 
-<Base title={chart.title} description={chart.subtitle} imageAlt={`Chart: ${chart.title}`} type="article">
+<Base title={chart.title} description={descriptionOf(chart)} imageAlt={`Chart: ${chart.title}`} type="article">
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData(placed, origin)).replace(/</g, '\\u003c')} />
   <div class="wrap page">
     <p class="crumbs"><TopicTag topic={topic} /> <span class="muted">/</span> <a href={`/${topic.slug}/#${partId(placed.partNo)}`}>{placed.part.title}</a></p>
     {byState && (
