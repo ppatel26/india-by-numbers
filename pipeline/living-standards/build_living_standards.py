@@ -518,7 +518,7 @@ for (g, sec), v in rep.items():
     amen.append([g, "2018", "improved principal source of drinking water", sec, v, "% of households",
                  "NSS round 76 (Jul to Dec 2018)", "16", "NSS Report 584, Statement 6.1", note])
     if g in ("tripura", "uttarakhand"):
-        amen[-1][-1] = "report value; the API gives Tripura and Uttarakhand swapped"
+        amen[-1][-1] = "report value: the API swaps Tripura and Uttarakhand"
 amen.sort(key=lambda r: (r[2], r[1], r[3]))
 
 # ==== Write ==================================================================================

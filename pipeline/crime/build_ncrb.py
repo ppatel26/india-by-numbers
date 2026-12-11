@@ -204,7 +204,7 @@ def cii_2024(work, out):
 # Crime in India, India series from each edition ----------------------------------------------------
 
 POP_BASE = {
-    2017: 'Registrar General of India estimated population of 2017 (Table 2A.1 note: based on 2001 Census)',
+    2017: 'Registrar General of India estimated population of 2017, based on Census 2001 (Table 2A.1 note)',
     2018: 'Technical Group on Population Projections, November 2019, National Commission on Population, MoHFW',
     2019: 'Technical Group on Population Projections, November 2019, National Commission on Population, MoHFW',
 }
@@ -235,7 +235,7 @@ def cii_trend(work, out):
     for y in sorted(t11):
         ed = max(t11[y])  # the latest edition that prints the year carries NCRB's revisions
         pop, ipc, sll, tot, r_ipc, r_sll, r_tot, _ = t11[y][ed]
-        base = POP_BASE.get(y, JULY_2020) if y >= 2017 else 'not stated: the edition reprints the population of CII ' + str(y)
+        base = POP_BASE.get(y, JULY_2020) if y >= 2017 else 'not stated: the edition reprints the population of Crime in India ' + str(y)
         tb = f'CII {ed}, Table 1.1'
         rows += [
             ['india', str(y), 'all-cognizable', 'cases', 'ipc-bns-sll', tot, 'cases', ed, tb, ''],

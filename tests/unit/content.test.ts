@@ -74,6 +74,12 @@ describe('copy', () => {
       expect(text.toLowerCase(), phrase).not.toContain(phrase)
   })
   it('does not point at the interface', () => expect(text).not.toMatch(/the (Table|Map|Chart) tab/))
+  // Each pattern slipped through an earlier copy pass; a chart can show on its own page, so "above" has nothing above it.
+  it('has no position pointers or awkward forms that came back before', () => {
+    const all = text + JSON.stringify([home, releases, sourcesPage])
+    for (const bad of [/\b(chart|map|table)s? (above|below)\b/i, /\b(the|its|a) (tooltip|slider)\b/i, /\b(don't|didn't) we \w+|\b(do|did) we not\b/i, /\bun-natural\b/i])
+      expect(all, String(bad)).not.toMatch(bad)
+  })
 })
 
 describe('geography', () => {

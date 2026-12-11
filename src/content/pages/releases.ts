@@ -66,7 +66,7 @@ const releases: ReleasesPage = {
         date: '14 Dec 2026',
         certainty: 'Announced',
         release: 'MoSPI · CPI for November 2026',
-        detail: "MoSPI's calendar gives 12 Dec, a Saturday. Also makes October 2026 (6.09%) final.",
+        detail: "MoSPI's calendar gives 12 Dec, a Saturday. This release also makes October 2026 (6.09%) final.",
         charts:
           'Consumer price inflation since 2012 · Inflation by state · What is driving inflation · Inflation by spending division in 2026 · Rural and urban inflation',
         topics: ['prices'],
@@ -83,7 +83,7 @@ const releases: ReleasesPage = {
         date: '28 Dec 2026',
         certainty: 'Announced',
         release: 'MoSPI · IIP for November 2026',
-        detail: 'Also makes October 2026 (13.2%) final.',
+        detail: 'This release also makes October 2026 (13.2%) final.',
         charts: 'Industrial production growth · Industrial production by sector',
         topics: ['economy'],
       },
@@ -281,7 +281,7 @@ const releases: ReleasesPage = {
       },
     ],
     footnote:
-      "Not listed: CEA's Installed Capacity report as on 31 Oct 2026, because CEA states no release date, and daily FBIL reference rates.",
+      "Not listed: daily FBIL reference rates, and CEA's Installed Capacity report as on 31 Oct 2026, because CEA states no release date.",
   },
 }
 

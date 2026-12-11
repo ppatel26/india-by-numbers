@@ -395,9 +395,9 @@ tripura,2022-23,clean fuel for cooking,urban,86.1,% of households,CAMS 2022-23 (
 tripura,2022-23,improved latrine (among households with a latrine),rural,97.0,% of households,CAMS 2022-23 (NSS round 79),28,"NSS Report 590, Table 26",
 tripura,2022-23,improved latrine (among households with a latrine),rural+urban,97.6,% of households,CAMS 2022-23 (NSS round 79),28,"NSS Report 590, Table 26",
 tripura,2022-23,improved latrine (among households with a latrine),urban,99.6,% of households,CAMS 2022-23 (NSS round 79),28,"NSS Report 590, Table 26",
-tripura,2018,improved principal source of drinking water,rural,84.7,% of households,NSS round 76 (Jul to Dec 2018),16,"NSS Report 584, Statement 6.1",report value; the API gives Tripura and Uttarakhand swapped
-tripura,2018,improved principal source of drinking water,rural+urban,87.8,% of households,NSS round 76 (Jul to Dec 2018),16,"NSS Report 584, Statement 6.1",report value; the API gives Tripura and Uttarakhand swapped
-tripura,2018,improved principal source of drinking water,urban,97.9,% of households,NSS round 76 (Jul to Dec 2018),16,"NSS Report 584, Statement 6.1",report value; the API gives Tripura and Uttarakhand swapped
+tripura,2018,improved principal source of drinking water,rural,84.7,% of households,NSS round 76 (Jul to Dec 2018),16,"NSS Report 584, Statement 6.1",report value: the API swaps Tripura and Uttarakhand
+tripura,2018,improved principal source of drinking water,rural+urban,87.8,% of households,NSS round 76 (Jul to Dec 2018),16,"NSS Report 584, Statement 6.1",report value: the API swaps Tripura and Uttarakhand
+tripura,2018,improved principal source of drinking water,urban,97.9,% of households,NSS round 76 (Jul to Dec 2018),16,"NSS Report 584, Statement 6.1",report value: the API swaps Tripura and Uttarakhand
 tripura,2022-23,improved principal source of drinking water,rural,93.0,% of households,CAMS 2022-23 (NSS round 79),28,"NSS Report 590, Table 26",
 tripura,2022-23,improved principal source of drinking water,rural+urban,94.5,% of households,CAMS 2022-23 (NSS round 79),28,"NSS Report 590, Table 26",
 tripura,2022-23,improved principal source of drinking water,urban,99.5,% of households,CAMS 2022-23 (NSS round 79),28,"NSS Report 590, Table 26",
@@ -419,9 +419,9 @@ uttarakhand,2022-23,clean fuel for cooking,urban,98.0,% of households,CAMS 2022-
 uttarakhand,2022-23,improved latrine (among households with a latrine),rural,100.0,% of households,CAMS 2022-23 (NSS round 79),28,"NSS Report 590, Table 26",
 uttarakhand,2022-23,improved latrine (among households with a latrine),rural+urban,100.0,% of households,CAMS 2022-23 (NSS round 79),28,"NSS Report 590, Table 26",
 uttarakhand,2022-23,improved latrine (among households with a latrine),urban,100.0,% of households,CAMS 2022-23 (NSS round 79),28,"NSS Report 590, Table 26",
-uttarakhand,2018,improved principal source of drinking water,rural,96.0,% of households,NSS round 76 (Jul to Dec 2018),16,"NSS Report 584, Statement 6.1",report value; the API gives Tripura and Uttarakhand swapped
-uttarakhand,2018,improved principal source of drinking water,rural+urban,97.2,% of households,NSS round 76 (Jul to Dec 2018),16,"NSS Report 584, Statement 6.1",report value; the API gives Tripura and Uttarakhand swapped
-uttarakhand,2018,improved principal source of drinking water,urban,100.0,% of households,NSS round 76 (Jul to Dec 2018),16,"NSS Report 584, Statement 6.1",report value; the API gives Tripura and Uttarakhand swapped
+uttarakhand,2018,improved principal source of drinking water,rural,96.0,% of households,NSS round 76 (Jul to Dec 2018),16,"NSS Report 584, Statement 6.1",report value: the API swaps Tripura and Uttarakhand
+uttarakhand,2018,improved principal source of drinking water,rural+urban,97.2,% of households,NSS round 76 (Jul to Dec 2018),16,"NSS Report 584, Statement 6.1",report value: the API swaps Tripura and Uttarakhand
+uttarakhand,2018,improved principal source of drinking water,urban,100.0,% of households,NSS round 76 (Jul to Dec 2018),16,"NSS Report 584, Statement 6.1",report value: the API swaps Tripura and Uttarakhand
 uttarakhand,2022-23,improved principal source of drinking water,rural,97.1,% of households,CAMS 2022-23 (NSS round 79),28,"NSS Report 590, Table 26",
 uttarakhand,2022-23,improved principal source of drinking water,rural+urban,97.9,% of households,CAMS 2022-23 (NSS round 79),28,"NSS Report 590, Table 26",
 uttarakhand,2022-23,improved principal source of drinking water,urban,99.9,% of households,CAMS 2022-23 (NSS round 79),28,"NSS Report 590, Table 26",

@@ -123,7 +123,7 @@ const topics: TopicsPage = {
         'How does India\'s spending on research compare with other countries?',
       ],
       latest: { date: 'Not stated', label: 'IP India Annual Report 2024-25 (PDF made 24 Nov 2025)' },
-      next: { date: 'Not announced', label: 'IP India publishes one annual report a year. Research spending from DST and mobile data prices from TRAI will follow.' },
+      next: { date: 'Not announced', label: 'IP India publishes one report a year. Research spending from DST and mobile data prices from TRAI will follow.' },
     },
     elections: {
       questions: [
@@ -183,7 +183,7 @@ const topics: TopicsPage = {
     trade: {
       questions: [
         'Does India spend more abroad than it earns, and how large is the gap against GDP?',
-        'Which parts fill the gap: goods, services, money sent home or income on investments?',
+        'What makes up the gap: goods, services, money sent home or income on investments?',
         'How much do Indians abroad send home?',
         'How much does India export and import, which goods, and with which countries?',
         'How large are the foreign exchange reserves, and how many months of imports do they cover?',
@@ -194,7 +194,7 @@ const topics: TopicsPage = {
     'living-standards': {
       questions: [
         'How much does a household spend on each person in a month, in villages and in towns?',
-        'How has that spending grown since 1999-00, after prices?',
+        'How has that spending grown since 1999-00, after inflation?',
         'What share of spending goes on food?',
         'How many households cook with clean fuel and have an improved source of drinking water?',
         'How many people use the internet, and how many adults have a bank account?',

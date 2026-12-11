@@ -114,7 +114,7 @@ const BPM_KNOW =
 const PRELIMINARY_KNOW = 'RBI marks 2025-26 as preliminary estimates. The next Handbook will revise them.'
 
 const CUSTOMS_KNOW =
-  'These are customs figures from the Directorate General of Commercial Intelligence and Statistics (DGCI&S). They differ from the goods figures in the balance of payments, which add and remove items by method. In 2025-26, customs exports were US$4,41,730.1 million and balance of payments exports US$4,46,147 million.'
+  'These are customs figures from the Directorate General of Commercial Intelligence and Statistics (DGCI&S). They differ from the goods figures in the balance of payments, which use a different method and add or remove some items. In 2025-26, customs exports were US$4,41,730.1 million and balance of payments exports US$4,46,147 million.'
 
 const TRADE_STATUS_KNOW = 'RBI marks 2025-26 as provisional and 2024-25 as revised. The next Handbook will revise them.'
 
@@ -167,9 +167,9 @@ const topic: Topic = {
               { series: 'balance', x: '2020-21' },
             ],
             know: [
-              'The current account records trade in goods and services, income on investments and wages, and transfers such as money sent home. A deficit means that India paid more abroad than it received. The capital account, foreign investment and borrowing, pays for the gap.',
-              'RBI divides by GDP at current market prices on the base of the time: 1999-2000 up to 2003-04, 2004-05 for 2004-05 to 2010-11, 2011-12 for 2011-12 to 2021-22, and 2022-23 from 2022-23. The chart breaks at each change.',
-              'RBI marks 2024-25 as revised estimates and 2025-26 as provisional estimates. The tooltip names the status of each year.',
+              'The current account records trade in goods and services, income on investments and wages, and transfers such as money sent home. A deficit means that India paid more abroad than it received. The capital account (foreign investment and borrowing) pays for the gap.',
+              'RBI divides by GDP at current market prices on the base in use at the time: 1999-2000 up to 2003-04, 2004-05 for 2004-05 to 2010-11, 2011-12 for 2011-12 to 2021-22, and 2022-23 from 2022-23. The chart breaks at each change.',
+              'RBI marks 2024-25 as revised estimates and 2025-26 as provisional estimates. The data table names the status of each year.',
               'India had surpluses in 2001-02 to 2003-04 and in 2020-21.',
               BPM_KNOW,
             ],
@@ -245,7 +245,7 @@ const topic: Topic = {
             subtitle: 'Private transfer receipts, mostly money sent home by Indians abroad, US$ billion a year.',
             punches: { office: 'RBI', unit: 'US$ billion', period: '2025-26' },
             status: ['Provisional'],
-            note: 'Receipts only. Private transfers that India sends abroad are smaller: the net figure is in the parts of the current account chart.',
+            note: 'Receipts only. Private transfers that India sends abroad are smaller. The current account chart shows the net figure.',
             sources: [T130],
             format: USD,
             y: { min: 0 },
@@ -264,7 +264,7 @@ const topic: Topic = {
               { series: 'receipts', x: '2025-26' },
             ],
             know: [
-              'RBI counts private transfers as "mostly remittances": money that Indians working abroad send to their families. They also include gifts and donations.',
+              'RBI describes private transfers as "mostly remittances": money that Indians working abroad send to their families. They also include gifts and donations.',
               'Since 1992-93, gold and silver brought in by Indians returning from abroad count in imports, with a matching entry in private transfer receipts.',
               'Receipts fell in 2015-16 and 2016-17, and in 2020-21.',
               'The Population topic shows how many people born in India live in other countries, and where, from UN DESA estimates.',

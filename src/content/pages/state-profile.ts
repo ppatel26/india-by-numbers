@@ -98,7 +98,7 @@ const stateProfile: StateProfile = {
         { label: 'Workers in small firms', chart: 'small-firm-workers-by-state' },
       ],
       footnote:
-        "Ranks count only states and UTs with data. State accounts are on base 2011-12, so India's 2022-23-base GDP figures don't compare. Factory jobs (ASI) and small-firm workers (ASUSE) come from different surveys, so don't add them.",
+        "Ranks count only states and UTs with data. State accounts are on base 2011-12, so they aren't comparable with India's GDP figures on base 2022-23. Factory jobs (ASI) and small-firm workers (ASUSE) come from different surveys, so don't add them.",
     },
     {
       topic: 'population',
@@ -121,7 +121,7 @@ const stateProfile: StateProfile = {
         { label: "Women's unpaid domestic and care work", chart: 'women-unpaid-work-by-state' },
       ],
       footnote:
-        "Ranks count only states and UTs with data. Annual rates use usual status (ps+ss). Monthly rates use current weekly status and don't compare. Unpaid work is minutes a day from the Time Use Survey 2024.",
+        "Ranks count only states and UTs with data. Annual rates use usual status (ps+ss). Monthly rates use current weekly status, so they aren't comparable with annual rates. Unpaid work is minutes a day from the Time Use Survey 2024.",
     },
     {
       topic: 'living-standards',
@@ -147,7 +147,7 @@ const stateProfile: StateProfile = {
         { label: 'Loans from moneylenders and other non-institutional sources', chart: 'farm-loans-banks-and-moneylenders', series: 'non-institutional' },
       ],
       footnote:
-        'Ranks count only states with data. Rural agricultural households only, from NSS round 77: survey estimates. Income is for July 2018 to June 2019 at current prices. Debt is for 2019. Jammu and Kashmir includes Ladakh. Goa, Delhi and the other UTs have no value.',
+        'Ranks count only states with data. All values are survey estimates for rural agricultural households, from NSS round 77. Income is for July 2018 to June 2019 at current prices. Debt is for 2019. Jammu and Kashmir includes Ladakh. Goa and the UTs, including Delhi, have no value.',
     },
     {
       topic: 'health',
@@ -220,7 +220,7 @@ const stateProfile: StateProfile = {
         { label: 'Households that made an overnight trip', chart: 'overnight-trip-households-by-state' },
       ],
       footnote:
-        "Ranks count only states and UTs with data. Road deaths are police records within 30 days of the accident, so a low value can mean fewer records as well as fewer deaths. The two-wheeler share is a survey estimate, with wide errors in small states and UTs. The overnight trip share is a survey estimate from the tourism survey, which doesn't compare with the travel survey.",
+        "Ranks count only states and UTs with data. Road deaths are deaths within 30 days of the accident, from police records, so a low value can mean fewer records as well as fewer deaths. The two-wheeler share is a survey estimate, with wide errors in small states and UTs. The overnight trip share is a survey estimate from the tourism survey, which isn't comparable with the travel survey.",
     },
     {
       topic: 'climate',

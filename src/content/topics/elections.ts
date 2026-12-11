@@ -247,7 +247,7 @@ const topic: Topic = {
             ],
             know: [
               'Turnout is the share of electors on the roll who voted. MoSPI compiles these figures from Election Commission of India (ECI) data.',
-              'MoSPI gives 65.7% for 2024 in Table 5.6 and 66.10% in Table 5.7, without a reason. This chart uses Table 5.6.',
+              'MoSPI gives 65.7% for 2024 in Table 5.6 and 66.10% in Table 5.7, and does not explain the difference. This chart uses Table 5.6.',
               'There are no figures by sex for 1952, 1957 and 1971, so the women and men lines have gaps there.',
               'The totals for 1952 and 1957 are calculated on valid votes polled, not on all votes.',
               'The first general election ran from October 1951 to February 1952. MoSPI dates it 1952.',
@@ -280,7 +280,7 @@ const topic: Topic = {
               { series: 'total', x: '2024' },
             ],
             know: [
-              'An elector is a person on the electoral roll, so able to vote. MoSPI compiles the counts from Election Commission of India data.',
+              'An elector is a person on the electoral roll, and so can vote. MoSPI compiles the counts from Election Commission of India data.',
               'The first general election ran from October 1951 to February 1952. MoSPI dates it 1952.',
               'Totals for 2014, 2019 and 2024 include third-gender electors.',
               'For 1991, the published counts of men and women add up to less than the published total. We show the values as published.',
@@ -343,7 +343,7 @@ const topic: Topic = {
             processing: [
               'Take the counts from Table 5.2 of MoSPI, Women and Men in India 2025.',
               'Type the values from the page (the table has no text layer) and check doubtful digits at a higher zoom.',
-              'Check the 2024 counts against ECI Report 33: 800 women candidates and 74 women elected in both.',
+              'Check the 2024 counts against ECI Report 33. Both give 800 women candidates and 74 women elected.',
               'Keep the counts as published, including the 1999 values.',
             ],
             nextRelease: 'not announced',
@@ -456,7 +456,7 @@ const topic: Topic = {
             processing: [
               'Read every candidate row and NOTA row for the 542 constituencies in ECI Report 33.',
               'Check that the candidate votes in each constituency sum to the published total.',
-              'Add NOTA votes and votes counted by state, and divide.',
+              'Add up NOTA votes and votes counted for each state. Divide NOTA votes by votes counted.',
               'Round the share to two decimal places.',
             ],
             nextRelease: 'not announced',
@@ -575,7 +575,7 @@ const topic: Topic = {
               assembly('west-bengal', 'West Bengal'),
             ],
             know: [
-              'Delhi and Bihar held assembly elections in 2025, and Assam, Kerala, Puducherry, Tamil Nadu and West Bengal in 2026. Polls ran February 2025 to April 2026.',
+              'Delhi and Bihar held assembly elections in 2025, and Assam, Kerala, Puducherry, Tamil Nadu and West Bengal in 2026. Most polls ran from February 2025 to April 2026.',
               'Turnout is the provisional poll-day figure from ECI. It excludes service voters and postal ballots, so the final Index Card figure can be higher.',
               'ECI gives no turnout release for Delhi 2025, so the chart shows no Delhi turnout.',
               'West Bengal includes the result of the re-poll in 144-Falta, held on 21 May 2026.',
@@ -621,7 +621,7 @@ const topic: Topic = {
             ],
             processing: [
               'Read Table 3.5 of MoPR, Basic Statistics of Panchayati Raj Institutions 2025: elected representatives, women elected representatives and the share of women, as on 31 Mar 2025.',
-              'Check that the states add up to the national totals in Table 3.2: 24,14,943 and 11,69,896. They do.',
+              'Check that the states add up to the national totals in Table 3.2: 24,14,943 elected representatives and 11,69,896 women. They do.',
               'Print MoPR shares as published (MoPR rounds some shares and cuts others to two decimals).',
               'Work out the India share from the Table 3.2 totals: MoPR prints none. This is a derived value.',
             ],
@@ -639,7 +639,7 @@ const topic: Topic = {
             title: 'Women MLAs by state, latest assembly in each state',
             subtitle: 'Women as a share of members elected to each state assembly, at the latest election MoSPI lists, 2014 to 2025.',
             punches: { office: 'MoSPI', unit: '% of MLAs', period: '2014-2025' },
-            note: 'The election year differs by state, and the tooltip gives it. MoSPI rounds each state share to a whole number.',
+            note: 'The election year differs by state. The data table gives it. MoSPI rounds each state share to a whole number.',
             sources: [WMI_5_4],
             format: { unit: '%', decimals: 0 },
             data: { file: MLAS, where: { measure: 'women share', geography: STATES_AND_UTS }, x: 'geography', note: 'note' },

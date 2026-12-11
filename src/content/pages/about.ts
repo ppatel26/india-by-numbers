@@ -68,7 +68,7 @@ const about: AboutPage = {
     },
     {
       id: 'objects',
-      heading: 'The objects',
+      heading: 'Topic images',
       body: [
         {
           text: "The object at the top of each topic, such as the punch-marked coin for Prices, is made with an image model and labelled as a recast. It's decoration, not data. A new topic can appear before its object is made. It then shows no object, and nothing stands in for it.",

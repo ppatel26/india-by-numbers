@@ -159,12 +159,19 @@ export function bins(chart: Of<'states'>, data: StateData): Bin[] {
 
 export const binOf = (b: Bin[], y: number): Bin => b.find((x) => x.test(y)) ?? b.at(-1)!
 
+/** The unit after the short label, unless the label already says it: "Years of schooling, 25+" needs no ", years, 25+". */
+const unitAfter = (short: string, unit: string): string => {
+  const words = (x: string) => x.toLowerCase().split(/[\s,]+/).filter(Boolean)
+  const has = new Set(words(short))
+  return words(unit).every((w) => has.has(w)) ? '' : `, ${unit}`
+}
+
 export function legendHeading(chart: Of<'states'>, data: StateData): { india: string; sub: string } {
   const india = data.india ? `${chart.total ? 'India total' : 'India'}: ${show(chart, data.india).text}` : ''
   const sub =
     chart.scale === 'div' && !chart.total
       ? `${chart.short}: gap from India${chart.format?.unit === '%' ? ', percentage points' : ''}`
-      : `${chart.short}, ${chart.punches.unit}`
+      : `${chart.short}${unitAfter(chart.short, chart.punches.unit)}`
   return { india, sub }
 }
 

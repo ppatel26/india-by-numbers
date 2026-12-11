@@ -88,7 +88,7 @@ const howWeCheck: HowWeCheck = {
     "Every figure comes from a publisher's own release.",
   checked: 'Page checked 18 Nov 2026',
   part1: {
-    eyebrow: 'Part 1 · Before a figure publishes',
+    eyebrow: 'Part 1 · Before we publish a figure',
     heading: 'What happens to a number before it reaches a chart?',
     lede: 'Four steps, in order. Scripts do the repeat work. A person decides what goes live.',
     labels: { machine: 'Script', person: 'Person', example: 'Example' },
@@ -187,7 +187,7 @@ const howWeCheck: HowWeCheck = {
       {
         status: 'Method break',
         hallmark: { office: 'MoSPI', unit: '% y/y', period: 'JAN 2026' },
-        means: "The base, method or coverage changed, so the two sides don't compare. Example: CPI moved to base 2024=100 in January 2026.",
+        means: "The base, method or coverage changed, so the two sides aren't comparable. Example: CPI moved to base 2024=100 in January 2026.",
         changes: 'Never dropped. The chart page lists each break.',
       },
       {
@@ -219,7 +219,7 @@ const howWeCheck: HowWeCheck = {
         title: 'Consumer price inflation, January 2025 to October 2026',
         subtitle: '% change on the same month a year earlier, India, rural and urban combined',
         finding:
-          "December 2025, the last month on base 2012=100: 1.33%. January 2026, the first on base 2024=100: 2.74%. The two don't compare directly.",
+          "December 2025, the last month on base 2012=100: 1.33%. January 2026, the first on base 2024=100: 2.74%. The two aren't directly comparable.",
         note: "Note: MoSPI also publishes a 2024-base back series from 2013. It only rescales the old series, so we don't use it.",
         hallmark: { office: 'MoSPI', unit: '% y/y', period: 'OCT 2026', status: ['Provisional', 'Method break'] },
         source:

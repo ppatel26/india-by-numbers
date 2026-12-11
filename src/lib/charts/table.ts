@@ -58,7 +58,8 @@ export function tableOf(chart: Chart): TableModel {
       const panelOf = (key: string) => (chart.kind === 'line' ? chart.panels?.find((p) => p.series.includes(key))?.label : undefined)
       const groups = new Map<string, SeriesData[]>()
       for (const s of series) {
-        const name = panelOf(s.key) ? `${panelOf(s.key)}: ${s.label}` : s.label
+        const panel = panelOf(s.key)
+        const name = panel && panel !== s.label ? `${panel}: ${s.label}` : s.label
         groups.set(name, [...(groups.get(name) ?? []), s])
       }
       const xs = [...new Map(series.flatMap((s) => s.points).map((p) => [p.x, p])).values()].sort((a, b) => b.t - a.t)

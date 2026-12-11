@@ -224,7 +224,7 @@ const CRORE_VALUE = { unit: '₹', multiply: 1e-5, suffix: ' lakh crore', decima
 const PSI_PROCESSING = [
   'Read Parts I and II of each monthly RBI Payment System Indicators release, June 2021 to October 2026, from the HTML tables on rbi.org.in.',
   'Each release prints the last financial year, the same month a year earlier, the month before and the release month. Take each month and year from the latest release that prints it.',
-  'Compare the first and the latest print of each month. RBI revised some rows: card values by up to 3.01%, and internet-payment values most of all. UPI, NEFT, RTGS and IMPS do not change.',
+  'Compare the first and the latest print of each month. RBI revised some rows. Internet-payment values changed the most, and card values by up to 3.01%. UPI, NEFT, RTGS and IMPS do not change.',
 ] as const
 
 const ASI_INDIA = 'economy/asi-factory-sector-india.csv'
@@ -293,7 +293,7 @@ const topic: Topic = {
               'Real GDP is output at constant prices, so growth excludes inflation. Each bar compares a quarter with the same quarter a year earlier.',
               'MoSPI moved GDP to base 2022-23 on 27 February 2026. Its growth rates start in Q1 2023-24. Earlier quarters use base 2011-12.',
               'The bases overlap from Q1 2023-24 to Q2 2025-26 and differ. Q1 2025-26 is 7.8% on base 2011-12 and 6.9% on base 2022-23.',
-              'MoSPI revises recent quarters with each release. The release of 31 August 2026 revised Q1 2022-23 to Q4 2025-26. The release of 30 November 2026 revised no earlier quarter.',
+              'MoSPI revises recent quarters with each release. The release of 31 August 2026 revised every quarter from Q1 2022-23 to Q4 2025-26. The release of 30 November 2026 revised no earlier quarter.',
             ],
             processing: [
               'Fetch the quarterly real GDP growth rate (indicator 22) for both bases from the MoSPI eSankhyiki API.',
@@ -383,7 +383,7 @@ const topic: Topic = {
             ],
             processing: [
               'Fetch GVA by industry at current prices (indicator 1) from the MoSPI eSankhyiki API, for both bases and the 2011-12 back series.',
-              'Add the industries into the primary and secondary sectors, and take services as total GVA minus the two.',
+              'Group the industry rows into the primary and industry sectors, and take services as total GVA minus the two.',
               'Divide each sector by total GVA for the year.',
               'Keep each base as a separate series and mark the break at 2022-23.',
             ],
@@ -404,7 +404,7 @@ const topic: Topic = {
             title: 'Income per person by state and UT, 2024-25',
             subtitle: 'Net state domestic product (NSDP) per person, at current prices. Darker means higher.',
             punches: { office: 'MoSPI', unit: '₹ a year', period: '2024-25' },
-            note: 'India is per capita net national income. Four states and UTs have no 2024-25 figure.',
+            note: 'The India value is net national income per person. Four states and UTs have no 2024-25 figure.',
             sources: [STATE_API, RBI_TABLE_9],
             format: { unit: '₹', scale: 'lakh', decimals: 2 },
             data: { file: 'economy/per-capita-nsdp-by-state.csv', where: { price_basis: 'current prices' } },
@@ -416,12 +416,12 @@ const topic: Topic = {
               'Income per person is net state domestic product (NSDP) per person, in rupees a year at current prices. It is not household income.',
               'The India value is per capita net national income, the comparator the RBI uses in the same table.',
               'MoSPI has no 2024-25 value for Nagaland, Ladakh, Lakshadweep, and Dadra and Nagar Haveli and Daman and Diu. Nagaland had ₹1.55 lakh in 2023-24.',
-              'Assam and Haryana are MoSPI data as on 1 August 2025, from the RBI Handbook.',
-              'State accounts are on base 2011-12. From 2019-20 Jammu and Kashmir excludes Ladakh, so earlier values do not compare.',
+              'The values for Assam and Haryana are MoSPI data as on 1 August 2025, from the RBI Handbook.',
+              'State accounts are on base 2011-12. From 2019-20 Jammu and Kashmir excludes Ladakh, so earlier values are not comparable.',
             ],
             processing: [
               'Fetch per capita NSDP at current prices for 2024-25 (indicator 25, base 2011-12) from the MoSPI eSankhyiki API.',
-              'Add Assam, Haryana and the all-India per capita net national income from Tables 9 and 10 of the RBI Handbook 2025-26.',
+              'Take the values for Assam and Haryana, and the all-India per capita net national income, from Tables 9 and 10 of the RBI Handbook 2025-26.',
               'Mark the four states and UTs with no 2024-25 value as no data.',
             ],
             nextRelease: 'not announced',
@@ -435,7 +435,7 @@ const topic: Topic = {
             title: 'Economic growth by state and UT, 2024-25',
             subtitle: 'Real gross state domestic product (GSDP), at constant 2011-12 prices.',
             punches: { office: 'MoSPI', unit: '% y/y', period: '2024-25' },
-            note: 'India is GDP growth on base 2011-12, 6.4%, not the 7.2% headline. Six states and UTs have no data.',
+            note: 'The India value is GDP growth on base 2011-12, 6.4%, not the 7.2% headline. Six states and UTs have no data.',
             sources: [STATE_API],
             format: { unit: '%', decimals: 1 },
             data: { file: 'economy/gsdp-growth-by-state.csv' },
@@ -613,7 +613,7 @@ const topic: Topic = {
               'The Annual Survey of Industries (ASI) covers registered factories: 10 or more workers with power, or 20 or more without power, under sections 2m(i) and 2m(ii) of the Factories Act, 1948. It also covers registered bidi and cigar units.',
               'Persons engaged are all the people a factory engages, paid or not: workers, supervisors, managers, office staff and working owners.',
               'GVA is the value of output minus inputs, at current prices. It is not adjusted for inflation.',
-              'Small unincorporated firms are not in the ASI. The ASUSE counts them (see the charts below). Do not add the two together: they are different surveys with different periods and methods.',
+              'Small unincorporated firms are not in the ASI. The Annual Survey of Unincorporated Sector Enterprises (ASUSE) counts them. Do not add the two together: they are different surveys with different periods and methods.',
               'Since ASI 2014-15, units with 100 or more employees that are on a state business register are also in scope.',
               'Sixteen states raised the factory threshold to 20 workers with power and 40 without: Maharashtra and Rajasthan from 2015-16, Goa from 2022-23, ten states from 2023-24, and Bihar, Himachal Pradesh and Jharkhand from 2024-25.',
               'Each factory reports for its accounting year that ends within the financial year. MoSPI does not mark any year as provisional.',
@@ -645,10 +645,10 @@ const topic: Topic = {
             open: 'map',
             scale: 'seq',
             short: 'Factory jobs',
-            missing: { lakshadweep: 'No separate estimate: fewer than 3 units surveyed' },
+            missing: { lakshadweep: 'No separate estimate, because the survey covered fewer than 3 units' },
             know: [
               'Each value is the number of persons engaged in registered factories in the state, from Statement 7A of the ASI 2024-25 Summary Results.',
-              'The chart shows the count, not the share of India. The count reads in the same unit as the small-firm chart below, and the state pages compare it with India. The table gives the share from Statement 7B.',
+              'The chart shows the count, not the share of India. The count uses the same unit as the small-firm workers chart, and the state pages compare it with India. The table gives the share from Statement 7B.',
               'Big states have more factory jobs because they have more people. Use the count to see where factories are, not how industrial a state is.',
               'The ASI threshold differs by state: 16 states count factories from 20 workers with power, the rest from 10.',
               'The states add up to 11 fewer persons than the India total. The difference is Lakshadweep, which MoSPI includes only in India.',
@@ -681,7 +681,7 @@ const topic: Topic = {
             short: 'Workers in small firms',
             know: [
               'The Annual Survey of Unincorporated Sector Enterprises (ASUSE) covers non-farm establishments that are not companies: proprietors, partnerships, co-operatives, trusts and self-help groups, in manufacturing, trade and other services.',
-              'It leaves out construction, companies and LLPs, and factories that the ASI covers. Do not add these workers to the factory jobs above.',
+              'It leaves out construction, companies and LLPs, and factories that the ASI covers. Do not add these workers to factory jobs in the ASI.',
               'A worker is anyone who works in the establishment, paid or not: owners, family helpers, hired workers and apprentices, full time or part time.',
               'These are survey estimates from a sample of 6,70,289 establishments.',
               'Some villages in the Andaman and Nicobar Islands that are hard to reach were not surveyed.',
@@ -771,10 +771,10 @@ const topic: Topic = {
             ],
             processing: [
               'Read Tables 86, 87, 88 and 89 of the RBI Handbook of Statistics on Indian Economy 2025-26, the row for 2024-25.',
-              'Into the pool: direct taxes and indirect taxes (Table 87), non-tax revenue (Table 87), loan recoveries and disinvestment (Table 88, added: derived), and the gross fiscal deficit (Table 86).',
+              'Into the pool: direct taxes and indirect taxes (Table 87), non-tax revenue (Table 87), loan recoveries and disinvestment (Table 88, added together, derived), and the gross fiscal deficit (Table 86).',
               'Out of the pool: interest and subsidies (Table 89), defence revenue and capital added (derived), other revenue spending and other capital outlay as the rest of each account (derived), and loans and advances (Table 89).',
               'Check that the flows in equal the flows out, and that both equal total spending in Table 89 within ₹2 crore. pipeline/economy/build_central_flows.py stops if any check fails.',
-              'The data file holds ₹ crore, as published. The chart multiplies by 1,00,00,000 to show rupees in lakh crore, without changing the values.',
+              'The data file holds ₹ crore, as published. The chart shows the same values in ₹ lakh crore.',
             ],
             nextRelease: 'not announced',
           },
@@ -848,13 +848,13 @@ const topic: Topic = {
                   'The rupee was strongest in January 2008, at an average of ₹39.37 per dollar, and weakest in July 2026, at ₹95.82.',
                   'RBI set the reference rate until 9 July 2018. Financial Benchmarks India (FBIL) has set it since 10 July 2018.',
                   'December 2026 is a part month and can change.',
-                  'FBIL gives no rate for 1 to 15 or 19 February 2021, so that month averages 8 days.',
+                  'FBIL gives no rate for 1 to 15 February 2021 or for 19 February 2021, so that month averages 8 days.',
                 ],
                 processing: [
                   'Read the US dollar rate for each working day from 25 August 1998 to 24 July 2018 in the RBI Reference Rate Archive.',
                   "Read the FBIL rate for each working day from 10 July 2018 to 31 December 2025 from fbil.org.in. For 2026, use the daily chart's series.",
                   'Take RBI rates to 9 July 2018 and FBIL rates after. Average the days of each month. Start in September 1998, the first full month.',
-                  'Check each financial-year average of the days, 1999-00 to 2025-26, against RBI Handbook Table 133. All are within ₹0.08.',
+                  'Check the financial-year average of the daily rates, 1999-00 to 2025-26, against RBI Handbook Table 133. All are within ₹0.08.',
                 ],
                 checked: '2026-12-10',
                 nextRelease: '2026-12-10 (estimated)',
@@ -920,7 +920,7 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How fast is digital payment growing?',
+      title: 'How fast are digital payments growing?',
       lede: 'UPI carried {{25466692000 crore 2}} payments in October 2026, worth {{₹31529290000000 lakh-crore 2}}. In June 2020 it carried {{1336931000 crore 2}} payments, worth {{₹2618350000000 lakh-crore 2}}.',
       blocks: [
         {
@@ -1093,8 +1093,8 @@ const topic: Topic = {
       'GDP moved to base 2022-23 on 27 February 2026.',
       'State accounts stay on base 2011-12.',
       'IIP growth on base 2022-23 starts in April 2024.',
-      'We derive annual growth before 2023-24, and sector shares.',
-      'ASUSE moved from October to September rounds to the calendar year in 2025.',
+      'We derive sector shares, and annual growth before 2023-24.',
+      'ASUSE moved from October-to-September rounds to calendar-year rounds in 2025.',
     ],
     coverage: [
       ['GDP, GVA, IIP, exchange rate', 'All India.'],

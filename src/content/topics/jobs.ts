@@ -353,7 +353,7 @@ const timeUsePanels = [
 const diaryNote =
   'The Time Use Survey records what each person did over one 24-hour day, from 4 am to 4 am, in 30-minute slots. It counts every activity in a slot, up to three.'
 const notPlfs =
-  'PLFS measures work by usual status (the past year) or weekly status (the past 7 days). A day in a time-use diary is a different measure, so these figures do not compare with PLFS rates.'
+  'PLFS measures work by usual status (the past year) or weekly status (the past 7 days). A day in a time-use diary is a different measure, so these figures are not comparable with PLFS rates.'
 
 const topic: Topic = {
   slug: 'jobs',
@@ -487,13 +487,13 @@ const topic: Topic = {
               'Before 2025 the quarterly bulletins covered towns and cities only. The urban series is the one that runs across both survey designs.',
               'PLFS moved to a new sample design in January 2025. MoSPI says to allow for this when comparing with releases up to December 2024.',
               'The rate uses the current weekly status: activity in the 7 days before the interview.',
-              "For April to June 2019, MoSPI's data service gives 21.6% for ages 15+, the rate for ages 15 to 29. The bulletin gives 8.8%.",
+              "For April to June 2019, MoSPI's data service labels 21.6% as the rate for ages 15+, but 21.6% is the rate for ages 15 to 29. The bulletin gives 8.8% for ages 15+.",
             ],
             processing: [
               'Read each quarter from the bulletin tables (Statement 5 in the old design). The eSankhyiki API gives wrong values for some past quarters.',
               'Use the latest bulletin that carries each quarter. The source list names each one.',
               'The Oct-Dec 2021 press note gives ages 15+ only. Ages 15 to 29 for 2021 come from the Jan-Mar 2022 bulletin.',
-              'Check April to June 2025 between the API and the bulletin.',
+              'Check April to June 2025 in the API against the bulletin.',
               'Tag each row with its survey design and keep the old and new designs as separate series.',
             ],
             nextRelease: 'not announced',
@@ -677,7 +677,7 @@ const topic: Topic = {
             breaks: surveyBreaks,
             know: [
               'Self-employed workers run their own business or farm, employ others, or help without pay in a household business.',
-              'The shares cover workers of all ages on usual status. Shares can differ from 100% in total because of rounding.',
+              'The shares cover workers of all ages on usual status. Shares may not add up to 100% because of rounding.',
               surveyChange,
               subsidiaryRule,
             ],
@@ -732,7 +732,7 @@ const topic: Topic = {
             subtitle: 'Share of workers of all ages in each industry, usual status, India.',
             punches: { office: 'MoSPI', unit: '% workers', period: '2025' },
             status: ['Survey estimate', 'Method break'],
-            note: 'The bars for women are for 2025. The 2011-12 value is from NSS, a different survey.',
+            note: 'The bars for women are for 2025. The 2011-12 values are from NSS, a different survey.',
             sources: [plfsAnnual2025, plfsAnnual2023_24, plfsAnnual2020_21, nssSources[4]!],
             format: { unit: '%', decimals: 1 },
             by: 'industry',
@@ -895,7 +895,7 @@ const topic: Topic = {
             ],
             know: [
               'The rate is the share of the labour force with no work over the 365 days before the interview (usual status).',
-              'In 2025 the rate for ages 15+ ranged from 0.9% in Gujarat to 10.0% in Andaman and Nicobar Islands. Goa led the states (8.3%).',
+              'In 2025 the rate for ages 15+ ranged from 0.9% in Gujarat to 10.0% in Andaman and Nicobar Islands. Among states, Goa had the highest rate (8.3%).',
               'MoSPI warns that samples for the smaller states and UTs may not support reliable estimates.',
               'Chandigarh has urban data only.',
             ],
@@ -926,9 +926,9 @@ const topic: Topic = {
             note: 'WDI takes the values from the ILO modelled estimates.',
             sources: [WDI.womenLabourForce],
             know: [
-              'The ILO adjusts each national survey to common definitions and fills gaps with a model, so that countries compare. That is why the figures are modelled estimates.',
+              'The ILO adjusts each national survey to common definitions and fills gaps with a model, so that countries can be compared. That is why the figures are modelled estimates.',
               "PLFS, India's own survey, gives 40.3% for 2024, well above the ILO estimate of 32.4%.",
-              'For India alone, use the PLFS charts on this page. WDI says to take care when comparing ILO estimates with national figures.',
+              'For India alone, use the PLFS figures. WDI says to take care when comparing ILO estimates with national figures.',
               'The ILO series runs to 2027 in ILOSTAT, so its latest years are projections. WDI prints 2025. The chart stops at 2024.',
             ],
             processing: ['Check the India values for 2020 to 2025 against ILOSTAT.', 'Show each value to one decimal place. Rank the rows by the 2024 value.'],
@@ -959,7 +959,7 @@ const topic: Topic = {
       'Monthly rates and rural quarterly rates began in April 2025.',
       'Annual reports moved to calendar years.',
       'Weekly and yearly rates are different measures.',
-      'The Time Use Survey records one 24-hour day per person, so its measures of work do not compare with PLFS rates.',
+      'The Time Use Survey records one 24-hour day per person, so its measures of work are not comparable with PLFS rates.',
     ],
     coverage: [
       'India, rural and urban, ages 15 and over and 15 to 29.',

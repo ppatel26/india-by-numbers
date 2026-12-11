@@ -157,7 +157,7 @@ const home: Home = {
       { chart: 'fertility-rate-by-state', label: 'Fertility rate, 2024', meta: 'children per woman · Survey estimate' },
     ],
     note: 'Income per person: net state domestic product for a state, net national income for India.',
-    sources: 'Sources: MoSPI (CPI, state accounts, PLFS, ECI turnout), RBI, ORGI (SRS).',
+    sources: 'Sources: MoSPI (CPI, state accounts, PLFS), ECI (turnout), RBI, ORGI (SRS).',
     map: {
       eyebrow: `${count.places} states and UTs`,
       text: ({ state, rank }) => `${state}: ${rank} for inflation, October 2026.`,
