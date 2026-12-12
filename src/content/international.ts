@@ -99,7 +99,7 @@ export function comparison(c: Comparison): Chart {
       { key: base, label: base, color: 'slate', file, where: { period: base, ...rows } },
     ],
     know: [
-      'The panel is the same on every comparison chart: India, Bangladesh, Pakistan, Nepal, Sri Lanka, China and Indonesia, and the world. We do not change it.',
+      'The panel is the same on every comparison chart: India, Bangladesh, Pakistan, Nepal, Sri Lanka, China, Indonesia and the world. We do not change it.',
       ...c.know,
     ],
     processing: [

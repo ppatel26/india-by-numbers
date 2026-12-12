@@ -352,8 +352,8 @@ const birthRatioIndia: Chart = {
   know: [
     'The SRS estimates the ratio from a sample of births. It changed its sample in 2004 and 2014.',
     'Each UN estimate uses one year. Each SRS period shares two years with the next period.',
-    'MoHFW published state assumptions for 2026 in July 2020. The state view shows them as assumptions.',
-    'The line stops at 2022-24. The MoHFW 2026 assumption (905, made in 2020) and the UN projection (937) sit on different levels from SRS.',
+    'MoHFW published state assumptions for 2026 in July 2020. The chart of assumed ratios by state shows them.',
+    'The line stops at 2022-24. The MoHFW 2026 assumption (905, made in 2020) and the UN projection (937) are left out, because they do not come from the SRS.',
   ],
 }
 
@@ -372,7 +372,7 @@ const growthIndia: Chart = {
     // The dashed projection starts at the 2011 census point, so it reads as the line's continuation.
     { key: 'projection', label: 'Projected', color: 'ink', dash: true, file: 'population/population-growth-india-1901-2026.csv', x: 'year', xLabel: 'period', where: { year: ['2011', '2026'] } },
   ],
-  processing: ['Divide the end count by the start count. Take the root for the number of years in the period. Subtract one and multiply by 100.'],
+  processing: ['Divide the end count by the start count. Take the nth root, where n is the number of years in the period. Subtract one and multiply by 100.'],
 }
 
 const projectedGrowthStates: Chart = {
@@ -857,7 +857,7 @@ const topic: Topic = {
                 know: [
                   '"Urban" follows the Census 2011 definition: statutory towns and census towns.',
                   'ORGI publishes counts, not shares. Each share is urban people divided by all people, times 100, to two decimals.',
-                  'Census 2011 had 35 units. Telangana is inside Andhra Pradesh, and Ladakh inside Jammu and Kashmir.',
+                  'Census 2011 had 35 units. Telangana was part of Andhra Pradesh, and Ladakh part of Jammu and Kashmir.',
                   'Dadra and Nagar Haveli and Daman and Diu were two UTs in 2011. Their share comes from the summed counts, marked Derived.',
                 ],
                 processing: [
@@ -882,7 +882,7 @@ const topic: Topic = {
             slug: 'population-projection',
             kind: 'line',
             title: 'Population of India with projections, 1901 to 2036',
-            subtitle: 'People in India: census counts to 2011, then projections for 1 March to 2036.',
+            subtitle: 'People in India: census counts to 2011, then projections for 1 March of each year to 2036.',
             punches: { office: 'ORGI · MoHFW', unit: 'crore', period: '1901-2036' },
             status: ['Projection'],
             sources: [censusA02, projectionsT8],
@@ -917,7 +917,7 @@ const topic: Topic = {
             know: [
               'These are projections, not counts. The Technical Group made them in July 2020 from Census 2011 and SRS trends.',
               'The projections predate the SRS estimates for 2020 onward, so they do not use the latest birth and death rates.',
-              'The report uses a cohort component method for the 22 bigger states and the north-east group. Goa and the small UTs use a simpler method.',
+              'The report uses a cohort component method for the 22 bigger states and the north-east group. For Goa and the small UTs, it uses a simpler method.',
               'The projected values are for 1 March of each year.',
               'Census 2027 will give the first new count. Its reference date is 1 March 2027 in most states.',
             ],
@@ -1012,7 +1012,7 @@ const topic: Topic = {
             slug: 'fertility-rate-comparison',
             file: 'wdi-fertility-rate.csv',
             title: 'Fertility rate, India and other countries, 1990 and 2023',
-            subtitle: 'Children a woman would have at the birth rates of that year, seven countries and the world. UN estimates, through the World Bank.',
+            subtitle: "Children a woman would have at each year's birth rates, seven countries and the world. UN estimates, through the World Bank.",
             unit: 'births per woman',
             latest: '2023',
             format: { decimals: 1 },
@@ -1038,7 +1038,7 @@ const topic: Topic = {
       'Census 2011 is a count of every person. The SRS is a sample survey. The 2026 and 2036 values are projections.',
     publisher: [
       ['ORGI', 'The Office of the Registrar General and Census Commissioner, India, Ministry of Home Affairs. Runs the Census and the Sample Registration System (SRS).'],
-      ['National Commission on Population', 'MoHFW. Publishes the projections.'],
+      ['National Commission on Population', 'Part of MoHFW. It publishes the projections.'],
       WDI_ABOUT,
     ],
     frequency: [
@@ -1052,11 +1052,11 @@ const topic: Topic = {
     ],
     breaks: [
       'Census figures are counts on the reference date.',
-      'The projections start from Census 2011 and SRS trends. They do not use SRS estimates from 2020.',
+      'The projections start from Census 2011 and SRS trends. They do not use SRS estimates for 2020 or later.',
       'We never join projections and counts as one series.',
     ],
     coverage: [
-      ['Census 2011', '35 units: Andhra Pradesh includes Telangana, and Jammu and Kashmir includes Ladakh. We sum Dadra and Nagar Haveli and Daman and Diu.'],
+      ['Census 2011', '35 units: Andhra Pradesh includes Telangana, and Jammu and Kashmir includes Ladakh. We sum Dadra and Nagar Haveli and Daman and Diu, so the data has 34 units.'],
       ['SRS and projections', 'The present 36 units.'],
     ],
     missing: [
@@ -1077,7 +1077,7 @@ const topic: Topic = {
       rows: [
         ['Apr-Sep 2026', 'House-listing, done'],
         ['Dec 2026-Jan 2027', 'Count in four states'],
-        ['Jan-Feb 2027', 'Count in other states (Manipur not set)'],
+        ['Jan-Feb 2027', 'Count in other states (no date yet for Manipur)'],
         ['1 Mar 2027', 'Reference date'],
         ['Results', 'Not announced'],
       ],

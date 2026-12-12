@@ -136,7 +136,7 @@ const HRV_TYPES = ['encounter-killing', 'deaths-in-custody', 'illegal-detention'
 
 /** Tooltip text for the states and UTs where NCRB prints "-" for the rate. */
 const noRate = (group: string, places: readonly string[]): Record<string, string> =>
-  Object.fromEntries(places.map((p) => [p, `NCRB prints no rate: it gives the ${group} population of Census 2011 as 0.0 lakh`]))
+  Object.fromEntries(places.map((p) => [p, `NCRB prints no rate. It gives the ${group} population of Census 2011 as 0.0 lakh`]))
 
 // Know lines that several charts share.
 const REGISTRATION_KNOW =
@@ -163,7 +163,7 @@ const ATROCITY_KNOW =
   'NCRB counts a crime against a Scheduled Caste or Scheduled Tribe person by a person who is not from a Scheduled Caste or Scheduled Tribe. It leaves out cases under the IPC or the BNS alone, without the SC/ST (Prevention of Atrocities) Act, because it takes those to be crimes by Scheduled Caste or Scheduled Tribe persons.'
 
 const CENSUS_BASE_KNOW =
-  'NCRB computes this rate with the Scheduled Caste or Scheduled Tribe population of Census 2011, not with a projection for 2024. The other NCRB rates on this page use the projected population of 2024.'
+  'NCRB computes this rate with the Scheduled Caste or Scheduled Tribe population of Census 2011, not with a projection for 2024. Most other NCRB rates use the projected population of 2024.'
 
 const NHRC_KNOW =
   'The National Human Rights Commission (NHRC) also counts deaths in custody, from the reports that it receives. Its counts differ from NCRB counts. This page shows NCRB counts only and does not combine the two.'
@@ -184,7 +184,7 @@ const topic: Topic = {
   parts: [
     {
       title: 'How much crime do the police record?',
-      lede: 'In 2024, the police recorded {{5885867 lakh 2}} cognizable crimes, or 418.9 for every lakh people. The new criminal law changed what NCRB counts, so 2024 does not compare exactly with 2023.',
+      lede: 'In 2024, the police recorded {{5885867 lakh 2}} cognizable crimes, or 418.9 for every lakh people. The new criminal law changed what NCRB counts, so 2024 is not exactly comparable with 2023.',
       blocks: [
         {
           chart: {
@@ -244,7 +244,7 @@ const topic: Topic = {
               REGISTRATION_KNOW,
               BNS_KNOW,
               'NCRB links part of the fall in 2024 to the BNS. Cases of hurt fell from 6,36,767 in 2023 to 4,41,996 in 2024, partly because simple hurt is no longer cognizable.',
-              'Each rate keeps the population base of its own edition: the Registrar General estimate for 2017, the November 2019 projections for 2018 and 2019, and the July 2020 projections from 2020. The tooltip names the base of each year.',
+              'Each rate keeps the population base of its own edition: the Registrar General estimate for 2017, the November 2019 projections for 2018 and 2019, and the July 2020 projections from 2020. The data table names the base of each year.',
               'Counts come from the latest edition that prints each year, because NCRB revises them. Rates come from the edition of their own year.',
               'Before 1 July 2024, the IPC and BNS line counts IPC crimes only.',
             ],
@@ -432,7 +432,7 @@ const topic: Topic = {
             title: 'Prison occupancy by state, 2024',
             subtitle: 'Prisoners as a share of prison capacity on 31 December 2024, by state and UT. Above 100% means overcrowded.',
             punches: { office: 'NCRB', unit: '% of capacity', period: '31 Dec 2024' },
-            note: 'The map bins break at 100%: darker bins hold more prisoners than places.',
+            note: 'The colour bands break at 100%. States in the darker bands hold more prisoners than places.',
             sources: [psi2024],
             format: { unit: '%', decimals: 1 },
             data: { file: PRISONS, where: { indicator: 'occupancy-rate', sex: 'total' }, x: 'geography' },
@@ -518,7 +518,7 @@ const topic: Topic = {
             know: [
               ATROCITY_KNOW,
               CENSUS_BASE_KNOW,
-              'Mizoram recorded 2 cases. NCRB gives its Scheduled Caste population as 0.0 lakh, so 2 cases give a rate of 164.2.',
+              'Mizoram recorded 2 cases. Its Scheduled Caste population is very small: NCRB rounds it to 0.0 lakh in the table, and 2 cases give a rate of 164.2.',
               'Across India, the police recorded 57,582 cases in 2022, 57,789 in 2023 and 55,698 in 2024.',
               REGISTRATION_KNOW,
               PRINCIPAL_KNOW,
@@ -596,7 +596,7 @@ const topic: Topic = {
               'while-escaping-from-custody': 'While escaping from custody',
               'injuries-sustained-prior-to-police-custody': 'Injuries sustained before police custody',
               'injuries-in-police-custody-due-to-physical-assault-by-police': 'Injuries from assault by police in custody',
-              'road-accident-or-journey-connected-with-investigation': 'Road accident or journey in investigation',
+              'road-accident-or-journey-connected-with-investigation': 'Road accident during a journey for investigation',
               others: 'Others',
             },
             series: [
@@ -621,7 +621,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Prisons recorded 1,953 deaths of inmates in 2024. Of these, 1,727 were natural deaths: 1,652 from illness and 75 from ageing. Of the 169 un-natural deaths, 126 were suicides. Rajasthan reported 57 deaths with the cause not known.',
+          text: 'Prisons recorded 1,953 deaths of inmates in 2024. Of these, 1,727 were natural deaths: 1,652 from illness and 75 from ageing. Of the 169 unnatural deaths, 126 were suicides. Rajasthan reported 57 deaths with the cause not known.',
         },
         {
           chart: {
@@ -629,7 +629,7 @@ const topic: Topic = {
             slug: 'prison-deaths-by-cause',
             checked: CHECKED_PART6,
             title: 'Deaths in prisons by cause, India, 2024',
-            subtitle: 'Deaths of prison inmates during 2024, by cause, India. Illness and ageing are natural deaths, and the others are un-natural.',
+            subtitle: 'Deaths of prison inmates during 2024, by cause, India. Illness and ageing are natural deaths, and the others are unnatural.',
             punches: { office: 'NCRB', unit: 'deaths', period: '2024' },
             note: 'These are deaths in prisons, not in police custody. NCRB counts the two separately.',
             sources: [psi2024],
@@ -644,12 +644,12 @@ const topic: Topic = {
               accidental: 'Accident',
               'murder-by-inmates': 'Murder by other inmates',
               'negligence-or-excess-by-jail-personnel': 'Negligence or excess by jail personnel',
-              others: 'Other un-natural causes',
+              others: 'Other unnatural causes',
               'not-known': 'Cause not known',
             },
             series: [{ key: 'deaths', label: 'Deaths', color: 'ink', file: PRISON_DEATHS, where: { geography: 'india', cause: PRISON_CAUSES } }],
             know: [
-              'NCRB divides deaths into natural deaths (illness and ageing) and un-natural deaths (suicide, murder by inmates, accidents, negligence or excess by jail personnel, and others).',
+              'NCRB divides deaths into natural deaths (illness and ageing) and unnatural deaths (suicide, murder by inmates, accidents, negligence or excess by jail personnel, and others).',
               'NCRB recorded no death by execution, by firing or by assault by outside elements in prisons in 2024.',
               'All 57 deaths with the cause not known are in Rajasthan.',
               'Uttar Pradesh reported the most deaths, 330, then Punjab with 228.',
@@ -660,7 +660,7 @@ const topic: Topic = {
             processing: [
               'Read Tables 8.1, 8.2 and 8.4 of Prison Statistics India 2024 (revised).',
               'Check that the states and UTs add up to the India total in every column.',
-              'Check, for India and every state, that natural, un-natural and not-known deaths add up to the total, and that the causes in Tables 8.2 and 8.4 add up to the natural and un-natural deaths in Table 8.1.',
+              'Check, for India and every state, that natural, unnatural and not-known deaths add up to the total, and that the causes in Tables 8.2 and 8.4 add up to the natural and unnatural deaths in Table 8.1.',
               'Check India (1,953 deaths, 1,652 from illness, 126 suicides) and Rajasthan (57 not known) against the tables.',
             ],
             nextRelease: 'not announced',
@@ -748,7 +748,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In 2024, 98,375 children were reported missing, and 48,800 children missing from earlier years were still untraced. Of these {{147175 plain 0}} children, the police traced 98,826 during 2024, or 67.1%. Girls were 75,603 of the children reported missing in 2024.',
+          text: 'In 2024, 98,375 children were reported missing, and 48,800 children missing from earlier years were still untraced. Of these {{147175 plain 0}} children, the police traced 98,826 during 2024, or 67.1%. Of the children reported missing in 2024, 75,603 were girls.',
         },
         {
           chart: {
@@ -771,7 +771,7 @@ const topic: Topic = {
             know: [
               "NCRB's recovery percentage is the children traced in 2024 divided by all missing children, times 100. All missing children are the children reported missing in 2024 plus the children still untraced from earlier years.",
               'In 2024, 98,375 children were reported missing and 48,800 were still untraced from earlier years: 1,47,175 in all. The police traced 98,826. At the end of 2024, 48,349 were still untraced.',
-              'Girls were 75,603 of the 98,375 children reported missing in 2024.',
+              'Of the 98,375 children reported missing in 2024, 75,603 were girls.',
               'West Bengal reported the most children missing in 2024, 15,849, then Madhya Pradesh with 14,296.',
               'The table carries the NCRB footnote "States/UTs may not be compared purely on the basis of crime figures".',
             ],
@@ -792,7 +792,7 @@ const topic: Topic = {
     intro:
       'NCRB counts the crimes that the police register, not all crimes. A higher recorded crime rate can mean better registration, not more crime. NCRB counts only the principal offence in each case, and computes rates with its own population base. These figures do not show which states are safer: NCRB says states should not be compared on crime figures alone.',
     publisher: [
-      ['NCRB', 'The National Crime Records Bureau, Ministry of Home Affairs. Publishes Crime in India and Prison Statistics India.'],
+      ['NCRB', 'The National Crime Records Bureau, Ministry of Home Affairs. It publishes Crime in India and Prison Statistics India.'],
     ],
     frequency: [
       ['Crime in India', 'Once a year. NCRB gives no release date for Crime in India 2024.'],
@@ -813,7 +813,7 @@ const topic: Topic = {
       ['Crime', 'Calendar year 2024, with national rates from 2015.'],
       ['Prisons', '31 December 2024, with India from 2014.'],
       ['Other 2024 data', 'Crimes against Scheduled Castes and Scheduled Tribes, deaths in police custody and in prisons, trafficking and missing children.'],
-      ['India only', 'Deaths by cause, and cases against police for human right violation.'],
+      ['India only', 'Deaths by cause, and cases against police for human rights violations.'],
     ],
     missing: [
       'No crime figures for cities.',

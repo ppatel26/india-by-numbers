@@ -125,7 +125,7 @@ const MODES = [
   ['others', 'Other'],
 ] as const
 
-/** Modes of overnight trips, largest share first. Walk, bicycle, cycle rickshaw and water are each 0.3% or less. */
+/** Modes of overnight trips, largest share first. Walking, bicycle, cycle rickshaw and water transport are each 0.3% or less. */
 const OVERNIGHT_MODES = [
   ['bus', 'Bus'],
   ['rail', 'Inter-city rail'],
@@ -221,7 +221,7 @@ const WEST_BENGAL_KNOW =
   "West Bengal did not send its 2024 data in MoRTH's reporting formats. MoRTH recast it from the totals of the Electronic Detailed Accident Report (e-DAR) system. West Bengal's totals are valid, but its 2024 breakdowns follow its 2023 pattern, so the India breakdown for 2024 carries a method break for West Bengal."
 
 const NHTS_KNOW =
-  'The National Household Travel Survey (NHTS) is the first of its kind, from July 2025 to June 2026. There is no earlier round to compare with.'
+  'The National Household Travel Survey (NHTS) ran from July 2025 to June 2026. It is the first round, so there is no earlier round to compare with.'
 
 const KM_KNOW =
   'The NHTS counts only trips of 1 km or more. A trip\'s main mode is the one that covered the longest distance. Each share is of the people who travelled 1 km or more for that purpose.'
@@ -230,13 +230,13 @@ const DTES_KNOW =
   'MoSPI advises users not to compare the NHTS with the Domestic Tourism Expenditure Survey: the two surveys define a trip differently.'
 
 const DTES_NHTS_KNOW =
-  'This survey (the Domestic Tourism Expenditure Survey, DTES) and the National Household Travel Survey (NHTS) both ran from July 2025 to June 2026. They define a trip differently and use different reference periods: 365 or 30 days here, 28 travel days in the NHTS. MoSPI says their results are not strictly comparable. Do not set these figures beside the overnight trips chart above.'
+  'This survey (the Domestic Tourism Expenditure Survey, DTES) and the National Household Travel Survey (NHTS) both ran from July 2025 to June 2026. They define a trip differently and use different reference periods: 365 or 30 days here, 28 travel days in the NHTS. MoSPI says their results are not strictly comparable. Do not set these figures beside the NHTS figures for overnight trips.'
 
 const DTES_PERIODS_KNOW =
-  'MoSPI counts overnight trips for holidays, pilgrimage, health and shopping over the last 365 days, and trips for business, social visits, education and other purposes over the last 30 days. The two groups do not add up, and a 30-day count does not compare with a 365-day count.'
+  'MoSPI counts overnight trips for holidays, pilgrimage, health and shopping over the last 365 days, and trips for business, social visits, education and other purposes over the last 30 days. Do not add the two groups, and do not compare a 30-day count with a 365-day count.'
 
 const DTES_TRIP_KNOW =
-  'An overnight trip is a round trip outside the usual environment of at least 12 hours that include midnight to 5 am, and of no more than 180 days. Travel to work or school, and other regular, frequent movements, are not trips. The leading purpose is the purpose without which no member of the household would have made the trip.'
+  'An overnight trip is a round trip outside the usual environment that lasts at least 12 hours, including midnight to 5 am, and no more than 180 days. Travel to work or school, and other regular, frequent movements, are not trips. The leading purpose is the purpose without which no member of the household would have made the trip.'
 
 const DTES_ROUND_KNOW =
   'The previous survey, NSS round 72, counted pilgrimage trips over 30 days, not 365. MoSPI says the two rounds are not strictly comparable.'
@@ -425,8 +425,8 @@ const topic: Topic = {
               { key: '2023', label: '2023', color: 'other', file: ROAD_USER, x: 'road_user', where: { geography: 'india', indicator: 'share-of-deaths', sex: 'person', period: '2023' } },
             ],
             know: [
-              'A road user is the person killed: a pedestrian, or a driver or passenger of that vehicle. MoRTH gives the vehicle that hit them in other tables, which this chart does not use.',
-              '"Other road users" are other motor vehicles, animal-drawn vehicles, cycle rickshaws, hand carts and other persons.',
+              'A road user is the person killed: a pedestrian, or the driver or a passenger of a vehicle. MoRTH gives the vehicle that hit them in other tables, which this chart does not use.',
+              '"Other road users" are people on other motor vehicles, animal-drawn vehicles, cycle rickshaws and hand carts, and other persons.',
               WEST_BENGAL_KNOW,
               POLICE_KNOW,
               'Of the 81,780 people killed on two-wheelers in 2024, 72,665 were men and 9,115 women.',
@@ -450,7 +450,7 @@ const topic: Topic = {
             title: 'Road deaths of people without a helmet or seat belt in India, 2024',
             subtitle: 'People killed who were not wearing a helmet or a seat belt, drivers and passengers, India.',
             punches: { office: 'MoRTH', unit: 'persons killed', period: '2024' },
-            note: 'Counts, not shares: MoRTH gives no count of people who wore one.',
+            note: 'These are counts, not shares. MoRTH gives no count of people who wore a helmet or seat belt.',
             sources: [rai2024],
             format: { scale: 'none', decimals: 0 },
             by: 'device',
@@ -463,7 +463,7 @@ const topic: Topic = {
               { key: 'passenger', label: 'Passengers', color: 's6', file: DEVICE, x: 'device', where: { geography: 'india', victim: 'passenger', indicator: 'deaths' } },
             ],
             know: [
-              'These are people killed who were not wearing the device, as the police recorded it. MoRTH gives no count of victims who wore one, so no share of helmet or seat belt use can be made.',
+              'These are people killed who were not wearing a helmet or seat belt, as the police recorded them. MoRTH gives no count of victims who wore one, so we cannot work out a share of helmet or seat belt use.',
               'In all, 54,122 people died without a helmet and 14,466 without a seat belt.',
               'MoRTH also counts the people injured without a helmet or a seat belt. This chart shows deaths only.',
               WEST_BENGAL_KNOW,
@@ -471,7 +471,7 @@ const topic: Topic = {
             ],
             processing: [
               'Read Annexure 37 (non-wearing of helmet) and Annexure 38 (non-wearing of seat belt) of Road Accidents in India 2024.',
-              'Check India drivers killed without a helmet (39,470) and passengers killed without a seat belt (6,977) against Table 3.3.',
+              'Check the India counts of drivers killed without a helmet (39,470) and passengers killed without a seat belt (6,977) against Table 3.3.',
               'Check that the states and UTs add up to the Total rows.',
             ],
             nextRelease: 'not announced',
@@ -511,7 +511,7 @@ const topic: Topic = {
               'The urban values have higher relative standard errors (RSE) than the rural ones: 4.3% for urban two-wheelers, 21.2% for urban buses.',
             ],
             processing: [
-              'Read Table 4 of the NHTS fact sheet and Appendix A Table 5: mode of travel to work, persons, rural, urban and rural and urban.',
+              'Read Table 4 of the NHTS fact sheet and Appendix A Table 5: mode of travel to work, persons, rural, urban and all areas.',
               'Check the India two-wheeler share (42.6%) against Table 4.',
               'Check that the all-India rows of Table A5 equal Table 4.',
             ],
@@ -539,7 +539,7 @@ const topic: Topic = {
             bins: [20, 35, 45, 55, 65],
             short: 'Two-wheeler to work',
             know: [
-              'The relative standard error (RSE) is above 20% for Meghalaya (28.5%), Nagaland (24.5%), Madhya Pradesh (21.7%) and Ladakh (20.0%). Read these values as rough.',
+              'The relative standard error (RSE) is 20% or more for Meghalaya (28.5%), Nagaland (24.5%), Madhya Pradesh (21.7%) and Ladakh (20.0%). Read these values as rough.',
               KM_KNOW,
               '"Two-wheeler" includes ride-hail and rental two-wheelers.',
               NHTS_KNOW,
@@ -581,7 +581,7 @@ const topic: Topic = {
               'The urban values have higher relative standard errors (RSE) than the rural ones: 12.8% for urban buses, 17.8% for urban walking.',
             ],
             processing: [
-              'Read Table 2 of the NHTS fact sheet and Appendix A Table 3: mode of travel to an educational institution, persons, rural, urban and rural and urban.',
+              'Read Table 2 of the NHTS fact sheet and Appendix A Table 3: mode of travel to an educational institution, persons, rural, urban and all areas.',
               'Check the rural walk share (40.5%) against Table 2.',
               'Check that the all-India rows of Table A3 equal Table 2.',
             ],
@@ -592,7 +592,7 @@ const topic: Topic = {
     },
     {
       title: 'How do households travel on overnight trips?',
-      lede: 'Among households that made an overnight trip in 28 travel days, 55.8% went by bus and 17.7% by inter-city rail. In towns, rail carried 22.7%.',
+      lede: 'Among households that made an overnight trip in the last 28 travel days, 55.8% went by bus and 17.7% by inter-city rail. In towns, rail carried 22.7%.',
       blocks: [
         {
           chart: {
@@ -603,7 +603,7 @@ const topic: Topic = {
             subtitle: 'Share of households that made an overnight trip in the last 28 travel days, by mode, India.',
             punches: { office: 'MoSPI', unit: '% of households', period: '2025-26' },
             status: ['Survey estimate'],
-            note: 'A household can use more than one mode. Walk, bicycle, cycle rickshaw and water are left out: each is 0.3% or less.',
+            note: 'A household can use more than one mode. Walking, bicycle, cycle rickshaw and water transport are left out: each is 0.3% or less.',
             sources: [nhtsFactSheet],
             format: { unit: '%', decimals: 1 },
             by: 'category',
@@ -627,13 +627,13 @@ const topic: Topic = {
             })),
             know: [
               'An overnight trip is a trip with at least one night away from home. The reference period is 28 travel days.',
-              'Most overnight trips were for socialising, communication and religious practice: 70.2% of households that made one, in fact sheet Table 6.',
+              'In fact sheet Table 6, 70.2% of households that made an overnight trip made it for socialising, communication or religious practice.',
               DTES_KNOW,
               NHTS_KNOW,
               'The fact sheet prints 14 for rural inter-city rail, with no decimal. We show it as 14.0%.',
             ],
             processing: [
-              'Read Table 7 of the NHTS fact sheet: mode of overnight trips, rural, urban and rural and urban.',
+              'Read Table 7 of the NHTS fact sheet: mode of overnight trips, rural, urban and all areas.',
               'Check the bus share, rural and urban (55.8%), against the table.',
             ],
             nextRelease: 'not announced',
@@ -670,10 +670,10 @@ const topic: Topic = {
               DTES_NHTS_KNOW,
             ],
             processing: [
-              'Read Appendix A Table 1 of NSS Report 597: estimated households, and households that reported an overnight trip, rural, urban and rural and urban, by state and UT (in hundreds).',
+              'Read Appendix A Table 1 of NSS Report 597: estimated households, and households that reported an overnight trip, rural, urban and all areas, by state and UT (in hundreds).',
               'Divide column 3 by column 2 and multiply by 100, to one decimal. Mark the result derived.',
               'Check India (35.2% rural, 37.7% urban, 36.1% rural and urban) against Statement 3.1.',
-              'Check all 110 values of Statement 3.16 against the same division on Table 19, to confirm the method.',
+              'Check all 110 values of Statement 3.16 against the same division applied to Table 19, to confirm the method.',
               'Match state names to the site geography table. MoSPI names Kerala "Keralam".',
             ],
             nextRelease: 'not announced',
@@ -683,7 +683,7 @@ const topic: Topic = {
           text: 'The share ranged from 18.7% in Meghalaya to 62.9% in Lakshadweep. It was 47.6% in Tamil Nadu and in Rajasthan, and 36.9% in Uttar Pradesh.',
         },
         {
-          text: 'Pilgrimage was the leading purpose of 16.1 overnight trips for every 100 households in a year, and health care of 10.0. Urban households made 13.5 holiday trips for every 100 households in a year, against 4.0 in villages. Social visits gave 16.1 trips for every 100 households in a month.',
+          text: 'For every 100 households, people made 16.1 overnight trips a year for pilgrimage and 10.0 for health care. Urban households made 13.5 holiday trips for every 100 households in a year, against 4.0 in villages. Social visits were counted over a month: 16.1 trips for every 100 households.',
         },
         {
           chart: {
@@ -710,7 +710,7 @@ const topic: Topic = {
               DTES_NHTS_KNOW,
             ],
             processing: [
-              'Read Statement 3.2 of NSS Report 597: average number of overnight trips per 100 households, by leading purpose, rural, urban and rural and urban.',
+              'Read Statement 3.2 of NSS Report 597: average number of overnight trips per 100 households, by leading purpose, rural, urban and all areas.',
               'Check pilgrimage, rural (15.5), and social, rural and urban (16.1), against the statement.',
               'Check each value against the trip counts of Appendix A Table 15 divided by the households of Table 1.',
             ],
@@ -744,7 +744,7 @@ const topic: Topic = {
               DTES_NHTS_KNOW,
             ],
             processing: [
-              'Read Appendix A Table 15 of NSS Report 597: total spending per overnight trip, by leading purpose, rural, urban and rural and urban.',
+              'Read Appendix A Table 15 of NSS Report 597: total spending per overnight trip, by leading purpose, rural, urban and all areas.',
               'Check health, rural and urban (₹32,167), and business, rural (₹5,179), against Statements 3.13 and 3.15.',
             ],
             nextRelease: 'not announced',
@@ -809,10 +809,10 @@ const topic: Topic = {
   ],
   about: {
     intro:
-      'Road safety figures are police records, not survey estimates. MoRTH counts the road accidents that the police record, and police counts are lower than survey-based estimates of road deaths. Deaths per lakh people use MoRTH\'s own population figures, and a state comparison also compares how well each state records accidents. Travel figures come from the first National Household Travel Survey, a sample survey. Tourism figures come from the Domestic Tourism Expenditure Survey, another sample survey of the same year, with its own definition of a trip: MoSPI says the two do not compare.',
+      'Road safety figures are police records, not survey estimates. MoRTH counts the road accidents that the police record, and police counts are lower than survey-based estimates of road deaths. Deaths per lakh people use MoRTH\'s population figures, the Registrar General\'s projections from 2021, and a state comparison also compares how well each state records accidents. Travel figures come from the first National Household Travel Survey, a sample survey. Tourism figures come from the Domestic Tourism Expenditure Survey, another sample survey of the same year, with its own definition of a trip: MoSPI says the two are not comparable.',
     publisher: [
-      ['MoRTH', 'The Transport Research Wing of the Ministry of Road Transport and Highways. Publishes Road Accidents in India, from the records of the police of each state and UT.'],
-      ['NSO, MoSPI', 'The National Statistics Office. Publishes the National Household Travel Survey (NHTS) 2025-26, and the Domestic Tourism Expenditure Survey (DTES) in NSS Report 597.'],
+      ['MoRTH', 'The Transport Research Wing of the Ministry of Road Transport and Highways. It publishes Road Accidents in India, from the records of the police of each state and UT.'],
+      ['NSO, MoSPI', 'The National Statistics Office. It publishes the National Household Travel Survey (NHTS) 2025-26, and the Domestic Tourism Expenditure Survey (DTES) in NSS Report 597.'],
     ],
     frequency: [
       ['Road Accidents in India', 'Yearly. MoRTH gives no release date for the 2024 edition. It says the report was late because of the move to the e-DAR system.'],
@@ -836,7 +836,7 @@ const topic: Topic = {
     ],
     missing: [
       'No railways, aviation, freight or vehicle registrations yet. Rail appears only as a mode of travel in the travel survey.',
-      'No accidents by road type, cause or time of day, and no city figures. MoRTH prints them, but they are not built yet.',
+      'No accidents by road type, cause or time of day, and no city figures. MoRTH prints them, but we have not made these charts yet.',
       'No road length or vehicle count after 2022.',
       'No trip distance: the NHTS does not publish one.',
       'No road accident data for 2025: a dated MoRTH report comes first.',

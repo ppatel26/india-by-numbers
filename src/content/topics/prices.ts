@@ -221,7 +221,7 @@ const topic: Topic = {
             callouts: [{ series: 'iw-1982', x: '1998-11', label: 'CPI-IW 19.7% in Nov 1998' }, { series: 'base-2024', x: '2026-10' }],
             know: [
               'The Labour Bureau compiles CPI-IW for industrial workers. MoSPI compiles CPI Combined for rural and urban India.',
-              'CPI-IW moved from base 1982=100 to 2001=100 in January 2006, and to 2016=100 in September 2020. The annual chart shows the later base.',
+              'CPI-IW moved from base 1982=100 to 2001=100 in January 2006, and to 2016=100 in September 2020. This chart uses CPI-IW to 2011, on base 1982=100 and then 2001=100.',
               'October 2026 is provisional. MoSPI finalises it with the November release, due on 14 December 2026.',
               'CPI Combined uses base 2010=100 for June to December 2013, and base 2012=100 for the other months to December 2025.',
               'CPI Combined moved to base 2024=100 in January 2026, with a new basket and new weights.',
@@ -365,7 +365,7 @@ const topic: Topic = {
               },
             ],
             know: [
-              'Each bar is the change in prices for one of the 12 spending divisions on October 2025, for rural and urban India combined.',
+              'Each bar is the change in prices for one of the 12 spending divisions from October 2025 to October 2026, for rural and urban India combined.',
               'The divisions follow COICOP 2018 and are new with base 2024=100. They do not match the six groups of the 2012 series.',
               'Food and beverages has the largest weight in the basket, 36.75%.',
               'Personal care and miscellaneous is division 13: personal care, social protection and miscellaneous goods and services. The release has no division 12.',
@@ -430,7 +430,7 @@ const topic: Topic = {
             ],
             know: [
               'A weight is the share of household spending that a division carries in the index. The weights come from household spending in the base period and stay fixed until the next base revision.',
-              'The 12 divisions add up to 100.00. The release has no division 12.',
+              'The 12 divisions add up to 100.00. The release numbers them 1 to 13 and has no division 12.',
               'Rural and urban India have their own weights. This chart shows the combined index.',
               'The divisions follow COICOP 2018 and are new with base 2024=100. They do not match the six groups of the 2012 series.',
             ],
@@ -545,7 +545,7 @@ const topic: Topic = {
             processing: [
               'Read the back and current series from the MoSPI eSankhyiki API on base 2012=100.',
               'Read the published base 2010=100 rates from the archived MoSPI paper and press releases.',
-              'Keep the existing rates where the bases overlap. Draw separate lines at each change of base.',
+              'Where two bases overlap, keep the published rates of each. Draw separate lines at each change of base.',
             ],
             nextRelease: 'not announced',
           },

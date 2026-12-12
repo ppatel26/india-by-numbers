@@ -122,13 +122,13 @@ const RURAL_KNOW =
   'The survey covered rural India only, from January to December 2019. Agricultural households were 54.0% of rural households.'
 
 const SAMPLE_KNOW =
-  'MoSPI gives a state only if it has at least 300 sample rural households. Some values in small states still rest on few households.'
+  'MoSPI gives a value for a state only if it has at least 300 sample rural households. Some values in small states still rest on few households.'
 
 const STATES_KNOW =
   'The report gives 28 states one by one. Jammu and Kashmir includes Ladakh. Six small UTs are joined in one group, which has no place on the map, and Goa and Delhi have no value.'
 
 const DEBT_KNOW =
-  'Debt is the loan outstanding, with interest, on the day of the first interview, between January and August 2019. MoSPI says these figures do not compare with the All India Debt and Investment Survey of the same round.'
+  'Debt is the loan outstanding, with interest, on the day of the first interview, between January and August 2019. MoSPI says these figures are not comparable with the All India Debt and Investment Survey of the same round.'
 
 const topic: Topic = {
   slug: 'agriculture',
@@ -315,10 +315,10 @@ const topic: Topic = {
               SAMPLE_KNOW,
             ],
             processing: [
-              'Read the income of each state from Statement 5.1A.1 of NSS Report No. 587, all sizes of land, paid out expenses, as in the income chart above.',
-              'Read the share in debt of each state from Statement 5.7.1 of the same report, as in the debt map above.',
+              'Read the income of each state from Statement 5.1A.1 of NSS Report No. 587, all sizes of land, paid out expenses, as for the farm income chart.',
+              'Read the share in debt of each state from Statement 5.7.1 of the same report, as for the farm debt chart.',
               'Pair the two values by state. Leave out a state that has only one of them.',
-              'Draw no fitted line.',
+              'Do not draw a trend line.',
             ],
             nextRelease: 'not announced',
           },
@@ -406,8 +406,8 @@ const topic: Topic = {
               DEBT_KNOW,
             ],
             processing: [
-              'Read the India row of Statement 5.8.1 of NSS Report No. 587, as Statement 5.8 also gives it.',
-              'Check each source against the "all sizes" row of the India page of Table 29 of Appendix A, per 1,000 divided by 10. All agree within the rounding of the parts.',
+              'Read the India row of Statement 5.8.1 of NSS Report No. 587. Statement 5.8 gives the same values.',
+              'Check each source against the "all sizes" row of the India page of Table 29 of Appendix A, with the values per 1,000 divided by 10. All agree within the rounding of the parts.',
             ],
             nextRelease: 'not announced',
           },
@@ -562,7 +562,7 @@ const topic: Topic = {
     missing: [
       'No crop area, production or yield yet. They come from the yearly crop statistics of the Ministry of Agriculture and Farmers Welfare, which asks for permission before reuse. They will follow.',
       'No value for Goa, Delhi or the UTs other than Jammu and Kashmir.',
-      'No livestock, crop sales, crop insurance or MSP figures yet. The API has them, but they are not built.',
+      'No livestock, crop sales, crop insurance or MSP figures yet. The API has them, but we have not made these charts yet.',
       'MoSPI states no reuse licence.',
     ],
   },

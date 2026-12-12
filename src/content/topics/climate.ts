@@ -351,15 +351,15 @@ const topic: Topic = {
               { key: 'large-hydro', label: 'Large hydro', color: 's5', file: CAPACITY, where: { geography: 'india', source: 'large-hydro' } },
               { key: 'wind', label: 'Wind', color: 's2', file: CAPACITY, where: { geography: 'india', source: 'wind' } },
               { key: 'solar', label: 'Solar', color: 's8', file: CAPACITY, where: { geography: 'india', source: 'solar' } },
-              { key: 'small-hydro', label: 'Other RE', color: 's4', file: CAPACITY, where: { geography: 'india', source: 'small-hydro' } },
-              { key: 'bio-power', label: 'Other RE', color: 's4', file: CAPACITY, where: { geography: 'india', source: 'bio-power' } },
-              { key: 'waste-to-energy', label: 'Other RE', color: 's4', file: CAPACITY, where: { geography: 'india', source: 'waste-to-energy' } },
+              { key: 'small-hydro', label: 'Other renewables', color: 's4', file: CAPACITY, where: { geography: 'india', source: 'small-hydro' } },
+              { key: 'bio-power', label: 'Other renewables', color: 's4', file: CAPACITY, where: { geography: 'india', source: 'bio-power' } },
+              { key: 'waste-to-energy', label: 'Other renewables', color: 's4', file: CAPACITY, where: { geography: 'india', source: 'waste-to-energy' } },
             ],
             know: [
               'Installed capacity is the most power that the plants can supply at once.',
               'CEA reports December 1947 and 1950, selected March dates to 1997, then every March, and October 2026. Straight segments join the dates.',
               'From March 1998 to 2004, CEA lists wind under non-conventional energy. A renewables figure starts in March 2005, and broader totals in 2006.',
-              'In March 2008, CEA moved 1,168 MW of small hydro from hydro into renewables. Earlier sections combine hydro and other renewables for this reason.',
+              'In March 2008, CEA moved 1,168 MW of small hydro from hydro into renewables. For this reason, the chart combines hydro and other renewables before that date.',
               'CEA counted lignite under coal before March 2019. Other renewable energy (RE) includes small hydro, bio-power and waste-to-energy.',
               'CEA counts off-grid renewables from August 2021. CEA removed plants on long outage in April 2025 and August 2026.',
             ],
@@ -397,7 +397,7 @@ const topic: Topic = {
             know: [
               'The early CEA booklet gives selected dates. The archive begins its annual series in 1998.',
               'Other renewables include small hydro, wind, solar, bio-power and waste-to-energy. Large hydro is part of the non-fossil share.',
-              'From March 1998 to 2004, the archive lists wind separately. March 2005 adds another renewables figure. CEA gives a broader renewables total from March 2006.',
+              'From March 1998 to March 2004, the archive lists wind separately. From March 2005 it adds a figure for other renewables. CEA gives a broader renewables total from March 2006.',
               'The other renewables line starts in March 2008, when CEA moved small hydro into its renewables total.',
               'The monthly figures include revised renewable totals from March 2014. The March 2022 observation is the first to include off-grid capacity.',
               'CEA removed plants on long outage in April 2025 and August 2026.',
@@ -480,7 +480,7 @@ const topic: Topic = {
     publisher: [
       ['IMD', 'The India Meteorological Department. Measures rainfall and temperature.'],
       ['CEA', 'The Central Electricity Authority. Counts utility power capacity.'],
-      ['MNRE', 'The Ministry of New and Renewable Energy. Publishes renewable capacity by state.'],
+      ['MNRE', 'The Ministry of New and Renewable Energy. It publishes renewable capacity by state.'],
       WDI_ABOUT,
     ],
     frequency: [

@@ -114,7 +114,7 @@ const states: StatesPage = {
     changes: [
       {
         heading: 'Telangana',
-        body: "Formed from Andhra Pradesh in 2014. Census 2011 counts it inside Andhra Pradesh, so Telangana has no 2011 figures. 2011 Andhra Pradesh figures don't compare with later ones.",
+        body: "Formed from Andhra Pradesh in 2014. Census 2011 counts it inside Andhra Pradesh, so Telangana has no 2011 figures. 2011 Andhra Pradesh figures aren't comparable with later ones.",
       },
       {
         heading: 'Ladakh',

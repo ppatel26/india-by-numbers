@@ -60,9 +60,9 @@ def current_nha(raw, geographies):
         period = f"{year}-{(year + 1) % 100:02d}"
         notes = []
         if year <= 2016:
-            notes.append("OOPE extrapolated from NSS 71st round (2014)")
+            notes.append("Out-of-pocket share extrapolated from NSS 71st round, 2014")
         if year in (2017, 2018, 2019, 2023):
-            notes.append("OOPE from NSS 75th round (2017-18)")
+            notes.append("Out-of-pocket share from NSS 75th round, 2017-18")
         if year >= 2022:
             notes.append("new data sources added from NHA 2022-23")
         yield row(period, OOPE, oop, source, "official", "; ".join(notes))
@@ -87,7 +87,7 @@ def current_nha(raw, geographies):
         states.add(slug)
         values = values.split()
         yield row("2023-24", OOPE, values[9], source, "official",
-                  "state estimate; OOPE from NSS 75th round (2017-18)", geography=slug)
+                  "state estimate; Out-of-pocket share from NSS 75th round, 2017-18", geography=slug)
         yield row("2023-24", GHE, values[4], source, "official", geography=slug)
     if len(states) != 21:
         raise ValueError(f"Expected 21 states in Table A.6, got {len(states)}")

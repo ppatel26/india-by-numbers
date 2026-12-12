@@ -189,7 +189,7 @@ const RELIGION_TREND = 'religion-culture/religion-india-1951-2011.csv'
 
 const trendLabel = (religion: (typeof RELIGIONS)[number]) => {
   if (religion === 'Other religions and persuasions') return 'Other religions'
-  if (religion === 'Religion not stated') return 'Unstated'
+  if (religion === 'Religion not stated') return 'Not stated'
   return religion
 }
 
@@ -432,7 +432,7 @@ const topic: Topic = {
             missing: { telangana: 'In Andhra Pradesh in 2011', ladakh: 'In Jammu and Kashmir in 2011' },
             know: [
               'The Census counts census houses: a building, or part of one, with its own main entrance. A temple complex with several entrances can count more than once.',
-              'A house counts only when it is used only for worship. A building used as both a home and a temple counts as residence-cum-other use.',
+              'A census house counts as a place of worship only when its sole use is worship. A building used as both a home and a temple counts as residence-cum-other use.',
               'The count comes from the houselisting, the first phase of Census 2011. The table does not split places of worship by religion.',
               'Small UTs swing the rate. Lakshadweep, with 466 places of worship, has the highest rate.',
               'ORGI publishes counts. The rate per lakh people is our calculation, marked Derived.',
@@ -478,13 +478,13 @@ const topic: Topic = {
               'Census 2001 and Census 2011 had the same 35 states and UTs, and the same rule: a census house used only for worship.',
               'ORGI published the 2001 table one state at a time, with no India row. The 2001 India count is the sum of the 35 state counts, marked Derived.',
               'A rate can fall while the count rises, when the population grows faster. Tripura is the only state where the count fell.',
-              'Census 2001 population tables leave out the Mao-Maram, Paomata and Purul sub-divisions of Senapati district, Manipur. The 2001 house table does not say whether it does, so Manipur has no 2001 rate.',
+              'Census 2001 population tables leave out the Mao-Maram, Paomata and Purul sub-divisions of Senapati district, Manipur. The 2001 house table does not say whether it leaves them out too, so Manipur has no 2001 rate.',
               'The rates are our calculation from published counts, marked Derived.',
             ],
             processing: [
               'Read the state rows (Total) of the 35 Census 2001 H-01 files, and the India and state rows of the 2011 file.',
               'Check that each row adds up: houses equal vacant plus occupied, and occupied equals the nine uses.',
-              'Add the 35 state counts for the 2001 India value. Add Dadra and Nagar Haveli and Daman and Diu in both years.',
+              'Add the 35 state counts for the 2001 India value. In both years, add the counts of Dadra and Nagar Haveli and of Daman and Diu.',
               'Divide each 2001 count by the Census 2001 population in Table C-01, and each 2011 count by the Census 2011 population in Table A-02, times one lakh.',
             ],
             nextRelease: 'not announced',
@@ -521,7 +521,7 @@ const topic: Topic = {
               'Business, social, education and other trips use a 30-day period, so they are not in this chart. The Transport topic shows them.',
             ],
             processing: [
-              'Read Statement 3.2 of NSS Report 597: overnight trips per 100 households, by leading purpose, rural, urban and rural and urban.',
+              'Read Statement 3.2 of NSS Report 597: overnight trips per 100 households, by leading purpose, rural, urban and all areas.',
               'Keep the four purposes with a 365-day reference period.',
             ],
             nextRelease: 'not announced',
@@ -604,7 +604,7 @@ const topic: Topic = {
             know: [
               'The Haj Committee of India is a statutory body under the Haj Committee Act, 2002. India\'s Haj quota is shared between the committee and private Haj group organisers.',
               'The chart counts only pilgrims through the committee. No dated release gives the pilgrims who went with private organisers.',
-              'The page gives no date. We saved it and give the time we read it, so the figures carry the Snapshot status word.',
+              'The page gives no date. We saved it and give the time we read it, so we mark the figures "Snapshot".',
               'Ministry of Minority Affairs reports and PIB releases print the quota, not the pilgrims who went. The table shows both.',
               'Haj was cancelled in 2020 and 2021 (COVID-19). In 2006 the Haj fell twice in one calendar year.',
             ],
@@ -629,7 +629,7 @@ const topic: Topic = {
             slug: 'mother-tongues',
             kind: 'bars',
             title: 'Mother tongues in India, 15 largest languages, 2011',
-            subtitle: 'Share of people by language of their mother tongue, India. These 15 cover 95.87%.',
+            subtitle: 'Share of people by mother tongue, India. These 15 cover 95.87% of people.',
             punches: { office: 'ORGI', unit: '% of people', period: '2011' },
             // The board gives Bhojpuri's count. No CSV holds it, so the note names it without the number.
             note: '"Hindi" includes Bhojpuri and other mother tongues the Census groups under it. * Not one of the 22 scheduled languages.',
@@ -784,11 +784,11 @@ const topic: Topic = {
     ],
     revisions: [
       'Census 2011 tables are final.',
-      'Census 2027 tables will replace them when ORGI publishes them. No date is announced.',
+      'Census 2027 tables will replace the Census 2011 tables. ORGI has announced no date.',
     ],
     breaks: [
       'The 1981 Census used the household head’s religion for most people.',
-      'Before and after 1981, the returns give each person’s religion.',
+      'Every other census records each person’s own religion.',
       'The population covered also changes between censuses.',
     ],
     coverage: [

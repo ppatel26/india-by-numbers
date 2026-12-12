@@ -204,7 +204,7 @@ const AIDIS_DATE_KNOW =
   'Values are as on 30 June 2018. The survey visited households from January to August 2019 and asked about their assets and debt on that date.'
 
 const AIDIS_COMPARE_KNOW =
-  'AIDIS counts all households, rural and urban. The NSS survey of agricultural households (NSS Report No. 587) counts only rural agricultural households. MoSPI says that the two debt figures do not compare.'
+  'AIDIS counts all households, rural and urban. The NSS survey of agricultural households (NSS Report No. 587) counts only rural agricultural households. MoSPI says that the two debt figures are not comparable.'
 
 /** Rural and urban debt by interest band for one kind of lender. The panel label names the lender. */
 const interestSeries = (agency: string): Series[] =>
@@ -263,7 +263,7 @@ const topic: Topic = {
               'Values are in current prices. MoSPI deflates only the India values, not the state values.',
             ],
             processing: [
-              'Read indicator 1 of the HCES API from the eSankhyiki API.',
+              'Read indicator 1 of the HCES dataset from the MoSPI eSankhyiki API.',
               'Check all 148 cells of Statement 1 in NSS Report No. 592 and NSS Report No. 591. All agree.',
               'Read the relative standard errors from Table C1 of each report.',
               'Match state names to the site geography table.',
@@ -272,7 +272,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'At 2011-12 prices, rural spending per person rose from ₹978 a month in 1999-00 to ₹2,079 in 2023-24. Urban spending rose from ₹1,823 to ₹3,632. The survey method changed after 2011-12, so the last two rounds do not compare exactly with the earlier ones.',
+          text: 'At 2011-12 prices, rural spending per person rose from ₹978 a month in 1999-00 to ₹2,079 in 2023-24. Urban spending rose from ₹1,823 to ₹3,632. The survey method changed after 2011-12, so the last two rounds are not exactly comparable with the earlier ones.',
         },
         {
           chart: {
@@ -379,7 +379,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In 2023-24, food took more than half of rural spending in eight states and UTs, among them Assam (53.22%), Bihar (52.53%) and West Bengal (51.54%). In rural Kerala and Delhi it took 40.32%.',
+          text: 'In 2023-24, food took more than half of rural spending in eight states and UTs, among them Assam (53.22%), Bihar (52.53%) and West Bengal (51.54%). It took the smallest share, 40.32%, in both rural Kerala and rural Delhi.',
         },
         {
           chart: {
@@ -403,7 +403,7 @@ const topic: Topic = {
             ],
             processing: [
               'Read the "Food Total" category of indicator 4 of the HCES API.',
-              'Check it against rows 15 and 31 of Statements 4R, 4U, 11R and 11U of NSS Reports No. 592 and 591. All 1,184 cells agree.',
+              'Check the values against rows 15 and 31 of Statements 4R, 4U, 11R and 11U of NSS Reports No. 592 and 591. All 1,184 cells agree.',
               'Match state names to the site geography table.',
             ],
             nextRelease: 'not announced',
@@ -431,13 +431,13 @@ const topic: Topic = {
             labels: ['puducherry', 'tripura', 'jammu-kashmir', 'ladakh'],
             know: [
               'The share is food spending divided by all consumption spending, for rural households.',
-              'HCES 2022-23 and HCES 2023-24 used the same design: the same item list, three questionnaires over three visits, and computer-assisted interviews. So the two rounds compare. Rounds before 2022-23 do not.',
+              'HCES 2022-23 and HCES 2023-24 used the same design: the same item list, three questionnaires over three visits, and computer-assisted interviews. So the two rounds are comparable. Rounds before 2022-23 are not.',
               'A one-year change of a point or two can come from sampling. Small states and UTs have wide margins of error.',
               'The change in the table is derived: the 2023-24 value minus the 2022-23 value, in percentage points.',
             ],
             processing: [
               'Read the "Food Total" category of indicator 4 of the HCES API, rural, without imputation, for both rounds.',
-              'Check it against Statements 4R of NSS Reports No. 592 and 591, as in the map above.',
+              'Check the values against Statement 4R of NSS Reports No. 592 and 591, as for the food share map.',
               'Derived: subtract the 2022-23 value from the 2023-24 value for the change in the table.',
             ],
             nextRelease: 'not announced',
@@ -562,7 +562,7 @@ const topic: Topic = {
               'Improved sources are 12 of 17 source types: bottled water, piped water into the dwelling, yard or plot, piped water from a neighbour, a public tap, a tube well, a hand pump, a protected well, a public or private tanker truck, a protected spring and rainwater collection.',
               'Both surveys use the same 17 source types and the same 12 improved types. The 2018 round ran for six months and CAMS for twelve.',
               'The 2018 values have no row for Ladakh, then part of Jammu and Kashmir, or for Dadra and Nagar Haveli and Daman and Diu, then two UTs.',
-              'The API gives the 2018 values of Tripura and Uttarakhand under each other. We use the values in the report.',
+              'The API swaps the 2018 values of Tripura and Uttarakhand. We use the values in the report.',
               SMALL_SAMPLE_KNOW,
             ],
             processing: [
@@ -641,7 +641,7 @@ const topic: Topic = {
             ],
             processing: [
               'Read indicators 19, 21, 22 and 23 of NSS round 79, survey code 1, from the eSankhyiki API.',
-              'Check them against Tables 17, 19, 20 and 21 of NSS Report No. 590. All agree.',
+              'Check the values against Tables 17, 19, 20 and 21 of NSS Report No. 590. All agree.',
             ],
             nextRelease: 'not announced',
           },
@@ -814,7 +814,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Non-institutional loans cost more. In villages, 44.0% of the debt owed to non-institutional lenders was in the band of 20% to 25% interest a year, and 18.7% in the band of 30% to 50%. In towns, 50.7% of the debt owed to institutional lenders was in the band of 6% to 10%.',
+          text: 'Non-institutional loans cost more. In villages, 44.0% of the debt owed to non-institutional lenders was in the band of 20% to 25% interest a year, and 18.7% in the band of 30% to 50%. Most of the village debt owed to institutional lenders was in the bands of 6% to 10% (39.2%) and 10% to 15% (44.9%).',
         },
         {
           chart: {
@@ -825,7 +825,7 @@ const topic: Topic = {
             subtitle: 'Share of outstanding cash debt in each band of annual interest on 30 June 2018, by type of lender, rural and urban.',
             punches: { office: 'MoSPI', unit: '% of debt', period: '30 Jun 2018' },
             status: ['Survey estimate'],
-            note: 'Each panel adds up to 100% for each sector. The rate is the annual rate of interest on the loan.',
+            note: 'The shares for each lender type in each sector add up to 100%. The rate is the annual rate of interest on the loan.',
             sources: [aidis2019, aidisPress],
             format: { unit: '%', decimals: 1 },
             by: 'interest_rate_band',
@@ -871,7 +871,7 @@ const topic: Topic = {
       'HCES 2022-23 changed the method from the 2011-12 round: about 405 items instead of about 347, three questionnaires instead of one, three monthly visits instead of one, and computer-assisted interviews instead of pen and paper.',
       'Spending has a second break between 2004-05 and 2009-10, when the recall period changed.',
       'Drinking water uses one definition in 2018 and 2022-23, but the 2018 round ran for six months.',
-      'AIDIS debt counts all households, so it does not compare with the debt of agricultural households in NSS Report No. 587.',
+      'AIDIS debt counts all households, so it is not comparable with the debt of agricultural households in NSS Report No. 587.',
     ],
     coverage: [
       'India and all 36 states and UTs, rural and urban.',

@@ -89,7 +89,7 @@ for g, (pop, eb, ed, lb, ld) in st2.items():
         # The uncapped ratio is our division of two published counts (derived), for checks only.
         ratio = f"{100 * int(reg) / int(est):.1f}"
         note = "India: all registered events over all estimated events" if g == "india" else (
-            "published level is 100.0; registered events exceed the estimate" if float(ratio) > 100 else "")
+            "published level is 100.0: registered events exceed the estimate" if float(ratio) > 100 else "")
         rows.append([g, "2024", event, lor, "percent of estimated events", est, reg, pop, ratio, note])
 write("crs-registration-level-by-state-2024.csv",
       ["geography", "period", "event", "value", "unit", "estimated_events", "registered_events",

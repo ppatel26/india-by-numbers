@@ -96,7 +96,7 @@ const steps = page && chart.kind === 'states' ? timelineOf(chart) : []
             ))}
             <label class="slider">
               <span class="label muted">{steps[0]!.label}</span>
-              <input type="range" min="0" max={steps.length - 1} value={steps.length - 1} step="1" aria-label="Month" aria-valuetext={steps.at(-1)!.label} data-labels={steps.map((s) => s.label).join('|')} />
+              <input type="range" min="0" max={steps.length - 1} value={steps.length - 1} step="1" aria-label="Period" aria-valuetext={steps.at(-1)!.label} data-labels={steps.map((s) => s.label).join('|')} />
               <span class="label muted">{steps.at(-1)!.label}</span>
               <output class="label">{steps.at(-1)!.label}</output>
             </label>

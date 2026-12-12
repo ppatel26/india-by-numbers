@@ -2,24 +2,24 @@ geography,period,crime_head,indicator,law,value,unit,edition,table,population_ba
 india,2015,all-cognizable,cases,ipc-bns,2949400,cases,2017,"CII 2017, Table 1.1",
 india,2015,all-cognizable,cases,ipc-bns-sll,4710676,cases,2017,"CII 2017, Table 1.1",
 india,2015,all-cognizable,cases,sll,1761276,cases,2017,"CII 2017, Table 1.1",
-india,2015,all-cognizable,crime-rate,ipc-bns,234.2,cognizable crimes per lakh population,2017,"CII 2017, Table 1.1",not stated: the edition reprints the population of CII 2015
-india,2015,all-cognizable,crime-rate,ipc-bns-sll,374.1,cognizable crimes per lakh population,2017,"CII 2017, Table 1.1",not stated: the edition reprints the population of CII 2015
-india,2015,all-cognizable,crime-rate,sll,139.9,cognizable crimes per lakh population,2017,"CII 2017, Table 1.1",not stated: the edition reprints the population of CII 2015
-india,2015,all-cognizable,mid-year-population,,12591.1,lakh persons,2017,"CII 2017, Table 1.1",not stated: the edition reprints the population of CII 2015
+india,2015,all-cognizable,crime-rate,ipc-bns,234.2,cognizable crimes per lakh population,2017,"CII 2017, Table 1.1",not stated: the edition reprints the population of Crime in India 2015
+india,2015,all-cognizable,crime-rate,ipc-bns-sll,374.1,cognizable crimes per lakh population,2017,"CII 2017, Table 1.1",not stated: the edition reprints the population of Crime in India 2015
+india,2015,all-cognizable,crime-rate,sll,139.9,cognizable crimes per lakh population,2017,"CII 2017, Table 1.1",not stated: the edition reprints the population of Crime in India 2015
+india,2015,all-cognizable,mid-year-population,,12591.1,lakh persons,2017,"CII 2017, Table 1.1",not stated: the edition reprints the population of Crime in India 2015
 india,2016,all-cognizable,cases,ipc-bns,2975711,cases,2018,"CII 2018, Table 1.1",
 india,2016,all-cognizable,cases,ipc-bns-sll,4831515,cases,2018,"CII 2018, Table 1.1",
 india,2016,all-cognizable,cases,sll,1855804,cases,2018,"CII 2018, Table 1.1",
-india,2016,all-cognizable,crime-rate,ipc-bns,233.6,cognizable crimes per lakh population,2018,"CII 2018, Table 1.1",not stated: the edition reprints the population of CII 2016
-india,2016,all-cognizable,crime-rate,ipc-bns-sll,379.3,cognizable crimes per lakh population,2018,"CII 2018, Table 1.1",not stated: the edition reprints the population of CII 2016
-india,2016,all-cognizable,crime-rate,sll,145.7,cognizable crimes per lakh population,2018,"CII 2018, Table 1.1",not stated: the edition reprints the population of CII 2016
-india,2016,all-cognizable,mid-year-population,,12739.9,lakh persons,2018,"CII 2018, Table 1.1",not stated: the edition reprints the population of CII 2016
+india,2016,all-cognizable,crime-rate,ipc-bns,233.6,cognizable crimes per lakh population,2018,"CII 2018, Table 1.1",not stated: the edition reprints the population of Crime in India 2016
+india,2016,all-cognizable,crime-rate,ipc-bns-sll,379.3,cognizable crimes per lakh population,2018,"CII 2018, Table 1.1",not stated: the edition reprints the population of Crime in India 2016
+india,2016,all-cognizable,crime-rate,sll,145.7,cognizable crimes per lakh population,2018,"CII 2018, Table 1.1",not stated: the edition reprints the population of Crime in India 2016
+india,2016,all-cognizable,mid-year-population,,12739.9,lakh persons,2018,"CII 2018, Table 1.1",not stated: the edition reprints the population of Crime in India 2016
 india,2017,all-cognizable,cases,ipc-bns,3062579,cases,2019,"CII 2019, Table 1.1",
 india,2017,all-cognizable,cases,ipc-bns-sll,5007044,cases,2019,"CII 2019, Table 1.1",
 india,2017,all-cognizable,cases,sll,1944465,cases,2019,"CII 2019, Table 1.1",
-india,2017,all-cognizable,crime-rate,ipc-bns,237.7,cognizable crimes per lakh population,2019,"CII 2019, Table 1.1",Registrar General of India estimated population of 2017 (Table 2A.1 note: based on 2001 Census)
-india,2017,all-cognizable,crime-rate,ipc-bns-sll,388.6,cognizable crimes per lakh population,2019,"CII 2019, Table 1.1",Registrar General of India estimated population of 2017 (Table 2A.1 note: based on 2001 Census)
-india,2017,all-cognizable,crime-rate,sll,150.9,cognizable crimes per lakh population,2019,"CII 2019, Table 1.1",Registrar General of India estimated population of 2017 (Table 2A.1 note: based on 2001 Census)
-india,2017,all-cognizable,mid-year-population,,12885.3,lakh persons,2019,"CII 2019, Table 1.1",Registrar General of India estimated population of 2017 (Table 2A.1 note: based on 2001 Census)
+india,2017,all-cognizable,crime-rate,ipc-bns,237.7,cognizable crimes per lakh population,2019,"CII 2019, Table 1.1","Registrar General of India estimated population of 2017, based on Census 2001 (Table 2A.1 note)"
+india,2017,all-cognizable,crime-rate,ipc-bns-sll,388.6,cognizable crimes per lakh population,2019,"CII 2019, Table 1.1","Registrar General of India estimated population of 2017, based on Census 2001 (Table 2A.1 note)"
+india,2017,all-cognizable,crime-rate,sll,150.9,cognizable crimes per lakh population,2019,"CII 2019, Table 1.1","Registrar General of India estimated population of 2017, based on Census 2001 (Table 2A.1 note)"
+india,2017,all-cognizable,mid-year-population,,12885.3,lakh persons,2019,"CII 2019, Table 1.1","Registrar General of India estimated population of 2017, based on Census 2001 (Table 2A.1 note)"
 india,2018,all-cognizable,cases,ipc-bns,3132955,cases,2020,"CII 2020, Table 1.1",
 india,2018,all-cognizable,cases,ipc-bns-sll,5074635,cases,2020,"CII 2020, Table 1.1",
 india,2018,all-cognizable,cases,sll,1941680,cases,2020,"CII 2020, Table 1.1",
@@ -72,8 +72,8 @@ india,2024,all-cognizable,mid-year-population,,14049.1,lakh persons,2024,"CII 20
 india,2015,crimes-against-women,cases,,329243,cases,2017,"CII 2017, Table 3A.1",
 india,2016,crimes-against-women,cases,,338954,cases,2018,"CII 2018, Table 3A.1",
 india,2017,crimes-against-women,cases,,359849,cases,2019,"CII 2019, Table 3A.1",
-india,2017,crimes-against-women,crime-rate,,57.9,crimes against women per lakh women,2017,"CII 2017, Table 3A.1",Registrar General of India estimated population of 2017 (Table 2A.1 note: based on 2001 Census)
-india,2017,crimes-against-women,female-population,,6211.5,lakh women,2017,"CII 2017, Table 3A.1",Registrar General of India estimated population of 2017 (Table 2A.1 note: based on 2001 Census)
+india,2017,crimes-against-women,crime-rate,,57.9,crimes against women per lakh women,2017,"CII 2017, Table 3A.1","Registrar General of India estimated population of 2017, based on Census 2001 (Table 2A.1 note)"
+india,2017,crimes-against-women,female-population,,6211.5,lakh women,2017,"CII 2017, Table 3A.1","Registrar General of India estimated population of 2017, based on Census 2001 (Table 2A.1 note)"
 india,2018,crimes-against-women,cases,,378236,cases,2020,"CII 2020, Table 3A.1",
 india,2018,crimes-against-women,crime-rate,,58.8,crimes against women per lakh women,2018,"CII 2018, Table 3A.1","Technical Group on Population Projections, November 2019, National Commission on Population, MoHFW"
 india,2018,crimes-against-women,female-population,,6434.4,lakh women,2018,"CII 2018, Table 3A.1","Technical Group on Population Projections, November 2019, National Commission on Population, MoHFW"
@@ -98,7 +98,7 @@ india,2024,crimes-against-women,female-population,,6833.4,lakh women,2024,"CII 2
 india,2015,murder,cases,,32127,cases,2017,"CII 2017, Table 2A.1",
 india,2016,murder,cases,,30450,cases,2018,"CII 2018, Table 2A.1",
 india,2017,murder,cases,,28653,cases,2019,"CII 2019, Table 2A.1",
-india,2017,murder,crime-rate,,2.2,murder cases per lakh population,2017,"CII 2017, Table 2A.1",Registrar General of India estimated population of 2017 (Table 2A.1 note: based on 2001 Census)
+india,2017,murder,crime-rate,,2.2,murder cases per lakh population,2017,"CII 2017, Table 2A.1","Registrar General of India estimated population of 2017, based on Census 2001 (Table 2A.1 note)"
 india,2018,murder,cases,,29017,cases,2020,"CII 2020, Table 2A.1",
 india,2018,murder,crime-rate,,2.2,murder cases per lakh population,2018,"CII 2018, Table 2A.1","Technical Group on Population Projections, November 2019, National Commission on Population, MoHFW"
 india,2019,murder,cases,,28915,cases,2021,"CII 2021, Table 2A.1",

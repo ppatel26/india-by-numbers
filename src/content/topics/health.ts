@@ -267,11 +267,11 @@ const NSS76_MISSING = {
 const NSS76_DEFINITION =
   'NSS round 76 uses the definition of the Rights of Persons with Disabilities Act, 2016: a long-term physical, mental, intellectual or sensory impairment that, with barriers, hinders full and equal participation in society. Long term means 12 months or more.'
 const NSS76_NOT_CENSUS =
-  'Census 2011 counted disability with its own question and categories, set before the 2016 Act. NSS round 76 asks about each type of disability separately. The two counts do not compare. NSO also says its 2002 survey used a different definition, reference period, classification and method.'
+  'Census 2011 counted disability with its own question and categories, set before the 2016 Act. NSS round 76 asks about each type of disability separately. The two counts are not comparable. NSO also says its 2002 survey used a different definition, reference period, classification and method.'
 const NSS76_SMALL_STATES =
-  'NSO warns that samples in the smaller states and UTs may be too small for reliable estimates. The data file gives the relative standard error (RSE) of each state share.'
+  'NSO warns that samples in the smaller states and UTs may be too small for reliable estimates.'
 const NSS76_GEOGRAPHY =
-  'In 2018, Jammu and Kashmir was one state with Ladakh. Dadra and Nagar Haveli and Daman and Diu were two UTs, so the chart leaves them out.'
+  'In 2018, Ladakh was part of the state of Jammu and Kashmir, and Dadra and Nagar Haveli and Daman and Diu were two UTs. The chart has no value for Ladakh or for the merged UT.'
 
 // Women and men, NFHS-5 (hollow) and NFHS-6 (filled), for one adult indicator.
 const nfhsAdult = (measure: 'overweight' | 'tobacco', ages: string): Series[] =>
@@ -374,7 +374,7 @@ const topic: Topic = {
       title: 'How many women die in pregnancy and childbirth?',
       lede: 'In 2022-24, 87 women died from pregnancy or childbirth for every {{100000 plain 0}} live births, down from 398 in 1997-98.',
       blocks: [
-        { text: 'The fall has slowed: the ratio was 88 in both 2020-22 and 2021-23. The target is below 70.' },
+        { text: 'The fall has slowed: the ratio was 88 in both 2020-22 and 2021-23. The SDG target is below 70.' },
         {
           chart: {
             kind: 'line',
@@ -592,7 +592,7 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'Are children better nourished?',
+      title: 'Are children better nourished and better protected?',
       lede: '29.3% of children under 5 in India were stunted in 2023-24, down from 35.5% in 2019-21. These NFHS-6 results are provisional.',
       blocks: [
         {
@@ -672,7 +672,7 @@ const topic: Topic = {
             slug: 'facility-births-by-state',
             checked: '2026-11-27',
             title: 'Births in health facilities by state and UT, 2019-21 and 2023-24',
-            subtitle: 'Share of births in the five years before the survey that took place in a health facility, by state and UT, NFHS-5 and NFHS-6.',
+            subtitle: 'Share of births in a health facility, among births in the five years before the survey, by state and UT, NFHS-5 and NFHS-6.',
             punches: { office: 'IIPS', unit: '%', period: '2019-21 and 2023-24' },
             status: ['Survey estimate', 'Provisional'],
             note: 'Both ends use one scale. NFHS-6 did not survey Manipur, and its fact sheets give no NFHS-5 value for it.',
@@ -685,8 +685,8 @@ const topic: Topic = {
             labels: ['nagaland', 'meghalaya', 'arunachal-pradesh', 'chandigarh'],
             missing: { manipur: 'NFHS-6 did not survey Manipur' },
             know: [
-              'A facility birth is a birth in a public or private hospital, health centre or clinic, among all births in the five years before the survey.',
-              'NFHS-5 and NFHS-6 use the same definition. The NFHS-6 fact sheets print the NFHS-5 value beside each NFHS-6 value, so the two ends compare.',
+              'A facility birth is a birth in a public or private hospital, health centre or clinic. The share counts all births in the five years before the survey.',
+              'NFHS-5 and NFHS-6 use the same definition. The NFHS-6 fact sheets print the NFHS-5 value beside each NFHS-6 value, so the two surveys are comparable.',
               'NFHS-6 results are provisional, as the fact sheets say.',
               'Many states are near 100%, so their lines are short. Small states and UTs have small samples, so small changes may not be real.',
               'The change in the table is derived: the 2023-24 value minus the 2019-21 value, in percentage points.',
@@ -1104,7 +1104,7 @@ const topic: Topic = {
             title: 'Out-of-pocket share of health spending by state, 2023-24',
             subtitle: 'Share of total health spending that households pay directly, 21 states.',
             punches: { office: 'NHSRC', unit: '% of total', period: '2023-24' },
-            note: 'Only 21 states have large enough samples. A high share need not mean hardship: Kerala also spends much per person.',
+            note: 'Only 21 states have large enough samples. A high share need not mean hardship. Kerala also has high health spending per person.',
             sources: [withTable(NHA_2023_24, 'Table A.6')],
             format: { decimals: 1, unit: '%' },
             // LATER: the board gives this frame Chart and Table tabs only, no Map (21 states); 'states' always has a Map tab.
@@ -1113,10 +1113,10 @@ const topic: Topic = {
             scale: 'seq',
             short: 'Out-of-pocket share',
             know: [
-              'NHSRC gives shares for 21 states only. Assam is the only North-Eastern one. Other states and UTs, including Delhi and Goa, have samples too small.',
+              'NHSRC gives shares for 21 states only. Assam is the only North-Eastern one. The samples for other states and UTs, including Delhi and Goa, are too small.',
               'State shares still rest on the NSS 75th round (2017-18).',
               'A high share does not on its own show hardship. Kerala\'s share, 65.2%, sits beside total spending of ₹13,605 per person.',
-              'The NHA "Jammu and Kashmir" includes the erstwhile state, so it includes Ladakh.',
+              'The NHA "Jammu and Kashmir" is the erstwhile state, so it includes Ladakh.',
             ],
             processing: [
               'Take the out-of-pocket share of total health expenditure for each state from Table A.6 of the National Health Accounts Estimates for India 2023-24.',
@@ -1141,7 +1141,7 @@ const topic: Topic = {
             related: ['infant-mortality', 'birth-death-rates-by-state'],
             punches: { office: 'ORGI', unit: 'per 1,000', period: '2024' },
             status: ['Survey estimate'],
-            note: "Compare each state with its own group. Manipur's rate of 2 rests on a small sample.",
+            note: "Compare each state with its own group. Manipur's rate of 2 deaths per 1,000 live births rests on a small sample.",
             sources: [withTable(SRS_BULLETIN_2024, 'Table 1')],
             format: { decimals: 0 },
             // LATER: the board draws pooled (2022-24) rates with a dotted tile edge, from `estimate_basis`.
@@ -1208,7 +1208,7 @@ const topic: Topic = {
             title: 'Registration of births and deaths by state and UT, 2024',
             subtitle: 'Registered births and deaths as a share of the births and deaths ORGI estimates, 36 states and UTs.',
             punches: { office: 'ORGI · CRS', unit: '% of estimated', period: '2024' },
-            note: 'ORGI prints 100.0% for each state that registers more events than it estimates.',
+            note: 'ORGI prints 100.0% for each state where registered events exceed its estimate.',
             sources: [withTable(CRS_2024, 'Statement 2')],
             format: { decimals: 1, unit: '%' },
             by: 'geography',
@@ -1272,7 +1272,7 @@ const topic: Topic = {
             slug: 'life-expectancy-srs-and-un',
             checked: '2026-11-27',
             title: 'Life expectancy at birth in India, SRS and UN estimates, 1970-75 to 2023',
-            subtitle: "India's own estimate from the Sample Registration System, and the UN estimate, years, on one scale. The two lines are never joined.",
+            subtitle: "Life expectancy at birth in years: India's own estimate from the Sample Registration System and the UN estimate, on one scale. The two lines are never joined.",
             punches: { office: 'ORGI · UN', unit: 'years', period: '2020-24 · 2023' },
             status: ['Survey estimate', 'Modelled estimate'],
             note: 'SRS values are five-year periods, placed at their middle year. UN values are single years from a model, drawn dashed.',
@@ -1344,9 +1344,9 @@ const topic: Topic = {
       ['Disability', '34 states and UTs as they were in 2018.'],
     ],
     missing: [
-      'NFHS-6 reports no anaemia and no infant or child mortality.',
+      'NFHS-6 does not report anaemia, or infant and child mortality.',
       'SRS gives no life expectancy, under-5 or neonatal mortality for smaller states and UTs.',
-      'SRS gives causes of death for no state.',
+      'SRS gives no causes of death by state.',
       'No publisher states a reuse licence.',
     ],
   },

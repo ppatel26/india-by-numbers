@@ -81,7 +81,7 @@ const PUBLISHERS: readonly Publisher[] = [
       { name: 'Household Consumption Expenditure Survey', detail: 'HCES 2022-23 and 2023-24, with India values from 1999-00', rhythm: 'Survey rounds. The round before 2022-23 was 2011-12', match: /Household Consumption Expenditure/ },
       { name: 'NSS round 76', detail: 'Persons with disabilities (Report 583), drinking water, sanitation, hygiene and housing condition (Report 584), 2018', rhythm: 'One-off survey round', match: /round 76/ },
       { name: 'National Household Travel Survey', detail: 'NHTS 2025-26 fact sheet and Appendix A and B tables: mode of travel to work and school, overnight trips', rhythm: 'First round, July 2025 to June 2026', match: /Household Travel/ },
-      { name: 'NSS round 77', detail: 'Situation Assessment of Agricultural Households and Land and Livestock Holdings, 2019 (Report 587): income, debt, loans and land', rhythm: 'One-off survey round. Earlier rounds in 2013 and 2003', match: /round 77/ },
+      { name: 'NSS round 77', detail: 'Situation Assessment of Agricultural Households and Land and Livestock Holdings, 2019 (Report 587): income, debt, loans and land', rhythm: 'Irregular. Earlier rounds in 2013 and 2003', match: /round 77/ },
     ],
     licence: NOT_STATED,
     access: ['eSankhyiki API (api.mospi.gov.in)', 'A press note with each release'],
@@ -171,7 +171,7 @@ const PUBLISHERS: readonly Publisher[] = [
     ],
     licence: NOT_STATED,
     access: ['Results (results.eci.gov.in)', 'Statistical reports as PDF (eci.gov.in)'],
-    note: "Six more election charts use ECI data through MoSPI's Women and Men in India 2025.",
+    note: "Six other election charts use ECI data through MoSPI's Women and Men in India 2025, and count under MoSPI.",
     site: 'https://www.eci.gov.in',
   },
   {
@@ -263,7 +263,7 @@ const PUBLISHERS: readonly Publisher[] = [
     dataSets: [
       {
         name: 'World Development Indicators',
-        detail: 'Comparison charts: GDP per person at PPP, life expectancy and fertility (from UN WPP 2024), CO2 per person (from EDGAR), women\'s labour force participation (ILO modelled estimates), and research spending and researchers (from the UNESCO Institute for Statistics) and armed forces as a share of the labour force (from IISS), for India, six other countries and the world. Also scientific and technical journal articles from India (from NSF), which no Indian office counts',
+        detail: 'Comparison charts for India, six other countries and the world: GDP per person at PPP, life expectancy and fertility (from UN WPP 2024), CO2 per person (from EDGAR), women\'s labour force participation (ILO modelled estimates), research spending and researchers (from the UNESCO Institute for Statistics), and armed forces as a share of the labour force (from IISS). One more chart counts scientific and technical journal articles from India (from NSF), which no Indian office counts',
         rhythm: 'Several updates a year. This site uses the update of 11 Nov 2026',
         match: /World Development Indicators/,
       },
@@ -292,7 +292,7 @@ const PUBLISHERS: readonly Publisher[] = [
         match: /Arms Transfers Database/,
       },
     ],
-    licence: 'SIPRI terms and conditions. SIPRI gave permission on 2 Dec 2026 to show its data in charts and tables on this free site. The data is not under CC BY, and we do not offer it for download; the chart images may be downloaded.',
+    licence: 'SIPRI terms and conditions. SIPRI gave permission on 2 Dec 2026 to show its data in charts and tables on this free site. The data is not under CC BY, so we do not offer it for download. You may download the chart images.',
     access: ['Through the World Bank WDI API, which carries the SIPRI series'],
     note: 'Trend-indicator values measure the volume of arms transferred, not their price.',
     site: 'https://www.sipri.org',
@@ -410,7 +410,7 @@ const PUBLISHERS: readonly Publisher[] = [
     ],
     licence: '"All rights reserved" on its website',
     access: ['Web page (hajcommittee.gov.in/previous-record)'],
-    note: 'The page gives no date, so its figures carry the Snapshot status word, with the time we read it.',
+    note: 'The page gives no date, so we mark its figures "Snapshot" and give the time we read it.',
     site: 'https://hajcommittee.gov.in',
   },
 ]
@@ -453,7 +453,7 @@ const sources: SourcesPage = {
   },
   notUsed: {
     eyebrow: 'Checked and left out',
-    heading: "Which sources don't we use?",
+    heading: 'Which sources did we leave out?',
     heads: { source: 'Source', why: "Why we don't use it" },
     rows: [
       {
@@ -470,7 +470,7 @@ const sources: SourcesPage = {
       },
       {
         source: "India's 4th Biennial Update Report (unfccc.int)",
-        why: 'Not in release 1. Its per-person CO2 emissions come in a later release.',
+        why: "Not in release 1. A later release will add India's per-person CO2 emissions from this report.",
       },
       {
         source: 'MoSPI, EnviStats India 2025',
@@ -478,7 +478,7 @@ const sources: SourcesPage = {
       },
       {
         source: 'Answers in Parliament on court pendency, Department of Justice (sansad.in)',
-        why: "The sansad.in Copyright Policy allows reproduction only with the permission of the Parliament of India and NIC. We haven't asked yet, so the pendency charts wait for a reply. The data are kept in research/data/crime.",
+        why: "The sansad.in Copyright Policy allows reproduction only with the permission of the Parliament of India and NIC. We asked on 2 Dec 2026. Until they reply, we do not show the pendency charts.",
       },
       {
         source: 'Department of Justice, compilation of pendency answers (doj.gov.in)',
@@ -490,15 +490,15 @@ const sources: SourcesPage = {
       },
       {
         source: 'Agricultural Statistics at a Glance 2024-25, Ministry of Agriculture and Farmers Welfare (desagri.gov.in)',
-        why: "Its website allows reuse only after permission by mail. We haven't asked yet, so crop area, production and yields, and the Agriculture Census holdings it reprints, wait for a reply.",
+        why: "Its website allows reuse only after permission by mail. We asked on 2 Dec 2026. Until they reply, we do not show crop area, production and yields, or its tables of farm holdings from the Agriculture Census.",
       },
       {
         source: 'Research and Development Statistics at a Glance 2025-26 and S&T Indicators Tables 2025-26, DST (nstmis-dst.org)',
-        why: "Its website allows reuse only after permission by mail. We haven't asked yet, so India's own research spending, by sector and from 1995-96, waits for a reply.",
+        why: "Its website allows reuse only after permission by mail. We asked on 2 Dec 2026. Until they reply, we do not show India's research spending by sector since 1995-96.",
       },
       {
         source: 'Indian Telecom Services Yearly Performance Indicators 2025-26, TRAI (trai.gov.in)',
-        why: "Its website allows reuse only after permission by mail. We haven't asked yet, so the price of mobile data per GB and the data used per subscriber wait for a reply.",
+        why: "Its website allows reuse only after permission by mail. We asked on 2 Dec 2026. Until they reply, we do not show the price of mobile data per GB or the data used per subscriber.",
       },
       {
         source: 'News reports of official figures',

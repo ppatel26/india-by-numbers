@@ -455,7 +455,7 @@ def main():
                 nss_status_check[key] = calculated
                 value = percent(int(published), 1000) if published else calculated
                 status_source = "NSS Report 554, Statement 5.9" if published else source
-                derived = "" if published else "category workers divided by all workers"
+                derived = "" if published else "workers in this category divided by all workers"
                 status.append((period, value, "per cent of workers", (sector, sex, category, "all ages", USUAL),
                                basis, status_source, derived, published))
         for (sector, sex), counts in youth_counts.items():

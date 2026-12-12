@@ -86,7 +86,7 @@ const PENSION_KNOW =
   'RBI counts defence spending without defence pensions and the civil spending of the Ministry of Defence. The Ministry\'s own budget total counts both, so it is larger. This page does not join the two.'
 
 const ESTIMATE_KNOW =
-  'The figures for 2025-26 are revised estimates and those for 2026-27 budget estimates. The other years are accounts. The tooltip names the status of each year.'
+  'The figures for 2025-26 are revised estimates and those for 2026-27 budget estimates. The other years are accounts. The data table names the status of each year.'
 
 const YEAR_KNOW = 'Each year is a financial year, April to March.'
 
@@ -128,7 +128,7 @@ const topic: Topic = {
             ],
             know: [
               PENSION_KNOW,
-              'Revenue spending pays for pay and allowances, stores and the running of the forces. Capital outlay buys equipment and builds assets.',
+              'Revenue spending covers pay and allowances, stores and the running of the forces. Capital outlay buys equipment and builds assets.',
               ESTIMATE_KNOW,
               'The values are at current prices. Part of the rise since 1987-88 is inflation.',
               YEAR_KNOW,
@@ -136,7 +136,7 @@ const topic: Topic = {
             processing: [
               'Read columns 3 (revenue expenditure on defence) and 9 (capital outlay on defence) of RBI Handbook Table 89.',
               'Add the two for each year: the total is a derived value. RBI gives no total for defence.',
-              'Check that revenue and capital spending add up to total expenditure, within 1 crore of rounding, for every year. All do.',
+              'Check that total revenue and capital expenditure in Table 89 add up to its total expenditure, within ₹1 crore of rounding, for every year. All do.',
               'Show the values in ₹ lakh crore. RBI publishes ₹ crore.',
             ],
             nextRelease: 'not announced',
@@ -178,7 +178,7 @@ const topic: Topic = {
             title: 'How the Ministry of Defence budget is split, 2026-27',
             subtitle: 'Share of the Ministry of Defence allocation in the Union Budget 2026-27, by head, budget estimate.',
             punches: { office: 'PIB', unit: '% of allocation', period: '2026-27 BE' },
-            note: 'This total counts defence pensions and civil organisations, unlike the RBI series above. Budget estimate.',
+            note: 'This total counts defence pensions and civil organisations, unlike the RBI series on defence spending. Budget estimate.',
             sources: [BUDGET_2026],
             format: { unit: '%', decimals: 2 },
             by: 'head',
@@ -237,7 +237,7 @@ const topic: Topic = {
             processing: [
               'Read the table in PIB release 1912885 (1 Apr 2023) for 2016-17 to 2022-23, and the text of releases 2117348 (1 Apr 2025) and 2248124 (2 Apr 2026) for 2023-24 to 2025-26.',
               'Read each release from an Internet Archive copy, named in the source link, because pib.gov.in refuses scripts.',
-              'Check that the DPSU and private values add up to each total, and that the 2024-25 values in the 2026 release equal the 2025 release. All agree.',
+              'Check that the DPSU and private values add up to each total, and that the 2024-25 values in the 2026 release equal those in the 2025 release. All agree.',
             ],
             nextRelease: '2027-04-02 (estimated)',
           },
@@ -321,11 +321,11 @@ const topic: Topic = {
             ],
             know: [
               'SIPRI counts deliveries of major conventional arms, such as aircraft, ships, armoured vehicles, missiles and air defence systems. Small arms and most ammunition are not counted.',
-              'SIPRI gives each weapon a trend-indicator value from its production cost and capabilities, so that transfers can be compared over time. A TIV is not a price, and it is not comparable with the rupee values of exports in the chart above.',
+              'SIPRI gives each weapon a trend-indicator value from its production cost and capabilities, so that transfers can be compared over time. A TIV is not a price, and it is not comparable with the rupee values of defence exports.',
               'The years are calendar years, the year of delivery.',
             ],
             processing: [
-              'Take India\'s values from one World Bank WDI API response for each series, update of 11 Nov 2026. WDI prints TIV in units; we show them in million.',
+              'Take India\'s values from one World Bank WDI API response for each series, update of 11 Nov 2026. WDI prints TIV in units. We show them in millions.',
             ],
             nextRelease: 'not announced',
           },

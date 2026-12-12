@@ -330,7 +330,7 @@ const topic: Topic = {
             know: [
               'The dropout rate is the share of students at a level who leave school during the year. This chart shows classes 9 and 10.',
               'The India rate fell from 11.5% in 2024-25 to 9.5% in 2025-26.',
-              'Dropout rates from 2022-23 use student-level data and do not compare with rates up to 2021-22.',
+              'Dropout rates from 2022-23 use student-level data and are not comparable with rates up to 2021-22.',
               'UDISE+ is an administrative count. Schools enter their own data.',
             ],
             processing: [
@@ -416,7 +416,7 @@ const topic: Topic = {
             kind: 'table',
             slug: 'school-facilities-by-state',
             title: 'School facilities by state and UT, 2025-26',
-            subtitle: "Schools with internet, working electricity and a working girls' toilet, by state.",
+            subtitle: "Schools with internet, working electricity and a girls' toilet that works, by state.",
             punches: { office: 'MoE', unit: '% schools', period: '2025-26' },
             note: 'Rows are sorted by internet. Electricity and toilets count only facilities that work.',
             sources: [udise2025_26],
@@ -427,18 +427,18 @@ const topic: Topic = {
             columns: [
               { key: 'internet', label: 'Internet', where: { facility: 'internet facility' }, y: 'value' },
               { key: 'electricity', label: 'Working electricity', where: { facility: 'functional electricity' }, y: 'value' },
-              { key: 'toilet', label: "Working girls' toilet", where: { facility: "functional girls' toilet" }, y: 'value' },
+              { key: 'toilet', label: "Girls' toilet that works", where: { facility: "functional girls' toilet" }, y: 'value' },
             ],
             know: [
               'Internet shares are derived: schools with internet divided by all schools (Table 2.5). The India share, 67.4%, matches Table 1.',
               "Electricity and girls' toilets count only working facilities (Tables 8.6 and 8.8).",
-              "Table 1 counts any connection or toilet, so its shares are higher: 95.0% and 98.5%. Do not mix the two.",
+              "Table 1 counts any electricity connection or girls' toilet, working or not, so its shares are higher: 95.0% and 98.5%. Do not mix them with these shares.",
               'In 2025-26 West Bengal had the lowest internet share, 19.7%, and Meghalaya the lowest share for working electricity, 28.7%.',
               'UDISE+ is an administrative count. Schools enter their own data.',
             ],
             processing: [
               'Read the number of schools with internet and all schools from Table 2.5 (continued) of the UDISE+ 2025-26 booklet, and divide.',
-              "Read working electricity from Table 8.6 and working girls' toilets from Table 8.8, all managements.",
+              "Read working electricity from Table 8.6 and girls' toilets that work from Table 8.8, all managements.",
               'Check the India internet share against Table 1, and the low values for Meghalaya and West Bengal against the counts in Table 2.5.',
               'Mark the internet column as derived.',
             ],
@@ -483,9 +483,9 @@ const topic: Topic = {
             know: [
               'Spending covers course fees, transport, uniforms, textbooks and stationery, and other items, paid or due in the current academic year. It leaves out private coaching.',
               'Values are rupees at the prices of April to June 2025, as the survey recorded them.',
-              'Private aided schools are privately run with government aid. The report also gives "Others", which includes unrecognised private schools and taught 0.8% of students.',
+              'Private aided schools are privately run with government aid. The report also gives "Others", which includes unrecognised private schools. These schools taught 0.8% of students.',
               'Pre-primary includes anganwadis. Primary is classes 1 to 5, middle 6 to 8, secondary 9 and 10, and higher secondary 11 and 12.',
-              'The survey does not compare with NSS round 75 (2017-18), which counted coaching as school spending and left anganwadis out of pre-primary.',
+              'The survey is not comparable with NSS round 75 (2017-18), which counted coaching as school spending and left anganwadis out of pre-primary.',
               'The survey asked 52,085 households about 57,742 students, from April to June 2025.',
             ],
             processing: [
@@ -556,7 +556,7 @@ const topic: Topic = {
             ],
             processing: [
               'Read indicator 24 of NSS round 80, survey code 2, from the eSankhyiki API.',
-              'Check every value on the four pages of Table 2 in NSS Report No. 595, whose all-India rows are Statement 1.2. All 1,332 agree.',
+              'Check every value on the four pages of Table 2 in NSS Report No. 595, and the all-India rows against Statement 1.2. All 1,332 agree.',
               'Match state names to the site geography table.',
             ],
             nextRelease: 'not announced',
@@ -582,7 +582,7 @@ const topic: Topic = {
             short: 'Private coaching',
             know: [
               'Coaching covers private coaching and tuition classes taken in the current academic year, for students from pre-primary to class 12.',
-              'Across India the share rose from 11.6% in pre-primary to 37.8% in classes 9 and 10.',
+              'Across India the share was 11.6% in pre-primary and 37.8% in classes 9 and 10.',
               'Urban students took coaching more often than rural students: 30.7% against 25.5%.',
               NSS_STATE_KNOW,
             ],
@@ -627,7 +627,7 @@ const topic: Topic = {
             know: [
               'The ratio divides enrolment in higher education, of any age, by the population aged 18 to 23.',
               'All years use population projections based on Census 2011, so the series is consistent from 2011-12.',
-              'In 2017-18 women were ahead for the first year: 24.6 against 24.5. In 2023-24 it was 31.2 for women and 28.9 for men.',
+              'In 2017-18 women were ahead for the first time: 24.6 against 24.5. In 2023-24 the ratio was 31.2 for women and 28.9 for men.',
               'Universities and colleges submit data to AISHE voluntarily. The 2023-24 report came out on 8 July 2026.',
             ],
             processing: [
@@ -672,7 +672,7 @@ const topic: Topic = {
               // The sort key and the prose values for Tamil Nadu and Bihar; not drawn.
               {
                 key: 'total',
-                label: 'Women and men',
+                label: 'Total',
                 color: 'ink',
                 hidden: true,
                 file: GER_HE_STATE,
@@ -695,7 +695,7 @@ const topic: Topic = {
           },
         },
         {
-          text: "AISHE measures what people call the college sex ratio with the gender parity index: the women's enrolment ratio divided by the men's. It was 1.06 in 2019-20, fell to 1.01 in 2021-22 and rose to 1.08 in 2023-24.",
+          text: "AISHE compares women and men in college with the gender parity index: the women's enrolment ratio divided by the men's. It was 1.06 in 2019-20, fell to 1.01 in 2021-22 and rose to 1.08 in 2023-24.",
         },
         {
           chart: {
@@ -719,7 +719,7 @@ const topic: Topic = {
             know: [
               "Each enrolment ratio counts students of one sex, of any age, and divides by that sex's population aged 18 to 23.",
               'This is not a head count of students. It compares enrolment rates, so it allows for there being fewer women than men aged 18 to 23. A head-count ratio would compare the numbers of women and men enrolled directly.',
-              'An index of 1 means parity. Above 1, women are ahead; below 1, men are.',
+              'An index of 1 means parity. Above 1, women are ahead. Below 1, men are ahead.',
               'In 2023-24 the index was 1.08 for all students, 1.11 for Scheduled Caste students and 1.08 for Scheduled Tribe students.',
               "AISHE also publishes a separate index series from 2011-12. Its values for 2013-14 to 2019-20 do not match AISHE's own enrolment ratios for women and men, so this chart starts in 2019-20. The college enrolment ratio chart has the longer history.",
               'Universities and colleges submit data to AISHE voluntarily. The 2023-24 report came out on 8 July 2026.',
@@ -743,7 +743,7 @@ const topic: Topic = {
             title: 'College gender parity index by state, 2023-24',
             subtitle: "Often called the college sex ratio: women's college enrolment ratio divided by men's, by state and UT. Above 1, women are ahead.",
             punches: { office: 'MoE', unit: 'GPI', period: '2023-24' },
-            note: 'An index of 1 means the same enrolment ratio for women and men. The slider steps through 2019-20 to 2023-24.',
+            note: 'An index of 1 means the same enrolment ratio for women and men. The data covers 2019-20 to 2023-24.',
             sources: [aishe2023_24],
             format: { decimals: 2 },
             data: { file: GPI_HE, where: { period: '2023-24', social_group: 'all categories' }, x: 'geography' },
@@ -827,7 +827,7 @@ const topic: Topic = {
             know: [
               'The 2025 values are PLFS survey estimates. The 2011 values are a full Census count. The gap mixes real change with a change of method.',
               'The 2011 Census counted 72.98% of people aged 7 and over as literate. The 2025 survey estimated 81.1%.',
-              'In 2011 Andhra Pradesh included Telangana and Jammu and Kashmir included Ladakh. Those rows do not compare with 2025.',
+              'In 2011 Andhra Pradesh included Telangana and Jammu and Kashmir included Ladakh. Those rows are not comparable with 2025.',
               'Dadra and Nagar Haveli and Daman and Diu were two UTs in 2011. Their counts are added.',
               'The 2011 rates are derived: literates divided by the population aged 7 and over.',
               'Census 2027 enumeration runs to early 2027 and will replace the 2011 counts.',
@@ -865,9 +865,9 @@ const topic: Topic = {
               'Literacy in 2025 is a survey estimate. Universities and colleges submit data to AISHE voluntarily.',
             ],
             processing: [
-              'Read literacy from Table (7) of Appendix A of the PLFS Annual Report 2025 (rural plus urban, age 7 and over), as in the chart above.',
+              'Read literacy from Table (7) of Appendix A of the PLFS Annual Report 2025 (rural plus urban, age 7 and over), as for the literacy chart.',
               'Read the enrolment ratio from Table 19 of the AISHE 2023-24 final report, all categories, as in the college chart.',
-              'Pair the two values by state. Draw no fitted line.',
+              'Pair the two values by state. Do not draw a trend line.',
             ],
             nextRelease: 'not announced',
           },
@@ -931,7 +931,7 @@ const topic: Topic = {
       'UDISE+ replaced UDISE in 2018-19.',
       'From 2022-23 UDISE+ counts each student and uses new population projections. Do not compare ratios across this break.',
       'Literacy: 2011 is a full count, 2025 a survey.',
-      'School spending in 2025 does not compare with NSS round 75 (2017-18).',
+      'School spending in 2025 is not comparable with NSS round 75 (2017-18).',
     ],
     coverage: [
       ['Area', 'India and all 36 states and UTs.'],
