@@ -3,7 +3,8 @@
  * read, so the same flows draw as two ranked lists: where the money comes from, where it goes.
  */
 import type { Color } from '~/content/types'
-import { svg, type Markup } from '~/lib/markup'
+import { attr, svg, type Markup } from '~/lib/markup'
+import { both } from '~/lib/format'
 import { colorVar, fillVar } from '~/lib/tokens'
 import { WIDTH, frame, spread, tipAttr, type Width } from './axes'
 import { checkFlows, layoutFlows, nodeName, type Flow } from './flows'
@@ -38,7 +39,7 @@ function renderBands(chart: Sankey, flows: Flow[], width: Width): Markup {
   const { nodes, links } = layoutFlows(flows, plotH, 10)
   const cols = Math.max(...nodes.map((n) => n.col)) + 1
   const nodeW = 12
-  const side = 210
+  const side = 236
   const colX = (c: number) => side + (c * (W - 2 * side - nodeW)) / Math.max(1, cols - 1)
   const byKey = new Map(nodes.map((n) => [n.key, n]))
   const grand = Math.max(...Array.from({ length: cols }, (_, c) => nodes.filter((n) => n.col === c).reduce((a, n) => a + n.value, 0)))
@@ -63,8 +64,8 @@ function renderBands(chart: Sankey, flows: Flow[], width: Width): Markup {
     if (!first && !last) {
       return ns.map((n) => {
         const x = colX(c) + nodeW / 2
-        return svg`<text x="${x}" y="${top + n.y0 - 22}" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">${nodeName(chart, n.key)}</text>
-<text x="${x}" y="${top + n.y0 - 8}" text-anchor="middle" font-size="12" fill="var(--slate)">${value(chart, n)}</text>`
+        return svg`<text x="${x}" y="${top + n.y0 - 22}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">${nodeName(chart, n.key)}</text>
+<text x="${x}" y="${top + n.y0 - 8}" text-anchor="middle" font-size="14" fill="var(--slate)"${attr('data-alt', both(() => value(chart, n)).alt)}>${value(chart, n)}</text>`
       })
     }
     const placed = spread(
@@ -78,8 +79,9 @@ function renderBands(chart: Sankey, flows: Flow[], width: Width): Markup {
       const x = first ? colX(c) - 8 : colX(c) + nodeW + 8
       const anchor = first ? 'end' : 'start'
       const name = nodeName(chart, n.key)
-      return svg`<text x="${x}" y="${p.ly + 4}" text-anchor="${anchor}" font-size="12.5" font-weight="600" fill="var(--ink)">${name}</text>
-<text x="${x}" y="${p.ly + 18}" text-anchor="${anchor}" font-size="12" fill="var(--slate)">${value(chart, n)} · ${shareText(n.value, grand)}</text>`
+      const amount = both(() => `${value(chart, n)} · ${shareText(n.value, grand)}`)
+      return svg`<text x="${x}" y="${p.ly + 4}" text-anchor="${anchor}" font-size="14" font-weight="600" fill="var(--ink)">${name}</text>
+<text x="${x}" y="${p.ly + 18}" text-anchor="${anchor}" font-size="14" fill="var(--slate)"${attr('data-alt', amount.alt)}>${amount.text}</text>`
     })
   }
   const rects = nodes.map((n) => {
@@ -99,23 +101,25 @@ function renderLists(chart: Sankey, flows: Flow[], width: Width): Markup {
   const outs = [...ends].filter(([k]) => !starts.has(k))
   const pool = [...starts.keys()].find((k) => ends.has(k))
   const total = Math.max(ins.reduce((a, [, v]) => a + v, 0), outs.reduce((a, [, v]) => a + v, 0))
-  const rowH = 40
+  const rowH = 46
   const out: Markup[] = []
   let y = 0
   const list = (title: string, items: [string, number][], color: (k: string) => Color) => {
-    out.push(svg`<text x="0" y="${y + 14}" font-size="13" font-weight="600" fill="var(--ink)">${title}</text>`)
+    out.push(svg`<text x="0" y="${y + 14}" font-size="14" font-weight="600" fill="var(--ink)">${title}</text>`)
     y += 26
-    for (const [k, v] of items) {
-      const w = Math.max(1, (v / total) * W)
+    for (const [k, v] of items.sort((a, b) => b[1] - a[1])) {
+      const w = (v / total) * W
       const tip = () => `${nodeName(chart, k)}\n${value(chart, { value: v })} (${shareText(v, total)} of the total)`
-      out.push(svg`<g class="row"${tipAttr(tip)}><text x="0" y="${y + 12}" font-size="12.5" fill="var(--ink)">${nodeName(chart, k)}</text>
-<text x="${W}" y="${y + 12}" text-anchor="end" font-size="12" fill="var(--slate)">${value(chart, { value: v })} · ${shareText(v, total)}</text>
-<rect x="0" y="${y + 18}" width="${w}" height="10" fill="${colorVar(color(k))}"/></g>`)
+      const amount = both(() => `${value(chart, { value: v })} · ${shareText(v, total)}`)
+      out.push(svg`<g class="row"${tipAttr(tip)}><text x="0" y="${y + 12}" font-size="14" fill="var(--ink)">${nodeName(chart, k)}</text>
+<text x="${W}" y="${y + 31}" text-anchor="end" font-size="14" fill="var(--slate)"${attr('data-alt', amount.alt)}>${amount.text}</text>
+<rect x="0" y="${y + 21}" width="${w}" height="10" fill="${colorVar(color(k))}"/></g>`)
       y += rowH
     }
     y += 10
   }
-  const head = pool ? svg`<text x="0" y="14" font-size="13" fill="var(--slate)">${nodeName(chart, pool)}: ${value(chart, { value: total })}</text>` : null
+  const heading = pool && both(() => `${nodeName(chart, pool)}: ${value(chart, { value: total })}`)
+  const head = heading ? svg`<text x="0" y="14" font-size="14" fill="var(--slate)"${attr('data-alt', heading.alt)}>${heading.text}</text>` : null
   y = pool ? 28 : 0
   list('Where the money comes from', ins, (k) => chart.colors?.[k] ?? 'slate')
   list('Where it goes', outs, () => 'slate')

@@ -128,6 +128,28 @@ test('the timeline steps the state map back to January', async ({ page }) => {
   await expect(page.locator('[data-timeline] output')).toHaveText('Jan 2026')
   await expect(page.locator('[data-timeline] [data-step="0"]')).toBeVisible()
   await expect(page.locator('[data-timeline] [data-step="9"]')).toBeHidden()
+  const chart = page.locator('#cpi-inflation-by-state')
+  await expect(chart.locator('h1')).toContainText('January 2026')
+  await expect(chart.locator('.hallmark')).toContainText('JAN 2026')
+  await expect(chart.locator('.provisional')).toBeHidden()
+  await chart.getByRole('tab', { name: 'Chart' }).click()
+  await expect(chart.locator('h1')).toContainText('October 2026')
+  await expect(chart.locator('.provisional')).toBeVisible()
+  await chart.getByRole('tab', { name: 'Map' }).click()
+  await expect(chart.locator('h1')).toContainText('January 2026')
+})
+
+test('each scatter dot opens its own state even in a dense cluster @mobile', async ({ page }) => {
+  await page.goto('/charts/patents-per-person-and-income-by-state/')
+  const points = page.locator('.plot:visible .pt .dot')
+  await expect(points).toHaveCount(32)
+  await page.locator('.plot:visible').scrollIntoViewIfNeeded()
+  const misses = await points.evaluateAll(dots => dots.flatMap(dot => {
+    const { x, y, width, height } = dot.getBoundingClientRect()
+    const link = document.elementFromPoint(x + width / 2, y + height / 2)?.closest('a')
+    return link === dot.closest('a') ? [] : [dot.closest('.pt')?.getAttribute('data-geo')]
+  }))
+  expect(misses).toEqual([])
 })
 
 test('filtering all charts hides topics with no match and says when nothing matches', async ({ page }) => {

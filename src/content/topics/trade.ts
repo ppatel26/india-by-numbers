@@ -197,13 +197,19 @@ const topic: Topic = {
             note: 'The parts add up to the current account balance, within rounding. The data table gives the balance for each year.',
             sources: [T128, T130],
             format: USD,
-            stacked: true,
+            panels: [
+              { label: 'Goods', series: ['goods'] },
+              { label: 'Services', series: ['services'] },
+              { label: 'Private transfers', series: ['private-transfers'] },
+              { label: 'Income', series: ['income'] },
+              { label: 'Official transfers', series: ['official-transfers'], own: true, note: 'Scale enlarged to show the trend' },
+            ],
             series: [
-              { key: 'goods', label: 'Goods', color: 's1', file: CURRENT, where: { item: 'trade-balance', flow: 'net', unit: 'US$ million', period: FROM_2006 }, note: 'status' },
-              { key: 'services', label: 'Services', color: 's5', file: CURRENT, where: { item: 'services', flow: 'net', unit: 'US$ million' }, note: 'status' },
+              { key: 'goods', label: 'Goods', color: 'ink', file: CURRENT, where: { item: 'trade-balance', flow: 'net', unit: 'US$ million', period: FROM_2006 }, note: 'status' },
+              { key: 'services', label: 'Services', color: 'ink', file: CURRENT, where: { item: 'services', flow: 'net', unit: 'US$ million' }, note: 'status' },
               { key: 'private-transfers', label: 'Private transfers', color: 's2', file: CURRENT, where: { item: 'private-transfers', flow: 'net', unit: 'US$ million' }, note: 'status' },
-              { key: 'income', label: 'Income', color: 's6', file: CURRENT, where: { item: 'income', flow: 'net', unit: 'US$ million' }, note: 'status' },
-              { key: 'official-transfers', label: 'Official transfers', color: 'other', file: CURRENT, where: { item: 'official-transfers', flow: 'net', unit: 'US$ million' }, note: 'status' },
+              { key: 'income', label: 'Income', color: 'ink', file: CURRENT, where: { item: 'income', flow: 'net', unit: 'US$ million' }, note: 'status' },
+              { key: 'official-transfers', label: 'Official transfers', color: 'ink', file: CURRENT, where: { item: 'official-transfers', flow: 'net', unit: 'US$ million' }, note: 'status' },
               {
                 key: 'current-account',
                 label: 'Current account balance',
@@ -322,7 +328,7 @@ const topic: Topic = {
         },
         {
           chart: {
-            kind: 'bars',
+            kind: 'dots',
             slug: 'top-exports',
             checked: CHECKED,
             title: 'Largest goods exports by commodity group, 2025-26',
@@ -337,9 +343,9 @@ const topic: Topic = {
             axis: { min: 0, max: 175000 },
             series: [
               { key: '2025-26', label: '2025-26', color: 'ink', file: COMMODITY, x: 'commodity', where: { flow: 'exports', period: '2025-26', commodity: TOP_EXPORTS }, note: 'status' },
-              { key: '2020-21', label: '2020-21', color: 'other', file: COMMODITY, x: 'commodity', where: { flow: 'exports', period: '2020-21', commodity: TOP_EXPORTS } },
+              { key: '2020-21', label: '2020-21', color: 'slate', file: COMMODITY, x: 'commodity', where: { flow: 'exports', period: '2020-21', commodity: TOP_EXPORTS } },
             ],
-            order: TOP_EXPORTS,
+            hollow: ['2020-21'],
             labels: {
               'Engineering Goods': 'Engineering goods',
               'Petroleum Products': 'Petroleum products',
@@ -371,7 +377,7 @@ const topic: Topic = {
         },
         {
           chart: {
-            kind: 'bars',
+            kind: 'dots',
             slug: 'top-imports',
             checked: CHECKED,
             title: 'Largest goods imports by commodity group, 2025-26',
@@ -386,9 +392,9 @@ const topic: Topic = {
             axis: { min: 0, max: 250000 },
             series: [
               { key: '2025-26', label: '2025-26', color: 'ink', file: COMMODITY, x: 'commodity', where: { flow: 'imports', period: '2025-26', commodity: TOP_IMPORTS }, note: 'status' },
-              { key: '2020-21', label: '2020-21', color: 'other', file: COMMODITY, x: 'commodity', where: { flow: 'imports', period: '2020-21', commodity: TOP_IMPORTS } },
+              { key: '2020-21', label: '2020-21', color: 'slate', file: COMMODITY, x: 'commodity', where: { flow: 'imports', period: '2020-21', commodity: TOP_IMPORTS } },
             ],
-            order: TOP_IMPORTS,
+            hollow: ['2020-21'],
             labels: {
               'Petroleum, Crude & products': 'Crude oil and petroleum products',
               'Electronic goods': 'Electronic goods',

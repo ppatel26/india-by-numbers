@@ -1,4 +1,4 @@
-import { scaleBand } from 'd3-scale'
+import { scaleBand, scaleLinear } from 'd3-scale'
 import { svg, type Markup } from '~/lib/markup'
 import { colorVar, fillVar } from '~/lib/tokens'
 import { WIDTH, frame, hit, tickRoom, xLabels, yGrid, yRoom, yScale, yTicks, type Width } from './axes'
@@ -16,7 +16,7 @@ export function signLegend(sign: NonNullable<Of<'columns'>['sign']>, y = 12): Ma
   return svg`<g class="key">${items.map((it) => {
     const at = x
     x += 30 + it.l.length * 7
-    return svg`<rect x="${at}" y="${y - 10}" width="12" height="12" fill="${colorVar(it.c)}"/><text x="${at + 18}" y="${y}" font-size="12.5" fill="var(--ink)">${it.l}</text>`
+    return svg`<rect x="${at}" y="${y - 10}" width="12" height="12" fill="${colorVar(it.c)}"/><text x="${at + 18}" y="${y}" font-size="14" fill="var(--ink)">${it.l}</text>`
   })}</g>`
 }
 
@@ -39,10 +39,9 @@ export function renderColumns(chart: Of<'columns'>, width: Width, inPanel = fals
     }
     return lines
   }
-  // A key for columns coloured by sign, unless the panels around this chart draw one. Stacked
-  // series get a key of their own: their colours name the parts.
+  // Both grouped and stacked columns need a key when colour identifies the series.
   const signKey = chart.sign && !inPanel ? signLegend(chart.sign) : null
-  const keyRows = !chart.sign && !inPanel && chart.stacked && series.length > 1 ? legendRows(series, W) : 0
+  const keyRows = !chart.sign && series.length > 1 ? legendRows(series, W) : 0
   const seriesKey = keyRows ? legend(series, [], 12, W) : null
   const keyH = signKey ? 24 : keyRows ? 8 + keyRows * KEY_ROW : 0
   const H = (narrow ? 260 : 340) + keyH
@@ -87,12 +86,22 @@ export function renderColumns(chart: Of<'columns'>, width: Width, inPanel = fals
   })
 
   // Label every column when each label fits its own column; otherwise every n-th.
-  const widest = Math.max(...xs.map((p) => p.label.length)) * 6.6 + 8
-  const chars = Math.floor((x.step() - 6) / 6.6)
+  const widest = Math.max(...xs.map((p) => p.label.length)) * 8 + 8
+  const chars = Math.floor((x.step() - 6) / 8)
   const wrapped = xs.map((p) => wrapTick(p.label, chars))
   const tickLines = x.step() < widest && xs.length <= 12 && wrapped.every((w) => w.length <= 3 && w.every((l) => l.length <= chars)) ? Math.max(...wrapped.map((w) => w.length)) : 1
   const step = x.step() >= widest || tickLines > 1 ? 1 : Math.max(1, Math.ceil(xs.length / Math.min(narrow ? 4 : 9, tickRoom(W - m.left - m.right, xs.at(-1)?.label ?? '2026'))))
-  const ticks = xs.filter((_, i) => i % step === 0).map((p, i) => ({ x: x(p.x)! + x.bandwidth() / 2, label: tickLines > 1 ? wrapped[i]!.join('\n') : p.label }))
+  // Multiple events in a calendar year (two Hajs in 2006) still get separate bars,
+  // but the tick cadence follows years, not the number of events since the first bar.
+  const years = Map.groupBy(xs, (p) => p.row.period)
+  const calendar = years.size > 1 && years.size < xs.length && xs.every((p) => /^\d{4}$/.test(p.row.period ?? ''))
+  const ticks = calendar
+    ? scaleLinear().domain([Number(xs[0]!.row.period), Number(xs.at(-1)!.row.period)]).ticks(narrow ? 4 : 8).flatMap((year) => {
+        const events = years.get(String(year))
+        if (!events) return []
+        return [{ x: (x(events[0]!.x)! + x(events.at(-1)!.x)! + x.bandwidth()) / 2, label: String(year) }]
+      })
+    : xs.filter((_, i) => i % step === 0).map((p, i) => ({ x: x(p.x)! + x.bandwidth() / 2, label: tickLines > 1 ? wrapped[i]!.join('\n') : p.label }))
 
   // The top of each column, for callouts that must clear their neighbours.
   const caps = xs.map((p, i) => {
@@ -117,13 +126,19 @@ export function renderColumns(chart: Of<'columns'>, width: Width, inPanel = fals
     floorAt,
   })
 
-  const hits = xs.map((p) =>
-    hit(x(p.x)!, m.top, x.step(), H - m.top - m.bottom, () => [p.label, ...at(p.x).map((v) => tipLine(chart, v.s, v.p))].join('\n')),
-  )
+  // Share the gap between adjacent highlight bands without covering the axis labels.
+  const halfGap = inPanel ? (x.step() - x.bandwidth()) / 2 : 0
+  const hits = xs.map((p) => {
+    const start = x(p.x)! - halfGap
+    const left = Math.max(m.left, start)
+    const right = inPanel ? Math.min(W - m.right, start + x.step()) : start + x.step()
+    const tip = () => [p.label, ...at(p.x).map((v) => tipLine(chart, v.s, v.p))].join('\n')
+    return hit(left, m.top, right - left, H - m.top - m.bottom, tip, inPanel ? p.x : undefined)
+  })
 
   return frame(
     width,
-    H + (tickLines - 1) * 13,
+    H + (tickLines - 1) * 16,
     chart.title,
     svg`${signKey}${seriesKey}${yGrid(y, yTicks(y, chart.y), m.left, W - m.right, chart.format)}${notes.under}${wholeRule}${bars}
 <line x1="${m.left}" x2="${W - m.right}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>

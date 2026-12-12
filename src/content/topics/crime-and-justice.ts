@@ -682,7 +682,6 @@ const topic: Topic = {
             format: COUNT,
             by: 'incidence',
             rowHead: 'Type of incident',
-            order: HRV_TYPES,
             labels: {
               'encounter-killing': 'Encounter killing',
               'deaths-in-custody': 'Deaths in custody',
@@ -719,7 +718,7 @@ const topic: Topic = {
             noRank: true,
             checked: CHECKED_PART6,
             title: 'Human trafficking cases by state, 2024',
-            subtitle: 'Cases of human trafficking registered by anti-human trafficking units, IPC and BNS, by state and UT. Darker means more cases.',
+            subtitle: 'Cases of human trafficking registered by anti-human trafficking units, IPC and BNS, by state and UT. Larger circles show more cases on the map.',
             punches: { office: 'NCRB', unit: 'cases', period: '2024' },
             note: 'A count, not a rate: states with more people can have more cases. NCRB says states should not be compared on crime figures alone.',
             sources: [cii2024v3],

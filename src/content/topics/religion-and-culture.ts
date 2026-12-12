@@ -7,12 +7,11 @@ const RELIGION_COLORS = {
   Hindu: 's1',
   Muslim: 's2',
   Christian: 's3',
-  // Sikh is orange, not green, so it never sits beside Muslim teal in a look-alike hue.
   Sikh: 's8',
-  Buddhist: 's5',
-  Jain: 's6',
-  'Other religions and persuasions': 's7',
-  'Religion not stated': 'other',
+  Buddhist: 'slate',
+  Jain: 'other',
+  'Other religions and persuasions': 'ink',
+  'Religion not stated': 'rule',
 } as const
 
 const C01_URL =
@@ -201,7 +200,7 @@ const religionTrend: Series[] = RELIGIONS.flatMap((religion, i) =>
   ] as const).map(([key, years]) => ({
     key: `religion-${i}-${key}`,
     label: trendLabel(religion),
-    color: RELIGION_COLORS[religion],
+    color: 'ink' as const,
     file: RELIGION_TREND,
     where: { religion, period: years },
     y: 'share_pct',
@@ -211,6 +210,7 @@ const religionTrend: Series[] = RELIGIONS.flatMap((religion, i) =>
 const religionOthers1951: Series = {
   key: 'others-1951',
   label: '1951 Others',
+  hidden: true,
   color: 'slate',
   file: RELIGION_TREND,
   where: { religion: 'Others' },
@@ -223,15 +223,10 @@ const RELIGION_BY_STATE = 'religion-culture/religion-by-state-2011.csv'
 
 const PLACES_OF_WORSHIP = 'religion-culture/places-of-worship-by-state-2001-2011.csv'
 
-const religionSeries = (
-  religion: (typeof RELIGIONS)[number],
-  key: string,
-  label: string,
-  color: Series['color'],
-): Series => ({
+const religionSeries = (religion: (typeof RELIGIONS)[number], key: string): Series => ({
   key,
-  label,
-  color,
+  label: religion,
+  color: RELIGION_COLORS[religion],
   file: RELIGION_BY_STATE,
   where: { religion },
   x: 'geography',
@@ -255,48 +250,6 @@ const TOP_LANGUAGES = [
   'Maithili',
   'Bhili/Bhilodi',
   'Santali',
-] as const
-
-// Board order for the by-state charts: India, then states and UTs A to Z, then the two units with no
-// 2011 figures of their own.
-const STATE_ORDER = [
-  'india',
-  'andaman-nicobar',
-  'andhra-pradesh',
-  'arunachal-pradesh',
-  'assam',
-  'bihar',
-  'chandigarh',
-  'chhattisgarh',
-  'dnh-dd',
-  'delhi',
-  'goa',
-  'gujarat',
-  'haryana',
-  'himachal-pradesh',
-  'jammu-kashmir',
-  'jharkhand',
-  'karnataka',
-  'kerala',
-  'lakshadweep',
-  'madhya-pradesh',
-  'maharashtra',
-  'manipur',
-  'meghalaya',
-  'mizoram',
-  'nagaland',
-  'odisha',
-  'puducherry',
-  'punjab',
-  'rajasthan',
-  'sikkim',
-  'tamil-nadu',
-  'tripura',
-  'uttar-pradesh',
-  'uttarakhand',
-  'west-bengal',
-  'telangana',
-  'ladakh',
 ] as const
 
 const topic: Topic = {
@@ -374,22 +327,14 @@ const topic: Topic = {
             slug: 'religion-change',
             kind: 'line',
             title: 'Population share by religion in India, 1951 to 2011',
-            subtitle: 'Share of people by reported religion, India. 1981 uses the household head’s religion.',
+            subtitle: 'Each panel shows a trend on its own scale. Compare levels using the 2011 shares above the plots. In 1981 the Census used the household head’s religion.',
             punches: { office: 'ORGI', unit: '% of people', period: '1951 to 2011' },
             status: ['Method break'],
             note: 'The Census did not count Assam in 1981 or Jammu and Kashmir in 1991. Coverage also changed in other years.',
             sources: [...historicalReligion, c01Census2001, c01],
             format: { unit: '%', decimals: 2 },
             series: [...religionTrend, religionOthers1951],
-            panels: [
-              { label: 'Hindu', series: religionTrendKeys('Hindu') },
-              { label: 'Muslim', series: religionTrendKeys('Muslim'), own: true },
-              {
-                label: 'Other categories',
-                series: [...RELIGIONS.slice(2).map(trendLabel).flatMap(religionTrendKeys), religionOthers1951.key],
-                own: true,
-              },
-            ],
+            panels: RELIGIONS.map(trendLabel).map((label) => ({ label, series: religionTrendKeys(label), own: label !== 'Hindu' })),
             y: { min: 75, max: 90, step: 5 },
             breaks: [{ x: '1981', label: '1981 method' }],
             know: [
@@ -403,7 +348,7 @@ const topic: Topic = {
             processing: [
               'Read the published India counts in the ORGI reports and workbooks.',
               'Divide each count by the population covered by the religion breakdown. Round to two decimals.',
-              'Plot 1981 as separate points. Plot the combined 1951 Others category as a separate point.',
+              'Plot 1981 as separate points. Keep the combined 1951 Others category in the table only.',
             ],
             nextRelease: 'not announced',
           },
@@ -541,6 +486,7 @@ const topic: Topic = {
             note: 'The yatra was suspended from 18 March to 16 August 2020 (COVID-19).',
             sources: [smvdsbReport],
             series: [{ key: 'pilgrims', label: 'Vaishno Devi', color: 'ink', file: 'religion-culture/vaishno-devi-pilgrims-1986-2023.csv' }],
+            callouts: [{ series: 'pilgrims', x: '2020', label: '2020: COVID-19 closure' }],
             know: [
               'The Shri Mata Vaishno Devi Shrine Board is a statutory board under a 1988 Act of Jammu and Kashmir. It counts pilgrims as they register for the yatra.',
               'Each yearly report repeats the whole series from 1986. Every report from 2016-17 to 2023-24 prints the same figures.',
@@ -584,7 +530,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Through the Haj Committee, {{122464 lakh 2}} pilgrims went on Haj in 2026, against 24,227 in 1990. Haj was cancelled in 2020 and 2021.',
+          text: 'Through the Haj Committee, {{122464 lakh 2}} pilgrims went on Haj in 2026, against 24,227 in 1990. The committee sent no pilgrims in 2020 or 2021.',
         },
         {
           chart: {
@@ -597,6 +543,7 @@ const topic: Topic = {
             status: ['Snapshot'],
             note: 'Read from the Haj Committee web page at 22:34 IST on 30 Nov 2026. It leaves out pilgrims who go with private tour operators.',
             sources: [hajRecord],
+            markers: [{ x: '2020', label: 'COVID-19: no trips 2020–21' }],
             series: [
               { key: 'pilgrims', label: 'Pilgrims', color: 'ink', file: 'religion-culture/haj-pilgrims-1990-2026.csv', x: 'haj' },
               { key: 'quota', label: 'Quota', color: 'slate', hidden: true, file: 'religion-culture/haj-pilgrims-1990-2026.csv', x: 'haj', y: 'quota' },
@@ -606,7 +553,7 @@ const topic: Topic = {
               'The chart counts only pilgrims through the committee. No dated release gives the pilgrims who went with private organisers.',
               'The page gives no date. We saved it and give the time we read it, so we mark the figures "Snapshot".',
               'Ministry of Minority Affairs reports and PIB releases print the quota, not the pilgrims who went. The table shows both.',
-              'Haj was cancelled in 2020 and 2021 (COVID-19). In 2006 the Haj fell twice in one calendar year.',
+              'The committee cancelled trips in 2020 and 2021 because of COVID-19. In 2006 the Haj fell twice in one calendar year.',
             ],
             processing: [
               'Save the \"Previous record\" page of the Haj Committee and record its sha256 and the time we read it.',
@@ -688,26 +635,26 @@ const topic: Topic = {
             slug: 'religion-by-state',
             kind: 'bars',
             title: 'Religion by state and UT, 2011',
-            subtitle: 'People by the religion they reported, each state and UT as in Census 2011.',
+            subtitle: 'States and UTs ranked by Hindu share. The last four groups appear in grey, in the order of the key. The table gives each share.',
             punches: { office: 'ORGI', unit: '% of people', period: '2011' },
             sources: [c01States],
             format: { unit: '%', decimals: 2 },
             by: 'geography',
+            rowHead: 'State or UT',
             stacked: true,
-            order: STATE_ORDER,
             labels: {
               telangana: 'Telangana (in Andhra Pradesh in 2011)',
               ladakh: 'Ladakh (in Jammu and Kashmir in 2011)',
             },
             series: [
-              religionSeries('Hindu', 'hindu', 'Hindu', 's1'),
-              religionSeries('Muslim', 'muslim', 'Muslim', 's2'),
-              religionSeries('Christian', 'christian', 'Christian', 's3'),
-              religionSeries('Sikh', 'sikh', 'Sikh', 's8'),
-              religionSeries('Buddhist', 'buddhist', 'Buddhist', 's5'),
-              religionSeries('Jain', 'jain', 'Jain', 's6'),
-              religionSeries('Other religions and persuasions', 'other', 'Other religions and persuasions', 's7'),
-              religionSeries('Religion not stated', 'not-stated', 'Religion not stated', 'other'),
+              religionSeries('Hindu', 'hindu'),
+              religionSeries('Muslim', 'muslim'),
+              religionSeries('Christian', 'christian'),
+              religionSeries('Sikh', 'sikh'),
+              religionSeries('Buddhist', 'buddhist'),
+              religionSeries('Jain', 'jain'),
+              religionSeries('Other religions and persuasions', 'other'),
+              religionSeries('Religion not stated', 'not-stated'),
             ],
             know: [
               'Religion is what each person reported to the census. The categories are the Census names, as published.',

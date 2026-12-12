@@ -44,7 +44,7 @@ export function yTicks(s: ScaleLinear<number, number>, axis: Axis = {}): number[
  * Tick labels print the fewest decimals that keep every tick exact: "20 crore", not "20.0 crore".
  * Unscaled ticks already drop trailing zeros; crore and lakh ticks need it worked out.
  */
-function tickLabels(ticks: readonly number[], f: Format | undefined): (t: number, withUnit: boolean) => Shown {
+export function tickLabels(ticks: readonly number[], f: Format | undefined): (t: number, withUnit: boolean) => Shown {
   // An axis that reaches a lakh reads in one unit on every tick: 0, 1 lakh, 2 lakh.
   const peak = Math.max(...ticks.map((t) => Math.abs(t * (f?.multiply ?? 1))))
   const auto: Format['scale'] = f?.scale === undefined && peak >= 1e5 ? (peak >= 1e7 ? 'crore' : 'lakh') : f?.scale
@@ -68,13 +68,14 @@ function tickLabels(ticks: readonly number[], f: Format | undefined): (t: number
   }
 }
 
-/** Left margin wide enough for the longest y tick label (Geist Mono 11 px runs about 7 px a character). */
+/** Allow for both number systems and Geist Mono at 14 px. */
+export const tickWidth = (v: Shown): number => Math.max(v.text.length, v.alt?.length ?? 0) * 8.5
+
 export function yRoom(values: readonly number[], axis: Axis | undefined, f?: Format): number {
   const s = yScale(values, [1, 0], axis)
   const ticks = yTicks(s, axis)
   const label = tickLabels(ticks, f)
-  const longest = Math.max(...ticks.map((t) => label(t, true).text.length))
-  return Math.max(32, longest * 7 + 12)
+  return Math.max(32, ...ticks.map((t) => tickWidth(label(t, t === ticks.at(-1))) + 12))
 }
 
 /** Horizontal gridlines with labels at the left. The top label carries the unit. */
@@ -85,7 +86,7 @@ export function yGrid(s: ScaleLinear<number, number>, ticks: number[], x0: numbe
     const y = s(t)
     const shown = label(t, t === top)
     return svg`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="${t === 0 ? colorVar('ink') : 'var(--grid)'}" stroke-width="1"/>
-<text x="${x0 - 8}" y="${y + 4}" text-anchor="end" font-family="${FONT.mono}" font-size="11" fill="var(--slate)"${attr('data-alt', shown.alt)}>${shown.text}</text>`
+<text x="${x0 - 8}" y="${y + 4}" text-anchor="end" font-family="${FONT.mono}" font-size="14" fill="var(--slate)"${attr('data-alt', shown.alt)}>${shown.text}</text>`
   })}</g>`
 }
 
@@ -93,23 +94,25 @@ export function yGrid(s: ScaleLinear<number, number>, ticks: number[], x0: numbe
 export function xLabels(ticks: readonly { x: number; label: string }[], y: number, edges?: { left: number; right: number }): Markup {
   // Place each label (edge labels align to the edge), then drop any that would touch its neighbour.
   const placed = ticks.map((t) => {
-    const w = Math.max(...t.label.split('\n').map((l) => l.length)) * 6.6
+    const w = Math.max(...t.label.split('\n').map((l) => l.length)) * 8.5
     const anchor = edges && t.x + w / 2 > edges.right ? 'end' : edges && t.x - w / 2 < edges.left - 6 ? 'start' : 'middle'
     const tx = anchor === 'end' ? Math.min(t.x + 4, edges!.right + 4) : anchor === 'start' ? t.x - 4 : t.x
     const l = anchor === 'end' ? tx - w : anchor === 'start' ? tx : tx - w / 2
     return { ...t, anchor, tx, l, r: l + w }
   })
-  const kept = [...placed]
-  for (let i = 1; i < kept.length; i++) if (kept[i]!.l < kept[i - 1]!.r + 10) kept.splice(i === kept.length - 1 ? i - 1 : i--, 1)
+  const kept: typeof placed = []
+  for (const tick of placed.reverse()) {
+    if (!kept.length || tick.r + 10 <= kept[0]!.l) kept.unshift(tick)
+  }
   return svg`<g class="x-ticks">${kept.map((t) => {
     const { anchor, tx } = t
     return svg`<line x1="${t.x}" x2="${t.x}" y1="${y - 4}" y2="${y}" stroke="var(--ink)"/>
-<text x="${tx}" y="${y + 14}" text-anchor="${anchor}" font-family="${FONT.mono}" font-size="11" fill="var(--slate)">${t.label.split('\n').map((l, i) => svg`<tspan x="${tx}" dy="${i === 0 ? 0 : 13}">${l}</tspan>`)}</text>`
+<text x="${tx}" y="${y + 14}" text-anchor="${anchor}" font-family="${FONT.mono}" font-size="14" fill="var(--slate)">${t.label.split('\n').map((l, i) => svg`<tspan x="${tx}" dy="${i === 0 ? 0 : 13}">${l}</tspan>`)}</text>`
   })}</g>`
 }
 
 /** How many time labels fit across a plot: each needs its own width and some air. */
-export const tickRoom = (width: number, label: string): number => Math.max(2, Math.floor(width / (label.length * 6.6 + 22)))
+export const tickRoom = (width: number, label: string): number => Math.max(2, Math.floor(width / (label.length * 8 + 22)))
 
 /**
  * Tick positions for a time axis. Calendar data gets year ticks; financial
@@ -203,13 +206,12 @@ export function spread<T extends { y: number }>(items: T[], gap: number, lo: num
 
 /** A small mono label with a white halo, so lines under it do not hide it. */
 export const note = (x: number, y: number, text: string, anchor: 'start' | 'middle' | 'end' = 'start', fill = 'var(--slate)'): Markup =>
-  svg`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${FONT.mono}" font-size="10.5" fill="${fill}" paint-order="stroke" stroke="var(--paper)" stroke-width="3" stroke-linejoin="round">${text.toUpperCase()}</text>`
+  svg`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${FONT.mono}" font-size="14" fill="${fill}" paint-order="stroke" stroke="var(--paper)" stroke-width="3" stroke-linejoin="round">${text.toUpperCase()}</text>`
 
-/** Width of a `note` label: 10.5 px mono capitals. */
-export const noteWidth = (text: string): number => text.length * 6.4
+export const noteWidth = (text: string): number => text.length * 8.5
 
 /** Height of one extra row of reference labels. */
-export const REF_ROW = 14
+export const REF_ROW = 17
 
 /**
  * Where each reference label goes: right of its line, else left of it, else one row up.
@@ -271,5 +273,5 @@ export function tipAttr(build: () => string): Markup {
   return svg` data-tip="${t.text}"${attr('data-tip-alt', t.alt)}`
 }
 
-export const hit = (x: number, y: number, w: number, h: number, tip: () => string): Markup =>
-  svg`<rect class="hit" x="${x}" y="${y}" width="${Math.max(1, w)}" height="${Math.max(1, h)}" fill="transparent"${tipAttr(tip)} tabindex="-1"/>`
+export const hit = (x: number, y: number, w: number, h: number, tip: () => string, panelX?: string): Markup =>
+  svg`<rect class="hit" x="${x}" y="${y}" width="${Math.max(1, w)}" height="${Math.max(1, h)}" fill="transparent"${attr('data-panel-x', panelX)}${tipAttr(tip)} tabindex="-1"/>`

@@ -77,11 +77,11 @@ const APPLICANTS = [
 
 /** Categories of Indian applicants, in the order of the category table. */
 const APPLICANT_TYPES = [
-  ['educational institution', 'Educational institutions', 's1'],
+  ['educational institution', 'Educational institutions', 'ink'],
   ['natural person', 'Individuals', 's2'],
-  ['other than natural person', 'Companies and other bodies', 's5'],
-  ['startup', 'Startups', 's6'],
-  ['small entity', 'Small entities', 's3'],
+  ['other than natural person', 'Companies and other bodies', 'ink'],
+  ['startup', 'Startups', 's2'],
+  ['small entity', 'Small entities', 'ink'],
 ] as const satisfies readonly (readonly [string, string, Color])[]
 
 /** Major fields of invention in Appendix E and F. Pharmaceuticals are left out: from 2022-23 they are counted in Chemical. */
@@ -272,7 +272,7 @@ const topic: Topic = {
             note: 'The table gives no filings by educational institutions in 2020-21, before they had a category of their own.',
             sources: [ar2425],
             format: COUNT,
-            stacked: true,
+            panels: APPLICANT_TYPES.map(([key, label]) => ({ label, series: [key] })),
             series: APPLICANT_TYPES.map(([applicant_type, label, color]) => ({
               key: applicant_type,
               label,
@@ -413,18 +413,7 @@ const topic: Topic = {
             rowHead: 'Field of invention',
             parent: { column: 'group', groups: { other: 'Other fields' } },
             labels: { ...FIELDS, ...OTHER_FIELDS },
-            // One colour for each major field, so neighbouring tiles differ; the remainder group stays grey.
-            colors: {
-              'computer science and electronics': 's5',
-              'mechanical engineering': 's8',
-              chemical: 's3',
-              'bio-medical': 's1',
-              communication: 's4',
-              electrical: 's6',
-              physics: 's7',
-              'polymer science and technology': 's2',
-              'Other fields': 'other',
-            },
+            colors: { 'computer science and electronics': 's5', 'Other fields': 'other' },
             series: [
               {
                 key: 'filed',

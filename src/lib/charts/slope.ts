@@ -7,7 +7,7 @@ import type { Format } from '~/content/types'
 import { decimalsOf, fmt } from '~/lib/format'
 import { INDIA, places } from '~/lib/geography'
 import { svg, type Markup } from '~/lib/markup'
-import { WIDTH, frame, tipAttr, type Width } from './axes'
+import { WIDTH, frame, tickLabels, tipAttr, type Width } from './axes'
 import { fitRow, rowName } from './dots'
 import { drawn, show, type Of, type SeriesData } from './model'
 import { wrapList } from './scatter'
@@ -83,6 +83,51 @@ export function renderSlope(chart: Of<'slope'>, width: Width): Markup {
   const W = WIDTH[width]
   const name = (k: string) => (compact ? fitRow(k, 12) : rowName(k))
   const val = (p: Point, s: SeriesData) => show(chart, p, s).text
+  const d = Math.max(0, ...rows.flatMap((r) => [decimalsOf(r.a?.raw ?? ''), decimalsOf(r.b?.raw ?? '')]))
+  const format = a.format ?? chart.format
+  const change = (r: SlopeRow) => r.change === undefined ? 'No data' : fmt(r.change, changeFormat(format, d))
+  const tip = (r: SlopeRow) => () =>
+    [rowName(r.key, false), `${a.label}: ${r.a ? val(r.a, a) : 'No data'}`, `${b.label}: ${r.b ? val(r.b, b) : 'No data'}`, ...(r.change !== undefined ? [`Change: ${change(r)}`] : [])].join('\n')
+  const all = rows.flatMap((r) => [r.a?.y, r.b?.y].filter((v): v is number => v != null))
+  const scale = scaleLinear().domain([chart.axis?.min ?? Math.min(...all), chart.axis?.max ?? Math.max(...all)]).nice(5)
+  const missLines = wrapList('No data:', none, Math.floor(W / 7))
+
+  // A dozen or more crossing lines are hard to trace. Give each place its own lane,
+  // with India as a benchmark above the ranking and incomplete pairs below it.
+  if (rows.length >= 12) {
+    const ranked = rows.sort((p, q) => Number(q.key === INDIA) - Number(p.key === INDIA) || (q.change ?? -Infinity) - (p.change ?? -Infinity))
+    const left = compact ? 132 : 250
+    const right = W - 82
+    const x = scale.range([left, right])
+    const ticks = x.ticks(compact ? 3 : 7)
+    const tick = tickLabels(ticks, format)
+    const step = 26
+    const top = 56
+    const bottom = top + step * rows.length
+    const dot = (cx: number, cy: number, early: boolean) => early
+      ? svg`<circle cx="${cx}" cy="${cy}" r="5" stroke="var(--slate)" stroke-width="1.6" fill="var(--paper)"/>`
+      : svg`<circle class="slope-dot" cx="${cx}" cy="${cy}" r="3.6" fill="var(--ink)"/>`
+    const head = svg`${dot(6, 10, true)}<text x="18" y="15">${a.label}</text>
+${dot(102, 10, false)}<text x="114" y="15">${b.label}</text>
+<text x="0" y="43" font-weight="600">State or UT</text>
+<text x="${W - 2}" y="43" text-anchor="end" font-weight="600">Change</text>
+${ticks.map(t => svg`<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${bottom}" stroke="var(--grid)"/>
+<text x="${x(t)}" y="43" text-anchor="middle" fill="var(--slate)">${tick(t, true).text}</text>`)}`
+    const marks = ranked.map((r, i) => {
+      const y = top + i * step + step / 2
+      const india = r.key === INDIA
+      const body = svg`<rect x="0" y="${y - step / 2}" width="${W}" height="${step}" fill="${india ? 'var(--band)' : 'transparent'}"/>
+<line x1="0" x2="${W}" y1="${y + step / 2}" y2="${y + step / 2}" stroke="var(--grid)"/>
+<text class="slope-label" x="2" y="${y + 5}">${compact ? fitRow(r.key, 16) : rowName(r.key)}</text>
+${r.a && r.b ? svg`<line class="slope-line" x1="${x(r.a.y!)}" x2="${x(r.b.y!)}" y1="${y}" y2="${y}" stroke="var(--slate)" stroke-width="2"/>` : null}
+${r.a ? dot(x(r.a.y!), y, true) : null}${r.b ? dot(x(r.b.y!), y, false) : null}
+<text x="${W - 2}" y="${y + 5}" text-anchor="end">${change(r)}</text>`
+      return svg`<g class="slope" data-geo="${r.key}" font-weight="${india ? 700 : 400}"${tipAttr(tip(r))}>${india ? body : svg`<a href="/states/${r.key}/" aria-label="${tip(r)().replace(/\n/g, '; ')}">${body}</a>`}</g>`
+    })
+    const missing = missLines.map((l, i) => svg`<text x="0" y="${bottom + 18 + i * 18}" fill="var(--slate)">${l}</text>`)
+    return frame(width, bottom + 6 + missLines.length * 18, chart.title, svg`<g class="slopes" font-size="14" fill="var(--ink)">${head}${marks}${missing}</g>`)
+  }
+
   // On phones: India, the chosen rows and the largest movers carry labels; every other row has one
   // that shows only when its state is selected.
   const named = new Set([INDIA, ...(chart.labels ?? []), ...(compact ? movers(rows, 3) : rows.map((r) => r.key))])
@@ -91,18 +136,13 @@ export function renderSlope(chart: Of<'slope'>, width: Width): Markup {
   const longest = Math.max(...rows.flatMap((r) => [r.a ? leftText(r).length : 0, r.b ? rightText(r).length : 0]))
   // Labels sit a little away from the axis, so a leader can fan out to a label moved off its point.
   const off = compact ? 14 : 30
-  const side = Math.min(compact ? 128 : 260, off + 8 + longest * 6.3)
+  const side = Math.min(compact ? 136 : 260, off + 8 + longest * 7)
   const x0 = side
   const x1 = W - side
-  const all = rows.flatMap((r) => [r.a?.y, r.b?.y].filter((v): v is number => v != null))
   const top = 34
-  const gap = 13
+  const gap = 16
   const plotH = compact ? 330 : Math.max(380, rows.length * gap + 10)
-  const y = scaleLinear()
-    .domain([chart.axis?.min ?? Math.min(...all), chart.axis?.max ?? Math.max(...all)])
-    .nice(5)
-    .range([top + plotH, top])
-  const missLines = wrapList('No data:', none, Math.floor(W / 6.4))
+  const y = scale.range([top + plotH, top])
   const H = top + plotH + 20 + (missLines.length ? missLines.length * 17 : 0)
 
   // Labels at each end, spread so none touch; the line runs to the point, a leader to the label.
@@ -114,14 +154,11 @@ export function renderSlope(chart: Of<'slope'>, width: Width): Markup {
   const left = place('a')
   const right = place('b')
   const headY = 14
-  const head = svg`<text x="${x0}" y="${headY}" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">${a.label}</text>
-<text x="${x1}" y="${headY}" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">${b.label}</text>
+  const head = svg`<text x="${x0}" y="${headY}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${a.label}</text>
+<text x="${x1}" y="${headY}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${b.label}</text>
 <line x1="${x0}" x2="${x0}" y1="${top - 6}" y2="${top + plotH}" stroke="var(--grid)"/>
 <line x1="${x1}" x2="${x1}" y1="${top - 6}" y2="${top + plotH}" stroke="var(--grid)"/>`
 
-  const d = Math.max(0, ...rows.flatMap((r) => [decimalsOf(r.a?.raw ?? ''), decimalsOf(r.b?.raw ?? '')]))
-  const tip = (r: SlopeRow) => () =>
-    [rowName(r.key, false), `${a.label}: ${r.a ? val(r.a, a) : 'No data'}`, `${b.label}: ${r.b ? val(r.b, b) : 'No data'}`, ...(r.change !== undefined ? [`Change: ${fmt(r.change, changeFormat(a.format ?? chart.format, d))}`] : [])].join('\n')
   // India last, so its line sits on top.
   const ordered = [...rows].sort((p, q) => Number(p.key === INDIA) - Number(q.key === INDIA))
   const marks = ordered.map((r) => {
@@ -146,13 +183,13 @@ export function renderSlope(chart: Of<'slope'>, width: Width): Markup {
       const anchor = end === 'a' ? 'end' : 'start'
       const leader = svg`<path d="M${axis + dir * 5} ${py}L${at - dir * 4} ${ly - 4}" stroke="var(--other-line)" stroke-width="0.75" fill="none"/>`
       return shown
-        ? svg`${leader}<text class="slope-label" x="${at}" y="${ly}" text-anchor="${anchor}" font-size="12" font-weight="${weight}" fill="var(--ink)">${text}</text>`
-        : svg`<text class="slope-label sel-label" display="none" x="${axis + dir * 8}" y="${py + 4}" text-anchor="${anchor}" font-size="12" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3">${text}</text>`
+        ? svg`${leader}<text class="slope-label" x="${at}" y="${ly}" text-anchor="${anchor}" font-size="13" font-weight="${weight}" fill="var(--ink)">${text}</text>`
+        : svg`<text class="slope-label sel-label" display="none" x="${axis + dir * 8}" y="${py + 4}" text-anchor="${anchor}" font-size="13" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3">${text}</text>`
     }
     const aria = tip(r)().replace(/\n/g, '; ')
     const body = svg`${line}${dots}${hitLine}`
     return svg`<g class="slope" data-geo="${r.key}"${tipAttr(tip(r))}>${r.key === INDIA ? body : svg`<a href="/states/${r.key}/" aria-label="${aria}">${body}</a>`}${label('a')}${label('b')}</g>`
   })
-  const missNote = missLines.map((l, i) => svg`<text x="0" y="${top + plotH + 30 + i * 17}" font-size="12" fill="var(--slate)">${l}</text>`)
+  const missNote = missLines.map((l, i) => svg`<text x="0" y="${top + plotH + 30 + i * 17}" font-size="13" fill="var(--slate)">${l}</text>`)
   return frame(width, H, chart.title, svg`${head}<g class="slopes">${marks}</g>${missNote}`)
 }

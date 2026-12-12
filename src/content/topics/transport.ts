@@ -111,7 +111,7 @@ const ROAD_USERS = [
   ['other-non-motorised-vehicles', 'Other non-motor vehicles, with e-rickshaws'],
 ] as const
 
-/** Modes of daily travel, one order for work and school so the two charts compare. Water and air are left out: 0.0% or no value. */
+/** Modes of daily travel. Water and air are left out: 0.0% or no value. */
 const MODES = [
   ['walk', 'Walk'],
   ['bicycle', 'Bicycle'],
@@ -156,14 +156,14 @@ const ITEM_ROWS = PURPOSES.filter(([k]) => !k.startsWith('all-')).map(([k]) => k
 
 /** Items of spending on an overnight trip, Table 15. The package is a tour bought as one price. */
 const SPENDING_ITEMS = [
-  ['medical', 'Medical', 's1'],
-  ['transport', 'Transport', 's2'],
-  ['shopping', 'Shopping', 's3'],
-  ['accommodation', 'Accommodation', 's4'],
-  ['food-and-drink', 'Food and drink', 's5'],
-  ['package', 'Package tour', 's6'],
-  ['recreation-religious-cultural-sporting', 'Recreation, religious, cultural and sport', 's7'],
-  ['others', 'Other', 's8'],
+  ['medical', 'Medical'],
+  ['transport', 'Transport'],
+  ['shopping', 'Shopping'],
+  ['accommodation', 'Accommodation'],
+  ['food-and-drink', 'Food and drink'],
+  ['package', 'Package tour'],
+  ['recreation-religious-cultural-sporting', 'Recreation, religious, cultural and sport'],
+  ['others', 'Other'],
 ] as const
 
 const modeKeys = (list: readonly (readonly [string, string])[]): string[] => list.map(([k]) => k)
@@ -407,7 +407,7 @@ const topic: Topic = {
       blocks: [
         {
           chart: {
-            kind: 'bars',
+            kind: 'dots',
             slug: 'road-deaths-by-road-user',
             checked: CHECKED,
             title: 'Road deaths by road user in India, 2023 and 2024',
@@ -418,11 +418,11 @@ const topic: Topic = {
             format: { unit: '%', decimals: 1 },
             by: 'road_user',
             rowHead: 'Road user',
-            order: modeKeys(ROAD_USERS),
+            hollow: ['2023'],
             labels: Object.fromEntries(ROAD_USERS),
             series: [
               { key: '2024', label: '2024', color: 'ink', file: ROAD_USER, x: 'road_user', where: { geography: 'india', indicator: 'share-of-deaths', sex: 'person', period: '2024' } },
-              { key: '2023', label: '2023', color: 'other', file: ROAD_USER, x: 'road_user', where: { geography: 'india', indicator: 'share-of-deaths', sex: 'person', period: '2023' } },
+              { key: '2023', label: '2023', color: 'slate', file: ROAD_USER, x: 'road_user', where: { geography: 'india', indicator: 'share-of-deaths', sex: 'person', period: '2023' } },
             ],
             know: [
               'A road user is the person killed: a pedestrian, or the driver or a passenger of a vehicle. MoRTH gives the vehicle that hit them in other tables, which this chart does not use.',
@@ -500,7 +500,6 @@ const topic: Topic = {
             format: { unit: '%', decimals: 1 },
             by: 'mode',
             rowHead: 'Mode',
-            order: modeKeys(MODES),
             labels: Object.fromEntries(MODES),
             series: sectorSeries('work'),
             know: [
@@ -570,7 +569,6 @@ const topic: Topic = {
             format: { unit: '%', decimals: 1 },
             by: 'mode',
             rowHead: 'Mode',
-            order: modeKeys(MODES),
             labels: Object.fromEntries(MODES),
             series: sectorSeries('education'),
             know: [
@@ -767,14 +765,14 @@ const topic: Topic = {
             format: { unit: '₹', decimals: 0 },
             by: 'purpose_period',
             rowHead: 'Leading purpose (reference period)',
-            stacked: true,
+            panels: SPENDING_ITEMS.map(([item, label]) => ({ label, series: [item] })),
             order: ITEM_ROWS,
             labels: Object.fromEntries(PURPOSES),
             series: [
-              ...SPENDING_ITEMS.map(([item, label, color]) => ({
+              ...SPENDING_ITEMS.map(([item, label]) => ({
                 key: item,
                 label,
-                color,
+                color: 'ink' as const,
                 file: TOURISM,
                 x: 'purpose_period',
                 where: { measure: 'average-spending-per-overnight-trip', sector: 'rural+urban', item, purpose_period: ITEM_ROWS },

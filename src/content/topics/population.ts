@@ -397,17 +397,17 @@ const projectedGrowthStates: Chart = {
 const registeredBirthRatioStates: Chart = {
   slug: 'sex-ratio-of-registered-births-by-state',
   checked: '2026-11-25',
-  kind: 'states',
+  kind: 'dots',
   title: 'Sex ratio of registered births by state and UT, 2024',
   subtitle: 'Girls per 1,000 boys among births registered in 2024, 35 states and UTs.',
   punches: { office: 'ORGI · CRS', unit: 'per 1,000 boys', period: '2024' },
   note: 'A count of registered births, not a survey estimate. ORGI gives no figure for Sikkim.',
   sources: [{ ...CRS_2024, release: `${CRS_2024.release}, Statement 26 and paragraph 3.18.1` }],
   format: { decimals: 0 },
-  data: { file: 'health/crs-sex-ratio-at-birth-by-state.csv', where: { period: '2024' }, note: 'note' },
-  open: 'chart',
-  scale: 'div',
-  short: 'Sex ratio, registered births',
+  series: [{ key: '2024', label: 'Sex ratio, registered births', color: 'ink', file: 'health/crs-sex-ratio-at-birth-by-state.csv', where: { period: '2024' }, note: 'note' }],
+  map: { series: '2024', scale: 'div' },
+  axis: { min: 800, max: 1060 },
+  refs: [{ value: 1000, label: '' }],
   missing: { sikkim: 'ORGI gives no figure for Sikkim' },
   know: [
     'The Civil Registration System (CRS) counts the births that people register. The ratio compares the girls and boys among them. It is not a sample estimate.',
@@ -971,7 +971,7 @@ const topic: Topic = {
         { text: 'The United Arab Emirates had the most, {{3248545 lakh 1}}, then the United States, {{3165238 lakh 1}}, and Saudi Arabia, {{1953496 lakh 1}}.' },
         {
           chart: {
-            kind: 'bars',
+            kind: 'dots',
             slug: 'indians-abroad-by-country',
             checked: '2026-11-25',
             title: 'People born in India living abroad, ten largest countries, 1990 and 2024',
@@ -981,7 +981,7 @@ const topic: Topic = {
             sources: [UN_MIGRANT_STOCK],
             by: 'destination',
             rowHead: 'Country',
-            order: TOP_DESTINATIONS,
+            hollow: ['1990'],
             labels: { 'United States of America': 'United States' },
             series: [
               { key: '2024', label: '2024', color: 'ink', file: DESTINATIONS, where: { destination: TOP_DESTINATIONS, sex: 'total', period: '2024' } },

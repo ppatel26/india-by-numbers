@@ -383,7 +383,7 @@ const topic: Topic = {
         },
         {
           chart: {
-            kind: 'states',
+            kind: 'dots',
             slug: 'food-share-by-state',
             checked: CHECKED,
             title: 'Share of rural household spending on food by state, 2023-24',
@@ -393,10 +393,10 @@ const topic: Topic = {
             note: 'Rural households, values without imputation. Small states and UTs have wide margins of error.',
             sources: [hces2023_24, hcesApi(4)],
             format: { unit: '%', decimals: 2 },
-            data: { file: FOOD_STATE, where: { ...HCES, sector: 'rural', item_group: 'food' }, x: 'geography' },
-            open: 'map',
-            scale: 'seq',
-            short: 'Food share, rural',
+            series: [{ key: 'rural', label: 'Food share, rural', color: 'ink', file: FOOD_STATE, where: { ...HCES, sector: 'rural', item_group: 'food' } }],
+            pin: ['india'],
+            axis: { min: 40, max: 60, step: 5 },
+            map: { series: 'rural', scale: 'seq' },
             know: [
               'The share is food spending divided by all consumption spending, for rural households.',
               'In towns, the India share was 39.68%. It was highest in Lakshadweep (54.10%) and Ladakh (52.63%).',
@@ -421,24 +421,23 @@ const topic: Topic = {
             subtitle: 'Food as a share of monthly per capita consumption expenditure in villages, by state and UT, two HCES rounds.',
             punches: { office: 'MoSPI', unit: '% of MPCE', period: '2022-23 and 2023-24' },
             status: ['Survey estimate'],
-            note: 'Rural households, values without imputation. Both ends use one scale. Small states and UTs have wide margins of error.',
+            note: 'Rural households, values without imputation. States and UTs are ranked by change in percentage points (pp). Small states and UTs have wide margins of error.',
             sources: [hces2023_24, hces2022_23, hcesApi(4)],
             format: { unit: '%', decimals: 2 },
             series: [
               { key: '2022-23', label: '2022-23', color: 'slate', file: FOOD_STATE, where: { period: '2022-23', imputation: 'without', sector: 'rural', item_group: 'food' } },
               { key: '2023-24', label: '2023-24', color: 'ink', file: FOOD_STATE, where: { period: '2023-24', imputation: 'without', sector: 'rural', item_group: 'food' } },
             ],
-            labels: ['puducherry', 'tripura', 'jammu-kashmir', 'ladakh'],
             know: [
               'The share is food spending divided by all consumption spending, for rural households.',
               'HCES 2022-23 and HCES 2023-24 used the same design: the same item list, three questionnaires over three visits, and computer-assisted interviews. So the two rounds are comparable. Rounds before 2022-23 are not.',
               'A one-year change of a point or two can come from sampling. Small states and UTs have wide margins of error.',
-              'The change in the table is derived: the 2023-24 value minus the 2022-23 value, in percentage points.',
+              'The change is derived: the 2023-24 value minus the 2022-23 value, in percentage points.',
             ],
             processing: [
               'Read the "Food Total" category of indicator 4 of the HCES API, rural, without imputation, for both rounds.',
               'Check the values against Statement 4R of NSS Reports No. 592 and 591, as for the food share map.',
-              'Derived: subtract the 2022-23 value from the 2023-24 value for the change in the table.',
+              'Derived: subtract the 2022-23 value from the 2023-24 value for the change.',
             ],
             nextRelease: 'not announced',
           },
@@ -454,7 +453,7 @@ const topic: Topic = {
         },
         {
           chart: {
-            kind: 'columns',
+            kind: 'line',
             slug: 'consumption-inequality',
             checked: CHECKED,
             title: 'Inequality of household spending in India, 2011-12 to 2023-24',
@@ -465,10 +464,20 @@ const topic: Topic = {
             sources: [hces2023_24, hcesApi(9)],
             format: { decimals: 3 },
             y: { min: 0, max: 0.4, step: 0.1 },
-            breaks: [{ x: '2022-23', label: 'HCES method', before: 'NSS round 68' }],
-            series: [
-              { key: 'rural', label: 'Rural', color: 's4', file: GINI, where: { geography: 'india', sector: 'rural', imputation: 'without' } },
-              { key: 'urban', label: 'Urban', color: 's5', file: GINI, where: { geography: 'india', sector: 'urban', imputation: 'without' } },
+            breaks: [{ x: '2022-23', label: 'HCES starts in 2022-23' }],
+            // Separate the single NSS round from the two comparable HCES rounds.
+            series: ([['rural', 'Rural', 's4'], ['urban', 'Urban', 's5']] as const).flatMap(([sector, label, color]) =>
+              [['2011-12'], ['2022-23', '2023-24']].map((period, i) => ({
+                key: i ? sector : `${sector}-nss`,
+                label,
+                color,
+                file: GINI,
+                where: { geography: 'india', sector, imputation: 'without', period },
+              })),
+            ),
+            callouts: [
+              { series: 'urban-nss', x: '2011-12' }, { series: 'rural-nss', x: '2011-12' },
+              { series: 'urban', x: '2022-23' }, { series: 'rural', x: '2022-23' },
             ],
             know: [
               'The Gini coefficient measures inequality of consumption spending, not of income or wealth.',

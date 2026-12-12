@@ -10,6 +10,7 @@ import type { Chart } from '~/content/types'
 import type { PeriodLink } from '~/content'
 import { openView, renderPlot, viewsOf, type View } from '~/lib/charts'
 import { timelineOf } from '~/lib/charts/model'
+import { surveyGuide } from '~/lib/charts/survey'
 import { sourceBrief } from '~/lib/sources'
 
 interface Props {
@@ -32,6 +33,7 @@ const Heading = page ? 'h1' : 'h3'
 const href = `/charts/${chart.slug}/`
 // The month-by-month map shows on the chart's own page only, to keep topic pages light.
 const steps = page && chart.kind === 'states' ? timelineOf(chart) : []
+const survey = surveyGuide(chart)
 ---
 
 <figure class="chart" id={chart.slug} data-chart={chart.slug} aria-labelledby={`${id}-title`} hidden={hidden}>
@@ -60,6 +62,22 @@ const steps = page && chart.kind === 'states' ? timelineOf(chart) : []
   )}
   </div>
   )}
+  {survey && (
+    <div class="survey" role="note" aria-label="Sampling uncertainty">
+      <p><strong>Survey estimates.</strong> Small differences between states can reflect sampling error. {survey.note}</p>
+      {survey.rows.length > 0 && (
+        <details>
+          <summary>Relative standard errors by state and UT</summary>
+          <table>
+            <thead><tr><th>State or UT</th>{survey.labels.map(label => <th>{label}</th>)}</tr></thead>
+            <tbody>{survey.rows.map(row => (
+              <tr><th scope="row">{row.name}</th>{row.values.map(value => <td>{value ? `${value}%` : '–'}</td>)}</tr>
+            ))}</tbody>
+          </table>
+        </details>
+      )}
+    </div>
+  )}
   {views.map((v) => {
     const lazy = hidden || (v !== open && (v === 'table' || v === 'map'))
     return (
@@ -80,7 +98,7 @@ const steps = page && chart.kind === 'states' ? timelineOf(chart) : []
         ) : v === 'map' && steps.length > 0 ? (
           <div class="timeline" data-timeline>
             {steps.map((s, i) => (
-              <div data-step={i} hidden={i !== steps.length - 1}>
+              <div data-step={i} data-title={s.chart.title} data-period-label={s.label} hidden={i !== steps.length - 1}>
                 {i !== steps.length - 1 ? (
                   <template data-lazy>
                     <div class="w-wide" set:html={renderPlot(s.chart, 'map', 'wide').html} />
@@ -96,7 +114,7 @@ const steps = page && chart.kind === 'states' ? timelineOf(chart) : []
             ))}
             <label class="slider">
               <span class="label muted">{steps[0]!.label}</span>
-              <input type="range" min="0" max={steps.length - 1} value={steps.length - 1} step="1" aria-label="Period" aria-valuetext={steps.at(-1)!.label} data-labels={steps.map((s) => s.label).join('|')} />
+              <input type="range" min="0" max={steps.length - 1} value={steps.length - 1} step="1" aria-label="Period" aria-valuetext={steps.at(-1)!.label} />
               <span class="label muted">{steps.at(-1)!.label}</span>
               <output class="label">{steps.at(-1)!.label}</output>
             </label>
@@ -114,7 +132,7 @@ const steps = page && chart.kind === 'states' ? timelineOf(chart) : []
   <figcaption class="foot">
     <Hallmark {...chart.punches} status={chart.status} checked={chart.checked} />
     <p class="files">
-      <span class="label muted">Download</span>
+      <span class="label muted">Download{steps.length ? ` (${chart.punches.period})` : ''}</span>
       {!chart.licence && <a href={`/charts/${chart.slug}.csv`} download title="The values in this chart, with unit and source on every row">CSV</a>}
       {chart.kind !== 'table' && (
         <>
@@ -210,15 +228,45 @@ const steps = page && chart.kind === 'states' ? timelineOf(chart) : []
   .view {
     margin-top: 24px;
   }
+  .view.chart, .view.map {
+    container-type: inline-size;
+  }
+  .survey {
+    margin-top: 16px;
+    padding-left: 12px;
+    border-left: 3px solid var(--other);
+    max-width: 760px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .survey details {
+    overflow-x: auto;
+  }
+  .survey summary {
+    cursor: pointer;
+    padding-block: 6px;
+    text-decoration: underline;
+  }
+  .survey th, .survey td {
+    padding: 3px 6px;
+    border-bottom: 1px solid var(--rule);
+    text-align: right;
+  }
+  .survey th:first-child {
+    text-align: left;
+  }
   .w-narrow {
     display: none;
   }
-  @media (max-width: 720px) {
+  @container (width < 840px) {
     .w-wide {
       display: none;
     }
     .w-narrow {
       display: block;
+    }
+    .w-narrow :global(svg.plot) {
+      width: min(100%, 448px);
     }
   }
   .slider {
@@ -270,6 +318,7 @@ const steps = page && chart.kind === 'states' ? timelineOf(chart) : []
   }
   .files {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: 14px;
     font-size: 13px;

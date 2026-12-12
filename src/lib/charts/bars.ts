@@ -18,12 +18,11 @@ export function renderBars(chart: Of<'bars'>, width: Width): Markup {
       )
   const name = (k: string) => chart.labels?.[k] ?? rowName(k)
   const grouped = !chart.stacked && series.length > 1
-  // Paired bars get a 2 px gap, so their value labels never touch.
-  const barH = grouped ? 13 : 14
+  const barH = grouped ? 16 : 14
   // On phones the category name sits above its bars, so long names never clip.
   const above = narrow ? 18 : 0
   const rowH = (grouped ? series.length * barH + 10 : 22) + above
-  const labelW = narrow ? 0 : Math.min(260, 16 + Math.max(...keys.map((k) => name(k).length)) * 7)
+  const labelW = narrow ? 0 : Math.min(330, 16 + Math.max(...keys.map((k) => name(k).length)) * 8)
   const total = (k: string) => series.reduce((a, s) => a + (val(s, k)?.y ?? 0), 0)
   const ys = series.flatMap((s) => s.points.flatMap((p) => (p.y === null ? [] : [p.y])))
   const max = chart.axis?.max ?? (chart.stacked ? Math.max(...keys.map(total)) : Math.max(...ys))
@@ -31,7 +30,7 @@ export function renderBars(chart: Of<'bars'>, width: Width): Markup {
   // A negative bar's value label hangs left of the bar: leave room for the longest one.
   const negRoom = Math.max(
     0,
-    ...series.flatMap((s) => s.points.filter((p) => p.y !== null && p.y < 0).map((p) => show(chart, p, s).text.length * 6.6 + 8)),
+    ...series.flatMap((s) => s.points.filter((p) => p.y !== null && p.y < 0).map((p) => show(chart, p, s).text.length * 7.3 + 8)),
   )
   // A positive bar's value label sits right of the bar: leave room for the longest one, in either
   // number mode ("₹7.91 lakh" beside "₹791,132").
@@ -40,7 +39,7 @@ export function renderBars(chart: Of<'bars'>, width: Width): Markup {
     ...series.flatMap((s) =>
       s.points.filter((p) => p.y !== null && p.y >= 0).map((p) => {
         const v = show(chart, p, s)
-        return Math.max(v.text.length, v.alt?.length ?? 0) * 6.6 + 8
+        return Math.max(v.text.length, v.alt?.length ?? 0) * 7.3 + 8
       }),
     ),
   )
@@ -62,15 +61,15 @@ export function renderBars(chart: Of<'bars'>, width: Width): Markup {
     const tip = () => [chart.labels?.[k] ?? rowName(k, false), ...series.map((s) => tipLine(chart, s, val(s, k)))].join('\n')
     const hi = chart.highlight === k
     const label = above
-      ? svg`<text x="0" y="${y + 13}" font-size="12.5" font-weight="${hi ? 600 : 400}" fill="var(--ink)">${name(k)}</text>`
-      : svg`<text x="${m.left - 8}" y="${y + rowH / 2 + 4}" text-anchor="end" font-size="12.5" font-weight="${hi ? 600 : 400}" fill="var(--ink)">${name(k)}</text>`
+      ? svg`<text x="0" y="${y + 13}" font-size="14" font-weight="${hi ? 600 : 400}" fill="var(--ink)">${name(k)}</text>`
+      : svg`<text x="${m.left - 8}" y="${y + rowH / 2 + 4}" text-anchor="end" font-size="14" font-weight="${hi ? 600 : 400}" fill="var(--ink)">${name(k)}</text>`
     const bandTop = y + above
     const bandH = rowH - above
     let base = 0
     const marks = series.map((s, j) => {
       const p = val(s, k)
       if ((!p || p.y === null) && chart.missing?.[k])
-        return svg`<text x="${x(0) + 4}" y="${(grouped ? bandTop + 4 + j * barH : bandTop + (bandH - barH) / 2) + barH - 3}" font-family="${FONT.mono}" font-size="10.5" fill="var(--slate)">${chart.missing[k]!.toUpperCase()}</text>`
+        return svg`<text x="${x(0) + 4}" y="${(grouped ? bandTop + 4 + j * barH : bandTop + (bandH - barH) / 2) + barH - 3}" font-family="${FONT.mono}" font-size="14" fill="var(--slate)">${chart.missing[k]!.toUpperCase()}</text>`
       if (!p || p.y === null) return null
       const v = show(chart, p, s)
       if (chart.stacked) {
@@ -78,17 +77,19 @@ export function renderBars(chart: Of<'bars'>, width: Width): Markup {
         base += p.y
         const w = x(base) - x0
         const ink = textOn(s.color)
-        return svg`<rect x="${x0}" y="${bandTop + 3}" width="${Math.max(0, w - 1)}" height="${bandH - 6}" fill="${fillVar(s.color)}"/>
-${w > v.text.length * 7 + 8 ? svg`<text x="${x0 + 4}" y="${bandTop + bandH / 2 + 4}" font-size="11.5" fill="${ink}"${attr('data-alt', v.alt)}>${v.text}</text>` : null}`
+        const length = Math.max(v.text.length, v.alt?.length ?? 0)
+        const prefix = w > (s.label.length + 1 + length) * 7.5 + 8 ? `${s.label} ` : ''
+        return svg`<rect x="${x0}" y="${bandTop + 3}" width="${w}" height="${bandH - 6}" fill="${fillVar(s.color)}"/>
+${w > length * 7.5 + 8 ? svg`<text x="${x0 + 4}" y="${bandTop + bandH / 2 + 4}" font-size="14" fill="${ink}"${attr('data-alt', v.alt && prefix + v.alt)}>${prefix}${v.text}</text>` : null}`
       }
       const by = grouped ? bandTop + 4 + j * barH : bandTop + (bandH - barH) / 2
       const fill = fillVar(chart.colors?.[k] ?? (hi && series.length === 1 ? 's1' : s.color))
       const x0 = x(Math.min(0, p.y))
       const x1 = x(Math.max(0, p.y))
-      const tw = v.text.length * (grouped ? 6.2 : 6.8)
+      const tw = Math.max(v.text.length, v.alt?.length ?? 0) * 7.3
       labelGaps.push(p.y >= 0 ? [by - 1, by + barH, x1 + 5, x1 + 5 + tw] : [by - 1, by + barH, x0 - 5 - tw, x0 - 5])
-      return svg`<rect x="${x0}" y="${by}" width="${Math.max(1, x1 - x0)}" height="${barH - 3}" fill="${fill}"/>
-<text x="${(p.y >= 0 ? x1 : x0) + (p.y >= 0 ? 5 : -5)}" y="${by + (barH - 3) / 2 + 4}" text-anchor="${p.y >= 0 ? 'start' : 'end'}" font-size="${grouped ? 11 : 12}" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3"${attr('data-alt', v.alt)}>${v.text}</text>`
+      return svg`<rect x="${x0}" y="${by}" width="${x1 - x0}" height="${barH - 3}" fill="${fill}"/>
+<text x="${(p.y >= 0 ? x1 : x0) + (p.y >= 0 ? 5 : -5)}" y="${by + (barH - 3) / 2 + 4}" text-anchor="${p.y >= 0 ? 'start' : 'end'}" font-size="14" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3"${attr('data-alt', v.alt)}>${v.text}</text>`
     })
     return svg`<g class="row"${tipAttr(tip)}>${label}${marks}</g>`
   })

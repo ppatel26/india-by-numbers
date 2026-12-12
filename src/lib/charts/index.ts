@@ -40,7 +40,8 @@ export function renderPlot(chart: Chart, view: 'chart' | 'map', width: Width): M
     case 'states':
       return view === 'map' ? renderTiles(chart, width) : renderRanked(chart, width)
     case 'dots':
-      return view === 'map' ? renderTiles(asStates(chart), width) : renderDots(chart, width)
+      if (view === 'map') return renderTiles(asStates(chart), width)
+      return chart.panels ? renderPanels(chart, width, renderDots) : renderDots(chart, width)
     case 'bars':
       return chart.panels ? renderPanels(chart, width, renderBars) : renderBars(chart, width)
     case 'pyramid':
