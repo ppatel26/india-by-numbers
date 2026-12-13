@@ -79,7 +79,8 @@ const survey = surveyGuide(chart)
     </div>
   )}
   {views.map((v) => {
-    const lazy = hidden || (v !== open && (v === 'table' || v === 'map'))
+    // On a chart's own page, keep the data table in the DOM so search engines and answer engines can read every row.
+    const lazy = hidden || (v !== open && (v === 'map' || (v === 'table' && !page)))
     return (
       <div class:list={['view', v]} id={`${id}-${v}`} role={views.length > 1 ? 'tabpanel' : undefined} aria-labelledby={views.length > 1 ? `${id}-tab-${v}` : undefined} hidden={v !== open}>
         {lazy ? (

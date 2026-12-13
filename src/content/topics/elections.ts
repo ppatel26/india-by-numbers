@@ -193,6 +193,7 @@ const assembly = (geography: string, label: string) => ({
 const topic: Topic = {
   slug: 'elections',
   name: 'Elections',
+  seoTitle: 'Elections in India: voters, turnout and seats',
   hindi: 'चुनाव',
   // Home tile (S01) lists two questions; the first is used here.
   question: 'What share of electors vote?',

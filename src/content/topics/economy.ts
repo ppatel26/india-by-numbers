@@ -867,6 +867,7 @@ const topic: Topic = {
                 kind: 'line',
                 slug: 'usd-inr-annual',
                 title: 'Rupees per US dollar, yearly average, 1950 to 2025-26',
+                seoTitle: 'USD to INR exchange rate, 1950 to 2025-26',
                 subtitle: 'IMF calendar years to 1969. RBI financial years from 1970-71.',
                 punches: { office: 'RBI · IMF', unit: '₹ per US$', period: '2025-26' },
                 status: ['Method break'],

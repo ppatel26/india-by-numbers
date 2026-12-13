@@ -194,6 +194,7 @@ const topic: Topic = {
             kind: 'line',
             slug: 'cpi-inflation',
             title: 'Consumer price inflation in India, January 1994 to October 2026',
+            seoTitle: 'India CPI inflation rate, 1994 to Oct 2026',
             subtitle: 'Prices for industrial workers (CPI-IW) to 2011, then rural and urban India (CPI Combined).',
             punches: { office: 'MoSPI · Labour Bureau', unit: '% y/y', period: 'OCT 2026' },
             status: ['Provisional', 'Method break'],

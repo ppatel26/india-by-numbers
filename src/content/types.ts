@@ -141,6 +141,8 @@ interface TimeNotes {
 interface ChartBase {
   slug: string
   title: string
+  /** Optional shorter or search-friendly <title> for the chart's own page; h1 stays title. */
+  seoTitle?: string
   subtitle: string
   /** Hallmark punches: office, unit, period. */
   punches: { office: string; unit: string; period: string }
@@ -420,6 +422,8 @@ export interface AboutTheData {
 export interface Topic {
   slug: TopicSlug
   name: string
+  /** Optional <title> for the topic page; default is `${name}: charts and data`. */
+  seoTitle?: string
   hindi: string
   /** One plain question for the home and topics lists. */
   question: string

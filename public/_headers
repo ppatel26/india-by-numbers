@@ -19,3 +19,12 @@
 
 /search.json
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/data/*
+  X-Robots-Tag: noindex
+
+/charts/*.csv
+  X-Robots-Tag: noindex
+
+/charts/*.json
+  X-Robots-Tag: noindex

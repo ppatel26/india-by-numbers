@@ -20,7 +20,7 @@ const { topic } = Astro.props
 const numbered = new Map(charts.filter((c) => c.topic.slug === topic.slug).map((c) => [c.chart.slug, c.number]))
 ---
 
-<Base title={`${topic.name}: charts and data`} description={prosePlain(topic.standfirst)} imageAlt={`${topic.name} in India: headline figures`}>
+<Base title={topic.seoTitle ?? `${topic.name}: charts and data`} description={prosePlain(topic.standfirst)} imageAlt={`${topic.name} in India: headline figures`}>
   <TopicHero topic={topic} />
   <MetaStrip topic={topic} />
   <div class="wrap layout">

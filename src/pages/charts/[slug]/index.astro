@@ -48,7 +48,7 @@ const related = [
 
 ---
 
-<Base title={chart.title} description={descriptionOf(chart)} imageAlt={`Chart: ${chart.title}`} type="article">
+<Base title={chart.seoTitle ?? chart.title} description={descriptionOf(chart)} imageAlt={`Chart: ${chart.title}`} type="article">
   <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData(placed, origin)).replace(/</g, '\\u003c')} />
   <div class="wrap page">
     <p class="crumbs"><TopicTag topic={topic} /> <span class="muted">/</span> <a href={`/${topic.slug}/#${partId(placed.partNo)}`}>{placed.part.title}</a></p>

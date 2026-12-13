@@ -22,7 +22,7 @@ const groups = [
 ]
 ---
 
-<Base title={states.title} description={states.intro}>
+<Base title={states.seoTitle ?? states.title} description={states.intro}>
   <PageHeader title={states.title} hindi={states.hindi} intro={states.intro} />
 
   <section class="wrap" aria-label="Map">
