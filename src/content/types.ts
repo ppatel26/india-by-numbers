@@ -29,6 +29,7 @@ export type Status = 'Provisional' | 'Projection' | 'Survey estimate' | 'Modelle
 
 /** Chart colours. `ink` is India, `s1` the selected state. See src/styles/tokens.css. */
 export type Color = 'ink' | 'slate' | 'other' | 's1' | 's2' | 's3' | 's4' | 's5' | 's6' | 's7' | 's8'
+  | 'year1' | 'year2' | 'year3' | 'year4' | 'rule'
 
 export interface Source {
   publisher: string
@@ -140,6 +141,8 @@ interface TimeNotes {
 interface ChartBase {
   slug: string
   title: string
+  /** Optional shorter or search-friendly <title> for the chart's own page; h1 stays title. */
+  seoTitle?: string
   subtitle: string
   /** Hallmark punches: office, unit, period. */
   punches: { office: string; unit: string; period: string }
@@ -238,6 +241,10 @@ export type Chart =
       /** Several values per row, as dots on one line: two periods, or women and men. */
       kind: 'dots'
       series: readonly Series[]
+      panels?: readonly Panel[]
+      order?: readonly string[]
+      labels?: Readonly<Record<string, string>>
+      rowHead?: string
       /** Column that names the rows. Default 'geography'. */
       by?: string
       /** Hollow ring for these series keys (earlier periods). */
@@ -415,6 +422,8 @@ export interface AboutTheData {
 export interface Topic {
   slug: TopicSlug
   name: string
+  /** Optional <title> for the topic page; default is `${name}: charts and data`. */
+  seoTitle?: string
   hindi: string
   /** One plain question for the home and topics lists. */
   question: string

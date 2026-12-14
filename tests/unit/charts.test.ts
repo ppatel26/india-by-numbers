@@ -114,9 +114,42 @@ describe('the newer chart kinds', () => {
   })
 })
 
+describe('proportional bars', () => {
+  it('labels a zero without drawing a bar for it', () => {
+    const { chart } = charts.find(c => c.chart.slug === 'lok-sabha-seats-women-mps-by-state')!
+    for (const width of ['wide', 'narrow'] as const) {
+      const kerala = renderPlot(chart, 'chart', width).html.split('data-tip="Kerala\n')[1]!.split('</g>')[0]!
+      const bars = [...kerala.matchAll(/<rect [^>]*width="([\d.]+)"/g)]
+      expect(Number(bars[0]![1])).toBeGreaterThan(0)
+      expect(bars[1]![1]).toBe('0')
+      expect(kerala).toContain('>0</text>')
+    }
+  })
+
+  it('ranks receipts and spending separately in the mobile budget', () => {
+    const { chart } = charts.find(c => c.chart.slug === 'central-government-money')!
+    const html = renderPlot(chart, 'chart', 'narrow').html
+    const lists = html.split('Where it goes')
+    expect(lists).toHaveLength(2)
+    for (const list of lists) {
+      const widths = [...list.matchAll(/<rect [^>]*width="([\d.]+)"/g)].map(m => Number(m[1]))
+      expect(widths.length).toBeGreaterThan(1)
+      expect(widths).toEqual([...widths].sort((a, b) => b - a))
+    }
+  })
+})
+
 describe('sortable table columns', () => {
   const chart = (slug: string) => charts.find((c) => c.chart.slug === slug)!.chart
   const firsts = (slug: string) => sortOf(chart(slug), tableOf(chart(slug))).map((s) => s?.first)
+  it('rounds IMF values for readers without changing the numeric sort key', () => {
+    const annual = chart('usd-inr-annual')
+    const table = tableOf(annual)
+    const row = table.rows.findIndex((r) => r.head === '1950')
+    const column = table.rows[row]!.cells.findIndex((c) => c.raw === '4.7619000037619')
+    expect(table.rows[row]!.cells[column]?.shown.text).toBe('₹4.76')
+    expect(sortOf(annual, table)[column + 1]?.keys[row]).toBe('4.7619000037619')
+  })
   it('sort numbers and state names, not intervals or text, and rank 1 first', () => {
     expect(firsts('maternal-mortality-by-state')).toEqual(['ascending', 'descending', undefined, 'descending', 'ascending'])
     expect(firsts('patent-applications-by-field')).toEqual([undefined, undefined, 'descending', 'descending'])

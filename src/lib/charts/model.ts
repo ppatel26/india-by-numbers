@@ -3,7 +3,7 @@ import type { Chart, Color, Format, Series } from '~/content/types'
 import { latest, points, type Point } from '~/lib/data'
 import { INDIA, places, type Place } from '~/lib/geography'
 import { decimalsOf, formatNumber, type Shown } from '~/lib/format'
-import { parsePeriod } from '~/lib/period'
+import { longPeriod, parsePeriod } from '~/lib/period'
 import { flowSeries } from './flows'
 
 export interface SeriesData {
@@ -108,9 +108,15 @@ export function byState(chart: Chart, key?: string): Of<'states'> | undefined {
 export function timelineOf(chart: Of<'states'>): { label: string; chart: Of<'states'> }[] {
   const tl = chart.timeline
   if (!tl) return []
+  const latestPeriod = longPeriod(tl.values.at(-1)!)
   return tl.values.map((v) => ({
     label: parsePeriod(v).label,
-    chart: { ...chart, slug: `${chart.slug}-${v}`, data: { ...chart.data, where: { ...chart.data.where, [tl.column]: v } } },
+    chart: {
+      ...chart,
+      title: chart.title.replace(latestPeriod, longPeriod(v)),
+      slug: `${chart.slug}-${v}`,
+      data: { ...chart.data, where: { ...chart.data.where, [tl.column]: v } },
+    },
   }))
 }
 
@@ -157,9 +163,9 @@ export const show = (chart: Chart, pt: Point, s?: { format?: Format }): Shown =>
 export const tipLine = (chart: Chart, s: SeriesData, p: Point | undefined): string =>
   `${s.label}: ${p && p.y !== null ? show(chart, p, s).text + (p.note ? ` (${p.note})` : '') : 'No data'}`
 
-/** A value with all its published digits, for tables: no rounding to the chart's decimals, no crore. */
-export const exact = (chart: Chart, pt: Point, s?: { format?: Format }): Shown =>
-  formatNumber(pt.y!, { ...(s?.format ?? chart.format), decimals: undefined, scale: 'none' }, pt.raw)
+/** Use the unabridged number for state readouts, even when the tile uses a compact form. */
+export const exact = (chart: Chart, pt: Point): Shown =>
+  formatNumber(pt.y!, { ...chart.format, decimals: undefined, scale: 'none' }, pt.raw)
 
 /** Decimals for gaps from India: the most any published value has, so whole-number data gets whole-number gaps. */
 export const gapDecimals = (data: StateData): number =>

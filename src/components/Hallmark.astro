@@ -31,7 +31,7 @@ const mark: Record<Status, string> = {
     <Seal size={16} />
     <span class="visually-hidden">Checked {formatDate(checked)}</span>
   </a>
-  <span class="punch">{period}</span>
+  <span class="punch" data-hallmark-period>{period}</span>
   {status.map((s) => <span class:list={['status', mark[s]]}>{s}</span>)}
 </div>
 

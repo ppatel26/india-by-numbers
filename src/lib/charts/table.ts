@@ -6,7 +6,7 @@ import { decimalsOf, fmt, formatNumber, type Shown } from '~/lib/format'
 import { INDIA, isPlace, places } from '~/lib/geography'
 import { seq, type Token } from '~/lib/tokens'
 import { rowName } from './dots'
-import { exact, gapDecimals, gapFormat, seriesOf, standing, statesOf, type Of, type SeriesData } from './model'
+import { gapDecimals, gapFormat, seriesOf, standing, statesOf, type Of, type SeriesData } from './model'
 import { checkFlows, nodeName } from './flows'
 import { scatterData } from './scatter'
 import { changeFormat, slopeRows } from './slope'
@@ -28,10 +28,12 @@ export interface TableModel {
 const none: Cell = { shown: { text: 'No data' }, raw: '' }
 const dash: Cell = { shown: { text: '–' }, raw: '' }
 
-/** A table cell: every published digit, and the value's note when it has one. */
+/** Keep raw precision for sorting and downloads. Round long decimal tails only for display. */
 function cell(chart: Chart, p: Point | undefined, s?: SeriesData): Cell {
   if (!p || p.y === null) return none
-  const v = exact(chart, p, s)
+  const format = s?.format ?? chart.format
+  const decimals = decimalsOf(p.raw) > 4 ? format?.decimals ?? 2 : undefined
+  const v = formatNumber(p.y, { ...format, decimals, scale: 'none' }, p.raw)
   return p.note ? { shown: { text: `${v.text} (${p.note})`, alt: v.alt && `${v.alt} (${p.note})` }, raw: p.raw } : { shown: v, raw: p.raw }
 }
 
@@ -76,13 +78,12 @@ export function tableOf(chart: Chart): TableModel {
     case 'bars':
     case 'pyramid': {
       const series = seriesOf(chart)
-      const bars = chart.kind === 'bars' ? chart : undefined
-      // A bar chart's table follows the chart's own row order, including rows it marks as missing.
-      const keys = bars?.order ? [...bars.order] : [...new Set(series.flatMap((s) => s.points.map((p) => p.x)))]
+      const categories = chart.kind === 'pyramid' ? undefined : chart
+      const keys = categories?.order ? [...categories.order] : [...new Set(series.flatMap((s) => s.points.map((p) => p.x)))]
       // India comes first, as in the chart: a reference, not one of the states.
       if (chart.kind === 'dots' && keys.includes(INDIA)) keys.sort((a, b) => Number(b === INDIA) - Number(a === INDIA))
-      const label = bars ? (k: string) => bars.labels?.[k] ?? rowName(k, false) : (k: string) => rowName(k, false)
-      const head = bars?.rowHead ?? (chart.kind === 'pyramid' ? 'Age group' : chart.kind === 'dots' && (chart.by ?? 'geography') === 'geography' ? 'State or UT' : 'Category')
+      const label = (k: string) => categories?.labels?.[k] ?? rowName(k, false)
+      const head = categories?.rowHead ?? (chart.kind === 'pyramid' ? 'Age group' : chart.kind === 'dots' && (chart.by ?? 'geography') === 'geography' ? 'State or UT' : 'Category')
       return {
         columns: [head, ...series.map((s) => s.label)],
         // A category missing from a series (a party that did not stand) is a dash, not missing data;
@@ -91,7 +92,7 @@ export function tableOf(chart: Chart): TableModel {
           key: k,
           head: label(k),
           cells: series.map((s) =>
-            s.points.some((p) => p.x === k) ? cell(chart, s.points.find((p) => p.x === k), s) : bars?.missing?.[k] ? { shown: { text: bars.missing[k]! }, raw: '' } : dash,
+            s.points.some((p) => p.x === k) ? cell(chart, s.points.find((p) => p.x === k), s) : categories?.missing?.[k] ? { shown: { text: categories.missing[k]! }, raw: '' } : dash,
           ),
         })),
       }
@@ -295,7 +296,7 @@ function observations(chart: Chart): { entity: string; series: string; pt: Point
   }
   if (chart.kind === 'sankey')
     return checkFlows(chart).map((f) => ({ entity: nodeName(chart, f.from), series: `To ${nodeName(chart, f.to)}`, pt: { x: `${f.from}|${f.to}`, label: '', t: NaN, y: f.value, raw: f.raw, row: f.row } }))
-  const name = chart.kind === 'bars' || chart.kind === 'treemap' ? (k: string) => chart.labels?.[k] ?? rowName(k) : rowName
+  const name = chart.kind === 'bars' || chart.kind === 'dots' || chart.kind === 'treemap' ? (k: string) => chart.labels?.[k] ?? rowName(k) : rowName
   // Over time, the row's place names the entity; by category, the category does.
   const time = chart.kind === 'line' || chart.kind === 'columns' || chart.kind === 'area'
   const entity = (pt: Point) => (time ? rowName(pt.row.geography ?? 'india') : name(pt.x))

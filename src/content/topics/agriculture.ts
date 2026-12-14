@@ -52,11 +52,11 @@ const LAND_LABELS: Readonly<Record<string, string>> = {
   ...Object.fromEntries(LAND_CLASSES.map((c) => [c, c.replace(/^less/, 'Less').replace(/^more/, 'More')])),
 }
 
-/** Sources of income in Statement 5.1A, in its order. */
+/** Sources of income in Statement 5.1A, with crops on the baseline. */
 const INCOME_SOURCES = [
+  ['crop production', 'Crop production', 's4'],
   ['wages', 'Wages and salaries', 's2'],
   ['leasing out of land', 'Rent from land leased out', 's7'],
-  ['crop production', 'Crop production', 's4'],
   ['farming of animals', 'Farming of animals', 's5'],
   ['non-farm business', 'Non-farm business', 's6'],
 ] as const satisfies readonly (readonly [string, string, Color])[]
@@ -86,10 +86,10 @@ const HOLDING_SIZES = [
 
 /** The rounds of Statement 2.9, one series each: 2002-03 has a kharif and a rabi value. */
 const HOLDING_ROUNDS = [
-  ['2018-19', '', '2018-19', 's4'],
-  ['2012-13', '', '2012-13', 's5'],
-  ['2002-03', 'kharif', '2002-03, kharif season', 's1'],
-  ['2002-03', 'rabi', '2002-03, rabi season', 's6'],
+  ['2002-03', 'kharif', '2002-03, kharif season', 'year1'],
+  ['2002-03', 'rabi', '2002-03, rabi season', 'year2'],
+  ['2012-13', '', '2012-13', 'year3'],
+  ['2018-19', '', '2018-19', 'year4'],
 ] as const satisfies readonly (readonly [string, string, string, Color])[]
 
 const holdingSeries = (measure: string, prefix: string): Series[] =>
@@ -432,7 +432,7 @@ const topic: Topic = {
             stacked: true,
             axis: { min: 0, max: 100 },
             series: [
-              { key: 'non-institutional', label: 'Moneylenders, relatives and other non-institutional sources', color: 's1', file: LOANS, where: { source: 'all non-institutional sources' }, x: 'geography' },
+              { key: 'non-institutional', label: 'Non-institutional sources, including moneylenders', color: 's1', file: LOANS, where: { source: 'all non-institutional sources' }, x: 'geography' },
               { key: 'institutional', label: 'Banks, co-operatives and other institutions', color: 's5', file: LOANS, where: { source: 'all institutional sources' }, x: 'geography' },
             ],
             know: [

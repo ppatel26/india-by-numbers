@@ -55,7 +55,9 @@ export function renderLine(chart: Of<'line'>, width: Width): Markup {
   const panels: Panel[] = chart.panels
     ? chart.panels.map((p) => ({ label: p.label, series: all.filter((s) => p.series.includes(s.key)) }))
     : [{ series: all }]
-  const narrow = width === 'narrow'
+  const narrow = width === 'narrow' || width === 'half'
+  const times = all.flatMap((s) => s.points.map((p) => p.t))
+  const domain: [number, number] = [Math.min(...times), Math.max(...times)]
   // At most four panels to a row; more wrap to the next row.
   const perRow = narrow ? 1 : Math.min(4, panels.length)
   const W = WIDTH[width]
@@ -71,7 +73,7 @@ export function renderLine(chart: Of<'line'>, width: Width): Markup {
     const oy = Math.floor(i / perRow) * (panelH + 24)
     const own = chart.panels?.[i]?.own
     const scaleOn = own ? panel.series.flatMap((s) => s.points.flatMap((p) => (p.y === null ? [] : [p.y]))) : [...values, ...extra]
-    return svg`<g transform="translate(${ox},${oy})">${linePanel(chart, panel, panelW, panelH, scaleOn, narrow, panels.length > 1, own)}</g>`
+    return svg`<g transform="translate(${ox},${oy})">${linePanel(chart, panel, panelW, panelH, scaleOn, domain, narrow, panels.length > 1, own)}</g>`
   })
   // Small multiples carry no end labels, so two or more series need a key above the panels.
   // One entry per name and colour. A colour worn by several names is each panel's own series,
@@ -79,7 +81,7 @@ export function renderLine(chart: Of<'line'>, width: Width): Markup {
   const named = [...new Map(all.map((s) => [`${s.label}|${s.color}`, s])).values()]
   const seen = named.filter((s) => named.filter((o) => o.color === s.color).length === 1)
   const keyRows: SeriesData[][] = []
-  if (panels.length > 1 && seen.length > 1) {
+  if (panels.length > 1 && seen.length > 1 && panels.some((p) => p.series.some((s) => s.label !== p.label))) {
     let used = 0
     for (const item of seen) {
       const width = legendItemWidth(item.label)
@@ -100,8 +102,17 @@ export function renderLine(chart: Of<'line'>, width: Width): Markup {
   )
 }
 
-function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values: number[], narrow: boolean, small: boolean, own = false): Markup {
+function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values: number[], domain: [number, number], narrow: boolean, small: boolean, own = false): Markup {
   const endLabels = !small
+  // A single measure can span several survey designs. Report its latest observed level
+  // beside the trend, even when panels use different vertical scales.
+  const latest = panel.label && panel.series.every((s) => s.label === panel.label)
+    ? panel.series.flatMap((s) => {
+        const p = s.points.findLast((p) => p.y !== null)
+        return p ? [{ p, s }] : []
+      }).sort((a, b) => b.p.t - a.p.t)[0]
+    : undefined
+  const level = latest && show(chart, latest.p, latest.s)
   // End labels need room for the longest name or "value in period" line (about 7 px a character).
   const lastLine = (s: SeriesData) => {
     const p = s.points.findLast((q) => q.y !== null)
@@ -110,7 +121,7 @@ function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values
     // Room for the longer of the two number forms, so the switch never runs a label off the frame.
     return Math.max(v.text.length, v.alt?.length ?? 0) + (narrow ? 0 : 1 + when(p.label).length)
   }
-  const labelRoom = Math.max(...panel.series.map((s) => Math.max(s.label.length, lastLine(s))), 8) * 7 + 12
+  const labelRoom = Math.max(...panel.series.map((s) => Math.max(s.label.length, lastLine(s))), 8) * 7.6 + 12
   // A panel on its own scale may also have its own unit (enrolment in crore beside ratios).
   const f = own ? (panel.series[0]?.format ?? chart.format) : chart.format
   const axis = own ? undefined : chart.y
@@ -119,7 +130,8 @@ function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values
   // The key names the band; each reference line is labelled at its own right end.
   const keyed = !!chart.band
   const ruled = (chart.breaks ?? []).length + (chart.markers ?? []).length > 0
-  const top = (panel.label ? 34 : 16) + (keyed ? 24 : 0) + (ruled ? 24 : 0)
+  const heading = latest ? 52 : panel.label ? 34 : 16
+  const top = heading + (keyed ? 24 : 0) + (ruled ? 24 : 0) + (chart.spans?.length ? 24 : 0)
   // On a phone the names wrap to two lines: the column takes only the width the longest of those
   // lines or the longest value needs, and the plot keeps the rest.
   const twoLines = (label: string): number => {
@@ -127,11 +139,10 @@ function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values
     while (wrapLines(label, c, Infinity).length > 2) c++
     return c
   }
-  const phoneRoom = Math.max(...panel.series.map((s) => Math.max(twoLines(s.label), lastLine(s))), 6) * 7 + 12
+  const phoneRoom = Math.max(...panel.series.map((s) => Math.max(twoLines(s.label), lastLine(s))), 6) * 7.6 + 16
   const m = { top, right: endLabels ? Math.min(labelRoom, narrow ? phoneRoom : Infinity, W * (narrow ? 0.4 : 0.22)) : 12, bottom: 28, left: yRoom(values, axis, f) }
   const pts = panel.series.flatMap((s) => s.points)
-  const ts = pts.map((p) => p.t)
-  const x = scaleLinear().domain([Math.min(...ts), Math.max(...ts)]).range([m.left, W - m.right])
+  const x = scaleLinear().domain(domain).range([m.left, W - m.right])
   const y = yScale(values, [H - m.bottom, m.top], axis)
   const ticks = yTicks(y, axis)
   const sorted = [...new Map(pts.map((p) => [p.x, p])).values()].sort((a, b) => a.t - b.t)
@@ -146,7 +157,7 @@ function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values
   // base, an old survey design) is named in the tooltip and the table instead. A long name wraps
   // to the room at the right, so it never runs off the frame.
   const room = m.right - 8
-  const perLine = Math.max(8, Math.floor(room / 7))
+  const perLine = Math.max(8, Math.floor(room / 7.6))
   const endItems = endLabels
     ? panel.series.flatMap((s) => {
         const last = s.points.findLast((p) => p.y !== null)
@@ -167,8 +178,8 @@ function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values
     // A label pushed away from its dot gets a short grey connector, so it never reads as data.
     const moved = Math.abs(ly + 3 - y(p.y!)) > 9
     return svg`${moved ? svg`<path d="M${x(p.t) + 3} ${y(p.y!)}L${x(p.t) + 6} ${ly + 3}" stroke="var(--slate)" fill="none"/>` : null}<circle cx="${x(p.t)}" cy="${y(p.y!)}" r="3" fill="${colorVar(s.color)}"/>
-${names.map((n, i) => svg`<text x="${x(p.t) + 8}" y="${ly - 2 + i * 14}" font-size="12.5" font-weight="600" fill="var(--ink)">${n}</text>`)}
-<text x="${x(p.t) + 8}" y="${ly - 2 + names.length * 14}" font-size="12.5" fill="var(--ink)"${attr('data-alt', alt)}>${value}</text>`
+${names.map((n, i) => svg`<text x="${x(p.t) + 8}" y="${ly - 2 + i * 14}" font-size="14" font-weight="600" fill="var(--ink)">${n}</text>`)}
+<text x="${x(p.t) + 8}" y="${ly - 2 + names.length * 14}" font-size="14" fill="var(--ink)"${attr('data-alt', alt)}>${value}</text>`
   })
 
   const notes = timeNotes(chart, {
@@ -182,6 +193,7 @@ ${names.map((n, i) => svg`<text x="${x(p.t) + 8}" y="${ly - 2 + i * 14}" font-si
     left: m.left,
     right: W - m.right,
     series: panel.series,
+    spanY: heading - 2,
     endLabeled,
     avoid: endBoxes,
     edge: W,
@@ -201,13 +213,13 @@ ${names.map((n, i) => svg`<text x="${x(p.t) + 8}" y="${ly - 2 + i * 14}" font-si
 ${note(right - 4, y(r.y) - 5, r.label, 'end')}`
   })
   // The key names the band and the reference lines above the plot, not on top of the lines.
-  const keyY = (panel.label ? 34 : 16) + 6
+  const keyY = heading + (chart.spans?.length ? 24 : 0) + 6
   let kx = m.left
   const key = keyed
     ? svg`${band ? (() => {
         const at = kx
         kx += 26 + band.label.length * 6.6 + 18
-        return svg`<rect x="${at}" y="${keyY - 9}" width="18" height="12" fill="var(--band)" stroke="var(--rule)"/><text x="${at + 24}" y="${keyY + 1}" font-size="12" fill="var(--slate)">${band.label}</text>`
+        return svg`<rect x="${at}" y="${keyY - 9}" width="18" height="12" fill="var(--band)" stroke="var(--rule)"/><text x="${at + 24}" y="${keyY + 1}" font-size="14" fill="var(--slate)">${band.label}</text>`
       })() : null}`
     : null
 
@@ -234,7 +246,8 @@ ${note(right - 4, y(r.y) - 5, r.label, 'end')}`
       const half = noteWidth('No data') / 2 + 4
       const a0 = Math.min(x0, (x0 + x1) / 2 - half)
       const a1 = Math.max(x1, (x0 + x1) / 2 + half)
-      if (!missing || x1 - x0 < 50 || taken.some(([p, q]) => a0 < q && a1 > p)) return []
+      const explained = chart.spans?.some((span) => (tOf.get(span.from) ?? -Infinity) > a.t && (tOf.get(span.to) ?? Infinity) < b.t)
+      if (!missing || explained || x1 - x0 < half * 2 || taken.some(([p, q]) => a0 < q && a1 > p)) return []
       taken.push([a0, a1])
       const ly = Math.max(m.top + 12, (y(a.y!) + y(b.y!)) / 2 - 8)
       return [note((x0 + x1) / 2, ly, 'No data', 'middle', colorVar(s.color))]
@@ -242,24 +255,36 @@ ${note(right - 4, y(r.y) - 5, r.label, 'end')}`
   })
 
   const byLabel = Map.groupBy(panel.series, (s) => `${s.label}|${s.color}`)
+  // Reused labels (e.g. Women and Men for several indicators) need the panel name in
+  // a shared readout. A benchmark repeated verbatim in every panel stays unqualified.
+  const groups = [...byLabel.values()].map((group) => {
+    const ambiguous = small && chart.series.some((s) => s.label === group[0]!.label && !panel.series.some((p) => p.key === s.key))
+    return { group, prefix: ambiguous ? `${panel.label?.split(',')[0]} · ` : '' }
+  })
   const hits = sorted.map((p, i) => {
     const prev = sorted[i - 1]
     const next = sorted[i + 1]
     const x0 = prev ? (x(prev.t) + x(p.t)) / 2 : x(p.t) - 4
     const x1 = next ? (x(next.t) + x(p.t)) / 2 : x(p.t) + 4
-    const lines = () => [...byLabel.values()].flatMap((group) => {
+    const lines = () => groups.flatMap(({ group, prefix }) => {
       const available = group.flatMap((s) => {
         const point = s.points.find((q) => q.x === p.x && q.y !== null)
-        return point ? [tipLine(chart, s, point)] : []
+        return point ? [prefix + tipLine(chart, s, point)] : []
       })
-      return available.length ? available : [tipLine(chart, group[0]!, undefined)]
+      return available.length ? available : [prefix + tipLine(chart, group[0]!, undefined)]
     })
-    return hit(x0, m.top, x1 - x0, H - m.top - m.bottom, () => [p.label, ...lines()].join('\n'))
+    return hit(x0, m.top, x1 - x0, H - m.top - m.bottom, () => [p.label, ...lines()].join('\n'), small ? p.x : undefined)
   })
 
-  return svg`${panel.label ? svg`<text x="${m.left}" y="14" font-size="13" font-weight="600" fill="var(--ink)">${panel.label}</text>` : null}
+  // Sparse survey rounds bunch at the end. In a small trend panel, give the
+  // first and last observations priority over intermediate calendar ticks.
+  const timeLabels = latest && sorted.length > 1 && sorted.length <= 20
+    ? [sorted[0]!, sorted.at(-1)!].map((p) => ({ x: x(p.t), label: p.label }))
+    : timeTicks(sorted, x, Math.min(narrow || small ? 5 : 8, tickRoom(W - m.left - m.right, sorted.at(-1)?.label ?? '2026')), narrow ? 3 : 0)
+  return svg`${panel.label ? svg`<text x="0" y="14" font-size="14" font-weight="600" fill="var(--ink)">${panel.label}</text>` : null}
+${latest && level ? svg`<text x="0" y="33" font-size="14" fill="var(--ink)">${latest.p.label}: <tspan font-weight="600"${attr('data-alt', level.alt)}>${level.text}</tspan></text>` : null}
 ${key}${bandEl}${yGrid(y, ticks, m.left, W - m.right, f)}${refs}${notes.under}
-${xLabels(timeTicks(sorted, x, Math.min(narrow || small ? 5 : 8, tickRoom(W - m.left - m.right, sorted.at(-1)?.label ?? '2026')), narrow ? 3 : 0), H - m.bottom, { left: m.left, right: W - m.right })}
+${xLabels(timeLabels, H - m.bottom, { left: m.left, right: W - m.right })}
 ${noData}${lines}${notes.over}${ends}<g class="hits">${hits}</g>`
 }
 
@@ -269,4 +294,3 @@ function extend(s: SeriesData, to: string): SeriesData {
   if (!last || last.x >= to) return s
   return { ...s, points: [...s.points, { ...last, x: to, label: parsePeriod(to).label, t: parsePeriod(to).t }] }
 }
-

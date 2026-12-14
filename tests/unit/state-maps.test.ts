@@ -1,0 +1,74 @@
+import { describe, expect, it } from 'vitest'
+import { charts, placed } from '~/content'
+import { renderPlot, viewsOf } from '~/lib/charts'
+import { byState, statesOf } from '~/lib/charts/model'
+import { flagged, surveyGuide, warningKey } from '~/lib/charts/survey'
+
+const chart = (slug: string) => placed(slug).chart
+
+describe('tile maps', () => {
+  it('keeps both number modes short without shrinking phone text', () => {
+    for (const { chart } of charts) {
+      if (!viewsOf(chart).includes('map')) continue
+      const map = renderPlot(chart, 'map', 'narrow').html
+      expect(map, chart.slug).not.toMatch(/undefined|NaN/)
+      const labels = [...map.matchAll(/text-anchor="middle" font-size="14"[^>]*?\bfill="[^"]+"(?: data-alt="([^"]+)")?>([^<]+)<\/text>/g)]
+      expect(labels, chart.slug).toHaveLength(36)
+      for (const [, alt, value] of labels) {
+        for (const label of [value, alt].filter(Boolean)) {
+          expect(label, chart.slug).toMatch(/^(–|-?[\d.]+(k|M|L|Cr)?)$/)
+          expect(label!.length, `${chart.slug}: ${label}`).toBeLessThanOrEqual(5)
+        }
+      }
+    }
+  })
+
+  it.each(['human-trafficking', 'patent-applications', 'factory-jobs', 'small-firm-workers', 'renewable-capacity'])('%s uses area for totals, with neutral tiles', measure => {
+    const c = byState(chart(`${measure}-by-state`))!
+    const map = renderPlot(c, 'map', 'narrow').html
+    const { values } = statesOf(c)
+    const max = Math.max(...values.map(v => v.pt?.y ?? 0))
+    expect(map).toContain('Circle area shows the total')
+    for (const { place, pt } of values) {
+      const tile = map.split(`data-geo="${place.slug}"`)[1]!.split('</a>')[0]!
+      if (pt?.y != null) expect(tile).toContain('fill="var(--grid)"')
+      if (!pt?.y) expect(tile).not.toContain('<circle')
+      else expect(Number(tile.match(/<circle [^>]* r="([\d.]+)"/)?.[1])).toBeCloseTo(14 * Math.sqrt(pt.y / max), 2)
+    }
+  })
+
+  it('retains the original precision in tooltips', () => {
+    expect(renderPlot(chart('renewable-capacity-by-state'), 'map', 'narrow').html).toContain('Andhra Pradesh: 17,678.66 MW')
+  })
+})
+
+describe('survey comparisons', () => {
+  it('keeps the published relative standard errors aligned with dot series and states', () => {
+    const guide = surveyGuide(chart('household-spending-by-state'))!
+    expect(guide.labels).toEqual(['Rural', 'Urban'])
+    expect(guide.rows.find(r => r.name === 'Telangana')!.values).toEqual(['2.07', '16.87'])
+    expect(guide.note).toContain('16.87% (Telangana, Urban)')
+    expect(surveyGuide(chart('household-debt-by-state'))!.rows).toHaveLength(18)
+  })
+
+  it('does not extend measure-specific warnings to unrelated surveys or projections', () => {
+    for (const slug of ['unemployment-by-state', 'stunting-by-state', 'fertility-rate-by-state', 'food-share-by-state']) {
+      const guide = surveyGuide(chart(slug))!
+      expect(guide.note).toBeTruthy()
+      expect(warningKey(chart(slug))).toBeUndefined()
+    }
+    expect(surveyGuide(chart('fertility-rate-by-state-projected'))).toBeUndefined()
+    expect(surveyGuide(chart('maternal-mortality-by-state'))?.note).toContain('95%')
+  })
+
+  it('uses the NSS error column and SRS pooling basis to identify specific rows', () => {
+    const flags = (slug: string) => {
+      const c = byState(chart(slug))!
+      return statesOf(c).values.filter(v => v.pt && flagged(c, v.pt)).map(v => v.place.slug).sort()
+    }
+    expect(flags('disability-by-state')).toEqual(['andaman-nicobar', 'arunachal-pradesh', 'chandigarh', 'goa', 'lakshadweep'])
+    expect(flags('infant-mortality-by-state')).toHaveLength(15)
+    expect(flags('women-labour-force-by-state')).toHaveLength(5)
+    expect(flags('unemployment-by-state')).toHaveLength(0)
+  })
+})

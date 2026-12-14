@@ -194,6 +194,7 @@ const topic: Topic = {
             kind: 'line',
             slug: 'cpi-inflation',
             title: 'Consumer price inflation in India, January 1994 to October 2026',
+            seoTitle: 'India CPI inflation rate, 1994 to Oct 2026',
             subtitle: 'Prices for industrial workers (CPI-IW) to 2011, then rural and urban India (CPI Combined).',
             punches: { office: 'MoSPI · Labour Bureau', unit: '% y/y', period: 'OCT 2026' },
             status: ['Provisional', 'Method break'],
@@ -401,22 +402,7 @@ const topic: Topic = {
               'Restaurants and accommodation services': 'Restaurants and hotels',
               'Recreation, sport and culture': 'Recreation and culture',
             },
-            // A colour for each division. The palette has eight slots, so the four smallest divisions reuse
-            // a slot of a division that never touches them, at any width.
-            colors: {
-              'Food and beverages': 's6',
-              'Housing, water, electricity, gas and other fuels': 's5',
-              Transport: 's4',
-              'Clothing and footwear': 's7',
-              Health: 's1',
-              'Personal care, social protection and miscellaneous goods and services': 's3',
-              'Furnishings, household equipment and routine household maintenance': 's2',
-              'Restaurants and accommodation services': 's8',
-              'Information and communication': 's6',
-              'Education services': 's4',
-              'Paan, tobacco and intoxicants': 's7',
-              'Recreation, sport and culture': 's2',
-            },
+            colors: { 'Food and beverages': 's6' },
             series: [
               {
                 key: 'weight',
@@ -568,10 +554,10 @@ const topic: Topic = {
             sources: [CPI_RELEASE, CPI_2012_API, CPI_API, CPI_2010_PAPER, ...CPI_2010_RURAL_RELEASES, ...CPI_2010_LATE_RELEASES],
             format: { unit: '%' },
             series: [
-              { key: 'rural-back', label: 'Rural, base 2012=100', color: 's8', file: RURAL_URBAN, where: { sector: 'rural', series: 'back series' } },
-              { key: 'rural-2010', label: 'Rural, base 2010=100', color: 's8', file: CPI_2010, where: { sector: 'rural', group: 'General' } },
-              { key: 'rural-2012', label: 'Rural, base 2012=100', color: 's8', file: RURAL_URBAN, where: { sector: 'rural', base: '2012=100', series: 'current series' } },
-              { key: 'rural-2024', label: 'Rural', color: 's8', file: RURAL_URBAN, where: { sector: 'rural', base: '2024=100' } },
+              { key: 'rural-back', label: 'Rural, base 2012=100', color: 's4', file: RURAL_URBAN, where: { sector: 'rural', series: 'back series' } },
+              { key: 'rural-2010', label: 'Rural, base 2010=100', color: 's4', file: CPI_2010, where: { sector: 'rural', group: 'General' } },
+              { key: 'rural-2012', label: 'Rural, base 2012=100', color: 's4', file: RURAL_URBAN, where: { sector: 'rural', base: '2012=100', series: 'current series' } },
+              { key: 'rural-2024', label: 'Rural', color: 's4', file: RURAL_URBAN, where: { sector: 'rural', base: '2024=100' } },
               { key: 'urban-back', label: 'Urban, base 2012=100', color: 's5', file: RURAL_URBAN, where: { sector: 'urban', series: 'back series' } },
               { key: 'urban-2010', label: 'Urban, base 2010=100', color: 's5', file: CPI_2010, where: { sector: 'urban', group: 'General' } },
               { key: 'urban-2012', label: 'Urban, base 2012=100', color: 's5', file: RURAL_URBAN, where: { sector: 'urban', base: '2012=100', series: 'current series' } },

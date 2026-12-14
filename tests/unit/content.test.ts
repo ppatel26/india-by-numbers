@@ -13,7 +13,7 @@ import { rows } from '~/lib/data'
 import { formatDate } from '~/lib/period'
 import { upcoming } from '~/lib/releases'
 import { SITE } from '~/lib/site'
-import { picksOf } from '~/lib/metadata'
+import { answerOf, descriptionOf, picksOf } from '~/lib/metadata'
 import { isGated, GATED } from '~/content/gated'
 import releases from '~/content/pages/releases'
 import sourcesPage from '~/content/pages/sources'
@@ -63,6 +63,14 @@ describe('every chart', () => {
       }
       expect(chart.punches.period, chart.slug).not.toMatch(/\b'\d{2}\b/)
     }
+  })
+  it('keeps chart search descriptions within 160 characters and leads with the latest period', () => {
+    for (const { chart } of charts) {
+      const desc = descriptionOf(chart)
+      expect(desc.length, `${chart.slug}: ${desc}`).toBeLessThanOrEqual(160)
+    }
+    expect(answerOf(placed('literacy-by-state').chart)).toContain('(2025).')
+    expect(answerOf(placed('improved-drinking-water-by-state').chart)).toContain('(2022-23).')
   })
 })
 

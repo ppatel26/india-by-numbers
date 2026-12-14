@@ -331,16 +331,16 @@ const industrySeries = (
 /** Time Use Survey: one series per sex and survey year, for India, rural plus urban, ages 15-59. */
 const timeUseActivities = ['employment', 'unpaid domestic services', 'unpaid caregiving'] as const
 const timeUseLabels = {
-  employment: 'Paid work (employment and related)',
-  'unpaid domestic services': 'Unpaid domestic services',
-  'unpaid caregiving': 'Unpaid caregiving',
+  employment: 'Paid work',
+  'unpaid domestic services': 'Unpaid housework',
+  'unpaid caregiving': 'Unpaid care',
 } as const
 const timeUseSeries = (measure: string): Series[] =>
   (['female', 'male'] as const).flatMap((sex) =>
     (['2019', '2024'] as const).map((period) => ({
       key: `${sex}-${period}`,
       label: `${sex === 'female' ? 'Women' : 'Men'}, ${period}`,
-      color: period === '2019' ? 'other' : sex === 'female' ? 's3' : 's2',
+      color: sex === 'female' ? 's3' : 's2',
       file: TIME_USE,
       where: { geography: 'india', period, sex, sector: 'rural+urban', age_group: '15-59', measure },
       x: 'activity',
@@ -548,23 +548,24 @@ const topic: Topic = {
       blocks: [
         {
           chart: {
-            kind: 'bars',
+            kind: 'dots',
             slug: 'time-use-paid-unpaid-work',
             checked: '2026-11-25',
             title: 'Time spent on paid and unpaid work by women and men, 2019 and 2024',
             subtitle: 'Average minutes a day for those who did each activity, ages 15-59, rural and urban India.',
             punches: { office: 'MoSPI', unit: 'min 15-59', period: '2024' },
             status: ['Survey estimate'],
-            note: 'Each bar is the average for people who did the activity on the survey day. People who did not are left out.',
+            note: 'Each dot is the average for people who did the activity on the survey day. People who did not are left out.',
             sources: [tus2024, tus2019],
             format: { decimals: 0, suffix: ' min' },
             by: 'activity',
+            hollow: ['female-2019', 'male-2019'],
             order: timeUseActivities,
             labels: timeUseLabels,
             rowHead: 'Activity',
+            panels: timeUsePanels,
             axis: { min: 0, max: 500, step: 100 },
             series: timeUseSeries('minutes per participant'),
-            panels: timeUsePanels,
             know: [
               diaryNote,
               'MoSPI leads its report with ages 15-59 for paid work and domestic services. The data file also has ages 6 and over.',
@@ -585,7 +586,7 @@ const topic: Topic = {
         },
         {
           chart: {
-            kind: 'bars',
+            kind: 'dots',
             slug: 'time-use-participation',
             checked: '2026-11-25',
             title: 'Women and men who did paid and unpaid work in a day, 2019 and 2024',
@@ -595,12 +596,13 @@ const topic: Topic = {
             sources: [tus2024, tus2019],
             format: { unit: '%', decimals: 1 },
             by: 'activity',
+            hollow: ['female-2019', 'male-2019'],
             order: timeUseActivities,
             labels: timeUseLabels,
             rowHead: 'Activity',
+            panels: timeUsePanels,
             axis: { min: 0, max: 100, step: 25 },
             series: timeUseSeries('participation rate'),
-            panels: timeUsePanels,
             know: [
               diaryNote,
               'The participation rate is the share of people who did the activity at any time in the 24 hours. The diary records an activity that fills at least 10 minutes of a slot.',
@@ -700,13 +702,17 @@ const topic: Topic = {
             subtitle: 'Share of workers of all ages in each industry, usual status, India.',
             punches: { office: 'MoSPI', unit: '% workers', period: '2025' },
             status: ['Survey estimate', 'Method break'],
-            note: 'Each panel has its own scale. Dashed lines are calendar years 2022 to 2024.',
+            note: 'Each panel has its own scale. Compare trends by shape and levels by the 2025 shares above the plots. Dashed lines cover calendar years 2022 to 2024. The 2025 dots follow a survey redesign.',
             sources: historySources,
             format: { unit: '%', decimals: 1 },
             series: broadIndustrySeries,
             // One panel per group, each on its own scale: agriculture and mining differ a hundredfold.
-            panels: broadIndustryGroups.map(({ key, label }) => ({ label, own: true, series: broadIndustrySeries.filter((s) => s.key.startsWith(`${key}-`)).map((s) => s.key) })),
-            breaks: [...surveyBreaks.slice(0, 2), { x: '2025', before: 'Old', label: '2025 redesign' }],
+            panels: broadIndustryGroups.map(({ label }) => ({ label, own: true, series: broadIndustrySeries.filter((s) => s.label === label).map((s) => s.key) })),
+            breaks: [
+              { x: '2004-07-01', label: '30 days' },
+              { x: '2017-07-01', label: 'PLFS' },
+              { x: '2025', label: '2025 redesign' },
+            ],
             know: [
               'Usual status includes principal and subsidiary work.',
               'MoSPI compares these eight broad industry groups across NSS rounds. Transport includes storage and communications. Trade includes hotels and restaurants.',
@@ -757,10 +763,10 @@ const topic: Topic = {
               'mining & quarrying': 'Mining and quarrying',
             },
             series: [
-              industrySeries('2011-12', 's5'),
-              industrySeries('2017-18', 's4'),
-              industrySeries('2022', 's6'),
-              industrySeries('2025', 'ink'),
+              industrySeries('2011-12', 'year1'),
+              industrySeries('2017-18', 'year2'),
+              industrySeries('2022', 'year3'),
+              industrySeries('2025', 'year4'),
               industrySeries('2025', 's3', { women: true }),
               ...['2018-19', '2019-20', '2020-21', '2021-22', '2022-23', '2023-24', '2023', '2024'].map(
                 (period) => industrySeries(period, 'ink', { hidden: true }),

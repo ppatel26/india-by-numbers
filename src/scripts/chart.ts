@@ -25,6 +25,7 @@ function select(frame: Element, view: string, focus = false): void {
     }
     if (on && focus) tab.focus()
   }
+  syncPeriod(frame)
 }
 
 document.addEventListener('click', (e) => {
@@ -91,9 +92,17 @@ let activeTipEl: Element | null = null
 let activeTipText = ''
 let tipW = 0
 let tipH = 0
+let highlighted: SVGRectElement[] = []
+
+function clearPanels(): void {
+  // A touch browser can keep :hover on the last tap, even after dismissal.
+  for (const mark of highlighted) mark.style.fill = 'transparent'
+  highlighted = []
+}
 
 function hideTip(): void {
   if (!tip) return
+  clearPanels()
   tip.hidden = true
   activeTipEl = null
   activeTipText = ''
@@ -103,11 +112,21 @@ function show(el: Element, x: number, y: number): void {
   if (!tip) return
   const text = el.getAttribute('data-tip') ?? ''
   if (el !== activeTipEl || text !== activeTipText || tip.hidden) {
+    clearPanels()
+    const period = el.getAttribute('data-panel-x')
+    const plot = period && el.closest('svg.plot')
     const [head, ...rest] = text.split('\n')
+    let lines = rest
+    if (plot) {
+      highlighted = [...plot.querySelectorAll<SVGRectElement>(`[data-panel-x="${CSS.escape(period)}"]`)]
+      for (const mark of highlighted) mark.style.fill = 'rgb(22 24 29 / 0.14)'
+      // Read the current number mode in panel order, counting shared benchmarks once.
+      lines = [...new Set(highlighted.flatMap((mark) => mark.dataset.tip!.split('\n').slice(1)))]
+    }
     tip.replaceChildren()
     const strong = document.createElement('strong')
     strong.textContent = head ?? ''
-    tip.append(strong, rest.join('\n'))
+    tip.append(strong, lines.join('\n'))
     tip.hidden = false
     tipW = tip.offsetWidth
     tipH = tip.offsetHeight
@@ -115,7 +134,13 @@ function show(el: Element, x: number, y: number): void {
     activeTipText = text
   }
   tip.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - tipW - 8))}px`
-  tip.style.top = `${y + tipH + 20 > innerHeight ? y - tipH - 14 : y + 14}px`
+  let top = y + tipH + 20 > innerHeight ? y - tipH - 14 : y + 14
+  if (highlighted.length) {
+    const box = el.getBoundingClientRect()
+    if (box.bottom + tipH + 22 <= innerHeight) top = box.bottom + 14
+    else if (box.top >= tipH + 22) top = box.top - tipH - 14
+  }
+  tip.style.top = `${Math.max(8, top)}px`
 }
 
 document.addEventListener('pointermove', (e) => {
@@ -177,19 +202,30 @@ addEventListener(
   { passive: true },
 )
 
-// The month-by-month map on a chart page: the slider shows one step.
+// Only the map follows the slider. The chart, table and downloads use the latest release.
+function syncPeriod(frame: Element): void {
+  const timeline = frame.querySelector('[data-timeline]')
+  if (!timeline) return
+  const steps = timeline.querySelectorAll<HTMLElement>('[data-step]')
+  const latest = steps[steps.length - 1]!
+  const step = timeline.closest('[hidden]') ? latest : timeline.querySelector<HTMLElement>('[data-step]:not([hidden])')!
+  frame.querySelector('.chart-title')!.textContent = step.dataset.title!
+  frame.querySelector('[data-hallmark-period]')!.textContent = step.dataset.periodLabel!.toUpperCase()
+  const provisional = frame.querySelector<HTMLElement>('.provisional')
+  if (provisional) provisional.hidden = step !== latest
+}
+
 for (const tl of document.querySelectorAll<HTMLElement>('[data-timeline]')) {
   const input = tl.querySelector<HTMLInputElement>('input[type="range"]')!
   const out = tl.querySelector('output')!
-  const labels = input.dataset.labels!.split('|')
+  const steps = tl.querySelectorAll<HTMLElement>('[data-step]')
   input.addEventListener('input', () => {
     const i = Number(input.value)
-    tl.querySelectorAll<HTMLElement>('[data-step]').forEach((s) => {
-      const on = Number(s.dataset.step) === i
-      if (on) hydrate(s)
-      s.hidden = !on
-    })
-    out.textContent = labels[i] ?? ''
-    input.setAttribute('aria-valuetext', labels[i] ?? '')
+    const step = steps[i]!
+    hydrate(step)
+    steps.forEach(s => { s.hidden = s !== step })
+    out.textContent = step.dataset.periodLabel!
+    input.setAttribute('aria-valuetext', step.dataset.periodLabel!)
+    syncPeriod(tl.closest('[data-chart]')!)
   })
 }

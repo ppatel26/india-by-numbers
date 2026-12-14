@@ -16,9 +16,9 @@ export function renderPyramid(chart: Of<'pyramid'>, width: Width): Markup {
   const total = [...left.points, ...right.points].reduce((a, p) => a + (p.y ?? 0), 0)
   const share = (y: number | null) => ((y ?? 0) / total) * 100
   const max = Math.max(...[...left.points, ...right.points].map((p) => share(p.y)))
-  const rowH = narrow ? 13 : 16
+  const rowH = 17
   const mid = W / 2
-  const gutter = 34
+  const gutter = 38
   const m = { top: 32, bottom: 26 }
   const H = m.top + groups.length * rowH + m.bottom
   const x = scaleLinear().domain([0, Math.max(max, chart.max ?? 0)]).nice().range([0, mid - gutter - 8])
@@ -32,12 +32,12 @@ export function renderPyramid(chart: Of<'pyramid'>, width: Width): Markup {
     return svg`<g class="row"${tipAttr(tip)}>
 <rect x="${mid - gutter - x(share(l?.y ?? null))}" y="${y + 1}" width="${x(share(l?.y ?? null))}" height="${rowH - 2}" fill="${colorVar(left.color)}"/>
 <rect x="${mid + gutter}" y="${y + 1}" width="${x(share(r?.y ?? null))}" height="${rowH - 2}" fill="${colorVar(right.color)}"/>
-<text x="${mid}" y="${y + rowH - 4}" text-anchor="middle" font-family="${FONT.mono}" font-size="10.5" fill="var(--slate)">${g}</text></g>`
+<text x="${mid}" y="${y + rowH - 4}" text-anchor="middle" font-family="${FONT.mono}" font-size="14" fill="var(--slate)">${g}</text></g>`
   })
   const ticks = x.ticks(narrow ? 2 : 4)
-  const axis = ticks.map((t) => svg`<text x="${mid - gutter - x(t)}" y="${H - 8}" text-anchor="middle" font-family="${FONT.mono}" font-size="11" fill="var(--slate)">${t}%</text>
-<text x="${mid + gutter + x(t)}" y="${H - 8}" text-anchor="middle" font-family="${FONT.mono}" font-size="11" fill="var(--slate)">${t}%</text>`)
+  const axis = ticks.map((t) => svg`<text x="${mid - gutter - x(t)}" y="${H - 8}" text-anchor="middle" font-family="${FONT.mono}" font-size="14" fill="var(--slate)">${t}%</text>
+<text x="${mid + gutter + x(t)}" y="${H - 8}" text-anchor="middle" font-family="${FONT.mono}" font-size="14" fill="var(--slate)">${t}%</text>`)
   // Shares are of everyone whose age was recorded; the Census also counts people of unstated age.
-  const caption = svg`<text x="${W}" y="12" text-anchor="end" font-size="12" fill="var(--slate)">Share of all people with a stated age</text>`
+  const caption = svg`<text x="${W}" y="12" text-anchor="end" font-size="14" fill="var(--slate)">Share of all people with a stated age</text>`
   return frame(width, H, chart.title, svg`${legend([left, right])}${narrow ? null : caption}${rows}${axis}`)
 }

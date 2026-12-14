@@ -306,7 +306,7 @@ const topic: Topic = {
             title: 'India\'s arms imports and exports, 1960 to 2025',
             subtitle: 'Volume of major arms delivered to and from India each calendar year, in SIPRI trend-indicator values (TIV), million.',
             punches: { office: 'SIPRI', unit: 'TIV, million', period: '2025' },
-            note: 'A TIV measures the volume of arms transferred, not what was paid for them. The two panels have different scales. A gap in exports means SIPRI records no exports that year.',
+            note: 'Both panels use the same scale. A TIV measures the volume of arms transferred, not what was paid for them. A gap in exports means SIPRI records no exports that year.',
             sources: [SIPRI_ARMS],
             licence: ARMS_LICENCE,
             format: { unit: '', multiply: 1e-6, decimals: 0, scale: 'none' },
@@ -314,10 +314,9 @@ const topic: Topic = {
               { key: 'imports', label: 'Arms imports', color: 's5', file: IMPORTS, where: { iso3: 'IND' } },
               { key: 'exports', label: 'Arms exports', color: 's6', file: EXPORTS_TIV, where: { iso3: 'IND' } },
             ],
-            // Exports are about a thirtieth of imports, so they get their own scale.
             panels: [
               { label: 'Arms imports', series: ['imports'] },
-              { label: 'Arms exports', series: ['exports'], own: true },
+              { label: 'Arms exports', series: ['exports'] },
             ],
             know: [
               'SIPRI counts deliveries of major conventional arms, such as aircraft, ships, armoured vehicles, missiles and air defence systems. Small arms and most ammunition are not counted.',

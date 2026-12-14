@@ -4,7 +4,7 @@ import type { Chart, Callout, Breakpoint } from '~/content/types'
 import { attr, svg, type Markup } from '~/lib/markup'
 import { both } from '~/lib/format'
 import { colorVar } from '~/lib/tokens'
-import { note as mono } from './axes'
+import { note as mono, noteWidth } from './axes'
 import { show, when, type SeriesData } from './model'
 
 type WithNotes = Extract<Chart, { kind: 'line' | 'columns' | 'area' }>
@@ -15,6 +15,8 @@ export interface NoteBox {
   y: ScaleLinear<number, number>
   top: number
   bottom: number
+  /** Reserved label row above a line chart's shaded spans. */
+  spanY?: number
   /** Left and right edges of the plot: callouts near them stay inside. */
   left?: number
   right?: number
@@ -83,9 +85,6 @@ function crosses([x0, y0, x1, y1]: Seg, r: { l: number; t: number; r: number; b:
 }
 
 
-/** Width of a rule label: 10.5 px mono capitals. */
-const ruleText = (s: string): number => s.length * 6.4
-
 /**
  * A break or marker line with its labels. A label that would run into another rule, another
  * rule's label or past the frame is left out; the line stays.
@@ -97,7 +96,7 @@ function rule(b: Breakpoint, box: NoteBox, dotted: boolean, taken: Box[], prev =
   const edge = box.edge ?? box.right ?? Infinity
   const ty = box.top - 12
   const place = (s: string, side: 'left' | 'right'): Markup | null => {
-    const w = ruleText(s)
+    const w = noteWidth(s)
     const l = side === 'left' ? bx - 6 - w : bx + 6
     const r: Box = { l: l - 3, t: ty - 9, r: l + w + 3, b: ty + 2 }
     const clear = l >= 0 && l + w <= edge && (side === 'left' ? l >= prev + 4 : l + w <= next - 4) && !taken.some((o) => overlaps(o, r))
@@ -119,7 +118,9 @@ function callout(c: Callout, chart: WithNotes, box: NoteBox, taken: Box[]): Mark
   // The end label already names a series' last value.
   if (!s || !p || p.y === null || px === undefined || (box.endLabeled?.has(s.key) && s.points.findLast((q) => q.y !== null) === p)) return null
   const py = box.y(p.y)
-  const shown = both(() => c.label ?? `${show(chart, p, s).text} ${when(p.label)}`)
+  // An isolated observation has no line back to the series name at the right.
+  const isolated = chart.kind === 'line' && s.points.length === 1 && box.series.length > 1
+  const shown = both(() => c.label ?? `${isolated ? `${s.label}: ` : ''}${show(chart, p, s).text} ${when(p.label)}`)
   const text = shown.text
   const rules = [...(chart.breaks ?? []), ...(chart.markers ?? [])].flatMap((b) => {
     const rx = box.xOf(b.x)
@@ -149,7 +150,7 @@ function callout(c: Callout, chart: WithNotes, box: NoteBox, taken: Box[]): Mark
   const altLines = (lines: string[]): string[] | undefined => (shown.alt === undefined ? undefined : lines.length === 1 ? [shown.alt] : split(shown.alt))
   const spotsFor = (lines: string[]): Spot[] => {
     // Room for the longer form, so the switch never pushes the text over a line or off the frame.
-    const w = Math.max(...lines.map((l) => l.length), ...(altLines(lines) ?? []).map((l) => l.length)) * 6.5
+    const w = Math.max(...lines.map((l) => l.length), ...(altLines(lines) ?? []).map((l) => l.length)) * 7
     const h = (lines.length - 1) * 14
     return offsets
       .map(([dx, dy]) => {
@@ -178,7 +179,7 @@ function callout(c: Callout, chart: WithNotes, box: NoteBox, taken: Box[]): Mark
   const lx = best.x < px ? best.r.r - 2 : best.r.l + 2
   const ly = best.y < py ? best.r.b : best.r.t
   return svg`${far ? svg`<path d="M${px} ${py}L${lx} ${ly}" stroke="var(--slate)" fill="none"/>` : null}<circle cx="${px}" cy="${py}" r="3.5" fill="${colorVar(s.color)}" stroke="var(--paper)" stroke-width="1.5"/>
-<text x="${best.x}" y="${best.y}" font-size="12" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3">${best.lines.map((l, i) => svg`<tspan x="${best.x}" dy="${i === 0 ? 0 : 14}"${attr('data-alt', altLines(best.lines)?.[i])}>${l}</tspan>`)}</text>`
+<text x="${best.x}" y="${best.y}" font-size="14" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3">${best.lines.map((l, i) => svg`<tspan x="${best.x}" dy="${i === 0 ? 0 : 14}"${attr('data-alt', altLines(best.lines)?.[i])}>${l}</tspan>`)}</text>`
 }
 
 /**
@@ -186,7 +187,7 @@ function callout(c: Callout, chart: WithNotes, box: NoteBox, taken: Box[]): Mark
  * When it has to rise above its own cap, a short rule ties it back to the column.
  */
 function capLabel(text: string, px: number, box: NoteBox, below = false, rules: readonly number[] = [], alt?: string): Markup {
-  const half = (Math.max(text.length, alt?.length ?? 0) * 6.6) / 2 + 4
+  const half = (Math.max(text.length, alt?.length ?? 0) * 7) / 2 + 4
   let cx = Math.max((box.left ?? -Infinity) + half, Math.min(px, (box.right ?? Infinity) - half))
   // Keep the text off any break or marker rule: shift it to the column's side of the rule.
   for (const rx of rules) if (Math.abs(rx - cx) < half + 2) cx = rx >= px ? rx - half - 3 : rx + half + 3
@@ -199,7 +200,7 @@ function capLabel(text: string, px: number, box: NoteBox, below = false, rules: 
   const y1 = below ? own + 2 : own - 2
   const y2 = below ? ty - 12 : ty + 4
   return svg`${tied ? svg`<line x1="${px}" x2="${px}" y1="${y1}" y2="${y2}" stroke="var(--slate)"/>` : null}
-<text x="${cx}" y="${ty}" text-anchor="middle" font-size="12" font-weight="500" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3"${attr('data-alt', alt)}>${text}</text>`
+<text x="${cx}" y="${ty}" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3"${attr('data-alt', alt)}>${text}</text>`
 }
 
 /** `under` goes below the data marks, `over` above them. */
@@ -216,11 +217,12 @@ export function timeNotes(chart: WithNotes, box: NoteBox): { under: Markup; over
     const b = box.xOf(s.to)
     if (a === undefined || b === undefined) return null
     // A span label that would touch another span's label, or run past the frame, is left out.
-    const r: Box = { l: a + 2, t: box.top + 1, r: a + 6 + ruleText(s.label), b: box.top + 15 }
-    const fits = r.r <= (box.edge ?? box.right ?? Infinity) && !callBoxes.some((o) => overlaps(o, r))
+    const y = box.spanY ?? box.top + 12
+    const r: Box = { l: a + 2, t: y - 11, r: a + 6 + noteWidth(s.label), b: y + 3 }
+    const fits = s.label && r.r <= (box.edge ?? box.right ?? Infinity) && !callBoxes.some((o) => overlaps(o, r))
     // Callouts keep clear of the span's label.
     if (fits) callBoxes.push(r)
-    return svg`<rect x="${a}" y="${box.top}" width="${Math.max(2, b - a)}" height="${box.bottom - box.top}" fill="var(--band)"/>${fits ? mono(a + 4, box.top + 12, s.label) : null}`
+    return svg`<rect x="${a}" y="${box.top}" width="${Math.max(2, b - a)}" height="${box.bottom - box.top}" fill="var(--band)"/>${fits ? mono(a + 4, y, s.label) : null}`
   })
   return {
     under: svg`${spans}${rules.map(({ b, dotted }, i) => rule(b, box, dotted, ruleBoxes, rules[i - 1]?.x, rules[i + 1]?.x))}`,

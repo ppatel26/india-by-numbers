@@ -31,6 +31,11 @@ export const colors = {
   s6: '#AA8726',
   s7: '#A11C6C',
   s8: '#C46C23',
+  // Survey rounds, oldest to newest. Even the lightest mark needs contrast on paper.
+  year1: '#509C9F',
+  year2: '#267B80',
+  year3: '#10585E',
+  year4: '#063237',
   // A wide light-to-dark ramp in equal OKLCH lightness steps (0.93 to 0.32), so neighbouring bins read apart;
   // text on each picks ink or white by contrast.
   'seq-1': '#D2EFEF',

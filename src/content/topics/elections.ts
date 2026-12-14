@@ -193,6 +193,7 @@ const assembly = (geography: string, label: string) => ({
 const topic: Topic = {
   slug: 'elections',
   name: 'Elections',
+  seoTitle: 'Elections in India: voters, turnout and seats',
   hindi: 'चुनाव',
   // Home tile (S01) lists two questions; the first is used here.
   question: 'What share of electors vote?',
@@ -231,8 +232,8 @@ const topic: Topic = {
             format: { decimals: 1, unit: '%' },
             y: { min: 40, max: 80, step: 10 },
             spans: [
-              { from: '1952', to: '1957', label: 'No data by sex' },
-              { from: '1971', to: '1971', label: 'No data by sex' },
+              { from: '1952', to: '1957', label: '1952, 1957 and 1971: no data by sex' },
+              { from: '1971', to: '1971', label: '' },
             ],
             series: [
               { key: 'women', label: 'Women', color: 's3', file: TURNOUT_BY_SEX, where: { series: 'women' } },

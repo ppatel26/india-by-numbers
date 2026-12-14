@@ -70,6 +70,26 @@ const periodLabel = (p: string | undefined): string | undefined => {
   }
 }
 
+const DESC_MAX = 160
+const ANSWER_MAX = 115
+
+const joinBudget = (parts: readonly string[], sep: string, budget: number): string => {
+  let out = parts[0] ?? ''
+  for (let i = 1; i < parts.length; i++) {
+    const next = `${out}${sep}${parts[i]}`
+    if (next.length > budget) break
+    out = next
+  }
+  return out
+}
+
+const trimAtWord = (text: string, max: number): string => {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max - 1)
+  const sp = cut.lastIndexOf(' ')
+  return `${(sp > 0 ? cut.slice(0, sp) : cut).replace(/[,;:\s]+$/, '')}…`
+}
+
 /**
  * The chart's latest figures in one line, for search snippets and answer engines: "India 917,
  * highest Kerala 966, lowest Haryana 870 (2022-24)." or "Women 30.2, Men 29.8 (2023-24)."
@@ -77,7 +97,7 @@ const periodLabel = (p: string | undefined): string | undefined => {
  */
 export function answerOf(chart: Chart): string | undefined {
   if (byState(chart)) {
-    // Each measure a by-state chart draws, but not an earlier period beside the latest one.
+    // Each measure a by-state chart draws, keeping only the chronologically latest period.
     const series = chart.kind === 'dots' || chart.kind === 'bars' ? chart.series.filter((s) => !s.hidden) : [undefined]
     const measures = series.flatMap((s) => {
       const st = byState(chart, s?.key)!
@@ -86,17 +106,26 @@ export function answerOf(chart: Chart): string | undefined {
       const top = has[0]
       const bottom = has.at(-1)
       if (!top || !bottom || top === bottom) return []
-      return [{ st, s, data, top: top.place.name, topPt: top.pt!, bottom: bottom.place.name, bottomPt: bottom.pt!, period: periodLabel(top.pt!.row.period) }]
+      const rawPeriod = top.pt!.row.period
+      return [{ st, s, data, top: top.place.name, topPt: top.pt!, bottom: bottom.place.name, bottomPt: bottom.pt!, period: periodLabel(rawPeriod), t: safeT(rawPeriod ?? '') }]
     })
-    const end = measures.at(-1)?.period
+    const ts = measures.map((m) => m.t).filter((t) => !Number.isNaN(t))
+    const end = ts.length > 0 ? measures.find((m) => m.t === Math.max(...ts))?.period : measures.at(-1)?.period
     const now = measures.filter((m) => m.period === end)
     if (now.length === 0) return undefined
-    const lines = now.map(({ st, s, data, top, topPt, bottom, bottomPt }) => {
+    const suffix = end ? ` (${end}).` : '.'
+    const fullLines = now.map(({ st, s, data, top, topPt, bottom, bottomPt }) => {
       const v = (pt: Point) => show(st, pt, s).text
       const india = data.india?.y != null ? `India ${v(data.india)}, ` : ''
       return `${now.length > 1 ? `${st.short}: ` : ''}${india}highest ${top} ${v(topPt)}, lowest ${bottom} ${v(bottomPt)}`
     })
-    return `${lines.join('; ')}${end ? ` (${end})` : ''}.`
+    const full = `${fullLines.join('; ')}${suffix}`
+    if (now.length === 1 || full.length <= ANSWER_MAX) return full
+    // Multi-measure state charts overflow a search snippet if each repeats highest/lowest; show India's value per measure.
+    const concise = now.every((m) => m.data.india?.y != null)
+      ? now.map(({ st, s, data }) => `${st.short}: India ${show(st, data.india!, s).text}`)
+      : fullLines
+    return `${joinBudget(concise, '; ', ANSWER_MAX - suffix.length)}${suffix}`
   }
   if (chart.kind !== 'line' && chart.kind !== 'columns' && chart.kind !== 'area') return undefined
   // Only the series that reach the latest period: an old base or a finished projection would mislead.
@@ -108,14 +137,21 @@ export function answerOf(chart: Chart): string | undefined {
   // Panels repeat labels (women in towns, women in villages): keep the first panel's.
   const now = lasts.filter((l, i) => l.pt.t === end && lasts.findIndex((x) => x.s.label === l.s.label) === i).slice(0, 4)
   if (now.length === 0) return undefined
+  const suffix = ` (${now[0]!.pt.label}).`
   const values = now.map(({ s, pt }) => (now.length === 1 ? show(chart, pt, s).text : `${s.label} ${show(chart, pt, s).text}`))
-  return `${values.join(', ')} (${now[0]!.pt.label}).`
+  return `${joinBudget(values, ', ', ANSWER_MAX - suffix.length)}${suffix}`
 }
 
-/** Search description: the latest figures, then what the chart shows. */
+/** Search description: the latest figures, then what the chart shows, capped for SERP snippets. */
 export const descriptionOf = (chart: Chart): string => {
   const a = answerOf(chart)
-  return a ? `${a.charAt(0).toUpperCase()}${a.slice(1)} ${chart.subtitle}` : chart.subtitle
+  if (!a) return trimAtWord(chart.subtitle, DESC_MAX)
+  const lead = `${a.charAt(0).toUpperCase()}${a.slice(1)}`
+  const full = `${lead} ${chart.subtitle}`
+  if (full.length <= DESC_MAX) return full
+  const firstSentence = chart.subtitle.match(/^[^.!?]+[.!?]/)?.[0]
+  if (firstSentence && `${lead} ${firstSentence}`.length <= DESC_MAX) return `${lead} ${firstSentence}`
+  return trimAtWord(full, DESC_MAX)
 }
 
 /** Schema.org Dataset and breadcrumbs for a chart page, so search engines can list it as data. */

@@ -119,8 +119,9 @@ export function treemapData(chart: Of<'treemap'>): TreemapData {
 
 const GROUP_COLORS: readonly Color[] = ['s2', 's5', 's4', 's6']
 
-/** Width of text at 12 px Hanken (about 6.4 px a character). */
-const textW = (s: string, size = 12) => s.length * size * 0.54
+/** Approximate width in Hanken, including the heavier tile names. */
+const charWidth = (size: number) => size * 0.54
+const textW = (s: string, size = 14) => s.length * charWidth(size)
 
 export const shareText = (value: number, total: number): string => `${((value / total) * 100).toFixed(1)}%`
 
@@ -143,7 +144,7 @@ export function renderTreemap(chart: Of<'treemap'>, width: Width): Markup {
   const data = treemapData(chart)
   const W = WIDTH[width]
   const H = width === 'wide' ? 440 : width === 'half' ? 380 : 420
-  const head = 18
+  const head = 21
   const shares = isShares(chart, data.total)
   const groups = data.tops.filter((t) => t.group)
   const color = (t: { key: string; group: boolean }): Color => chart.colors?.[t.key] ?? (t.group ? GROUP_COLORS[groups.findIndex((g) => g.key === t.key) % GROUP_COLORS.length]! : 'other')
@@ -161,12 +162,12 @@ export function renderTreemap(chart: Of<'treemap'>, width: Width): Markup {
     const pad = 6
     // A label only where it fits: the name on up to three lines, then the value; else the name
     // alone; else nothing. The table lists every part.
-    const name = lines(p.label, Math.floor((r.w - 2 * pad) / 6.5))
-    const room = (n: number) => 8 + n * 14
-    const withValue = name && name.length <= 3 && r.h >= room(name.length + 1) && r.w - 2 * pad >= textW(value, 11.5)
+    const name = lines(p.label, Math.floor((r.w - 2 * pad) / charWidth(14)))
+    const room = (n: number) => 8 + n * 16
+    const withValue = name && name.length <= 3 && r.h >= room(name.length + 1) && r.w - 2 * pad >= textW(value, 14)
     const nameOnly = name && name.length <= 3 && r.h >= room(name.length)
     const text = withValue || nameOnly
-      ? svg`<text x="${r.x + pad}" y="${r.y + 16}" font-size="12" font-weight="600" fill="${ink}">${name!.map((l, i) => svg`<tspan x="${r.x + pad}" dy="${i ? 14 : 0}">${l}</tspan>`)}</text>${withValue ? svg`<text x="${r.x + pad}" y="${r.y + 16 + name!.length * 14 + 1}" font-size="11.5" fill="${ink}">${value}</text>` : null}`
+      ? svg`<text x="${r.x + pad}" y="${r.y + 18}" font-size="14" font-weight="600" fill="${ink}">${name!.map((l, i) => svg`<tspan x="${r.x + pad}" dy="${i ? 16 : 0}">${l}</tspan>`)}</text>${withValue ? svg`<text x="${r.x + pad}" y="${r.y + 18 + name!.length * 16 + 1}" font-size="14" fill="${ink}">${value}</text>` : null}`
       : null
     return svg`<g class="part"${tipAttr(tip(p))}><rect x="${r.x}" y="${r.y}" width="${Math.max(0, r.w)}" height="${Math.max(0, r.h)}" fill="${fill}" stroke="var(--paper)" stroke-width="2"/>${text}</g>`
   }
@@ -181,7 +182,7 @@ export function renderTreemap(chart: Of<'treemap'>, width: Width): Markup {
     const label = [`${t.label} · ${amount(t.value)}`, t.label].find((l) => t.w > textW(l) + 12)
     const strip = t.h > 40 && label !== undefined
     const inner = strip ? { x: t.x, y: t.y + head, w: t.w, h: t.h - head } : t
-    tiles.push(svg`<g class="group"><rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/>${strip ? svg`<text x="${t.x + 6}" y="${t.y + 13}" font-size="12" font-weight="600" fill="var(--ink)">${label}</text>` : null}</g>`)
+    tiles.push(svg`<g class="group"><rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/>${strip ? svg`<text x="${t.x + 6}" y="${t.y + 15}" font-size="14" font-weight="600" fill="var(--ink)">${label}</text>` : null}</g>`)
     for (const p of squarify(t.parts, inner)) tiles.push(tile(p, p, c))
   }
   return frame(width, H, chart.title, svg`<g class="tiles">${tiles}</g>`)
