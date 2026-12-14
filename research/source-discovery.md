@@ -280,15 +280,17 @@ rules above). It does not wait for the owner.
 
 ## Waiting on the owner
 
-All requests below were sent on 2 Dec 2026 from parvpatel@gmail.com. Keep every reply: a grant is
+All requests below were sent on 2 Dec 2026 from parvpatel@gmail.com. On 13 Dec 2026 the Indian
+data offices that had not answered got a notice: the site publishes their data unless they object
+after 31 Dec 2026. Keep every reply: a grant is
 the licence for the data it covers. Until a grant arrives, the data stays off the site.
 
 | Request | Sent to (Cc) | Reply |
 | --- | --- | --- |
 | Agricultural Statistics at a Glance 2024-25: crop area, production and yield, holdings | santosh.kumar01@gov.in, Web Information Manager (dddes.it-agri@nic.in bounced). Forwarded to ruchika.gupta@nic.in | None from the ministry. Ruchika Gupta replied that she left DA&FW two years ago; asked her who handles it now |
-| sansad.in answers on court pendency | computercentrelss@sansad.nic.in | None yet |
-| Department of Justice: the same NJDG pendency figures | jsapp-doj@gov.in, Web Information Manager (js.ecourts-doj@gov.in, dir-ecourts-doj@gov.in) | None yet |
-| Ministry of Parliamentary Affairs: Statistical Handbook 2026 | mukesh.kumar.mopa@nic.in, Web Information Manager (Research Cell: anil.kumar.mopa@nic.in, rajesh.ks@nic.in) | None yet |
+| sansad.in answers on court pendency | computercentrelss@sansad.nic.in | None. Not needed: the DoJ grant covers the same figures |
+| Department of Justice: the same NJDG pendency figures | jsapp-doj@gov.in, Web Information Manager (js.ecourts-doj@gov.in, dir-ecourts-doj@gov.in) | Granted 14 Dec 2026 by Gaurav Tripathi (gaurav.tripathi@nic.in), Under Secretary, eCourts, with conditions: accurate figures, prominent credit with link and date of access, DoJ named as publisher and copyright holder, no misleading use; NJDG portal data and High Court data need their own permission. Agreed the same day. In use (`research/data/crime/README.md`) |
+| Ministry of Parliamentary Affairs: Statistical Handbook 2026 | mukesh.kumar.mopa@nic.in, Web Information Manager (Research Cell: anil.kumar.mopa@nic.in, rajesh.ks@nic.in) | 14 Dec 2026, Priyanka Barthwal (p.barthwal@gov.in): with the competent authority, decision pending. Replied that the site waits and publishes nothing before the decision |
 | DST NSTMIS: R&D Statistics at a Glance and S&T Indicators Tables 2025-26 | arvind.kumar71@nic.in (rabindra.p@gov.in, pk.arya@nic.in) | None yet |
 | TRAI: Yearly Performance Indicators 2023-24 to 2025-26 | ap@trai.gov.in | None yet |
 | Department of Defence Production and MoD: defence production | dir-coord@ddpmod.gov.in (jse@nic.in) | None yet |
@@ -296,8 +298,8 @@ the licence for the data it covers. Until a grant arrives, the data stays off th
 | NHRC: complaints by state and category, deaths in custody | jst.nhrc@nic.in (cr.nhrc@nic.in) | None yet |
 | NCW: complaints by category and state | as-ncw@gov.in, Web Information Manager (neeraj.ncw@gov.in, bhavaani.ncw@gov.in) | None yet |
 | DGCI&S: trade by commodity and partner (tradestat), under 1000 records | dg.dgcis@nic.in (shubhojit.r.dgcis@nic.in, itcell-doc@gov.in; subhajit.r.dgcis@gov.in bounced) | None yet |
-| World Bank logo on the Sources and topic pages | legalhelpdesk@worldbank.org | None yet |
-| IMF seal on the Sources page | copyright@imf.org (COMPD-Clearance@IMF.org) | None yet |
+| World Bank logo on the Sources and topic pages | legalhelpdesk@worldbank.org | None yet. Reminder sent 13 Dec 2026, no deadline. The logo stays off the site |
+| IMF seal on the Sources page | copyright@imf.org (COMPD-Clearance@IMF.org) | None yet. Reminder sent 13 Dec 2026, no deadline. The seal stays off the site |
 
 If the ministry does not answer the Agriculture request by mid-December, write to the Adviser
 (Agriculture Census) named on the current desagri.gov.in Who's Who page. The copy of that page
@@ -312,9 +314,8 @@ What to do when a grant arrives:
   2021-22 to 2023-24, and Agriculture Census holdings for 2005-06 and 2010-11 (plus 1970-71 to
   2015-16 counts in a Rajya Sabha answer file). It has no long crop series from 1950-51 and no state
   production for 2023-24 or 2024-25. Its data files need a data.gov.in API key.
-- **Court pendency** (sansad.in or the Department of Justice). Remove the two pendency files from
-  `src/content/gated.ts` and restore the part "How many cases wait in the courts?" from git history
-  (commit e2756a0 has it).
+- **Court pendency.** Done on 14 Dec 2026 after the Department of Justice grant: the part "How many
+  cases wait in the courts?" is back in Crime and justice, with the DoJ credit on each chart.
 - **Parliamentary Affairs.** Build a Parliament topic from the Statistical Handbook 2026: sittings,
   bills, ordinances and time lost to interruptions since 1952.
 - **R&D and telecom.** Build the CSVs from the raw files listed in

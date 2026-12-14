@@ -187,11 +187,12 @@ function legendHeading(chart: Of<'states'>, data: StateData) {
 
 const units: Record<string, string> = { k: 'thousand', M: 'million', L: 'lakh', Cr: 'crore' }
 
-/** Keep units in the key. Preserve four-digit values and short decimals;
+/** Keep units in the key. Preserve four-digit values and short decimals under a million;
+ * a million or more reads in M or Cr, like the largest tile;
  * the two-letter crore suffix leaves room for only two significant digits. */
 function tileValue(value: number | null, narrow: boolean) {
   if (value === null) return { text: '–' }
-  if (String(value).replace('.', '').length <= (narrow ? 4 : 7)) return { text: String(value) }
+  if (Math.abs(value) < 1e6 && String(value).replace('.', '').length <= (narrow ? 4 : 7)) return { text: String(value) }
   const v = compactNumber(value)
   if (narrow && v.alt?.endsWith('Cr') && v.alt.length > 5) v.alt = `${Number((value / 1e7).toPrecision(2))}Cr`
   return v
