@@ -126,6 +126,19 @@ describe('proportional bars', () => {
     }
   })
 
+  it('names each stacked series once, in the key, and totals a stack of counts at its end', () => {
+    const loans = charts.find(c => c.chart.slug === 'farm-loans-banks-and-moneylenders')!.chart
+    const helmet = charts.find(c => c.chart.slug === 'helmet-and-seat-belt-deaths')!.chart
+    for (const width of ['wide', 'narrow'] as const) {
+      const html = renderPlot(loans, 'chart', width).html
+      expect(html.split('>Banks, co-operatives and other institutions')).toHaveLength(2)
+      expect(html).toContain('>62.5%</text>')
+      // 39,470 drivers and 14,652 passengers died without a helmet.
+      const noHelmet = renderPlot(helmet, 'chart', width).html.split('data-tip="No helmet\n')[1]!.split('</g>')[0]!
+      expect(noHelmet).toContain('>54,122</text>')
+    }
+  })
+
   it('ranks receipts and spending separately in the mobile budget', () => {
     const { chart } = charts.find(c => c.chart.slug === 'central-government-money')!
     const html = renderPlot(chart, 'chart', 'narrow').html

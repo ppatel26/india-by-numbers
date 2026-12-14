@@ -52,14 +52,15 @@ const LAND_LABELS: Readonly<Record<string, string>> = {
   ...Object.fromEntries(LAND_CLASSES.map((c) => [c, c.replace(/^less/, 'Less').replace(/^more/, 'More')])),
 }
 
-/** Sources of income in Statement 5.1A, with crops on the baseline. */
+/** Sources of income in Statement 5.1A. The first three get a panel each; the small two are in the table only. */
 const INCOME_SOURCES = [
-  ['crop production', 'Crop production', 's4'],
-  ['wages', 'Wages and salaries', 's2'],
-  ['leasing out of land', 'Rent from land leased out', 's7'],
-  ['farming of animals', 'Farming of animals', 's5'],
-  ['non-farm business', 'Non-farm business', 's6'],
-] as const satisfies readonly (readonly [string, string, Color])[]
+  ['crop production', 'Crop production'],
+  ['wages', 'Wages and salaries'],
+  ['farming of animals', 'Farming of animals'],
+  ['non-farm business', 'Non-farm business'],
+  ['leasing out of land', 'Rent from land leased out'],
+] as const
+const INCOME_PANELS = 3
 
 /** Sources of loans in Statement 5.8.1, institutional first. */
 const LENDERS = [
@@ -157,25 +158,28 @@ const topic: Topic = {
             subtitle: 'Average monthly income per agricultural household, by source and size class of land possessed, rupees at current prices, India.',
             punches: { office: 'MoSPI', unit: '₹ a month', period: '2018-19' },
             status: ['Survey estimate'],
-            note: 'Net receipts after paid out expenses. Rural agricultural households only.',
+            note: 'All panels share one scale. Non-farm business (₹641 a month on average) and rent from land leased out (₹134) are in the table. Net receipts after paid out expenses. Rural agricultural households only.',
             sources: [report587, nss77Api(24)],
             format: { unit: '₹', decimals: 0 },
             by: 'land_possessed',
             rowHead: 'Land possessed',
-            stacked: true,
             order: ['all sizes', ...LAND_CLASSES],
             labels: LAND_LABELS,
+            panels: [
+              ...INCOME_SOURCES.slice(0, INCOME_PANELS).map(([source, label]) => ({ label, series: [source] })),
+              { label: 'All sources', note: 'with non-farm business and rent', series: ['total'] },
+            ],
             series: [
-              ...INCOME_SOURCES.map(([source, label, color]): Series => ({
+              ...INCOME_SOURCES.map(([source, label], i): Series => ({
                 key: source,
                 label,
-                color,
+                color: 'ink',
+                hidden: i >= INCOME_PANELS,
                 file: INCOME,
                 x: 'land_possessed',
                 where: { geography: 'india', expenses: 'paid out expenses', source },
               })),
-              // The table and the prose; not drawn.
-              { key: 'total', label: 'Total', color: 'ink', hidden: true, file: INCOME, x: 'land_possessed', where: { geography: 'india', expenses: 'paid out expenses', source: 'total' } },
+              { key: 'total', label: 'Total', color: 'ink', file: INCOME, x: 'land_possessed', where: { geography: 'india', expenses: 'paid out expenses', source: 'total' } },
             ],
             know: [
               HOUSEHOLD_KNOW,
@@ -424,11 +428,12 @@ const topic: Topic = {
             subtitle: 'Share of the amount of loans outstanding from non-institutional and from institutional sources, by state.',
             punches: { office: 'MoSPI', unit: '% of amount owed', period: '2019' },
             status: ['Survey estimate'],
-            note: 'Each total adds the published sources, so a state can add to 99.9% or 100.1%. Small states have small samples.',
+            note: 'Each total adds the published sources, so a row can add to anywhere from 99.7% to 100.3%. Small states have small samples.',
             sources: [report587],
             format: { unit: '%', decimals: 1 },
             by: 'geography',
             rowHead: 'State',
+            highlight: 'india',
             stacked: true,
             axis: { min: 0, max: 100 },
             series: [
