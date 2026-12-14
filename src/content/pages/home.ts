@@ -69,9 +69,9 @@ const home: Home = {
       {
         topic: 'economy',
         chart: 'usd-inr-daily',
-        measure: 'Rupees per US dollar, 10 December 2026',
-        compare: 'Up from ₹92.41 on 9 December · FBIL reference rate',
-        released: 'Released 10 Dec 2026',
+        measure: 'Rupees per US dollar, 11 December 2026',
+        compare: 'Down from ₹92.71 on 10 December · FBIL reference rate',
+        released: 'Released 11 Dec 2026',
       },
       {
         topic: 'prices',
