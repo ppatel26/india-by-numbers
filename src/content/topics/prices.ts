@@ -6,6 +6,14 @@ import type { Source, Topic } from '../types'
 
 const CPI_RELEASE: Source = {
   publisher: 'MoSPI (NSO)',
+  release: 'Press Release of Consumer Price Index on base 2024=100 for November 2026',
+  released: '2026-12-14',
+  url: 'https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf',
+}
+
+// The division charts still show October 2026, and the weights come from this release.
+const CPI_RELEASE_OCT: Source = {
+  publisher: 'MoSPI (NSO)',
   release: 'Press Release of Consumer Price Index on base 2024=100 for October 2026',
   released: '2026-11-12',
   url: 'https://www.mospi.gov.in/uploads/latestReleases/latest_release_1794478693814_7c90e80f-9e64-4aa4-b44a-1dc727b0fed9_Press_Release_of_CPI_for_October_2026_.pdf',
@@ -16,7 +24,7 @@ const CPI_RELEASE: Source = {
 const CPI_API: Source = {
   publisher: 'MoSPI (NSO)',
   release: 'eSankhyiki API: CPI base 2024=100 (getCPIData) and base 2012=100 (getCPIIndex)',
-  released: '2026-11-12',
+  released: '2026-12-14',
   url: 'https://api.mospi.gov.in/api/cpi/getCPIData',
 }
 
@@ -159,7 +167,7 @@ const CFPI_RELEASES: Source = {
   url: 'https://www.mospi.gov.in/uploads/latestReleases/latest_release_1794478693814_7c90e80f-9e64-4aa4-b44a-1dc727b0fed9_Press_Release_of_CPI_for_October_2026_.pdf',
 }
 
-const CPI_NEXT = '2026-12-14'
+const CPI_NEXT = '2027-01-12'
 const RBI_TARGET_START = '2016-08-05'
 
 const MONTHLY = 'prices/cpi-inflation-monthly.csv'
@@ -177,26 +185,26 @@ const topic: Topic = {
   name: 'Prices',
   hindi: 'कीमतें',
   question: 'How fast are prices rising in India, and how does that compare with the past?',
-  standfirst: "Consumer prices rose 6.09% in the year to October 2026, above the RBI's upper limit of 6%.",
+  standfirst: "Consumer prices rose 6.17% in the year to November 2026, above the RBI's upper limit of 6% for a second month.",
   figures: [
     { chart: 'cpi-inflation', series: 'base-2024', label: 'Consumer price inflation' },
     { chart: 'cpi-inflation-by-division-2026', series: 'cfpi', label: 'Consumer Food Price Index (CFPI)' },
     { chart: 'repo-rate', series: 'repo', label: 'RBI policy repo rate', period: 'From 4 Dec 2026' },
   ],
-  nextRelease: 'CPI for November 2026, expected 14 Dec 2026',
+  nextRelease: 'CPI for December 2026, expected 12 Jan 2027',
   parts: [
     {
       title: 'How fast are prices rising?',
-      lede: 'Inflation is above the RBI band of 2% to 6% for the first time since October 2024. A year earlier it was 0.25%, its lowest since January 2012.',
+      lede: 'Inflation was 6.17% in November 2026, above the RBI band of 2% to 6% for a second month and its highest since October 2024. A year earlier it was 0.71%.',
       blocks: [
         {
           chart: {
             kind: 'line',
             slug: 'cpi-inflation',
-            title: 'Consumer price inflation in India, January 1994 to October 2026',
-            seoTitle: 'India CPI inflation rate, 1994 to Oct 2026',
+            title: 'Consumer price inflation in India, January 1994 to November 2026',
+            seoTitle: 'India CPI inflation rate, 1994 to Nov 2026',
             subtitle: 'Prices for industrial workers (CPI-IW) to 2011, then rural and urban India (CPI Combined).',
-            punches: { office: 'MoSPI · Labour Bureau', unit: '% y/y', period: 'OCT 2026' },
+            punches: { office: 'MoSPI · Labour Bureau', unit: '% y/y', period: 'NOV 2026' },
             status: ['Provisional', 'Method break'],
             sources: [CPI_RELEASE, CPI_API, CPI_2010_PAPER, ...CPI_2010_LATE_RELEASES, RBI_CPI_IW_2008, RBI_CPI_IW_2011, LABOUR_CPI_IW_2011, RBI_TARGET],
             format: { unit: '%' },
@@ -219,11 +227,11 @@ const topic: Topic = {
               { x: '2026-01', label: 'Base 2024=100' },
             ],
             markers: [{ x: RBI_TARGET_START, label: 'Target starts' }],
-            callouts: [{ series: 'iw-1982', x: '1998-11', label: 'CPI-IW 19.7% in Nov 1998' }, { series: 'base-2024', x: '2026-10' }],
+            callouts: [{ series: 'iw-1982', x: '1998-11', label: 'CPI-IW 19.7% in Nov 1998' }, { series: 'base-2024', x: '2026-11' }],
             know: [
               'The Labour Bureau compiles CPI-IW for industrial workers. MoSPI compiles CPI Combined for rural and urban India.',
               'CPI-IW moved from base 1982=100 to 2001=100 in January 2006, and to 2016=100 in September 2020. This chart uses CPI-IW to 2011, on base 1982=100 and then 2001=100.',
-              'October 2026 is provisional. MoSPI finalises it with the November release, due on 14 December 2026.',
+              'November 2026 is provisional. MoSPI finalises it with the December release, due on 12 January 2027.',
               'CPI Combined uses base 2010=100 for June to December 2013, and base 2012=100 for the other months to December 2025.',
               'CPI Combined moved to base 2024=100 in January 2026, with a new basket and new weights.',
               'MoSPI gives no rate for April and May 2020, the lockdown months.',
@@ -233,11 +241,12 @@ const topic: Topic = {
               'Read the published monthly CPI-IW rates from the RBI Handbook and the Labour Bureau annual report.',
               'Read the base 2012=100 back and current series and the base 2024=100 series from the MoSPI eSankhyiki API.',
               'Read the published base 2010=100 rates for June to December 2013 from the archived MoSPI paper and press releases.',
-              'Check October 2026 against the press release of 12 Nov 2026.',
+              'Check November 2026 against the press release of 14 Dec 2026.',
               'Leave April and May 2020 empty.',
               'Use CPI-IW through December 2011. Keep its bases and CPI Combined separate.',
               'Use the start date for the target and band from the RBI Monetary Policy Framework.',
             ],
+            checked: '2026-12-15',
             nextRelease: CPI_NEXT,
           },
         },
@@ -293,39 +302,40 @@ const topic: Topic = {
     },
     {
       title: 'Which states have the highest inflation?',
-      lede: 'In October 2026 inflation was highest in Puducherry, at 7.96%, and lowest in Mizoram, at 2.85%. Among large states, Tamil Nadu was highest, at 7.29%.',
+      lede: 'In November 2026 inflation was highest in Puducherry, at 9.13%, and lowest in Mizoram, at 2.80%. Among large states, Karnataka was highest, at 7.84%.',
       blocks: [
-        { text: "All eight north-eastern states were below India's 6.09%. Eight states and UTs were more than 0.5 percentage points above it." },
+        { text: "Puducherry's 9.13% is the highest rate for any state or UT since the new base began in January 2026. All eight north-eastern states were below India's 6.17%. Seven states and UTs were more than 0.5 percentage points above it." },
         {
           chart: {
             kind: 'states',
             slug: 'cpi-inflation-by-state',
-            title: 'Inflation by state and UT, October 2026',
+            title: 'Inflation by state and UT, November 2026',
             subtitle: "Consumer prices, rural and urban combined, against India's rate.",
-            punches: { office: 'MoSPI', unit: '% y/y', period: 'OCT 2026' },
+            punches: { office: 'MoSPI', unit: '% y/y', period: 'NOV 2026' },
             status: ['Provisional'],
             sources: [CPI_RELEASE, CPI_API],
             format: { unit: '%' },
-            data: { file: 'prices/cpi-inflation-by-state.csv', where: { period: '2026-10', sector: 'combined' } },
+            data: { file: 'prices/cpi-inflation-by-state.csv', where: { period: '2026-11', sector: 'combined' } },
             open: 'map',
             scale: 'div',
             better: 'low',
             short: 'Inflation',
-            timeline: { column: 'period', values: ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10'] },
+            timeline: { column: 'period', values: ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'] },
             // From the chart page design, "What you should know about this indicator".
             know: [
-              'October 2026 is provisional. MoSPI finalises it with the November release, due on 14 December 2026.',
+              'November 2026 is provisional. MoSPI finalises it with the December release, due on 12 January 2027.',
               'CPI moved to base 2024=100 in January 2026, with a new basket and new weights. Base 2012=100 rates end in December 2025.',
-              'Each value combines rural and urban prices. Chandigarh has no rural index, so its value is its urban rate, 5.23%.',
+              'Each value combines rural and urban prices. Chandigarh has no rural index, so its value is its urban rate, 5.66%.',
               'State indices rest on thinner samples than the national index. MoSPI asks users to treat state-level item indices with caution.',
             ],
             // From the chart page design, "How we process this figure".
             processing: [
               'Fetch the state general index and rate for each month and sector from the MoSPI eSankhyiki API (base 2024=100).',
-              'Check October 2026 against Annexure III of the press release of 12 Nov 2026.',
+              'Check November 2026 against Annexure III of the press release of 14 Dec 2026.',
               'Keep rural, urban and combined as separate series. The map shows combined.',
               "Place each state in a band by its gap from India's rate, in percentage points.",
             ],
+            checked: '2026-12-15',
             nextRelease: CPI_NEXT,
           },
         },
@@ -343,7 +353,7 @@ const topic: Topic = {
             subtitle: 'Consumer prices for each COICOP 2018 division, rural and urban combined.',
             punches: { office: 'MoSPI', unit: '% y/y', period: 'OCT 2026' },
             status: ['Provisional'],
-            sources: [CPI_RELEASE],
+            sources: [CPI_RELEASE_OCT],
             format: { unit: '%' },
             by: 'division',
             // LATER: the board prints a "Weight" column (weight_combined) beside each bar; 'bars' has no value column.
@@ -390,7 +400,7 @@ const topic: Topic = {
             title: 'What the consumer price basket is made of, India, base 2024=100',
             subtitle: 'Weight of each COICOP 2018 spending division in the Consumer Price Index, rural and urban combined, % of the basket.',
             punches: { office: 'MoSPI', unit: '% of basket', period: 'Base 2024=100' },
-            sources: [CPI_RELEASE],
+            sources: [CPI_RELEASE_OCT],
             format: { unit: '%', decimals: 2 },
             by: 'division',
             rowHead: 'Division',
@@ -540,7 +550,7 @@ const topic: Topic = {
     },
     {
       title: 'Is inflation higher in villages or in towns?',
-      lede: 'In October 2026 inflation was 6.63% in rural areas and 5.41% in urban areas. Rural inflation has been higher in every month since February 2026.',
+      lede: 'In November 2026 inflation was 6.74% in rural areas and 5.46% in urban areas. Rural inflation has been higher in every month since February 2026, and is now at its highest since August 2023.',
       blocks: [
         {
           chart: {
@@ -548,7 +558,7 @@ const topic: Topic = {
             slug: 'cpi-inflation-rural-urban',
             title: 'Rural and urban inflation in India, 2012 to 2026',
             subtitle: 'Consumer prices in rural and urban India, each with its own index.',
-            punches: { office: 'MoSPI', unit: '% y/y', period: 'OCT 2026' },
+            punches: { office: 'MoSPI', unit: '% y/y', period: 'NOV 2026' },
             status: ['Provisional', 'Method break'],
             note: 'In the 2013 band, base 2010=100 rates fill gaps in the 2012=100 series.',
             sources: [CPI_RELEASE, CPI_2012_API, CPI_API, CPI_2010_PAPER, ...CPI_2010_RURAL_RELEASES, ...CPI_2010_LATE_RELEASES],
@@ -567,12 +577,12 @@ const topic: Topic = {
             spans: [{ from: '2013-01', to: '2013-12', label: 'Base 2010' }],
             breaks: [{ x: '2026-01', label: 'Base 2024=100' }],
             callouts: [
-              { series: 'rural-2024', x: '2026-10' },
-              { series: 'urban-2024', x: '2026-10' },
+              { series: 'rural-2024', x: '2026-11' },
+              { series: 'urban-2024', x: '2026-11' },
             ],
             know: [
               'Rural and urban are separate price indices with their own baskets and weights. The combined index is not a simple average of the two.',
-              'October 2026 is provisional. MoSPI finalises it with the November release, due on 14 December 2026.',
+              'November 2026 is provisional. MoSPI finalises it with the December release, due on 12 January 2027.',
               'Base 2010=100 rates cover all of 2013 for rural areas and June to December 2013 for urban areas.',
               'CPI moved to base 2024=100 in January 2026. The 2012=100 series ends in December 2025, and the lines do not join across the break.',
               'MoSPI gives no rate for April and May 2020, the lockdown months.',
@@ -580,9 +590,10 @@ const topic: Topic = {
             processing: [
               'Read all-India rates from the MoSPI eSankhyiki API. Base 2012=100 includes a back series and a current series.',
               'Read the published base 2010=100 rates from the archived MoSPI paper and press releases.',
-              'Check October 2026 against the press release of 12 Nov 2026.',
+              'Check November 2026 against the press release of 14 Dec 2026.',
               'Keep each sector and base as a separate series. Mark each change of base.',
             ],
+            checked: '2026-12-15',
             nextRelease: CPI_NEXT,
           },
         },
@@ -641,12 +652,12 @@ const topic: Topic = {
       ['RBI', "Sets the repo rate. Republishes the Labour Bureau's CPI for industrial workers (CPI-IW)."],
     ],
     frequency: [
-      ['CPI', 'Monthly. MoSPI released October 2026 on 12 November and expects November on 14 December 2026.'],
+      ['CPI', 'Monthly. MoSPI released November 2026 on 14 December and expects December on 12 January 2027.'],
       ['Repo rate', 'At each Monetary Policy Committee meeting.'],
       ['CPI-IW long-run table', 'Yearly, in the RBI Handbook.'],
     ],
     revisions: [
-      'The latest month is provisional. MoSPI makes October 2026 final with the November release.',
+      'The latest month is provisional. MoSPI makes November 2026 final with the December release.',
     ],
     breaks: [
       'Some months in 2013 use base 2010=100.',
@@ -663,7 +674,7 @@ const topic: Topic = {
       'The RBI Handbook first records a repo rate for April 2001.',
     ],
   },
-  sources: [CPI_RELEASE, CFPI_RELEASES, CPI_API, CPI_2010_PAPER, RBI_CPI_IW_2008, RBI_CPI_IW_2011, LABOUR_CPI_IW_2011, RBI_HANDBOOK, RBI_HIKE, RBI_HIKE_DEC, RBI_TARGET],
+  sources: [CPI_RELEASE, CPI_RELEASE_OCT, CFPI_RELEASES, CPI_API, CPI_2010_PAPER, RBI_CPI_IW_2008, RBI_CPI_IW_2011, LABOUR_CPI_IW_2011, RBI_HANDBOOK, RBI_HIKE, RBI_HIKE_DEC, RBI_TARGET],
   related: [
     { label: 'Economy: Industrial production, month by month', href: '/charts/iip-growth/' },
     { label: 'Economy: Rupees per US dollar since 1986-87', href: '/charts/usd-inr-annual/' },

@@ -67,8 +67,8 @@ const topics: TopicsPage = {
         'Is inflation higher in villages or in towns?',
         'How has the RBI moved its policy rate in response?',
       ],
-      latest: { date: '4 Dec 2026', label: 'RBI repo rate, MPC resolution' },
-      next: { date: '14 Dec 2026', label: 'CPI for November 2026. October becomes final.' },
+      latest: { date: '14 Dec 2026', label: 'CPI press release, November 2026' },
+      next: { date: '12 Jan 2027', label: 'CPI for December 2026. November becomes final.' },
     },
     economy: {
       questions: [
@@ -78,7 +78,7 @@ const topics: TopicsPage = {
         'How is industry doing month by month?',
         'How many rupees does a US dollar cost, and how has that changed?',
       ],
-      latest: { date: '11 Dec 2026', label: 'FBIL reference rate, via RBI' },
+      latest: { date: '15 Dec 2026', label: 'FBIL reference rate, via RBI' },
       next: { date: '28 Dec 2026', label: 'IIP for November 2026' },
     },
     jobs: {

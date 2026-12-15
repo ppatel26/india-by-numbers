@@ -55,22 +55,13 @@ const releases: ReleasesPage = {
   hindi: 'रिलीज़ और सुधार',
   description: 'New publisher releases, the releases due next, and our corrections, for India by Numbers.',
   feed: 'Feed (RSS)',
-  checked: 'Page checked 6 Dec 2026',
+  checked: 'Page checked 15 Dec 2026',
   dueNext: {
     eyebrow: 'Upcoming',
     heading: 'Due next',
     key: "Announced: the publisher gave the date. Expected: the publisher has a fixed monthly day but hasn't announced this date.",
     heads: { date: 'Date', release: 'Release', charts: 'Charts it will update' },
     rows: [
-      {
-        date: '14 Dec 2026',
-        certainty: 'Announced',
-        release: 'MoSPI · CPI for November 2026',
-        detail: "MoSPI's calendar gives 12 Dec, a Saturday. This release also makes October 2026 (6.09%) final.",
-        charts:
-          'Consumer price inflation since 2012 · Inflation by state · What is driving inflation · Inflation by spending division in 2026 · Rural and urban inflation',
-        topics: ['prices'],
-      },
       {
         date: '15 Dec 2026',
         certainty: 'Announced',
@@ -87,6 +78,15 @@ const releases: ReleasesPage = {
         charts: 'Industrial production growth · Industrial production by sector',
         topics: ['economy'],
       },
+      {
+        date: '12 Jan 2027',
+        certainty: 'Announced',
+        release: 'MoSPI · CPI for December 2026',
+        detail: 'This release also makes November 2026 (6.17%) final.',
+        charts:
+          'Consumer price inflation since 2012 · Inflation by state · What is driving inflation · Inflation by spending division in 2026 · Rural and urban inflation',
+        topics: ['prices'],
+      },
     ],
   },
   changeLog: {
@@ -102,6 +102,14 @@ const releases: ReleasesPage = {
     count: (n, from, to) => `${n} releases, ${from} to ${to}`,
     heads: { released: 'Released', release: 'Publisher and release', kind: 'Kind', charts: 'Charts updated' },
     rows: [
+      {
+        released: '14 Dec 2026',
+        release: 'MoSPI · CPI for November 2026',
+        detail: 'Inflation 6.17% (provisional). October 2026 now final at 6.09%.',
+        kind: 'New period',
+        charts: 'Consumer price inflation since 2012 · Inflation by state · Rural and urban inflation',
+        topics: ['prices'],
+      },
       {
         released: '4 Dec 2026',
         release: 'RBI · Monetary Policy Committee resolution',
