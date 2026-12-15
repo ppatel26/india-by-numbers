@@ -59,7 +59,7 @@ const home: Home = {
     placeholder: 'Search charts, topics and states',
     key: '/',
     tryLabel: 'Try',
-    tryTerms: ['Inflation by state, October 2026', 'Youth unemployment', 'Monsoon rainfall since 1901'],
+    tryTerms: ['Inflation by state, November 2026', 'Youth unemployment', 'Monsoon rainfall since 1901'],
   },
   newest: {
     heading: 'Newest figures',
@@ -69,9 +69,16 @@ const home: Home = {
       {
         topic: 'economy',
         chart: 'usd-inr-daily',
-        measure: 'Rupees per US dollar, 9 December 2026',
-        compare: 'Down from ₹92.55 on 8 December · FBIL reference rate',
-        released: 'Released 9 Dec 2026',
+        measure: 'Rupees per US dollar, 15 December 2026',
+        compare: 'Up from ₹92.12 on 14 December · FBIL reference rate',
+        released: 'Released 15 Dec 2026',
+      },
+      {
+        topic: 'prices',
+        chart: 'cpi-inflation',
+        measure: 'Consumer price inflation, November 2026',
+        compare: 'Up from 6.09% in October 2026',
+        released: 'Released 14 Dec 2026',
       },
       {
         topic: 'prices',
@@ -100,13 +107,6 @@ const home: Home = {
         measure: 'Unemployment rate, age 15 and over, October 2026',
         compare: 'Down from 5.0% in September 2026 · current weekly status',
         released: 'Released 16 Nov 2026',
-      },
-      {
-        topic: 'prices',
-        chart: 'cpi-inflation',
-        measure: 'Consumer price inflation, October 2026',
-        compare: 'Up from 5.54% in September 2026',
-        released: 'Released 12 Nov 2026',
       },
       {
         topic: 'climate',
@@ -147,7 +147,7 @@ const home: Home = {
     defaultState: 'tamil-nadu',
     legendNote: 'Bars start at zero · each row on its own scale',
     pairs: [
-      { chart: 'cpi-inflation-by-state', label: 'Inflation, October 2026', meta: '% y/y · Provisional' },
+      { chart: 'cpi-inflation-by-state', label: 'Inflation, November 2026', meta: '% y/y · Provisional' },
       { chart: 'income-per-person-by-state', label: 'Income per person, FY 2024-25', meta: '₹ a year · current prices' },
       // In src/content/topics/health.ts.
       { chart: 'infant-mortality-by-state', label: 'Infant mortality, 2024', meta: 'per 1,000 live births · Survey estimate' },
@@ -160,7 +160,7 @@ const home: Home = {
     sources: 'Sources: MoSPI (CPI, state accounts, PLFS), ECI (turnout), RBI, ORGI (SRS).',
     map: {
       eyebrow: `${count.places} states and UTs`,
-      text: ({ state, rank }) => `${state}: ${rank} for inflation, October 2026.`,
+      text: ({ state, rank }) => `${state}: ${rank} for inflation, November 2026.`,
       profileLink: ['Open the ', ' page'],
       allLink: `All ${count.places} states and UTs`,
     },

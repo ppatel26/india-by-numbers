@@ -76,7 +76,7 @@ const states: StatesPage = {
     switcherLabel: 'Colour the map by',
     coverage: (n, of) => `${n} of ${of}`,
     measures: [
-      { chart: 'cpi-inflation-by-state', label: 'Inflation, Oct 2026' },
+      { chart: 'cpi-inflation-by-state', label: 'Inflation, Nov 2026' },
       { chart: 'income-per-person-by-state', label: 'Income per person, FY 2024-25' },
       { chart: 'infant-mortality-by-state', label: 'Infant mortality, 2024' },
       { chart: 'women-labour-force-by-state', label: 'Women in the labour force, 2025' },
@@ -130,7 +130,7 @@ const states: StatesPage = {
     link: 'How we handle boundary changes',
     coverageHeads: { dataSet: 'Data set', period: 'Period', of36: `Of ${count.places}`, gaps: 'Gaps and cautions' },
     coverage: [
-      { dataSet: 'Inflation (CPI)', period: 'Oct 2026', of36: 36, gaps: 'Provisional. Rural rate: no Chandigarh' },
+      { dataSet: 'Inflation (CPI)', period: 'Nov 2026', of36: 36, gaps: 'Provisional. Rural rate: no Chandigarh' },
       { dataSet: 'Income per person', period: 'FY 2024-25', of36: 32, gaps: 'No 2024-25 figure for Nagaland, Ladakh, Lakshadweep, DNH and DD' },
       { dataSet: 'Growth of state economy', period: 'FY 2024-25', of36: 30, gaps: 'Also no Assam or Haryana. Base 2011-12.' },
       { dataSet: 'Infant mortality, birth rate', period: '2024', of36: 36, gaps: 'Survey estimate. 15 smaller states and UTs: 2022-24 average' },

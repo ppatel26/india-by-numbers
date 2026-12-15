@@ -2,7 +2,7 @@
 
 Data from MoSPI (NSO), the Reserve Bank of India (RBI) and the Labour Bureau. The first collection was on 17 Nov 2026. See each source table for the read date. The CSV notes and derived flags identify calculated values.
 
-The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in`. It serves the same numbers as the eSankhyiki portal and the official MoSPI MCP server (`mcp.mospi.gov.in/mcp`). The October 2026 values match the MoSPI CPI press release of 12 Nov 2026, table by table.
+The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in`. It serves the same numbers as the eSankhyiki portal and the official MoSPI MCP server (`mcp.mospi.gov.in/mcp`). The November 2026 national, rural, urban and state values match the MoSPI CPI press release of 14 Dec 2026. The division and CFPI files still end in October 2026 and match the release of 12 Nov 2026.
 
 ## Questions this topic answers
 
@@ -14,14 +14,14 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in`. It serves the
 
 ## Charts
 
-### P1. Monthly consumer price inflation, January 1994 to October 2026
+### P1. Monthly consumer price inflation, January 1994 to November 2026
 
 - Type: separate lines by measure and base. The RBI band (2% to 6%) and target (4%) start on 5 August 2016.
 - Unit: % change on the same month a year earlier.
-- Geography: India. CPI-IW covers industrial workers from January 1994 to December 2011. CPI Combined covers rural and urban India from January 2012 to October 2026.
+- Geography: India. CPI-IW covers industrial workers from January 1994 to December 2011. CPI Combined covers rural and urban India from January 2012 to November 2026.
 - CSVs: `cpi-iw-inflation-monthly.csv`, `cpi-inflation-monthly.csv`, `cpi-inflation-2013-base-2010.csv` and `inflation-target.csv`.
 - CPI-IW: 216 published monthly rates. The base changes from 1982=100 to 2001=100 in January 2006. The Labour Bureau introduced base 2016=100 in September 2020. The annual chart includes that base.
-- CPI Combined: MoSPI eSankhyiki, base 2012=100 from January 2012 to May 2013 and January 2014 to December 2025, and base 2024=100 from January 2026. Archived MoSPI publications give the June to December 2013 rates on base 2010=100. October 2026 is provisional.
+- CPI Combined: MoSPI eSankhyiki, base 2012=100 from January 2012 to May 2013 and January 2014 to December 2025, and base 2024=100 from January 2026. Archived MoSPI publications give the June to December 2013 rates on base 2010=100. November 2026 is provisional.
 - MoSPI gives no rate for April and May 2020, the lockdown months. The CSV keeps these rows with an empty value.
 
 #### Monthly CPI-IW sources and checks
@@ -50,14 +50,14 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in`. It serves the
 | 2010-11 | 10.53 | 10.45 | 10.4 |
 | 2011-12 | 8.42 | 8.39 | 8.4 |
 
-### P2. Inflation by state, October 2026
+### P2. Inflation by state, November 2026
 
 - Type: ranked bar by state, and tile map by state.
-- Unit: % change on October 2025.
-- Geography: 36 states and union territories, plus India. Period: October 2026 (provisional).
+- Unit: % change on November 2025.
+- Geography: 36 states and union territories, plus India. Period: November 2026 (provisional).
 - CSV: `cpi-inflation-by-state.csv` (sectors: combined, rural, urban).
-- Sentence: "In October 2026 inflation was highest in Puducherry, at 7.96%, and lowest in Mizoram, at 2.85%. Among the large states, Tamil Nadu (7.29%), Telangana (7.26%) and Andhra Pradesh (7.25%) had the highest rates."
-- Source: MoSPI, CPI (base 2024=100), state-wise general index, October 2026. Same values as Annexure III of the press release of 12 Nov 2026.
+- Sentence: "In November 2026 inflation was highest in Puducherry, at 9.13%, and lowest in Mizoram, at 2.80%. Among the large states, Karnataka (7.84%), Tamil Nadu (7.41%) and Odisha (7.28%) had the highest rates."
+- Source: MoSPI, CPI (base 2024=100), state-wise general index, November 2026. Same values as Annexure III of the press release of 14 Dec 2026, for all 36 states and UTs and all three sectors.
 - Notes: all 36 states and union territories have a combined value. MoSPI warns that state indices for some items use thin samples.
 - September 2026 rows: the same CSV also holds September 2026 (status `final`, 110 rows: combined and urban for India and all 36 states and UTs, rural for India and 35). They back the "Sep 2026" column and the change in percentage points on the Table tab. Parsed on 17 Nov 2026 from the same raw file, `prices/api/cpi24_general_allstates.all.json`, by `pipeline/prices/add_sep2026_states.py` (run with `python3 -I`). India, combined: 5.54% in September 2026.
 - January to August 2026 rows: added on 18 Nov 2026 for the chart page timeline (status `final`, 880 rows: 110 per month, same sectors and coverage as September). Parsed from the same raw file, `prices/api/cpi24_general_allstates.all.json`, by `pipeline/prices/extend_jan_aug2026_states.py` (run with `python3 -I`). The script first checked that all 220 September and October rows in the raw file match the CSV exactly. The rows before were left unchanged; the CSV now has 1,100 data rows. India, combined: 2.74% in January 2026 and 4.83% in August 2026.
@@ -94,9 +94,9 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in`. It serves the
 
 - Type: line, with rural and urban rates. The CSV also gives the combined rates.
 - Unit: % change on the same month a year earlier.
-- Geography: India. Period: January 2012 to October 2026. Mark each change of base.
+- Geography: India. Period: January 2012 to November 2026. Mark each change of base.
 - CSV: `cpi-inflation-rural-urban.csv` and `cpi-inflation-2013-base-2010.csv`.
-- Sentence: "In October 2026 prices rose faster in villages than in towns: 6.63% in rural areas and 5.41% in urban areas."
+- Sentence: "In November 2026 prices rose faster in villages than in towns: 6.74% in rural areas and 5.46% in urban areas."
 - Source: MoSPI eSankhyiki, base 2012=100 back and current series, and base 2024=100 from January 2026. Archived MoSPI publications give base 2010=100 rates for the missing months in 2013.
 - Base 2010=100 covers January to December 2013 for rural CPI and June to December 2013 for urban and combined CPI. Other months through December 2025 use base 2012=100.
 
@@ -134,10 +134,10 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in`. It serves the
 
 | Figure | Value | Period | Source |
 | --- | --- | --- | --- |
-| Consumer price inflation (CPI Combined) | 6.09% | October 2026, provisional | MoSPI CPI press release, 12 Nov 2026 |
+| Consumer price inflation (CPI Combined) | 6.17% | November 2026, provisional | MoSPI CPI press release, 14 Dec 2026 |
 | Food inflation (Consumer Food Price Index) | 8.94% | October 2026, provisional | MoSPI CPI press release, 12 Nov 2026 |
-| Rural / urban inflation | 6.63% / 5.41% | October 2026, provisional | MoSPI CPI press release, 12 Nov 2026 |
-| Highest and lowest state inflation | Puducherry 7.96%; Mizoram 2.85% | October 2026, provisional | MoSPI eSankhyiki, CPI base 2024 |
+| Rural / urban inflation | 6.74% / 5.46% | November 2026, provisional | MoSPI CPI press release, 14 Dec 2026 |
+| Highest and lowest state inflation | Puducherry 9.13%; Mizoram 2.80% | November 2026, provisional | MoSPI eSankhyiki, CPI base 2024; press release, 14 Dec 2026 |
 | RBI policy repo rate | 6.00% (raised by 0.50 points) | from 4 Dec 2026 | RBI MPC resolution, 4 Dec 2026; RBI home page, 6 Dec 2026 |
 | RBI inflation target | 4%, tolerance 2% to 6% | 1 Apr 2026 to 31 Mar 2031 | RBI, Monetary Policy Framework page (fs_overview.aspx?fn=2752) |
 
@@ -145,6 +145,7 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in`. It serves the
 
 | Publisher | Release or table | Release date | Data period | URL read | Read date | Licence | Raw file (sha256 in "Raw files") |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| MoSPI, NSO | Press Release of Consumer Price Index on base 2024=100 for November 2026 | 14 Dec 2026, 4:00 pm | Nov 2026 (provisional), Oct 2026 (final) | https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf | 15 Dec 2026 | Not stated | Not kept; see "Publisher check on 15 Dec 2026" |
 | MoSPI, NSO | Press Release of Consumer Price Index on base 2024=100 for October 2026 | 12 Nov 2026, 4:00 pm | Oct 2026 (provisional), Sep 2026 (final) | https://www.mospi.gov.in/uploads/latestReleases/latest_release_1794478693814_7c90e80f-9e64-4aa4-b44a-1dc727b0fed9_Press_Release_of_CPI_for_October_2026_.pdf | 17 Nov 2026 | Not stated | `prices/pdf/cpi_oct2026_pr.pdf` |
 | MoSPI, NSO | eSankhyiki API, CPI base 2024=100, `getCPIData` (Current and Back series) | Updated with each monthly release; latest 12 Nov 2026 | Jan 2025 to Oct 2026 (Current); 2013 to 2024 (Back, all-India only) | https://api.mospi.gov.in/api/cpi/getCPIData | 17 Nov 2026 | Not stated | `prices/api/cpi24_*` |
 | MoSPI, NSO | eSankhyiki API, CPI base 2012=100, `getCPIIndex` (Current and Back series) | Final series; last month December 2025 | Jan 2011 to May 2013 (Back); Jan 2013 to Dec 2025 (Current) | https://api.mospi.gov.in/api/cpi/getCPIIndex | 17 Nov 2026 | Not stated | `prices/api/cpi12_allindia.all.json`, `prices/api/cpi12back_allindia.all.json` |
@@ -165,8 +166,8 @@ Handbook tables 163 and 243 (monthly CPI indices and variation) were also downlo
 - **Method break, January 2026.** CPI moved to base 2024=100 with a new basket (COICOP 2018 divisions, 12 divisions in place of 6 groups) and new weights. The 2012 series ends in December 2025. MoSPI also publishes a 2024-base "Back" series for all-India from 2013. Its inflation rates match the 2012 series (for example 6.21% in October 2024), so it is a rescaled link, not a new measure. We did not use it.
 - **Base change, 2013.** The base 2012=100 API series have gaps in 2013. The charts show published base 2010=100 rates for those months. See “CPI base 2010=100 gap fill” for coverage by series.
 - **Gap, April and May 2020.** The API gives the index but no inflation rate for the general index, with status flag `F*`. These were the national lockdown months. The API does not define the flags `F*` and `F+`.
-- **Provisional data.** October 2026 is provisional. MoSPI finalises it with the November release, due on 14 Dec 2026.
-- **States.** All 36 states and union territories are present for October 2026. State indices use thinner samples than the national index. MoSPI says to use state-level item indices with caution.
+- **Provisional data.** November 2026 is provisional. MoSPI finalises it with the December release, due on 12 Jan 2027. The release of 14 Dec 2026 made October 2026 final: 6.09% combined, 6.63% rural and 5.42% urban.
+- **States.** All 36 states and union territories are present for November 2026. State indices use thinner samples than the national index. MoSPI says to use state-level item indices with caution.
 - **Groups versus divisions.** P5 (2012 groups) and P3/P4 (2024 divisions) are not comparable. "Food and beverages" exists in both but with different contents and weights (36.75% in 2024).
 - **Repo history before April 2001.** The facility began with variable auctions in June 2000. The Handbook's policy-rate table has no lending-rate setting for this first phase.
 - **CPI-IW is not CPI Combined.** CPI-IW covers industrial workers only, and is compiled by the Labour Bureau. Label it clearly. Its base changed in 2005-06 and 2020-21.
@@ -343,6 +344,15 @@ The Monetary Policy Committee met from 2 to 4 Dec 2026 and raised the policy rep
 | RBI MPC resolution, 2 to 4 Dec 2026 (press release 2026-2027/1638) | 4 Dec 2026 | https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116 | 4 Dec 2026 | `8b640aecbf33de8c332aedaf69cf501072bad697173cf5fe98445a51134458e0` |
 | RBI Current Rates | Live | https://www.rbi.org.in/ | 4 Dec 2026 | `0ddb8ec06b6ba23fe0363b91aaef114c44d4cb2950e1359cddd9698e653cbb27` |
 | RBI Current Rates | Live | https://www.rbi.org.in/ | 6 Dec 2026 | `b8f722441597a17ae9f3cc52d9fde8aed4db76c8f4bf5f3701088fb377e3e185` |
+
+## Publisher check on 15 Dec 2026
+
+MoSPI released the November 2026 CPI on 14 Dec 2026. The data refresh of 15 Dec 2026 read it from the eSankhyiki API: 6.17% combined, 6.74% rural and 5.46% urban, all provisional. The press release gives the same rates, and the same final October rates (6.09%, 6.63% and 5.42%). Annexure III gives the same rural, urban and combined rates as `cpi-inflation-by-state.csv` for all 36 states and UTs. The division and CFPI files are not updated by the refresh and still end in October 2026. The release gives a CFPI of 9.04% for November.
+
+| Release or file checked | Release date | URL | Fetched | SHA-256 |
+| --- | --- | --- | --- | --- |
+| Press Release of CPI on base 2024=100 for November 2026 | 14 Dec 2026, 4:00 pm | https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf | 15 Dec 2026 | `43160b0a93b971d1081cf0d2196ed70103896c106e85e28bf2a869c09ad5cbaa` |
+| eSankhyiki CPI base 2024, page 1, refresh run | 14 Dec 2026 | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&division_code=0&limit=100&page=1 | 15 Dec 2026 | `092ad56ff68559ad65675ec4a7233505d227cc037a2009642077f68ab773fd4f` |
 
 ## Repo rate history source files
 

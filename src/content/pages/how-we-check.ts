@@ -156,9 +156,9 @@ const howWeCheck: HowWeCheck = {
     statuses: [
       {
         status: 'Provisional',
-        hallmark: { office: 'MoSPI', unit: '% y/y', period: 'OCT 2026' },
-        means: 'The publisher may still revise it. Example: CPI inflation of 6.09% for October 2026.',
-        changes: 'Dropped when the publisher marks it final. For CPI, on 14 December 2026.',
+        hallmark: { office: 'MoSPI', unit: '% y/y', period: 'NOV 2026' },
+        means: 'The publisher may still revise it. Example: CPI inflation of 6.17% for November 2026.',
+        changes: 'Dropped when the publisher marks it final. For CPI, on 12 January 2027.',
       },
       {
         status: 'Projection',
