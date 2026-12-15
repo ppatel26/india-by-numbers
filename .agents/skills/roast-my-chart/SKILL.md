@@ -88,6 +88,13 @@ Use this structure:
 - The roast line is the only joke. Everything after it is straight, useful feedback.
 - No flagged caveat? Say so plainly, and keep "What works well" and "Couldn't check".
 
-## 5. Offer to fix it
+## 5. Fix it, then roast again until it is clean
 
-End by offering to apply the fixes. When the user shared code, fix it in place, following the library skill if one is available (ggplot2, matplotlib, d3), then render the chart again and check that the flagged caveats are gone.
+In this project, do not stop at an offer. Apply the fixes, then roast the new render again from step 1:
+
+- Check every caveat again, not only the flagged ones. A fix can cause a new problem.
+- Look at the desktop and the phone width. Map tiles, tick labels and legends wrap differently on a phone.
+- A fix in shared chart code (`src/lib/charts/`) changes other charts. Build before and after, list the charts that changed, and roast those too.
+- Repeat until no caveat is flagged. A caveat whose **Fine when** applies is not flagged: say which exception applies (for example, the site spec asks for descriptive titles).
+
+Report only the final roast, with the fixes made in each round.

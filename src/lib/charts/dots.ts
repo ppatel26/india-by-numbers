@@ -44,11 +44,12 @@ export function legendLayout<S extends { label: string }>(series: readonly S[], 
 /** Rows a legend takes at this width. */
 export const legendRows = (series: readonly { label: string }[], maxW = Infinity): number => Math.max(0, ...legendLayout(series, maxW).map((e) => e.row + 1))
 
-export function legend(series: readonly SeriesData[], hollow: readonly string[] = [], y = 12, maxW = Infinity): Markup {
+/** `paint` colours the swatch: bars pass `fillVar`, so the swatch matches the softened ink fill. */
+export function legend(series: readonly SeriesData[], hollow: readonly string[] = [], y = 12, maxW = Infinity, paint = colorVar): Markup {
   return svg`<g class="key">${legendLayout(series, maxW).map(({ s, x: at, row }) => {
     const ring = hollow.includes(s.key)
     const ly = y + row * KEY_ROW
-    return svg`<circle cx="${at + 6}" cy="${ly - 4}" r="5" fill="${ring ? 'var(--paper)' : colorVar(s.color)}" stroke="${colorVar(s.color)}" stroke-width="1.5"/>
+    return svg`<circle cx="${at + 6}" cy="${ly - 4}" r="5" fill="${ring ? 'var(--paper)' : paint(s.color)}" stroke="${paint(s.color)}" stroke-width="1.5"/>
 <text x="${at + 16}" y="${ly}" font-size="14" fill="var(--ink)">${s.label}</text>`
   })}</g>`
 }

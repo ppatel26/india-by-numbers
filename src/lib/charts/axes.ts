@@ -96,7 +96,7 @@ export function xLabels(ticks: readonly { x: number; label: string }[], y: numbe
   const placed = ticks.map((t) => {
     const w = Math.max(...t.label.split('\n').map((l) => l.length)) * 8.5
     const anchor = edges && t.x + w / 2 > edges.right ? 'end' : edges && t.x - w / 2 < edges.left - 6 ? 'start' : 'middle'
-    const tx = anchor === 'end' ? Math.min(t.x + 4, edges!.right + 4) : anchor === 'start' ? t.x - 4 : t.x
+    const tx = anchor === 'end' ? Math.min(t.x + w / 2, edges!.right + 4) : anchor === 'start' ? Math.max(t.x - w / 2, edges!.left - 4) : t.x
     const l = anchor === 'end' ? tx - w : anchor === 'start' ? tx : tx - w / 2
     return { ...t, anchor, tx, l, r: l + w }
   })

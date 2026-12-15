@@ -981,9 +981,9 @@ const topic: Topic = {
               'debit-cards': 'Debit cards',
             },
             series: [
-              { key: 'volume-2020-21', label: '2020-21', color: 'slate', file: PSI_ANNUAL, where: { item: SYSTEMS, measure: 'volume', period: '2020-21' }, format: { ...LAKH_COUNT, decimals: 0 } },
+              { key: 'volume-2020-21', label: '2020-21', color: 'other', file: PSI_ANNUAL, where: { item: SYSTEMS, measure: 'volume', period: '2020-21' }, format: { ...LAKH_COUNT, decimals: 0 } },
               { key: 'volume-2025-26', label: '2025-26', color: 'ink', file: PSI_ANNUAL, where: { item: SYSTEMS, measure: 'volume', period: '2025-26' }, format: { ...LAKH_COUNT, decimals: 0 } },
-              { key: 'value-2020-21', label: '2020-21', color: 'slate', file: PSI_ANNUAL, where: { item: SYSTEMS, measure: 'value', period: '2020-21' }, format: { ...CRORE_VALUE, decimals: 1 } },
+              { key: 'value-2020-21', label: '2020-21', color: 'other', file: PSI_ANNUAL, where: { item: SYSTEMS, measure: 'value', period: '2020-21' }, format: { ...CRORE_VALUE, decimals: 1 } },
               { key: 'value-2025-26', label: '2025-26', color: 'ink', file: PSI_ANNUAL, where: { item: SYSTEMS, measure: 'value', period: '2025-26' }, format: { ...CRORE_VALUE, decimals: 1 } },
             ],
             panels: [

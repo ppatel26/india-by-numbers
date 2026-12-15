@@ -336,6 +336,19 @@ const PUBLISHERS: readonly Publisher[] = [
     site: 'https://www.ncrb.gov.in',
   },
   {
+    short: 'MoLJ',
+    logos: [],
+    full: 'Department of Justice, Ministry of Law and Justice',
+    topics: ['crime-and-justice'],
+    dataSets: [
+      { name: 'Answers in Parliament on court pendency', detail: 'Cases pending in the district courts, High Courts and the Supreme Court, from NJDG', rhythm: 'When a question is asked', match: /unstarred question/ },
+    ],
+    licence: 'Reproduced with the permission of the Department of Justice of 14 Dec 2026. It is the publisher and copyright holder. Its conditions: reproduce the figures accurately, credit it with a direct link and the date of access, and never use them in a derogatory or misleading context.',
+    access: ['Answers to Lok Sabha and Rajya Sabha questions as PDF (sansad.in)'],
+    note: 'Each answer quotes the National Judicial Data Grid (NJDG) on a stated date. NJDG is a live dashboard.',
+    site: 'https://doj.gov.in',
+  },
+  {
     short: 'MoPR',
     logos: ['mopr'],
     full: 'Ministry of Panchayati Raj',
@@ -475,10 +488,6 @@ const sources: SourcesPage = {
       {
         source: 'MoSPI, EnviStats India 2025',
         why: 'A scanned PDF with a chart and no table of values.',
-      },
-      {
-        source: 'Answers in Parliament on court pendency, Department of Justice (sansad.in)',
-        why: "The sansad.in Copyright Policy allows reproduction only with the permission of the Parliament of India and NIC. We asked on 2 Dec 2026. Until they reply, we do not show the pendency charts.",
       },
       {
         source: 'Department of Justice, compilation of pendency answers (doj.gov.in)',

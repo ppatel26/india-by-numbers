@@ -185,16 +185,19 @@ function legendHeading(chart: Of<'states'>, data: StateData) {
   return { india, sub }
 }
 
-const units: Record<string, string> = { k: 'thousand', M: 'million', L: 'lakh', Cr: 'crore' }
+// Smallest first: the key lists them in this order.
+const units: Record<string, string> = { k: 'thousand', L: 'lakh', M: 'million', Cr: 'crore' }
 
-/** Keep units in the key. Preserve four-digit values and short decimals;
- * the two-letter crore suffix leaves room for only two significant digits. */
-function tileValue(value: number | null, narrow: boolean) {
+/** Keep units in the key. A map whose values stay under 10,000 shows them as published;
+ * a map that reaches 10,000 shows every tile in short form (8.06k, 1.03M), so tiles never mix styles;
+ * on a phone, values longer than four characters keep two significant digits. */
+function tileValue(value: number | null, narrow: boolean, compact: boolean) {
   if (value === null) return { text: '–' }
-  if (String(value).replace('.', '').length <= (narrow ? 4 : 7)) return { text: String(value) }
+  if (!compact && String(value).replace('.', '').length <= (narrow ? 4 : 7)) return { text: String(value) }
   const v = compactNumber(value)
-  if (narrow && v.alt?.endsWith('Cr') && v.alt.length > 5) v.alt = `${Number((value / 1e7).toPrecision(2))}Cr`
-  return v
+  // A phone tile fits four characters: 1.53M reads 1.5M, 4.99Cr reads 5Cr.
+  const fit = (t?: string) => (narrow && t && t.length > 4 ? t.replace(/^-?[\d.]+/, (n) => String(Number(Number(n).toPrecision(2)))) : t)
+  return { text: fit(v.text)!, alt: fit(v.alt) }
 }
 
 /** The tile grid. Each tile links to its state page. */
@@ -210,6 +213,7 @@ export function renderTiles(chart: Of<'states'>, width: Width): Markup {
   const radius = (value: number) => (narrow ? 14 : 20) * Math.sqrt(value / peak)
   const b = chart.total ? [] : bins(chart, data)
   const abbreviations = new Set<string>()
+  const compact = data.values.some((v) => Math.abs((v.pt?.y ?? 0) * (chart.format?.multiply ?? 1)) >= 1e4)
   // Pattern ids must be unique on the page: a hidden view's pattern does not paint.
   const noData = `nodata-${chart.slug}-${width}`
   const tiles = data.values.map(({ place, pt }) => {
@@ -220,12 +224,16 @@ export function renderTiles(chart: Of<'states'>, width: Width): Markup {
     const ink = token ? textOn(token) : 'var(--ink)'
     const fill = token ? colorVar(token) : has ? 'var(--grid)' : `url(#${noData})`
     const mark = has && flagged(chart, pt) ? '*' : ''
-    const v = tileValue(has ? pt.y! * (chart.format?.multiply ?? 1) : null, narrow)
+    const v = tileValue(has ? pt.y! * (chart.format?.multiply ?? 1) : null, narrow, compact)
     for (const label of [v.text, v.alt]) {
       const suffix = label?.match(/[a-z]+$/i)?.[0]
       if (suffix) abbreviations.add(suffix)
     }
-    const [l1, l2] = place.short.includes('-') ? place.short.split('-').map((s, i) => (i === 0 ? `${s}-` : s)) : [place.short]
+    // Long names wrap at a hyphen, else at the last space when the name and its mark would overrun the tile.
+    const space = place.short.lastIndexOf(' ')
+    const [l1, l2] = place.short.includes('-')
+      ? place.short.split('-').map((s, i) => (i === 0 ? `${s}-` : s))
+      : space > 0 && (place.short + mark).length > 8 ? [place.short.slice(0, space), place.short.slice(space + 1)] : [place.short]
     const name = narrow
       ? svg`<text x="${x + 4}" y="${y + 15}" font-size="14" font-weight="600" fill="${ink}">${place.code}${mark}</text>`
       : svg`<text x="${x + 5}" y="${y + 14}" font-size="14" font-weight="600" fill="${ink}">${l1}${l2 ? svg`<tspan x="${x + 5}" dy="14">${l2}</tspan>` : null}${mark}</text>`
@@ -245,13 +253,14 @@ ${place.type === 'ut' ? svg`<path d="M${x + tileW - 10} ${y}h10v10z" fill="var(-
   const items = [...b.map((x) => ({ fill: colorVar(x.token), label: x.label })), ...(anyMissing ? [{ fill: `url(#${noData})`, label: 'No data' }] : [])]
   const key = warningKey(chart)
   const headings = [head.sub, chart.total ? 'Circle area shows the total' : '',
-    [...abbreviations].map(a => `${a} = ${units[a]}`).join(' · '), key ? `* ${key}` : '']
+    // Non-breaking spaces keep each pair whole: a line breaks only after a "·", which it then drops.
+    Object.keys(units).filter((a) => abbreviations.has(a)).map((a) => `${a}\u00a0=\u00a0${units[a]}`).join('\u00a0· '), key ? `* ${key}` : '']
   const lines: string[] = []
   for (const heading of headings.filter(Boolean)) {
     let line = ''
     for (const word of heading.split(' ')) {
       if (line.length + word.length > (narrow ? 48 : 37)) {
-        lines.push(line)
+        lines.push(line.replace(/\u00a0·$/, ''))
         line = ''
       }
       line = line ? `${line} ${word}` : word

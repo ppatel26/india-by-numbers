@@ -87,7 +87,8 @@ export function renderColumns(chart: Of<'columns'>, width: Width, inPanel = fals
 
   // Label every column when each label fits its own column; otherwise every n-th.
   const widest = Math.max(...xs.map((p) => p.label.length)) * 8 + 8
-  const chars = Math.floor((x.step() - 6) / 8)
+  // Wrap to the width xLabels keeps for each label (8.5 px a character, 10 px apart), or it drops one.
+  const chars = Math.floor((x.step() - 10) / 8.5)
   const wrapped = xs.map((p) => wrapTick(p.label, chars))
   const tickLines = x.step() < widest && xs.length <= 12 && wrapped.every((w) => w.length <= 3 && w.every((l) => l.length <= chars)) ? Math.max(...wrapped.map((w) => w.length)) : 1
   const step = x.step() >= widest || tickLines > 1 ? 1 : Math.max(1, Math.ceil(xs.length / Math.min(narrow ? 4 : 9, tickRoom(W - m.left - m.right, xs.at(-1)?.label ?? '2026'))))

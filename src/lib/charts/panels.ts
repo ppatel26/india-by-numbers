@@ -16,11 +16,12 @@ function sharedAxis(chart: Paneled): Axis {
   const ys = drawn(chart)
     .filter((s) => chart.panels!.some((p) => !p.own && p.series.includes(s.key)))
     .flatMap((s) => s.points.flatMap((p) => (p.y === null ? [] : [p.y])))
-  return nice(Math.min(0, ...ys), Math.max(...ys))
+  return nice(chart, Math.min(0, ...ys), Math.max(...ys))
 }
 
-/** A range rounded out to clean numbers, so the top tick stays on the plot. */
-function nice(min: number, max: number): Axis {
+/** A range rounded out to clean numbers, so the top tick stays on the plot. Bars draw no ticks, so their longest bar fills it. */
+function nice(chart: Paneled, min: number, max: number): Axis {
+  if (chart.kind === 'bars') return { min, max }
   const [lo, hi] = scaleLinear().domain([min, max]).nice(5).domain() as [number, number]
   return { min: lo, max: hi }
 }
@@ -38,7 +39,7 @@ export function renderPanels<C extends Paneled>(chart: C, width: Width, one: (c:
   const plots = panels.map((p, i) => {
     // A panel on its own scale still reaches its reference lines (a majority line stays on the plot).
     const ownYs = drawn(chart).filter((s) => p.series.includes(s.key)).flatMap((s) => s.points.flatMap((q) => (q.y === null ? [] : [q.y])))
-    const own = nice(Math.min(0, ...ownYs), Math.max(...ownYs, ...(p.refs ?? []).map((r) => r.value * 1.08)))
+    const own = nice(chart, Math.min(0, ...ownYs), Math.max(...ownYs, ...(p.refs ?? []).map((r) => r.value * 1.08)))
     const axis = p.own ? own : shared
     const series = chart.series.filter((s) => p.series.includes(s.key))
     const sub = {
@@ -64,7 +65,7 @@ export function renderPanels<C extends Paneled>(chart: C, width: Width, one: (c:
       const x = j * (cell + GAP)
       const plot = embed(html, x, y + HEAD, w)
       return {
-        el: svg`<text x="${x}" y="${y + 16}" font-size="14" font-weight="600" fill="var(--ink)">${p.label}${p.note ? svg`<tspan font-weight="400" fill="var(--slate)">  ${p.note}</tspan>` : null}</text>${plot.el}`,
+        el: svg`<text x="${x}" y="${y + 16}" font-size="14" font-weight="600" fill="var(--ink)">${p.label}${p.note ? svg`<tspan dx="8" font-weight="400" fill="var(--slate)">${p.note}</tspan>` : null}</text>${plot.el}`,
         height: plot.height,
       }
     })
