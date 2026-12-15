@@ -47,7 +47,7 @@ test('chart files carry the right types and data', async ({ request }) => {
   const text = await csv.text()
   // One row per value, with its own period, unit and status.
   expect(text.split('\n')[0]).toBe('entity,series,period,value,unit,status,note,sources')
-  expect(text).toContain('Tamil Nadu,Inflation,2026-10,7.29,percent,provisional,')
+  expect(text).toContain('Tamil Nadu,Inflation,2026-11,7.41,percent,provisional,')
   const pop = await (await request.get('/charts/population-projection.csv')).text()
   expect(pop).toContain('India,Projection,2036,1522288,thousand persons')
   const json = await (await request.get('/charts/cpi-inflation-by-state.json')).json()
