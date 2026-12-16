@@ -168,8 +168,8 @@ const howWeCheck: HowWeCheck = {
       },
       {
         status: 'Survey estimate',
-        hallmark: { office: 'MoSPI', unit: '% 15+', period: 'OCT 2026' },
-        means: 'From a sample, not a full count, so it has a margin of error. Example: unemployment of 4.9% in October 2026 (PLFS).',
+        hallmark: { office: 'MoSPI', unit: '% 15+', period: 'NOV 2026' },
+        means: 'From a sample, not a full count, so it has a margin of error. Example: unemployment of 4.7% in November 2026 (PLFS).',
         changes: 'Never dropped. Small states and UTs get a note on sample size.',
       },
       {

@@ -85,7 +85,7 @@ const PUBLISHERS: readonly Publisher[] = [
     ],
     licence: NOT_STATED,
     access: ['eSankhyiki API (api.mospi.gov.in)', 'A press note with each release'],
-    note: 'The API has no PLFS monthly figure for March 2026. The press note gives it.',
+    note: 'The API gave the PLFS monthly figures for March 2026 only from December 2026. The press note gave them first.',
     site: 'https://www.mospi.gov.in',
   },
   {
@@ -433,7 +433,7 @@ const sources: SourcesPage = {
   title: 'Sources',
   hindi: 'स्रोत',
   description: `The ${PUBLISHERS.length} publishers behind India by Numbers: what we take from each, how often it releases, and its terms.`,
-  checked: 'Page checked 18 Nov 2026',
+  checked: 'Page checked 16 Dec 2026',
   summary: {
     finding: `Two offices, MoSPI and ORGI, supply the data for most of the ${count.charts} charts. Some charts combine two publishers, so the bars add up to more than ${count.charts}.`,
     licence:
@@ -444,8 +444,8 @@ const sources: SourcesPage = {
   chart: {
     number: '1.1',
     title: 'Charts that use each publisher',
-    subtitle: 'Number of charts in release 1, by publisher, 18 Nov 2026',
-    note: "Note: Derived from each chart's source line. Five election charts use MoSPI tables of ECI data and count under MoSPI. Source: India by Numbers, chart register, 18 Nov 2026. Checked 18 Nov 2026.",
+    subtitle: 'Number of charts in release 1, by publisher, 16 Dec 2026',
+    note: "Note: Derived from each chart's source line. Six election charts use MoSPI tables of ECI data and count under MoSPI. Source: India by Numbers, chart register, 16 Dec 2026. Checked 16 Dec 2026.",
   },
   publishers: {
     eyebrow: 'Publishers, by number of charts',

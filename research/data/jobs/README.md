@@ -24,10 +24,10 @@ Read on 17 Nov 2026.
 ### jobs-1 Unemployment rate, month by month
 
 - Type: line. Series: rural+urban, rural, urban (persons). Optional toggle: male, female, age 15-29.
-- Unit: per cent of the labour force. Geography: India. Period: Apr 2025 to Oct 2026 (19 months).
+- Unit: per cent of the labour force. Geography: India. Period: Apr 2025 to Nov 2026 (20 months).
 - File: `jobs-monthly-lfpr-wpr-ur.csv` (filter `indicator=UR`, `age_group=15+`). The same file holds LFPR and WPR.
-- Sentence: "In October 2026, 4.9% of people aged 15 and over who were working or looking for work were unemployed, down from 5.2% a year earlier."
-- Source: MoSPI NSO, PLFS Monthly Bulletins, April 2025 to October 2026 (CWS, age 15+). Latest release 16 Nov 2026. Values from the MoSPI eSankhyiki API, which added March 2026 in December 2026. Its March 2026 overall and urban rates match the March 2026 press note.
+- Sentence: "In November 2026, 4.7% of people aged 15 and over who were working or looking for work were unemployed, down from 4.9% in October and the same as a year earlier."
+- Source: MoSPI NSO, PLFS Monthly Bulletins, April 2025 to November 2026 (CWS, age 15+). Latest release 15 Dec 2026. Values from the MoSPI eSankhyiki API, which added March 2026 in December 2026. Its March 2026 overall and urban rates match the March 2026 press note.
 
 ### jobs-2 Urban unemployment since 2018, quarter by quarter
 
@@ -239,8 +239,8 @@ Downloaded on 18 Nov 2026 during the source search. The build uses the files lis
 
 | Figure | Value | Period | Source |
 | --- | --- | --- | --- |
-| Unemployment rate, age 15+ (CWS) | 4.9% | October 2026 | PLFS Monthly Bulletin, released 16 Nov 2026 |
-| Female labour force participation, age 15+ (CWS) | 35.0% | October 2026 | PLFS Monthly Bulletin, released 16 Nov 2026 |
+| Unemployment rate, age 15+ (CWS) | 4.7% | November 2026 | PLFS press note, released 15 Dec 2026 |
+| Female labour force participation, age 15+ (CWS) | 36.1% | November 2026 | PLFS press note, released 15 Dec 2026 |
 | Unemployment rate, age 15+ (usual status) | 3.1% | 2025 (Jan to Dec) | PLFS Annual Report 2025, released 27 Mar 2026 |
 | Youth unemployment rate, age 15-29 (usual status) | 9.9% | 2025 | PLFS Annual Report 2025 |
 | Workers with a regular wage or salary | 23.6% of workers | 2025 | PLFS Annual Report 2025 |
@@ -250,10 +250,11 @@ Downloaded on 18 Nov 2026 during the source search. The build uses the files lis
 
 | Publisher | Release | Release date | Period | URL read | Read on | Licence | sha256 of raw file |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| MoSPI NSO | Press note, PLFS Monthly Bulletin November 2026 | 15 Dec 2026 | Nov 2025 to Nov 2026 | https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797329760684_8e31bfe4-b14d-46b8-bf87-fb9a904c4f93_Monthly_Press_note_Nov_2026.pdf | 16 Dec 2026 | Not stated | e4b34123519ac871c5912cecb5e1e9810e4dbb8b3340acb582f27d28afa48da4 |
 | MoSPI NSO | PLFS Monthly Bulletin, October 2026 (full bulletin) | 16 Nov 2026 | Jun to Oct 2026 | https://www.mospi.gov.in/uploads/publications_reports/publications_reports1794821821618_7cec3a56-a5c5-4a5e-a347-3b5e1b5f4a63_Monthly_Bulletin_PLFS_Oct_2026.pdf | 17 Nov 2026 | Not stated | 0f26e1fc3d6b3f2555b45918120cf2d22f566152b804137095e4da08edf08fdc |
 | MoSPI NSO | Press note, PLFS Monthly Bulletin October 2026 | 16 Nov 2026 | Oct 2025 to Oct 2026 | https://www.mospi.gov.in/uploads/latestreleasesfiles/1794825935157-Monthly_Press_note_PLFS_Oct_2026.pdf | 17 Nov 2026 | Not stated | 158b2bb96c19464254ad1f0584789d5ea515da3dbda3e7eedfd04dec39515631 |
 | MoSPI NSO | Press note, PLFS Monthly Bulletin March 2026 (rev V2) | 15 Apr 2026 | Mar 2026 | https://www.mospi.gov.in/uploads/latestreleasesfiles/1776249342330-Monthly_Press_note_March_2026_rev_V2.pdf | 17 Nov 2026 | Not stated | c29fee5392c14e4953df17dd4084235020c4f26b923c096edc7b1b2ba64208a5 |
-| MoSPI NSO | eSankhyiki API, PLFS monthly LFPR, WPR, UR (all pages merged) | Updated with each bulletin | Apr 2025 to Oct 2026 | https://api.mospi.gov.in/api/plfs/getData?indicator_code=1&frequency_code=3 (also indicator_code=2 and 3) | 17 Nov 2026 | Not stated | LFPR 380a96f12485e7576791d4ccba909cea54db350ebb23aee0b94208400bad272f; WPR 07f47edfeac826585decbbfdb9d476f3791dd7a70c4c9caaa9b9d0ccac8e47b0; UR 336b6486ff11af827fbd244349fa1b7056ffeb069415d47f48c024affba4be43 |
+| MoSPI NSO | eSankhyiki API, PLFS monthly LFPR, WPR, UR (all pages merged) | Updated with each bulletin | Apr 2025 to Nov 2026 | https://api.mospi.gov.in/api/plfs/getData?indicator_code=1&frequency_code=3 (also indicator_code=2 and 3) | 17 Nov 2026 | Not stated | LFPR 380a96f12485e7576791d4ccba909cea54db350ebb23aee0b94208400bad272f; WPR 07f47edfeac826585decbbfdb9d476f3791dd7a70c4c9caaa9b9d0ccac8e47b0; UR 336b6486ff11af827fbd244349fa1b7056ffeb069415d47f48c024affba4be43 |
 | MoSPI NSO | PLFS Quarterly Bulletin, July to September 2026 | 10 Nov 2026 | Jul-Sep 2025 to Jul-Sep 2026 | https://www.mospi.gov.in/uploads/publications_reports/publications_reports1794297172776_05eae330-7f2d-45ec-84c5-07031201ecf1_PLFS_QB_July-Sept_2026_m.pdf | 17 Nov 2026 | Not stated | 16fee8073720fedff1f4fcfed661faf702f655fd7aeaf3585aadba276c8a083a |
 | MoSPI NSO | PLFS Quarterly Bulletin, April to June 2025 | 18 Aug 2025 | Apr-Jun 2025 | https://www.mospi.gov.in/uploads/publications_reports/publications_reports1757323377120_dab45d40-9160-4804-8ac0-387846ebd44d_QuarterlyBulletinPLFS_April_June_2025.pdf | 17 Nov 2026 | Not stated | 12c703b73aa2745be292430ccd2ffa0ee8bee268fc0319bc2ffa2e18c43c31ba |
 | MoSPI NSO | PLFS Quarterly Bulletin, October to December 2024 | 2025 (archive lists 16 Jan 2025) | Oct-Dec 2023 to Oct-Dec 2024 | https://www.mospi.gov.in/sites/default/files/publication_reports/PLFS_Quarterly_Bulletin_Oct-Dec24.pdf | 17 Nov 2026 | Not stated | b3dfae2f3181195ae5cbb30e3c3a69e6050276f6abe04a040aa185ba78d3637f |
@@ -275,7 +276,7 @@ Raw downloads are not kept in the repository; the URL and sha256 above identify 
 ## Checks done
 
 - State LFPR and UR (15+ and 15-29) from Tables 16.0 and 18.0 match the eSankhyiki API for PLFS 2025 in all 345 rows compared.
-- Monthly UR from the API matches Statement 3 of the October 2026 bulletin for June to October 2026, and the October 2026 press note chart for October 2025 to October 2026.
+- Monthly UR from the API matches Statement 3 of the October 2026 bulletin for June to October 2026, the October 2026 press note chart for October 2025 to October 2026, and the November 2026 press note chart for November 2025 to November 2026.
 - Quarterly values for April to June 2025 match between the API and the bulletin.
 - Headline values in the 2025 press note (LFPR 59.3%, WPR 57.4%, UR 3.1%, youth UR 9.9%, regular wage 23.6%, self-employed 56.2%) match the report tables.
 
@@ -302,6 +303,15 @@ Raw downloads are not kept in the repository; the URL and sha256 above identify 
 - **EPFO net payroll additions: not collected.** It is administrative data, not a measure of new jobs. I did not fetch it in this pass.
 - **Wages.** PLFS also publishes average earnings (eSankhyiki indicators 6 to 8). Not collected in this pass.
 - **Licence.** None of the pages read states a reuse licence.
+
+## Publisher check on 16 Dec 2026
+
+MoSPI released the PLFS monthly press note for November 2026 on 15 Dec 2026. The data refresh of 16 Dec 2026 added 54 rows for November 2026 from the eSankhyiki API. The unemployment rate is 4.7% overall, 3.9% rural and 6.3% urban. The press note gives the same rates, and its charts give the same unemployment and participation rates for November 2025 to November 2026 for rural, urban and all persons aged 15 and over. Urban unemployment, 6.3%, is the lowest since the monthly series began in April 2025. Female labour force participation, 36.1%, is the highest. The full bulletin for November 2026 was not found on the MoSPI site on 16 Dec.
+
+| Release or file checked | Release date | URL | Fetched | SHA-256 |
+| --- | --- | --- | --- | --- |
+| Press note, PLFS Monthly Bulletin, November 2026 | 15 Dec 2026 | https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797329760684_8e31bfe4-b14d-46b8-bf87-fb9a904c4f93_Monthly_Press_note_Nov_2026.pdf | 16 Dec 2026 | `e4b34123519ac871c5912cecb5e1e9810e4dbb8b3340acb582f27d28afa48da4` |
+| eSankhyiki PLFS monthly, unemployment rate (indicator 3), page 1, refresh run | 15 Dec 2026 | https://api.mospi.gov.in/api/plfs/getData?indicator_code=3&frequency_code=3&limit=100&page=1 | 16 Dec 2026 | `e54fe200ebccd0f88ffde36c7e846ae6ef6c674a17dbe8d8f3a30821306087cf` |
 
 ## Publisher check on 9 Dec 2026
 

@@ -55,21 +55,13 @@ const releases: ReleasesPage = {
   hindi: 'रिलीज़ और सुधार',
   description: 'New publisher releases, the releases due next, and our corrections, for India by Numbers.',
   feed: 'Feed (RSS)',
-  checked: 'Page checked 15 Dec 2026',
+  checked: 'Page checked 16 Dec 2026',
   dueNext: {
     eyebrow: 'Upcoming',
     heading: 'Due next',
     key: "Announced: the publisher gave the date. Expected: the publisher has a fixed monthly day but hasn't announced this date.",
     heads: { date: 'Date', release: 'Release', charts: 'Charts it will update' },
     rows: [
-      {
-        date: '15 Dec 2026',
-        certainty: 'Announced',
-        release: 'MoSPI · PLFS monthly bulletin for November 2026',
-        detail: 'Unemployment for November 2026.',
-        charts: 'Unemployment rate, month by month',
-        topics: ['jobs'],
-      },
       {
         date: '28 Dec 2026',
         certainty: 'Announced',
@@ -87,6 +79,14 @@ const releases: ReleasesPage = {
           'Consumer price inflation since 2012 · Inflation by state · What is driving inflation · Inflation by spending division in 2026 · Rural and urban inflation',
         topics: ['prices'],
       },
+      {
+        date: '15 Jan 2027',
+        certainty: 'Announced',
+        release: 'MoSPI · PLFS monthly bulletin for December 2026',
+        detail: 'Unemployment for December 2026.',
+        charts: 'Unemployment rate, month by month',
+        topics: ['jobs'],
+      },
     ],
   },
   changeLog: {
@@ -102,6 +102,14 @@ const releases: ReleasesPage = {
     count: (n, from, to) => `${n} releases, ${from} to ${to}`,
     heads: { released: 'Released', release: 'Publisher and release', kind: 'Kind', charts: 'Charts updated' },
     rows: [
+      {
+        released: '15 Dec 2026',
+        release: 'MoSPI · PLFS Monthly Bulletin, November 2026',
+        detail: 'Unemployment 4.7% in Nov 2026, from 4.9% in Oct 2026.',
+        kind: 'New period',
+        charts: 'Unemployment rate, month by month',
+        topics: ['jobs'],
+      },
       {
         released: '14 Dec 2026',
         release: 'MoSPI · CPI for November 2026',

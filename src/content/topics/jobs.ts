@@ -17,6 +17,13 @@ const plfsMonthlyPressOct2026: Source = {
   url: 'https://www.mospi.gov.in/uploads/latestreleasesfiles/1794825935157-Monthly_Press_note_PLFS_Oct_2026.pdf',
 }
 
+const plfsMonthlyPressNov2026: Source = {
+  publisher: 'NSO, MoSPI',
+  release: 'Press note, PLFS Monthly Bulletin, November 2026',
+  released: '2026-12-15',
+  url: 'https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797329760684_8e31bfe4-b14d-46b8-bf87-fb9a904c4f93_Monthly_Press_note_Nov_2026.pdf',
+}
+
 const plfsMonthlyPressMar2026: Source = {
   publisher: 'NSO, MoSPI',
   release: 'Press note, PLFS Monthly Bulletin, March 2026 (revised)',
@@ -361,7 +368,7 @@ const topic: Topic = {
   hindi: 'रोज़गार',
   question: 'How many people are out of work, and is the rate going up or down?',
   standfirst:
-    'In October 2026, 4.9% of the labour force aged 15 and over was unemployed, down from 5.2% a year earlier.',
+    'In November 2026, 4.7% of the labour force aged 15 and over was unemployed, down from 4.9% in October and the same as a year earlier.',
   figures: [
     { chart: 'unemployment-rate-monthly', series: 'india', label: 'Unemployment rate, ages 15+, current weekly status' },
     {
@@ -371,21 +378,21 @@ const topic: Topic = {
     },
     { chart: 'youth-unemployment', series: 'all-person', label: 'Youth unemployment, ages 15-29, usual status' },
   ],
-  nextRelease: 'PLFS for November 2026, expected 15 Dec 2026',
+  nextRelease: 'PLFS for December 2026, expected 15 Jan 2027',
   parts: [
     {
       title: 'How many people are out of work?',
-      lede: 'Since April 2025 the monthly rate has stayed between 4.7% and 5.6%. It is higher in towns and cities than in villages.',
+      lede: 'Since April 2025 the monthly rate has stayed between 4.7% and 5.6%. It is higher in towns and cities than in villages. In November 2026 the urban rate fell to 6.3%, its lowest since the monthly series began.',
       blocks: [
         {
           chart: {
             kind: 'line',
             slug: 'unemployment-rate-monthly',
-            title: 'Unemployment rate in India, April 2025 to October 2026',
+            title: 'Unemployment rate in India, April 2025 to November 2026',
             subtitle: 'Unemployed share of the labour force, current weekly status, rural and urban India.',
-            punches: { office: 'MoSPI', unit: '% 15+', period: 'OCT 2026' },
+            punches: { office: 'MoSPI', unit: '% 15+', period: 'NOV 2026' },
             status: ['Survey estimate'],
-            sources: [plfsMonthlyOct2026, plfsMonthlyPressOct2026, plfsMonthlyPressMar2026],
+            sources: [plfsMonthlyOct2026, plfsMonthlyPressNov2026, plfsMonthlyPressMar2026],
             format: { unit: '%', decimals: 1 },
             y: { min: 0, max: 8, step: 2 },
             series: [
@@ -410,7 +417,7 @@ const topic: Topic = {
                 file: MONTHLY,
                 where: { indicator: 'UR', sector: 'rural+urban', sex: 'person', age_group: '15+' },
               },
-              // Read for the second headline figure (35.0%, October 2026); not drawn.
+              // Read for the second headline figure (36.1%, November 2026); not drawn.
               {
                 key: 'lfpr-women',
                 label: 'Women in the labour force',
@@ -427,13 +434,13 @@ const topic: Topic = {
               'Weekly rates run higher than the usual-status rates in the annual report. In 2025 the usual-status rate was 3.1%.',
             ],
             processing: [
-              'Read the monthly LFPR, WPR and unemployment rates for April 2025 to October 2026 from the MoSPI eSankhyiki API (PLFS, current weekly status).',
+              'Read the monthly LFPR, WPR and unemployment rates for April 2025 to November 2026 from the MoSPI eSankhyiki API (PLFS, current weekly status).',
               'Check the overall and urban rates for March 2026 against the revised March 2026 press note.',
-              'Check June to October 2026 against Statement 3 of the October 2026 bulletin, and October 2025 to October 2026 against the press note chart.',
+              'Check June to October 2026 against Statement 3 of the October 2026 bulletin, and November 2025 to November 2026 against the November 2026 press note chart.',
               'Keep rural, urban and rural plus urban as separate series, for persons aged 15 and over.',
             ],
-            checked: '2026-12-09',
-            nextRelease: '2026-12-15',
+            checked: '2026-12-16',
+            nextRelease: '2027-01-15',
           },
         },
         {
@@ -851,7 +858,7 @@ const topic: Topic = {
             short: 'Women in the labour force',
             know: [
               'Usual status (principal plus subsidiary) counts activity over the 365 days before the interview.',
-              'The India rate was 40.0% in 2025 on usual status. The monthly weekly-status rate, 35.0% in October 2026, is a different measure.',
+              'The India rate was 40.0% in 2025 on usual status. The monthly weekly-status rate, 36.1% in November 2026, is a different measure.',
               'MoSPI warns that small samples may not give reliable estimates.',
               'Small samples: Lakshadweep, Andaman and Nicobar Islands, Ladakh, Chandigarh, and Dadra and Nagar Haveli and Daman and Diu.',
               'Chandigarh has urban data only. Ladakh is shown apart from Jammu and Kashmir, and Dadra and Nagar Haveli and Daman and Diu is one UT.',
@@ -951,7 +958,7 @@ const topic: Topic = {
       WDI_ABOUT,
     ],
     frequency: [
-      ['Monthly bulletin', 'Weekly status. Latest on 16 Nov 2026.'],
+      ['Monthly bulletin', 'Weekly status. Latest on 15 Dec 2026.'],
       ['Quarterly bulletin', 'Latest on 10 Nov 2026.'],
       ['Annual report', 'Usual status, all states and UTs. Latest on 27 Mar 2026.'],
       ['Time Use Survey', '2019 and 2024. Report on 28 Mar 2025.'],
@@ -980,6 +987,7 @@ const topic: Topic = {
     ],
   },
   sources: [
+    plfsMonthlyPressNov2026,
     plfsMonthlyOct2026,
     plfsMonthlyPressOct2026,
     plfsQuarterlyJulSep2026,
