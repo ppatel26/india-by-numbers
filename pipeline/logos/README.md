@@ -34,6 +34,14 @@ Read on 18 Nov 2026. The rows below were read on 30 Nov 2026, when the 11 files 
 | `mopr.webp` | Ministry of Panchayati Raj (its site shows only the State Emblem) | Wikimedia Commons | <https://commons.wikimedia.org/wiki/File%3AMinistry_of_Panchayati_Raj_%28India%29.png> | `a40b6a63438ff29d5662c324a6f165b63cb6be763e7d0599b4f567c52a7af3e2` |
 | `moci.webp` | Ministry of Commerce and Industry, shown for DGCI&S, which is part of its Department of Commerce | Wikimedia Commons | <https://commons.wikimedia.org/wiki/File%3AMinistry_of_Commerce_and_Industry.svg> | `b05dca5d19b5b7ee35eebbeca418f217a6c668cdf545766e32dcc7672cc293c0` |
 
+The row below was read on 16 Dec 2026. agriwelfare.gov.in refused automated requests (HTTP 403). On the same
+day, the Labour Bureau URL above returned an HTML page instead of the logo, so `labour-bureau.webp` was kept
+as it was.
+
+| File in `public/logos/` | Publisher | From | Source | sha256 of the downloaded file |
+| --- | --- | --- | --- | --- |
+| `moafw.webp` | Ministry of Agriculture and Farmers Welfare, shown for its Department of Agriculture and Farmers Welfare (DA&FW) | Wikimedia Commons | <https://commons.wikimedia.org/wiki/File%3AMinistry_of_Agriculture_India.svg> | `4186f1f1429451be00aebb7a57d6f9f3e8e0b6b3b3153719a93c277ceaa1b7ee` |
+
 ## Publishers without a logo
 
 - The World Bank, the IMF and WHO require written permission to use their logos

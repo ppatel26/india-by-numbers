@@ -309,8 +309,13 @@ above list three values each that were also read by eye against the report page.
 - **Area under irrigation for pulses** rises from 24.06% in 2022-23 to 34.87% in 2023-24 (Table
   2.10(a)). The table gives no reason.
 - **Licence.** desagri.gov.in allows reproduction "after taking proper permission by sending a mail
-  to us". Before a page shows the ASG figures, the owner should send that request and keep the reply.
-  MoSPI states no licence.
+  to us". The site asked on 2 Dec 2026. On 16 Dec 2026, Santosh Kumar, Economic Officer, ES&E
+  Division, DA&FW (santosh.kumar01@gov.in) granted permission for the data of ASG 2024-25, with
+  these conditions: reproduce the figures accurately; credit DA&FW, the title, the edition and a link
+  to the official website; no misleading, derogatory or inappropriate use; non-commercial use only;
+  charts and downloadable data files are allowed; apply later corrections from the Department. The
+  grant covers only ASG 2024-25 data. Each ASG chart note carries the credit line. MoSPI states no
+  licence.
 - **Agriculture Census 2021-22.** Not released on the census portal on 25 Nov 2026. Check again
   before the topic goes live.
 
@@ -326,7 +331,7 @@ Kinds are from `src/content/types.ts`.
 | `farm-debt-by-land-size` | `columns` | `agri-household-debt.csv` (India, by size class) | 2019 | Debt grows with land: ₹26,883 for less than 0.01 ha to ₹7,91,132 for more than 10 ha |
 | `farm-loans-banks-and-moneylenders` | `bars` (stacked to 100, by state) | `agri-household-loans-by-source.csv` (the two derived totals) | 2019 | Where moneylenders still matter: 57.6% of loan amounts in Telangana come from non-institutional sources |
 | `land-possessed-by-farm-households` | `columns` | `land-possessed-by-size-class.csv` (India, agricultural households) | July to December 2018 | Seven in ten agricultural households have 1 ha or less |
-| `farm-holdings-getting-smaller` | `line` (`joined`) | `operational-holdings-agriculture-census.csv` (average size, all holdings) | 2005-06 to 2015-16 | Average holding fell from 1.23 ha to 1.08 ha (2005-06 excludes Jharkhand: a note) |
-| `rice-wheat-pulses-production` | `line` | `crop-area-production-yield-india.csv` (production) | 1950-51 to 2024-25 | Seventy-five years of the main food crops, from one publisher |
-| `crop-yields-over-time` | `line` | `crop-area-production-yield-india.csv` (yield) | 1950-51 to 2024-25 | Rice yield rose from 668 to 2,929 kg per hectare; pulses lag |
-| `wheat-yield-by-state` | `dots` (2005-06 hollow, 2024-25 filled) | `crop-yield-by-state.csv` (wheat) | 2005-06 and 2024-25 | Which states gained most; Punjab and Haryana lead |
+| `farm-holdings-getting-smaller` (live; also the number of holdings) | `line` (`joined`, two panels) | `operational-holdings-agriculture-census.csv` (average size, all holdings) | 2005-06 to 2015-16 | Average holding fell from 1.23 ha to 1.08 ha (2005-06 excludes Jharkhand: a note) |
+| `rice-wheat-pulses-production` (live) | `line` | `crop-area-production-yield-india.csv` (production) | 1950-51 to 2024-25 | Seventy-five years of the main food crops, from one publisher |
+| `crop-yields-over-time` (live) | `line` | `crop-area-production-yield-india.csv` (yield) | 1950-51 to 2024-25 | Rice yield rose from 668 to 2,929 kg per hectare; pulses lag |
+| `wheat-yield-by-state` (live) | `dots` (2005-06 hollow, 2024-25 filled) | `crop-yield-by-state.csv` (wheat) | 2005-06 and 2024-25 | Which states gained most; Punjab and Haryana lead |

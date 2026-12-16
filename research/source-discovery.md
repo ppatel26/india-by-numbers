@@ -287,7 +287,7 @@ the licence for the data it covers. Until a grant arrives, the data stays off th
 
 | Request | Sent to (Cc) | Reply |
 | --- | --- | --- |
-| Agricultural Statistics at a Glance 2024-25: crop area, production and yield, holdings | santosh.kumar01@gov.in, Web Information Manager (dddes.it-agri@nic.in bounced). Forwarded to ruchika.gupta@nic.in | None from the ministry. Ruchika Gupta replied that she left DA&FW two years ago; asked her who handles it now |
+| Agricultural Statistics at a Glance 2024-25: crop area, production and yield, holdings | santosh.kumar01@gov.in, Web Information Manager (dddes.it-agri@nic.in bounced). Forwarded to ruchika.gupta@nic.in | Granted 16 Dec 2026 by Santosh Kumar, Economic Officer, ES&E Division, DA&FW, with conditions: accurate figures, credit with title, edition and link, no misleading use, non-commercial only, later corrections applied; charts and downloads allowed. In use (`research/data/agriculture/README.md`) |
 | sansad.in answers on court pendency | computercentrelss@sansad.nic.in | None. Not needed: the DoJ grant covers the same figures |
 | Department of Justice: the same NJDG pendency figures | jsapp-doj@gov.in, Web Information Manager (js.ecourts-doj@gov.in, dir-ecourts-doj@gov.in) | Granted 14 Dec 2026 by Gaurav Tripathi (gaurav.tripathi@nic.in), Under Secretary, eCourts, with conditions: accurate figures, prominent credit with link and date of access, DoJ named as publisher and copyright holder, no misleading use; NJDG portal data and High Court data need their own permission. Agreed the same day. In use (`research/data/crime/README.md`) |
 | Ministry of Parliamentary Affairs: Statistical Handbook 2026 | mukesh.kumar.mopa@nic.in, Web Information Manager (Research Cell: anil.kumar.mopa@nic.in, rajesh.ks@nic.in) | 14 Dec 2026, Priyanka Barthwal (p.barthwal@gov.in): with the competent authority, decision pending. Replied that the site waits and publishes nothing before the decision |
@@ -296,7 +296,7 @@ the licence for the data it covers. Until a grant arrives, the data stays off th
 | Department of Defence Production and MoD: defence production | dir-coord@ddpmod.gov.in (jse@nic.in) | None yet |
 | SIPRI: India's military expenditure and arms transfers | milex@sipri.org (atp@sipri.org), and the SIPRI contact form to the Editors (permissions) | Granted 2 Dec 2026 by Mathew George, with conditions: no data download, credit line and terms on each chart, no revenue. Agreed the same day. In use (`research/licensed/README.md`) |
 | NHRC: complaints by state and category, deaths in custody | jst.nhrc@nic.in (cr.nhrc@nic.in) | None yet |
-| NCW: complaints by category and state | as-ncw@gov.in, Web Information Manager (neeraj.ncw@gov.in, bhavaani.ncw@gov.in) | None yet |
+| NCW: complaints by category and state | as-ncw@gov.in, Web Information Manager (neeraj.ncw@gov.in, bhavaani.ncw@gov.in) | None yet. On 16 Dec 2026 its Complaint Cell (complaintcell-ncw@nic.in) sent a standard reply pointing to the complaint form; not an answer |
 | DGCI&S: trade by commodity and partner (tradestat), under 1000 records | dg.dgcis@nic.in (shubhojit.r.dgcis@nic.in, itcell-doc@gov.in; subhajit.r.dgcis@gov.in bounced) | None yet |
 | World Bank logo on the Sources and topic pages | legalhelpdesk@worldbank.org | None yet. Reminder sent 13 Dec 2026, no deadline. The logo stays off the site |
 | IMF seal on the Sources page | copyright@imf.org (COMPD-Clearance@IMF.org) | None yet. Reminder sent 13 Dec 2026, no deadline. The seal stays off the site |
@@ -307,8 +307,8 @@ from 15 Oct 2026 is out of date.
 
 What to do when a grant arrives:
 
-- **Crop data.** Remove the four Agricultural Statistics at a Glance files from
-  `src/content/gated.ts` and chart them in Agriculture.
+- **Crop data.** Done on 16 Dec 2026 after the DA&FW grant: four charts in Agriculture (production,
+  yields, wheat yield by state, Agriculture Census holdings), with the DA&FW credit on each.
   data.gov.in (checked 25 Nov 2026) carries only part of the same data under the Government Open
   Data License - India, which needs no request: state yields for rice, wheat, gram and lentil,
   2021-22 to 2023-24, and Agriculture Census holdings for 2005-06 and 2010-11 (plus 1970-71 to

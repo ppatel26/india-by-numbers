@@ -14,7 +14,7 @@ const files = {
   mospi: 'mospi.svg', orgi: 'census.jpg', moe: 'moe.svg', rbi: 'rbi-commons.svg', imd: 'imd.webp', eci: 'eci.svg',
   pib: 'pib-commons.jpg', cea: 'cea.webp', iips: 'iips.png', mnre: 'mnre.png', mohfw: 'mohfw.svg',
   ncrb: 'ncrb.png', ipindia: 'ipindia.png', 'labour-bureau': 'labour-bureau.png', fbil: 'fbil.jpg',
-  morth: 'morth.svg', mopr: 'mopr.png', moci: 'moci.svg',
+  morth: 'morth.svg', mopr: 'mopr.png', moci: 'moci.svg', moafw: 'moafw.svg',
 }
 const sizes = {}
 for (const [name, file] of Object.entries(files)) {

@@ -78,8 +78,10 @@ describe('copy', () => {
   const text = JSON.stringify(topics)
   it('has no em dashes', () => expect(text).not.toContain('—'))
   it('avoids stock phrases', () => {
+    // A publication's own title is not copy: DA&FW's permission requires its name in each credit.
+    const copy = text.replace(/Agricultural Statistics at a Glance/g, '').toLowerCase()
     for (const phrase of ['dive into', 'deep dive', 'unlock', 'insights', 'at a glance', 'comprehensive', "it's worth noting", 'tapestry', 'delve', 'robust', 'seamless', 'leverage', 'empower', 'key takeaways', 'shed light'])
-      expect(text.toLowerCase(), phrase).not.toContain(phrase)
+      expect(copy, phrase).not.toContain(phrase)
   })
   it('does not point at the interface', () => expect(text).not.toMatch(/the (Table|Map|Chart) tab/))
   // Each pattern slipped through an earlier copy pass; a chart can show on its own page, so "above" has nothing above it.

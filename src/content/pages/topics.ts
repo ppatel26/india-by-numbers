@@ -205,14 +205,16 @@ const topics: TopicsPage = {
     },
     agriculture: {
       questions: [
+        'How much rice, wheat and pulses does India grow, and how have yields changed since 1950-51?',
+        'Which states harvest the most wheat per hectare?',
         'How much does an agricultural household earn in a month, and from what?',
         'Which states have the highest and the lowest farm household incomes?',
         'What share of agricultural households is in debt, and how large is the average loan?',
         'Do they borrow from banks or from moneylenders, and where do moneylenders matter most?',
         'How much land do agricultural households have, and are holdings getting smaller?',
       ],
-      latest: { date: 'Sep 2021', label: 'NSS Report No. 587 (NSS round 77), MoSPI' },
-      next: { date: 'Not announced', label: 'No date published for the next round. Crop production and yields will follow.' },
+      latest: { date: 'Jul 2025', label: 'Agricultural Statistics at a Glance 2024-25, DA&FW (Preface dated 8 Jul 2025)' },
+      next: { date: 'Not announced', label: 'No date published for the next NSS round or the next edition of Agricultural Statistics at a Glance.' },
     },
     'religion-and-culture': {
       questions: [

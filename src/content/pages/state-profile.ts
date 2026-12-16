@@ -145,9 +145,10 @@ const stateProfile: StateProfile = {
         { label: 'Income of an agricultural household, a month', chart: 'farm-income-by-state' },
         { label: 'Agricultural households in debt', chart: 'farm-households-in-debt-by-state' },
         { label: 'Loans from moneylenders and other non-institutional sources', chart: 'farm-loans-banks-and-moneylenders', series: 'non-institutional' },
+        { label: 'Wheat yield, kg per hectare', chart: 'wheat-yield-by-state', series: '2024-25' },
       ],
       footnote:
-        'Ranks count only states with data. All values are survey estimates for rural agricultural households, from NSS round 77. Income is for July 2018 to June 2019 at current prices. Debt is for 2019. Jammu and Kashmir includes Ladakh. Goa and the UTs, including Delhi, have no value.',
+        'Ranks count only states with data. Income, debt and loans are survey estimates for rural agricultural households, from NSS round 77: income for July 2018 to June 2019 at current prices, debt for 2019, with Jammu and Kashmir including Ladakh, and no value for Goa and the UTs, including Delhi. Wheat yield is for 2024-25, from Agricultural Statistics at a Glance 2024-25 (DA&FW).',
     },
     {
       topic: 'health',

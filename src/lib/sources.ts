@@ -65,6 +65,7 @@ const PUBLISHER_RULES: readonly (readonly [RegExp, string])[] = [
   [/\bMNRE\b/, 'MNRE'],
   [/\bNCRB\b/, 'NCRB'],
   [/Ministry of Law and Justice/, 'MoLJ'],
+  [/Agriculture and Farmers Welfare/, 'DA&FW'],
   [/\bMoRTH\b/, 'MoRTH'],
   [/\bCGPDTM\b/, 'IP India'],
   [/Panchayati Raj/, 'MoPR'],
@@ -103,6 +104,7 @@ const PUBLISHER_LOGOS: Readonly<Record<string, readonly string[]>> = {
   FBIL: ['fbil'],
   // DGCI&S is part of the Department of Commerce, so it shows the Ministry of Commerce and Industry mark.
   'DGCI&S': ['moci'],
+  'DA&FW': ['moafw'],
 }
 
 export const publisherLogos = (name: string): readonly string[] => PUBLISHER_LOGOS[name] ?? []

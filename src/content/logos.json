@@ -70,5 +70,9 @@
   "moci": {
     "width": 249,
     "height": 128
+  },
+  "moafw": {
+    "width": 287,
+    "height": 128
   }
 }

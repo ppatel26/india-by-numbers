@@ -336,6 +336,19 @@ const PUBLISHERS: readonly Publisher[] = [
     site: 'https://www.ncrb.gov.in',
   },
   {
+    short: 'DA&FW',
+    logos: ['moafw'],
+    full: 'Department of Agriculture and Farmers Welfare, Ministry of Agriculture and Farmers Welfare',
+    topics: ['agriculture'],
+    dataSets: [
+      { name: 'Agricultural Statistics at a Glance', detail: 'Area, production and yield of rice, wheat and pulses, and the Agriculture Census holdings it reprints', rhythm: 'Yearly', match: /Agricultural Statistics at a Glance/ },
+    ],
+    licence: 'Reproduced with the permission of DA&FW of 16 Dec 2026, for the data of Agricultural Statistics at a Glance 2024-25. Its conditions: reproduce the figures accurately, credit DA&FW with the title, edition and a link, never use them in a misleading context, use them only for non-commercial purposes, and apply its later corrections. Charts and downloads are allowed.',
+    access: ['Agricultural Statistics at a Glance as PDF (desagri.gov.in)'],
+    note: 'The 2024-25 edition gives no release date and no status, advance or final, for its 2024-25 crop values.',
+    site: 'https://desagri.gov.in',
+  },
+  {
     short: 'MoLJ',
     logos: [],
     full: 'Department of Justice, Ministry of Law and Justice',
@@ -496,10 +509,6 @@ const sources: SourcesPage = {
       {
         source: 'Answers in Parliament with road accident figures for 2025 and 2026 (sansad.in)',
         why: 'The figures come from the e-DAR system and are marked provisional. We wait for a dated MoRTH report.',
-      },
-      {
-        source: 'Agricultural Statistics at a Glance 2024-25, Ministry of Agriculture and Farmers Welfare (desagri.gov.in)',
-        why: "Its website allows reuse only after permission by mail. We asked on 2 Dec 2026. Until they reply, we do not show crop area, production and yields, or its tables of farm holdings from the Agriculture Census.",
       },
       {
         source: 'Research and Development Statistics at a Glance 2025-26 and S&T Indicators Tables 2025-26, DST (nstmis-dst.org)',

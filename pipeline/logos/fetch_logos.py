@@ -26,6 +26,7 @@ commons = {
     "morth.svg": "File:Ministry of Road Transport and Highways.svg",
     "mopr.png": "File:Ministry of Panchayati Raj (India).png",
     "moci.svg": "File:Ministry of Commerce and Industry.svg",
+    "moafw.svg": "File:Ministry of Agriculture India.svg",
 }
 def commons_url(title):
     q = urllib.parse.urlencode({"action": "query", "titles": title, "prop": "imageinfo", "iiprop": "url", "format": "json"})

@@ -3,9 +3,10 @@ import type { Color, Series, Source, Topic } from '../types'
 // Data: research/data/agriculture (README: "Proposed charts", "Gaps and cautions").
 // tests/unit/prose.test.ts checks every number in the prose.
 //
-// Licence: chart only the NSS round 77 CSVs. Agricultural Statistics at a Glance (the crop and
-// Agriculture Census CSVs) asks for permission by mail before reuse. It was requested on 2 Dec 2026;
-// no grant yet. No figure from those CSVs goes on this page until the reply is kept.
+// Licence: Agricultural Statistics at a Glance 2024-25 (the crop and Agriculture Census CSVs) is
+// reproduced with the permission of DA&FW of 16 Dec 2026 (research/data/agriculture/README.md).
+// Its conditions: exact figures, credit with title, edition and link (ASG_CREDIT on each chart),
+// no misleading use, non-commercial use, and later corrections applied.
 
 // ---------------------------------------------------------------- Sources
 
@@ -26,6 +27,14 @@ const nss77Api = (indicator: number): Source => ({
   url: `https://api.mospi.gov.in/api/nss-77/getNss77Records?indicator_code=${indicator}&Format=JSON`,
 })
 
+// The edition gives no release date: the Preface is dated 8 Jul 2025 and the PDF was last changed on 18 Feb 2026.
+const asg2425: Source = {
+  publisher: 'Department of Agriculture and Farmers Welfare (DA&FW), Government of India',
+  release: 'Agricultural Statistics at a Glance 2024-25',
+  released: 'not stated',
+  url: 'https://desagri.gov.in/document-report/agricultural-statistics-at-a-glance-2024/',
+}
+
 // ---------------------------------------------------------------- Data
 
 const INCOME = 'agriculture/agri-household-income-by-source.csv'
@@ -33,8 +42,36 @@ const DEBT = 'agriculture/agri-household-debt.csv'
 const LOANS = 'agriculture/agri-household-loans-by-source.csv'
 const LAND = 'agriculture/land-possessed-by-size-class.csv'
 const HOLDINGS = 'agriculture/operational-holdings-nss.csv'
+const CROPS = 'agriculture/crop-area-production-yield-india.csv'
+const CROP_YIELD = 'agriculture/crop-yield-by-state.csv'
+const CENSUS = 'agriculture/operational-holdings-agriculture-census.csv'
 
 const CHECKED = '2026-11-25'
+const CHECKED_ASG = '2026-12-16'
+
+/** The three crops, in one colour each on every crop chart. */
+const CROP_LIST = [
+  ['rice', 'Rice', 's4'],
+  ['wheat', 'Wheat', 's6'],
+  ['total pulses', 'Pulses', 's3'],
+] as const satisfies readonly (readonly [string, string, Color])[]
+
+const cropSeries = (measure: string): Series[] =>
+  CROP_LIST.map(([crop, label, color]) => ({ key: crop === 'total pulses' ? 'pulses' : crop, label, color, file: CROPS, where: { geography: 'india', crop, measure } }))
+
+/** States and UTs with a wheat yield for 2005-06 or 2024-25. The others have no value in either year. */
+const WHEAT_STATES = [
+  'punjab', 'chandigarh', 'haryana', 'delhi', 'uttar-pradesh', 'rajasthan', 'uttarakhand', 'madhya-pradesh', 'bihar',
+  'west-bengal', 'gujarat', 'manipur', 'jharkhand', 'tripura', 'himachal-pradesh', 'jammu-kashmir', 'arunachal-pradesh',
+  'telangana', 'maharashtra', 'nagaland', 'ladakh', 'odisha', 'meghalaya', 'chhattisgarh', 'assam', 'karnataka', 'sikkim',
+  'andhra-pradesh',
+]
+
+const ASG_CREDIT =
+  'Source: Agricultural Statistics at a Glance 2024-25, Department of Agriculture and Farmers Welfare, Government of India (desagri.gov.in). Reproduced with its permission.'
+
+const ASG_KNOW =
+  'Agricultural Statistics at a Glance is the yearly compendium of the Economics, Statistics and Evaluation Division of DA&FW. The 2024-25 edition gives no status, advance or final, for its 2024-25 crop values, which can change in the next edition.'
 
 /** Size classes of land possessed, smallest first, as the CSVs name them. */
 const LAND_CLASSES = [
@@ -135,16 +172,127 @@ const topic: Topic = {
   slug: 'agriculture',
   name: 'Agriculture',
   hindi: 'कृषि',
-  question: 'How much do farm households earn, and how many are in debt?',
+  question: 'How much food does India grow, and how do farm households earn and borrow?',
   standfirst:
-    'In 2018-19, an agricultural household earned ₹10,218 a month, more of it from wages than from crops.',
+    'In 2024-25, India grew 150.18 million tonnes of rice and 117.94 million tonnes of wheat. In 2018-19, an agricultural household earned ₹10,218 a month, more of it from wages than from crops.',
   figures: [
+    { chart: 'rice-wheat-pulses-production', series: 'rice', label: 'Rice production' },
     { chart: 'farm-income-by-state', label: 'Income of an agricultural household, a month' },
     { chart: 'farm-households-in-debt-by-state', label: 'Agricultural households in debt' },
-    { chart: 'farm-debt-by-land-size', series: 'loan', x: 'all sizes', label: 'Average loan, all agricultural households', period: '2019' },
   ],
   nextRelease: 'not announced',
   parts: [
+    {
+      title: 'How much rice, wheat and pulses does India grow?',
+      lede: 'In 2024-25, India grew 150.18 million tonnes of rice, 117.94 million tonnes of wheat and 25.68 million tonnes of pulses. In 1950-51, it grew 20.58, 6.46 and 8.41 million tonnes.',
+      blocks: [
+        {
+          chart: {
+            kind: 'line',
+            slug: 'rice-wheat-pulses-production',
+            checked: CHECKED_ASG,
+            title: 'Production of rice, wheat and pulses in India, 1950-51 to 2024-25',
+            subtitle: 'Production in each agricultural year (July to June), million tonnes, India.',
+            punches: { office: 'DA&FW', unit: 'million tonnes', period: '1950-51 to 2024-25' },
+            note: `Pulses are all pulses together, such as gram, tur and lentil. ${ASG_CREDIT}`,
+            sources: [asg2425],
+            format: { decimals: 2 },
+            y: { min: 0 },
+            series: cropSeries('production'),
+            callouts: CROP_LIST.map(([crop]) => ({ series: crop === 'total pulses' ? 'pulses' : crop, x: '2024-25' })),
+            know: [
+              ASG_KNOW,
+              'Production is for the agricultural year, July to June. Rice is grown in more than one season, and the values add all seasons.',
+            ],
+            processing: [
+              'Read Tables 2.4(a), 2.5(a) and 2.10(a) of Agricultural Statistics at a Glance 2024-25: area, production and yield of rice, wheat and total pulses, India, 1950-51 to 2024-25.',
+              'Check for every year that production divided by area gives the yield, within the rounding of the published values.',
+              'Check rice 150.18 million tonnes in 2024-25 (Table 2.4(a)) and pulses 8.41 million tonnes in 1950-51 (Table 2.10(a)) by eye.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+        {
+          text: 'Most of the gain came from higher yields, not from more land. From 1950-51 to 2024-25, the area under wheat rose from 9.75 to 32.80 million hectares, but the wheat yield rose from 663 to 3,595 kg per hectare. The yield of pulses only about doubled, from 441 to 926 kg per hectare.',
+        },
+        {
+          chart: {
+            kind: 'line',
+            slug: 'crop-yields-over-time',
+            checked: CHECKED_ASG,
+            title: 'Yield of rice, wheat and pulses in India, 1950-51 to 2024-25',
+            subtitle: 'Production per hectare of area sown, kilograms per hectare, India.',
+            punches: { office: 'DA&FW', unit: 'kg per hectare', period: '1950-51 to 2024-25' },
+            note: `Yield is production divided by area. ${ASG_CREDIT}`,
+            sources: [asg2425],
+            format: { decimals: 0 },
+            y: { min: 0 },
+            series: cropSeries('yield'),
+            callouts: CROP_LIST.map(([crop]) => ({ series: crop === 'total pulses' ? 'pulses' : crop, x: '2024-25' })),
+            know: [
+              ASG_KNOW,
+              'Pulses are mostly grown without irrigation. In 2023-24, 34.87% of the area under pulses was irrigated.',
+            ],
+            processing: [
+              'Read the yields from Tables 2.4(a), 2.5(a) and 2.10(a), as for production.',
+              'Check that the India yields for 2005-06 to 2024-25 in Tables 2.31, 2.32 and 2.35 equal these tables. All do.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+        {
+          text: 'Wheat yields differ more than fourfold between states. In 2024-25, Punjab harvested 5,123 kg of wheat per hectare and Sikkim 1,160. Madhya Pradesh and Bihar nearly doubled their yields from 2005-06, to 3,163 and 3,145 kg per hectare.',
+        },
+        {
+          chart: {
+            kind: 'dots',
+            slug: 'wheat-yield-by-state',
+            checked: CHECKED_ASG,
+            title: 'Wheat yield by state, 2005-06 and 2024-25',
+            subtitle: 'Kilograms of wheat per hectare, by state and UT. Hollow rings show 2005-06.',
+            punches: { office: 'DA&FW', unit: 'kg per hectare', period: '2024-25' },
+            note: `The line marks the India yield in 2024-25. ${ASG_CREDIT}`,
+            sources: [asg2425],
+            format: { decimals: 0 },
+            by: 'geography',
+            rowHead: 'State or UT',
+            sortBy: '2024-25',
+            hollow: ['2005-06'],
+            refs: [{ value: 3595, label: 'India 3,595' }],
+            map: { series: '2024-25', scale: 'seq', better: 'high' },
+            missing: {
+              goa: 'No wheat yield in Table 2.32',
+              mizoram: 'No wheat yield in Table 2.32',
+              puducherry: 'No wheat yield in Table 2.32',
+              lakshadweep: 'No wheat yield in Table 2.32',
+              kerala: 'No wheat yield for 2005-06 or 2024-25 in Table 2.32',
+              'tamil-nadu': 'No wheat yield for 2005-06 or 2024-25 in Table 2.32',
+              'andhra-pradesh': 'No wheat yield for 2024-25 in Table 2.32',
+              'andaman-nicobar': 'No row of its own in Table 2.32',
+              'dnh-dd': 'Table 2.32 gives Dadra and Nagar Haveli and Daman and Diu apart',
+            },
+            series: [
+              { key: '2024-25', label: '2024-25', color: 's6', file: CROP_YIELD, x: 'geography', where: { crop: 'wheat', period: '2024-25', geography: WHEAT_STATES } },
+              { key: '2005-06', label: '2005-06', color: 's6', file: CROP_YIELD, x: 'geography', where: { crop: 'wheat', period: '2005-06', geography: WHEAT_STATES } },
+            ],
+            know: [
+              ASG_KNOW,
+              'India harvested 3,595 kg of wheat per hectare in 2024-25 (Table 2.5(a)).',
+              'Telangana has values from 2010-11, before it became a state in 2014. Andhra Pradesh has a value for 2005-06 but none for 2024-25.',
+              'Jammu and Kashmir includes Ladakh in 2005-06. Ladakh has its own value from 2020-21.',
+              'Tripura and Sikkim harvested less per hectare in 2024-25 than in 2005-06.',
+            ],
+            processing: [
+              'Read Table 2.32 of Agricultural Statistics at a Glance 2024-25: wheat yield by state, 2005-06 to 2024-25. "NA" is no value.',
+              'Check the major states against Table 2.5(b). All agree. Check Punjab 5,123 in 2024-25 by eye.',
+              'Leave out Dadra and Nagar Haveli, Daman and Diu, and "Others", which have no place on the site map.',
+              'Match state names to the site geography table.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+      ],
+    },
     {
       title: 'How much does a farm household earn, and from what?',
       lede: 'In 2018-19, an agricultural household earned ₹10,218 a month on average: ₹4,063 from wages and ₹3,798 from crops.',
@@ -534,44 +682,99 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
+        {
+          text: 'The Agriculture Census counts every operational holding, not a sample. It found more holdings in 2015-16 than in 2010-11, on about the same area, so the average holding shrank from 1.15 ha to 1.08 ha. In 2005-06, without Jharkhand, it was 1.23 ha.',
+        },
+        {
+          chart: {
+            kind: 'line',
+            slug: 'farm-holdings-getting-smaller',
+            checked: CHECKED_ASG,
+            title: 'Number and average size of operational holdings in India, 2005-06 to 2015-16',
+            subtitle: 'Operational holdings of all sizes and their average size, Agriculture Census, India. Panels have different scales.',
+            punches: { office: 'DA&FW', unit: 'holdings · hectares', period: '2005-06 to 2015-16' },
+            status: ['Provisional'],
+            note: `The 2005-06 census leaves out Jharkhand. The 2015-16 average sizes are provisional. ${ASG_CREDIT}`,
+            sources: [asg2425],
+            format: { decimals: 2 },
+            y: { min: 0 },
+            joined: true,
+            series: [
+              { key: 'holdings', label: 'Number of holdings', color: 'ink', file: CENSUS, where: { geography: 'india', size_group: 'all holdings', measure: 'number of holdings' }, multiply: 1000, note: 'note', format: { decimals: 0 } },
+              { key: 'size', label: 'Average size, hectares', color: 'ink', file: CENSUS, where: { geography: 'india', size_group: 'all holdings', measure: 'average size' }, note: 'note' },
+            ],
+            panels: [
+              { label: 'Number of holdings', series: ['holdings'], own: true },
+              { label: 'Average size, hectares', series: ['size'], own: true },
+            ],
+            callouts: [
+              // Each panel heads with its 2015-16 value, so callouts mark the two earlier censuses.
+              ...['2005-06', '2010-11'].map((x) => ({ series: 'holdings', x })),
+              ...['2005-06', '2010-11'].map((x) => ({ series: 'size', x })),
+            ],
+            know: [
+              'An operational holding is all the land used wholly or partly for agricultural production and operated as one unit by one person or with others, whoever owns it.',
+              'The census comes every five years. The 2021-22 census had published no results on 25 Nov 2026.',
+              'The 2005-06 census leaves out Jharkhand, so part of the rise to 2010-11 is Jharkhand coming in.',
+              'NSS surveys also estimate holdings, from a sample of rural households. Their figures differ from the census.',
+              ASG_KNOW,
+            ],
+            processing: [
+              'Read Table 5.1 of Agricultural Statistics at a Glance 2024-25, which reprints the Agriculture Census 2005-06, 2010-11 and 2015-16.',
+              'Check that the five size groups add up to all holdings within rounding. All do.',
+              'Check 1,46,454 thousand holdings and 1.08 ha in 2015-16 against Table 5.1 and the Agriculture Census portal.',
+              'Multiply the number of holdings, published in thousands, by 1,000.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
       ],
     },
   ],
   about: {
     intro:
-      'Every figure here comes from one survey of rural India: NSS round 77, 2019. It covers agricultural households: those that received more than ₹4,000 from agricultural activities in the last 365 days and had at least one member self-employed in agriculture. Households that live only on farm labour are not agricultural households, so their income and debt are not here. Crop area, production and yields will follow, from the Ministry of Agriculture and Farmers Welfare.',
+      'Crop production, yields and the Agriculture Census come from Agricultural Statistics at a Glance 2024-25 of DA&FW, reproduced with its permission. Farm household income, debt and land come from one survey of rural India: NSS round 77, 2019. It covers agricultural households: those that received more than ₹4,000 from agricultural activities in the last 365 days and had at least one member self-employed in agriculture. Households that live only on farm labour are not agricultural households, so their income and debt are not here.',
     publisher: [
+      ['DA&FW', 'The Department of Agriculture and Farmers Welfare (DA&FW), Government of India. Its Economics, Statistics and Evaluation Division publishes Agricultural Statistics at a Glance, which also reprints the Agriculture Census. Reproduced with its permission of 16 Dec 2026.'],
       ['NSO, MoSPI', 'The National Statistics Office (NSO), MoSPI. It publishes NSS Report No. 587, Situation Assessment of Agricultural Households and Land and Livestock Holdings of Households in Rural India, 2019 (NSS round 77). Its eSankhyiki API gives part of the same data.'],
     ],
     frequency: [
+      ['Crop statistics', 'Agricultural Statistics at a Glance comes once a year. The 2024-25 edition gives crops to 2024-25.'],
+      ['Agriculture Census', 'Every five years. The latest results are for 2015-16. The 2021-22 census had published none on 25 Nov 2026.'],
       ['NSS round 77', 'One survey round, January to December 2019, with two visits to each household. Report cover dated September 2021.'],
       ['Earlier rounds', 'NSS round 70 (2013) and round 59 (2003).'],
       ['Next round', 'No date published.'],
     ],
     revisions: [
+      'Each edition of Agricultural Statistics at a Glance can revise recent crop values. It gives no status, advance or final, for 2024-25.',
+      'The 2015-16 average holding sizes are provisional.',
       'MoSPI has one edition of Report 587.',
       'The PDF was created on 10 Mar 2023, after the cover date. MoSPI does not say what changed.',
     ],
     breaks: [
+      'The 2005-06 Agriculture Census leaves out Jharkhand.',
+      'Telangana has crop values from 2010-11, before it became a state in 2014.',
       'Round 77 counts rent from land leased out. Round 70 did not collect it.',
       'Round 77 adds a set of incomes after imputed expenses.',
       'MoSPI asks for due care in any comparison with round 70, so this topic shows no income trend.',
       'The 2012-13 and 2002-03 holdings come from NSS Report No. 571, as Report 587 reprints them.',
     ],
     coverage: [
+      ['Crops', 'Rice, wheat and all pulses, India from 1950-51 and states from 2005-06, to 2024-25.'],
+      ['Holdings', 'All operational holdings, Agriculture Census 2005-06, 2010-11 and 2015-16.'],
       ['Area', 'Rural India only. India and 28 states one by one, with Jammu and Kashmir including Ladakh.'],
       ['Income', 'July 2018 to June 2019, in rupees at current prices.'],
       ['Debt', 'Loan outstanding on the day of the first visit, January to August 2019.'],
       ['Land possessed', 'July to December 2018.'],
     ],
     missing: [
-      'No crop area, production or yield yet. They come from the yearly crop statistics of the Ministry of Agriculture and Farmers Welfare, which asks for permission before reuse. They will follow.',
+      'No crops other than rice, wheat and pulses yet, and no state production series: ASG gives state production for 2023-24 and 2024-25 only.',
       'No value for Goa, Delhi or the UTs other than Jammu and Kashmir.',
       'No livestock, crop sales, crop insurance or MSP figures yet. The API has them, but we have not made these charts yet.',
-      'MoSPI states no reuse licence.',
+      'MoSPI states no reuse licence. DA&FW allows reuse with its permission, which this site has.',
     ],
   },
-  sources: [report587, nss77Api(16), nss77Api(24)],
+  sources: [asg2425, report587, nss77Api(16), nss77Api(24)],
   related: [
     { label: 'Jobs: Workers by broad industry', href: '/charts/employment-by-industry-history/' },
     { label: 'Living standards: Household spending by state', href: '/charts/household-spending-by-state/' },
