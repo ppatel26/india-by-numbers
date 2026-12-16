@@ -74,6 +74,13 @@ const home: Home = {
         released: 'Released 15 Dec 2026',
       },
       {
+        topic: 'jobs',
+        chart: 'unemployment-rate-monthly',
+        measure: 'Unemployment rate, age 15 and over, November 2026',
+        compare: 'Down from 4.9% in October 2026 · current weekly status',
+        released: 'Released 15 Dec 2026',
+      },
+      {
         topic: 'prices',
         chart: 'cpi-inflation',
         measure: 'Consumer price inflation, November 2026',
@@ -100,13 +107,6 @@ const home: Home = {
         measure: 'Real GDP growth, Q2 FY 2026-27 (Jul to Sep 2026)',
         compare: 'Down from 8.1% a year earlier · base 2022-23',
         released: 'Released 30 Nov 2026',
-      },
-      {
-        topic: 'jobs',
-        chart: 'unemployment-rate-monthly',
-        measure: 'Unemployment rate, age 15 and over, October 2026',
-        compare: 'Down from 5.0% in September 2026 · current weekly status',
-        released: 'Released 16 Nov 2026',
       },
       {
         topic: 'climate',

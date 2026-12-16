@@ -89,7 +89,7 @@ const topics: TopicsPage = {
         'What kind of work do Indians do: own businesses, salaried jobs or casual labour?',
         'Which industries employ the most people?',
       ],
-      latest: { date: '16 Nov 2026', label: 'PLFS Monthly Bulletin, October 2026' },
+      latest: { date: '15 Dec 2026', label: 'PLFS press note, November 2026' },
       next: { date: 'Not announced', label: 'MoSPI publishes the PLFS bulletin every month.' },
     },
     health: {
