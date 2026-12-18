@@ -196,7 +196,7 @@ def main():
         for row in csv.DictReader(file):
             period, series = row["period"], row["series"]
             method = "off-grid" if period >= "2022" else "monthly"
-            published = series == "non-fossil" and period in {"2026-03-31", "2026-10-31"}
+            published = series == "non-fossil" and period in {"2026-03-31", "2026-11-30"}
             share_rows.append([
                 row["geography"], period, row["value"], row["unit"], series, method,
                 "Installed Capacity monthly report", "no" if published else "yes",

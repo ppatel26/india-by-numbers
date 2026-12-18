@@ -195,7 +195,7 @@ const PUBLISHERS: readonly Publisher[] = [
     full: 'Central Electricity Authority',
     topics: ['climate'],
     dataSets: [
-      { name: 'Installed capacity', detail: 'By source: March editions 2014 to 2026, and 31 Oct 2026', rhythm: 'Monthly', match: /Installed Capacity/ },
+      { name: 'Installed capacity', detail: 'By source: March editions 2014 to 2026, and 30 Nov 2026', rhythm: 'Monthly', match: /Installed Capacity/ },
     ],
     licence: NOT_STATED,
     access: ['Monthly reports in PDF and Excel (cea.nic.in)'],
@@ -223,7 +223,7 @@ const PUBLISHERS: readonly Publisher[] = [
     full: 'Ministry of New and Renewable Energy',
     topics: ['climate'],
     dataSets: [
-      { name: 'Renewable capacity by state', detail: 'By location, as on 31 Oct 2026', rhythm: 'Monthly', match: /Renewable Power/ },
+      { name: 'Renewable capacity by state', detail: 'By location, as on 30 Nov 2026', rhythm: 'Monthly', match: /Renewable Power/ },
     ],
     licence: NOT_STATED,
     access: ['A state-wise table as PDF (mnre.gov.in)'],

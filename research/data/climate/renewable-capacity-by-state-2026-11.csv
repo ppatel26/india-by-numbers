@@ -1,0 +1,381 @@
+geography,name,period,series,value,unit,note
+india,India,2026-11-30,solar_total,180537.42,MW,"all-India total incl. ""Others"""
+india,India,2026-11-30,wind,59769.02,MW,"all-India total incl. ""Others"""
+india,India,2026-11-30,bio_power_total,11886.69,MW,"all-India total incl. ""Others"""
+india,India,2026-11-30,small_hydro,5189.26,MW,"all-India total incl. ""Others"""
+india,India,2026-11-30,large_hydro,52314.67,MW,"all-India total incl. ""Others"""
+india,India,2026-11-30,total_re,309697.06,MW,"all-India total incl. ""Others"""
+india,India,2026-11-30,solar_ground_mounted,129635.30,MW,"all-India total incl. ""Others"""
+india,India,2026-11-30,solar_rooftop,38505.73,MW,"all-India total incl. ""Others"""
+india,India,2026-11-30,solar_hybrid_component,5767.13,MW,"all-India total incl. ""Others"""
+india,India,2026-11-30,solar_offgrid_kusum,6629.26,MW,"all-India total incl. ""Others"""
+andhra-pradesh,Andhra Pradesh,2026-11-30,solar_total,9925.32,MW,
+andhra-pradesh,Andhra Pradesh,2026-11-30,wind,4604.68,MW,
+andhra-pradesh,Andhra Pradesh,2026-11-30,bio_power_total,637.52,MW,
+andhra-pradesh,Andhra Pradesh,2026-11-30,small_hydro,164.51,MW,
+andhra-pradesh,Andhra Pradesh,2026-11-30,large_hydro,3290.00,MW,
+andhra-pradesh,Andhra Pradesh,2026-11-30,total_re,18622.03,MW,
+andhra-pradesh,Andhra Pradesh,2026-11-30,solar_ground_mounted,7666.84,MW,
+andhra-pradesh,Andhra Pradesh,2026-11-30,solar_rooftop,1489.90,MW,
+andhra-pradesh,Andhra Pradesh,2026-11-30,solar_hybrid_component,679.76,MW,
+andhra-pradesh,Andhra Pradesh,2026-11-30,solar_offgrid_kusum,88.82,MW,
+arunachal-pradesh,Arunachal Pradesh,2026-11-30,solar_total,17.12,MW,
+arunachal-pradesh,Arunachal Pradesh,2026-11-30,wind,,MW,blank in source
+arunachal-pradesh,Arunachal Pradesh,2026-11-30,bio_power_total,,MW,blank in source
+arunachal-pradesh,Arunachal Pradesh,2026-11-30,small_hydro,140.61,MW,
+arunachal-pradesh,Arunachal Pradesh,2026-11-30,large_hydro,2365.00,MW,
+arunachal-pradesh,Arunachal Pradesh,2026-11-30,total_re,2522.73,MW,
+arunachal-pradesh,Arunachal Pradesh,2026-11-30,solar_ground_mounted,1.27,MW,
+arunachal-pradesh,Arunachal Pradesh,2026-11-30,solar_rooftop,6.68,MW,
+arunachal-pradesh,Arunachal Pradesh,2026-11-30,solar_hybrid_component,,MW,blank in source
+arunachal-pradesh,Arunachal Pradesh,2026-11-30,solar_offgrid_kusum,9.17,MW,
+assam,Assam,2026-11-30,solar_total,935.50,MW,
+assam,Assam,2026-11-30,wind,,MW,blank in source
+assam,Assam,2026-11-30,bio_power_total,8.00,MW,
+assam,Assam,2026-11-30,small_hydro,34.11,MW,
+assam,Assam,2026-11-30,large_hydro,346.00,MW,
+assam,Assam,2026-11-30,total_re,1323.61,MW,
+assam,Assam,2026-11-30,solar_ground_mounted,220.96,MW,
+assam,Assam,2026-11-30,solar_rooftop,701.90,MW,
+assam,Assam,2026-11-30,solar_hybrid_component,,MW,blank in source
+assam,Assam,2026-11-30,solar_offgrid_kusum,12.64,MW,
+bihar,Bihar,2026-11-30,solar_total,613.55,MW,
+bihar,Bihar,2026-11-30,wind,,MW,blank in source
+bihar,Bihar,2026-11-30,bio_power_total,146.47,MW,
+bihar,Bihar,2026-11-30,small_hydro,70.70,MW,
+bihar,Bihar,2026-11-30,large_hydro,,MW,blank in source
+bihar,Bihar,2026-11-30,total_re,830.72,MW,
+bihar,Bihar,2026-11-30,solar_ground_mounted,315.74,MW,
+bihar,Bihar,2026-11-30,solar_rooftop,276.53,MW,
+bihar,Bihar,2026-11-30,solar_hybrid_component,,MW,blank in source
+bihar,Bihar,2026-11-30,solar_offgrid_kusum,21.28,MW,
+chhattisgarh,Chhattisgarh,2026-11-30,solar_total,2461.53,MW,
+chhattisgarh,Chhattisgarh,2026-11-30,wind,,MW,blank in source
+chhattisgarh,Chhattisgarh,2026-11-30,bio_power_total,289.92,MW,
+chhattisgarh,Chhattisgarh,2026-11-30,small_hydro,116.40,MW,
+chhattisgarh,Chhattisgarh,2026-11-30,large_hydro,120.00,MW,
+chhattisgarh,Chhattisgarh,2026-11-30,total_re,2987.85,MW,
+chhattisgarh,Chhattisgarh,2026-11-30,solar_ground_mounted,1599.36,MW,
+chhattisgarh,Chhattisgarh,2026-11-30,solar_rooftop,471.10,MW,
+chhattisgarh,Chhattisgarh,2026-11-30,solar_hybrid_component,,MW,blank in source
+chhattisgarh,Chhattisgarh,2026-11-30,solar_offgrid_kusum,391.07,MW,
+goa,Goa,2026-11-30,solar_total,111.01,MW,
+goa,Goa,2026-11-30,wind,,MW,blank in source
+goa,Goa,2026-11-30,bio_power_total,1.94,MW,
+goa,Goa,2026-11-30,small_hydro,0.05,MW,
+goa,Goa,2026-11-30,large_hydro,,MW,blank in source
+goa,Goa,2026-11-30,total_re,113.00,MW,
+goa,Goa,2026-11-30,solar_ground_mounted,12.52,MW,
+goa,Goa,2026-11-30,solar_rooftop,97.00,MW,
+goa,Goa,2026-11-30,solar_hybrid_component,,MW,blank in source
+goa,Goa,2026-11-30,solar_offgrid_kusum,1.49,MW,
+gujarat,Gujarat,2026-11-30,solar_total,37107.69,MW,
+gujarat,Gujarat,2026-11-30,wind,17370.76,MW,
+gujarat,Gujarat,2026-11-30,bio_power_total,141.36,MW,
+gujarat,Gujarat,2026-11-30,small_hydro,113.30,MW,
+gujarat,Gujarat,2026-11-30,large_hydro,1990.00,MW,
+gujarat,Gujarat,2026-11-30,total_re,56723.11,MW,
+gujarat,Gujarat,2026-11-30,solar_ground_mounted,26244.39,MW,
+gujarat,Gujarat,2026-11-30,solar_rooftop,8951.00,MW,
+gujarat,Gujarat,2026-11-30,solar_hybrid_component,1711.78,MW,
+gujarat,Gujarat,2026-11-30,solar_offgrid_kusum,200.53,MW,
+haryana,Haryana,2026-11-30,solar_total,2995.72,MW,
+haryana,Haryana,2026-11-30,wind,,MW,blank in source
+haryana,Haryana,2026-11-30,bio_power_total,335.57,MW,
+haryana,Haryana,2026-11-30,small_hydro,73.50,MW,
+haryana,Haryana,2026-11-30,large_hydro,,MW,blank in source
+haryana,Haryana,2026-11-30,total_re,3404.79,MW,
+haryana,Haryana,2026-11-30,solar_ground_mounted,269.32,MW,
+haryana,Haryana,2026-11-30,solar_rooftop,1512.20,MW,
+haryana,Haryana,2026-11-30,solar_hybrid_component,,MW,blank in source
+haryana,Haryana,2026-11-30,solar_offgrid_kusum,1214.20,MW,
+himachal-pradesh,Himachal Pradesh,2026-11-30,solar_total,401.09,MW,
+himachal-pradesh,Himachal Pradesh,2026-11-30,wind,,MW,blank in source
+himachal-pradesh,Himachal Pradesh,2026-11-30,bio_power_total,10.20,MW,
+himachal-pradesh,Himachal Pradesh,2026-11-30,small_hydro,1013.46,MW,
+himachal-pradesh,Himachal Pradesh,2026-11-30,large_hydro,11571.02,MW,
+himachal-pradesh,Himachal Pradesh,2026-11-30,total_re,12995.77,MW,
+himachal-pradesh,Himachal Pradesh,2026-11-30,solar_ground_mounted,295.00,MW,
+himachal-pradesh,Himachal Pradesh,2026-11-30,solar_rooftop,71.50,MW,
+himachal-pradesh,Himachal Pradesh,2026-11-30,solar_hybrid_component,,MW,blank in source
+himachal-pradesh,Himachal Pradesh,2026-11-30,solar_offgrid_kusum,34.58,MW,
+jammu-kashmir,Jammu & Kashmir,2026-11-30,solar_total,290.54,MW,
+jammu-kashmir,Jammu & Kashmir,2026-11-30,wind,,MW,blank in source
+jammu-kashmir,Jammu & Kashmir,2026-11-30,bio_power_total,5.00,MW,
+jammu-kashmir,Jammu & Kashmir,2026-11-30,small_hydro,189.93,MW,
+jammu-kashmir,Jammu & Kashmir,2026-11-30,large_hydro,3360.00,MW,
+jammu-kashmir,Jammu & Kashmir,2026-11-30,total_re,3845.47,MW,
+jammu-kashmir,Jammu & Kashmir,2026-11-30,solar_ground_mounted,2.49,MW,
+jammu-kashmir,Jammu & Kashmir,2026-11-30,solar_rooftop,249.30,MW,
+jammu-kashmir,Jammu & Kashmir,2026-11-30,solar_hybrid_component,,MW,blank in source
+jammu-kashmir,Jammu & Kashmir,2026-11-30,solar_offgrid_kusum,38.75,MW,
+jharkhand,Jharkhand,2026-11-30,solar_total,447.40,MW,
+jharkhand,Jharkhand,2026-11-30,wind,,MW,blank in source
+jharkhand,Jharkhand,2026-11-30,bio_power_total,20.14,MW,
+jharkhand,Jharkhand,2026-11-30,small_hydro,4.05,MW,
+jharkhand,Jharkhand,2026-11-30,large_hydro,210.00,MW,
+jharkhand,Jharkhand,2026-11-30,total_re,681.59,MW,
+jharkhand,Jharkhand,2026-11-30,solar_ground_mounted,121.00,MW,
+jharkhand,Jharkhand,2026-11-30,solar_rooftop,98.66,MW,
+jharkhand,Jharkhand,2026-11-30,solar_hybrid_component,,MW,blank in source
+jharkhand,Jharkhand,2026-11-30,solar_offgrid_kusum,227.74,MW,
+karnataka,Karnataka,2026-11-30,solar_total,12977.93,MW,
+karnataka,Karnataka,2026-11-30,wind,9016.74,MW,
+karnataka,Karnataka,2026-11-30,bio_power_total,1923.77,MW,
+karnataka,Karnataka,2026-11-30,small_hydro,1284.73,MW,
+karnataka,Karnataka,2026-11-30,large_hydro,3689.20,MW,
+karnataka,Karnataka,2026-11-30,total_re,28892.37,MW,
+karnataka,Karnataka,2026-11-30,solar_ground_mounted,11103.94,MW,
+karnataka,Karnataka,2026-11-30,solar_rooftop,966.80,MW,
+karnataka,Karnataka,2026-11-30,solar_hybrid_component,675.55,MW,
+karnataka,Karnataka,2026-11-30,solar_offgrid_kusum,231.65,MW,
+kerala,Kerala,2026-11-30,solar_total,3234.14,MW,
+kerala,Kerala,2026-11-30,wind,71.52,MW,
+kerala,Kerala,2026-11-30,bio_power_total,2.50,MW,
+kerala,Kerala,2026-11-30,small_hydro,276.52,MW,
+kerala,Kerala,2026-11-30,large_hydro,2008.15,MW,
+kerala,Kerala,2026-11-30,total_re,5592.83,MW,
+kerala,Kerala,2026-11-30,solar_ground_mounted,345.77,MW,
+kerala,Kerala,2026-11-30,solar_rooftop,2863.30,MW,
+kerala,Kerala,2026-11-30,solar_hybrid_component,,MW,blank in source
+kerala,Kerala,2026-11-30,solar_offgrid_kusum,25.07,MW,
+ladakh,Ladakh,2026-11-30,solar_total,19.61,MW,
+ladakh,Ladakh,2026-11-30,wind,,MW,blank in source
+ladakh,Ladakh,2026-11-30,bio_power_total,,MW,blank in source
+ladakh,Ladakh,2026-11-30,small_hydro,45.79,MW,
+ladakh,Ladakh,2026-11-30,large_hydro,89.00,MW,
+ladakh,Ladakh,2026-11-30,total_re,154.40,MW,
+ladakh,Ladakh,2026-11-30,solar_ground_mounted,6.00,MW,
+ladakh,Ladakh,2026-11-30,solar_rooftop,12.26,MW,
+ladakh,Ladakh,2026-11-30,solar_hybrid_component,,MW,blank in source
+ladakh,Ladakh,2026-11-30,solar_offgrid_kusum,1.35,MW,
+madhya-pradesh,Madhya Pradesh,2026-11-30,solar_total,7148.13,MW,
+madhya-pradesh,Madhya Pradesh,2026-11-30,wind,3779.45,MW,
+madhya-pradesh,Madhya Pradesh,2026-11-30,bio_power_total,165.37,MW,
+madhya-pradesh,Madhya Pradesh,2026-11-30,small_hydro,123.71,MW,
+madhya-pradesh,Madhya Pradesh,2026-11-30,large_hydro,2235.00,MW,
+madhya-pradesh,Madhya Pradesh,2026-11-30,total_re,13451.66,MW,
+madhya-pradesh,Madhya Pradesh,2026-11-30,solar_ground_mounted,5497.27,MW,
+madhya-pradesh,Madhya Pradesh,2026-11-30,solar_rooftop,1453.10,MW,
+madhya-pradesh,Madhya Pradesh,2026-11-30,solar_hybrid_component,,MW,blank in source
+madhya-pradesh,Madhya Pradesh,2026-11-30,solar_offgrid_kusum,197.77,MW,
+maharashtra,Maharashtra,2026-11-30,solar_total,21853.63,MW,
+maharashtra,Maharashtra,2026-11-30,wind,6559.11,MW,
+maharashtra,Maharashtra,2026-11-30,bio_power_total,3042.26,MW,
+maharashtra,Maharashtra,2026-11-30,small_hydro,384.28,MW,
+maharashtra,Maharashtra,2026-11-30,large_hydro,3047.00,MW,
+maharashtra,Maharashtra,2026-11-30,total_re,34886.28,MW,
+maharashtra,Maharashtra,2026-11-30,solar_ground_mounted,12196.30,MW,
+maharashtra,Maharashtra,2026-11-30,solar_rooftop,7407.40,MW,
+maharashtra,Maharashtra,2026-11-30,solar_hybrid_component,,MW,blank in source
+maharashtra,Maharashtra,2026-11-30,solar_offgrid_kusum,2249.93,MW,
+manipur,Manipur,2026-11-30,solar_total,18.45,MW,
+manipur,Manipur,2026-11-30,wind,,MW,blank in source
+manipur,Manipur,2026-11-30,bio_power_total,,MW,blank in source
+manipur,Manipur,2026-11-30,small_hydro,5.45,MW,
+manipur,Manipur,2026-11-30,large_hydro,105.00,MW,
+manipur,Manipur,2026-11-30,total_re,128.90,MW,
+manipur,Manipur,2026-11-30,solar_ground_mounted,0.60,MW,
+manipur,Manipur,2026-11-30,solar_rooftop,11.46,MW,
+manipur,Manipur,2026-11-30,solar_hybrid_component,,MW,blank in source
+manipur,Manipur,2026-11-30,solar_offgrid_kusum,6.39,MW,
+meghalaya,Meghalaya,2026-11-30,solar_total,4.28,MW,
+meghalaya,Meghalaya,2026-11-30,wind,,MW,blank in source
+meghalaya,Meghalaya,2026-11-30,bio_power_total,13.80,MW,
+meghalaya,Meghalaya,2026-11-30,small_hydro,55.03,MW,
+meghalaya,Meghalaya,2026-11-30,large_hydro,322.00,MW,
+meghalaya,Meghalaya,2026-11-30,total_re,395.11,MW,
+meghalaya,Meghalaya,2026-11-30,solar_ground_mounted,,MW,blank in source
+meghalaya,Meghalaya,2026-11-30,solar_rooftop,0.21,MW,
+meghalaya,Meghalaya,2026-11-30,solar_hybrid_component,,MW,blank in source
+meghalaya,Meghalaya,2026-11-30,solar_offgrid_kusum,4.07,MW,
+mizoram,Mizoram,2026-11-30,solar_total,36.42,MW,
+mizoram,Mizoram,2026-11-30,wind,,MW,blank in source
+mizoram,Mizoram,2026-11-30,bio_power_total,,MW,blank in source
+mizoram,Mizoram,2026-11-30,small_hydro,45.47,MW,
+mizoram,Mizoram,2026-11-30,large_hydro,60.00,MW,
+mizoram,Mizoram,2026-11-30,total_re,141.89,MW,
+mizoram,Mizoram,2026-11-30,solar_ground_mounted,22.00,MW,
+mizoram,Mizoram,2026-11-30,solar_rooftop,7.30,MW,
+mizoram,Mizoram,2026-11-30,solar_hybrid_component,,MW,blank in source
+mizoram,Mizoram,2026-11-30,solar_offgrid_kusum,7.12,MW,
+nagaland,Nagaland,2026-11-30,solar_total,5.08,MW,
+nagaland,Nagaland,2026-11-30,wind,,MW,blank in source
+nagaland,Nagaland,2026-11-30,bio_power_total,,MW,blank in source
+nagaland,Nagaland,2026-11-30,small_hydro,35.07,MW,
+nagaland,Nagaland,2026-11-30,large_hydro,75.00,MW,
+nagaland,Nagaland,2026-11-30,total_re,115.15,MW,
+nagaland,Nagaland,2026-11-30,solar_ground_mounted,,MW,blank in source
+nagaland,Nagaland,2026-11-30,solar_rooftop,2.50,MW,
+nagaland,Nagaland,2026-11-30,solar_hybrid_component,,MW,blank in source
+nagaland,Nagaland,2026-11-30,solar_offgrid_kusum,2.58,MW,
+odisha,Odisha,2026-11-30,solar_total,1453.33,MW,
+odisha,Odisha,2026-11-30,wind,,MW,blank in source
+odisha,Odisha,2026-11-30,bio_power_total,64.22,MW,
+odisha,Odisha,2026-11-30,small_hydro,140.63,MW,
+odisha,Odisha,2026-11-30,large_hydro,2154.55,MW,
+odisha,Odisha,2026-11-30,total_re,3812.73,MW,
+odisha,Odisha,2026-11-30,solar_ground_mounted,727.96,MW,
+odisha,Odisha,2026-11-30,solar_rooftop,640.70,MW,
+odisha,Odisha,2026-11-30,solar_hybrid_component,,MW,blank in source
+odisha,Odisha,2026-11-30,solar_offgrid_kusum,84.67,MW,
+punjab,Punjab,2026-11-30,solar_total,1748.79,MW,
+punjab,Punjab,2026-11-30,wind,,MW,blank in source
+punjab,Punjab,2026-11-30,bio_power_total,584.17,MW,
+punjab,Punjab,2026-11-30,small_hydro,176.10,MW,
+punjab,Punjab,2026-11-30,large_hydro,1096.30,MW,
+punjab,Punjab,2026-11-30,total_re,3605.36,MW,
+punjab,Punjab,2026-11-30,solar_ground_mounted,886.77,MW,
+punjab,Punjab,2026-11-30,solar_rooftop,745.00,MW,
+punjab,Punjab,2026-11-30,solar_hybrid_component,,MW,blank in source
+punjab,Punjab,2026-11-30,solar_offgrid_kusum,117.02,MW,
+rajasthan,Rajasthan,2026-11-30,solar_total,46393.63,MW,
+rajasthan,Rajasthan,2026-11-30,wind,5893.29,MW,
+rajasthan,Rajasthan,2026-11-30,bio_power_total,229.20,MW,
+rajasthan,Rajasthan,2026-11-30,small_hydro,23.85,MW,
+rajasthan,Rajasthan,2026-11-30,large_hydro,412.50,MW,
+rajasthan,Rajasthan,2026-11-30,total_re,52952.47,MW,
+rajasthan,Rajasthan,2026-11-30,solar_ground_mounted,40384.62,MW,
+rajasthan,Rajasthan,2026-11-30,solar_rooftop,2434.53,MW,
+rajasthan,Rajasthan,2026-11-30,solar_hybrid_component,2700.04,MW,
+rajasthan,Rajasthan,2026-11-30,solar_offgrid_kusum,874.44,MW,
+sikkim,Sikkim,2026-11-30,solar_total,7.56,MW,
+sikkim,Sikkim,2026-11-30,wind,,MW,blank in source
+sikkim,Sikkim,2026-11-30,bio_power_total,,MW,blank in source
+sikkim,Sikkim,2026-11-30,small_hydro,55.11,MW,
+sikkim,Sikkim,2026-11-30,large_hydro,2282.00,MW,
+sikkim,Sikkim,2026-11-30,total_re,2344.67,MW,
+sikkim,Sikkim,2026-11-30,solar_ground_mounted,0.52,MW,
+sikkim,Sikkim,2026-11-30,solar_rooftop,5.12,MW,
+sikkim,Sikkim,2026-11-30,solar_hybrid_component,,MW,blank in source
+sikkim,Sikkim,2026-11-30,solar_offgrid_kusum,1.92,MW,
+tamil-nadu,Tamil Nadu,2026-11-30,solar_total,15331.04,MW,
+tamil-nadu,Tamil Nadu,2026-11-30,wind,12341.07,MW,
+tamil-nadu,Tamil Nadu,2026-11-30,bio_power_total,1055.12,MW,
+tamil-nadu,Tamil Nadu,2026-11-30,small_hydro,123.05,MW,
+tamil-nadu,Tamil Nadu,2026-11-30,large_hydro,2203.20,MW,
+tamil-nadu,Tamil Nadu,2026-11-30,total_re,31053.48,MW,
+tamil-nadu,Tamil Nadu,2026-11-30,solar_ground_mounted,13264.32,MW,
+tamil-nadu,Tamil Nadu,2026-11-30,solar_rooftop,1990.80,MW,
+tamil-nadu,Tamil Nadu,2026-11-30,solar_hybrid_component,,MW,blank in source
+tamil-nadu,Tamil Nadu,2026-11-30,solar_offgrid_kusum,75.91,MW,
+telangana,Telangana,2026-11-30,solar_total,5188.00,MW,
+telangana,Telangana,2026-11-30,wind,128.10,MW,
+telangana,Telangana,2026-11-30,bio_power_total,246.48,MW,
+telangana,Telangana,2026-11-30,small_hydro,89.67,MW,
+telangana,Telangana,2026-11-30,large_hydro,2405.60,MW,
+telangana,Telangana,2026-11-30,total_re,8057.85,MW,
+telangana,Telangana,2026-11-30,solar_ground_mounted,4360.49,MW,
+telangana,Telangana,2026-11-30,solar_rooftop,818.76,MW,
+telangana,Telangana,2026-11-30,solar_hybrid_component,,MW,blank in source
+telangana,Telangana,2026-11-30,solar_offgrid_kusum,8.75,MW,
+tripura,Tripura,2026-11-30,solar_total,62.21,MW,
+tripura,Tripura,2026-11-30,wind,,MW,blank in source
+tripura,Tripura,2026-11-30,bio_power_total,,MW,blank in source
+tripura,Tripura,2026-11-30,small_hydro,16.01,MW,
+tripura,Tripura,2026-11-30,large_hydro,,MW,blank in source
+tripura,Tripura,2026-11-30,total_re,78.22,MW,
+tripura,Tripura,2026-11-30,solar_ground_mounted,7.97,MW,
+tripura,Tripura,2026-11-30,solar_rooftop,30.60,MW,
+tripura,Tripura,2026-11-30,solar_hybrid_component,,MW,blank in source
+tripura,Tripura,2026-11-30,solar_offgrid_kusum,23.64,MW,
+uttar-pradesh,Uttar Pradesh,2026-11-30,solar_total,7332.91,MW,
+uttar-pradesh,Uttar Pradesh,2026-11-30,wind,,MW,blank in source
+uttar-pradesh,Uttar Pradesh,2026-11-30,bio_power_total,2361.41,MW,
+uttar-pradesh,Uttar Pradesh,2026-11-30,small_hydro,50.60,MW,
+uttar-pradesh,Uttar Pradesh,2026-11-30,large_hydro,501.60,MW,
+uttar-pradesh,Uttar Pradesh,2026-11-30,total_re,10246.52,MW,
+uttar-pradesh,Uttar Pradesh,2026-11-30,solar_ground_mounted,3200.58,MW,
+uttar-pradesh,Uttar Pradesh,2026-11-30,solar_rooftop,3751.70,MW,
+uttar-pradesh,Uttar Pradesh,2026-11-30,solar_hybrid_component,,MW,blank in source
+uttar-pradesh,Uttar Pradesh,2026-11-30,solar_offgrid_kusum,380.63,MW,
+uttarakhand,Uttarakhand,2026-11-30,solar_total,1026.73,MW,
+uttarakhand,Uttarakhand,2026-11-30,wind,,MW,blank in source
+uttarakhand,Uttarakhand,2026-11-30,bio_power_total,161.49,MW,
+uttarakhand,Uttarakhand,2026-11-30,small_hydro,233.82,MW,
+uttarakhand,Uttarakhand,2026-11-30,large_hydro,5035.35,MW,
+uttarakhand,Uttarakhand,2026-11-30,total_re,6457.39,MW,
+uttarakhand,Uttarakhand,2026-11-30,solar_ground_mounted,541.05,MW,
+uttarakhand,Uttarakhand,2026-11-30,solar_rooftop,453.00,MW,
+uttarakhand,Uttarakhand,2026-11-30,solar_hybrid_component,,MW,blank in source
+uttarakhand,Uttarakhand,2026-11-30,solar_offgrid_kusum,32.68,MW,
+west-bengal,West Bengal,2026-11-30,solar_total,455.47,MW,
+west-bengal,West Bengal,2026-11-30,wind,,MW,blank in source
+west-bengal,West Bengal,2026-11-30,bio_power_total,351.86,MW,
+west-bengal,West Bengal,2026-11-30,small_hydro,98.50,MW,
+west-bengal,West Bengal,2026-11-30,large_hydro,1341.20,MW,
+west-bengal,West Bengal,2026-11-30,total_re,2247.03,MW,
+west-bengal,West Bengal,2026-11-30,solar_ground_mounted,281.23,MW,
+west-bengal,West Bengal,2026-11-30,solar_rooftop,161.10,MW,
+west-bengal,West Bengal,2026-11-30,solar_hybrid_component,,MW,blank in source
+west-bengal,West Bengal,2026-11-30,solar_offgrid_kusum,13.14,MW,
+andaman-nicobar,Andaman & Nicobar Islands,2026-11-30,solar_total,34.42,MW,
+andaman-nicobar,Andaman & Nicobar Islands,2026-11-30,wind,,MW,blank in source
+andaman-nicobar,Andaman & Nicobar Islands,2026-11-30,bio_power_total,,MW,blank in source
+andaman-nicobar,Andaman & Nicobar Islands,2026-11-30,small_hydro,5.25,MW,
+andaman-nicobar,Andaman & Nicobar Islands,2026-11-30,large_hydro,,MW,blank in source
+andaman-nicobar,Andaman & Nicobar Islands,2026-11-30,total_re,39.67,MW,
+andaman-nicobar,Andaman & Nicobar Islands,2026-11-30,solar_ground_mounted,25.05,MW,
+andaman-nicobar,Andaman & Nicobar Islands,2026-11-30,solar_rooftop,9.10,MW,
+andaman-nicobar,Andaman & Nicobar Islands,2026-11-30,solar_hybrid_component,,MW,blank in source
+andaman-nicobar,Andaman & Nicobar Islands,2026-11-30,solar_offgrid_kusum,0.27,MW,
+chandigarh,Chandigarh,2026-11-30,solar_total,101.85,MW,
+chandigarh,Chandigarh,2026-11-30,wind,,MW,blank in source
+chandigarh,Chandigarh,2026-11-30,bio_power_total,,MW,blank in source
+chandigarh,Chandigarh,2026-11-30,small_hydro,,MW,blank in source
+chandigarh,Chandigarh,2026-11-30,large_hydro,,MW,blank in source
+chandigarh,Chandigarh,2026-11-30,total_re,101.85,MW,
+chandigarh,Chandigarh,2026-11-30,solar_ground_mounted,6.34,MW,
+chandigarh,Chandigarh,2026-11-30,solar_rooftop,94.70,MW,
+chandigarh,Chandigarh,2026-11-30,solar_hybrid_component,,MW,blank in source
+chandigarh,Chandigarh,2026-11-30,solar_offgrid_kusum,0.81,MW,
+dnh-dd,Dadra & Nagar Haveli and Daman & Diu,2026-11-30,solar_total,155.70,MW,
+dnh-dd,Dadra & Nagar Haveli and Daman & Diu,2026-11-30,wind,,MW,blank in source
+dnh-dd,Dadra & Nagar Haveli and Daman & Diu,2026-11-30,bio_power_total,3.75,MW,
+dnh-dd,Dadra & Nagar Haveli and Daman & Diu,2026-11-30,small_hydro,,MW,blank in source
+dnh-dd,Dadra & Nagar Haveli and Daman & Diu,2026-11-30,large_hydro,,MW,blank in source
+dnh-dd,Dadra & Nagar Haveli and Daman & Diu,2026-11-30,total_re,159.45,MW,
+dnh-dd,Dadra & Nagar Haveli and Daman & Diu,2026-11-30,solar_ground_mounted,14.30,MW,
+dnh-dd,Dadra & Nagar Haveli and Daman & Diu,2026-11-30,solar_rooftop,141.40,MW,
+dnh-dd,Dadra & Nagar Haveli and Daman & Diu,2026-11-30,solar_hybrid_component,,MW,blank in source
+dnh-dd,Dadra & Nagar Haveli and Daman & Diu,2026-11-30,solar_offgrid_kusum,,MW,blank in source
+delhi,Delhi,2026-11-30,solar_total,492.20,MW,
+delhi,Delhi,2026-11-30,wind,,MW,blank in source
+delhi,Delhi,2026-11-30,bio_power_total,85.17,MW,
+delhi,Delhi,2026-11-30,small_hydro,,MW,blank in source
+delhi,Delhi,2026-11-30,large_hydro,,MW,blank in source
+delhi,Delhi,2026-11-30,total_re,577.37,MW,
+delhi,Delhi,2026-11-30,solar_ground_mounted,9.84,MW,
+delhi,Delhi,2026-11-30,solar_rooftop,480.90,MW,
+delhi,Delhi,2026-11-30,solar_hybrid_component,,MW,blank in source
+delhi,Delhi,2026-11-30,solar_offgrid_kusum,1.46,MW,
+lakshadweep,Lakshadweep,2026-11-30,solar_total,9.67,MW,
+lakshadweep,Lakshadweep,2026-11-30,wind,,MW,blank in source
+lakshadweep,Lakshadweep,2026-11-30,bio_power_total,,MW,blank in source
+lakshadweep,Lakshadweep,2026-11-30,small_hydro,,MW,blank in source
+lakshadweep,Lakshadweep,2026-11-30,large_hydro,,MW,blank in source
+lakshadweep,Lakshadweep,2026-11-30,total_re,9.67,MW,
+lakshadweep,Lakshadweep,2026-11-30,solar_ground_mounted,2.45,MW,
+lakshadweep,Lakshadweep,2026-11-30,solar_rooftop,4.70,MW,
+lakshadweep,Lakshadweep,2026-11-30,solar_hybrid_component,,MW,blank in source
+lakshadweep,Lakshadweep,2026-11-30,solar_offgrid_kusum,2.52,MW,
+puducherry,Puducherry,2026-11-30,solar_total,94.73,MW,
+puducherry,Puducherry,2026-11-30,wind,,MW,blank in source
+puducherry,Puducherry,2026-11-30,bio_power_total,,MW,blank in source
+puducherry,Puducherry,2026-11-30,small_hydro,,MW,blank in source
+puducherry,Puducherry,2026-11-30,large_hydro,,MW,blank in source
+puducherry,Puducherry,2026-11-30,total_re,94.73,MW,
+puducherry,Puducherry,2026-11-30,solar_ground_mounted,1.03,MW,
+puducherry,Puducherry,2026-11-30,solar_rooftop,93.52,MW,
+puducherry,Puducherry,2026-11-30,solar_hybrid_component,,MW,blank in source
+puducherry,Puducherry,2026-11-30,solar_offgrid_kusum,0.18,MW,
+others,Others,2026-11-30,solar_total,45.01,MW,
+others,Others,2026-11-30,wind,4.30,MW,
+others,Others,2026-11-30,bio_power_total,,MW,blank in source
+others,Others,2026-11-30,small_hydro,,MW,blank in source
+others,Others,2026-11-30,large_hydro,,MW,blank in source
+others,Others,2026-11-30,total_re,49.31,MW,
+others,Others,2026-11-30,solar_ground_mounted,,MW,blank in source
+others,Others,2026-11-30,solar_rooftop,,MW,blank in source
+others,Others,2026-11-30,solar_hybrid_component,,MW,blank in source
+others,Others,2026-11-30,solar_offgrid_kusum,45.01,MW,

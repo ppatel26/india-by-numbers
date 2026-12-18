@@ -51,7 +51,7 @@ india,2026-03-31,non-fossil,53.21,% of installed capacity,"derived: (nuclear + h
 india,2026-03-31,renewable-incl-large-hydro,51.56,% of installed capacity,derived from published MW
 india,2026-03-31,wind-solar-other-re,41.91,% of installed capacity,derived from published MW
 india,2026-03-31,solar,28.21,% of installed capacity,derived from published MW
-india,2026-10-31,non-fossil,55.45,% of installed capacity,"derived: (nuclear + hydro + RES) / total, from published MW"
-india,2026-10-31,renewable-incl-large-hydro,53.89,% of installed capacity,derived from published MW
-india,2026-10-31,wind-solar-other-re,44.60,% of installed capacity,derived from published MW
-india,2026-10-31,solar,31.00,% of installed capacity,derived from published MW
+india,2026-11-30,non-fossil,55.94,% of installed capacity,"derived: (nuclear + hydro + RES) / total, from published MW"
+india,2026-11-30,renewable-incl-large-hydro,54.40,% of installed capacity,derived from published MW
+india,2026-11-30,wind-solar-other-re,45.21,% of installed capacity,derived from published MW
+india,2026-11-30,solar,31.71,% of installed capacity,derived from published MW

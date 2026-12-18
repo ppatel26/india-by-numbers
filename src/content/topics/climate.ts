@@ -64,16 +64,16 @@ const CEA_EXECUTIVE: Source = {
 // The URL is the CEA list page that holds every edition; the README gives one download id per edition.
 const CEA_CAPACITY: Source = {
   publisher: 'Central Electricity Authority (CEA)',
-  release: 'Installed Capacity reports, March editions 2014 to 2026 and the report as on 31 Oct 2026',
+  release: 'Installed Capacity reports, March editions 2014 to 2026 and the report as on 30 Nov 2026',
   released: 'not stated',
   url: 'https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003&subSubHeadingId=10014&lang=en',
 }
 
-const MNRE_STATES_2026_10: Source = {
+const MNRE_STATES_2026_11: Source = {
   publisher: 'Ministry of New and Renewable Energy (MNRE)',
-  release: 'State-wise (Location based) installed capacity of Renewable Power as on 31.10.2026',
-  released: '2026-11-12',
-  url: 'https://mnre.gov.in/static/uploads/2026/11/4519bf2a3faca1ef18d71b8a267812a6.pdf',
+  release: 'State-wise (Location based) installed capacity of Renewable Power as on 30.11.2026',
+  released: '2026-12-10',
+  url: 'https://mnre.gov.in/static/uploads/2026/12/fb5e394bea3603090c0ab0d098e5d670.pdf',
 }
 
 const RAIN_BY_MONTH = 'climate/monsoon-2026-by-month-and-region.csv'
@@ -117,9 +117,9 @@ const topic: Topic = {
       period: 'Jun to Sep 2026',
     },
     { chart: 'annual-temperature-anomaly', series: 'anomaly', x: '2025', label: '2025 temperature above the 1991 to 2020 average' },
-    { chart: 'non-fossil-capacity-share', series: 'non-fossil', x: '2026-10-31', label: 'Non-fossil share of installed power capacity', period: '31 Oct 2026' },
+    { chart: 'non-fossil-capacity-share', series: 'non-fossil', x: '2026-11-30', label: 'Non-fossil share of installed power capacity', period: '30 Nov 2026' },
   ],
-  nextRelease: 'MNRE and CEA capacity for November 2026, estimated mid-December 2026',
+  nextRelease: 'MNRE and CEA capacity for December 2026, estimated mid-January 2027',
   parts: [
     {
       title: 'How much rain did the 2026 monsoon bring?',
@@ -323,16 +323,16 @@ const topic: Topic = {
     },
     {
       title: 'How fast is power capacity moving away from coal?',
-      lede: "Non-fossil sources made up 55.45% of India's power capacity on 31 October 2026, up from 32.31% in March 2014. Capacity is the most power plants can make at once.",
+      lede: "Non-fossil sources made up 55.94% of India's power capacity on 30 November 2026, up from 32.31% in March 2014. Capacity is the most power plants can make at once.",
       blocks: [
-        { text: 'Solar grew from 2,632 MW in March 2014 to {{174547.05 lakh 2}} MW in October 2026. Coal and lignite grew from {{145273.39 lakh 2}} to {{231437.5 lakh 2}} MW.' },
+        { text: 'Solar grew from 2,632 MW in March 2014 to {{180537.42 lakh 2}} MW in November 2026. Coal and lignite grew from {{145273.39 lakh 2}} to {{231437.5 lakh 2}} MW.' },
         {
           chart: {
             kind: 'area',
             slug: 'power-capacity-by-source',
             title: 'Installed power capacity in India by source, 1947 to 2026',
             subtitle: 'Utility capacity by source. Before 2014: thermal, nuclear, and hydro with renewables.',
-            punches: { office: 'CEA', unit: 'MW', period: '31 OCT 2026' },
+            punches: { office: 'CEA', unit: 'MW', period: '30 NOV 2026' },
             status: ['Method break'],
             note: 'Dates are uneven before 1997. The breaks mark changes in what CEA counts.',
             sources: [CEA_GROWTH, CEA_EXECUTIVE, CEA_CAPACITY],
@@ -357,7 +357,7 @@ const topic: Topic = {
             ],
             know: [
               'Installed capacity is the most power that the plants can supply at once.',
-              'CEA reports December 1947 and 1950, selected March dates to 1997, then every March, and October 2026. Straight segments join the dates.',
+              'CEA reports December 1947 and 1950, selected March dates to 1997, then every March, and November 2026. Straight segments join the dates.',
               'From March 1998 to 2004, CEA lists wind under non-conventional energy. A renewables figure starts in March 2005, and broader totals in 2006.',
               'In March 2008, CEA moved 1,168 MW of small hydro from hydro into renewables. For this reason, the chart combines hydro and other renewables before that date.',
               'CEA counted lignite under coal before March 2019. Other renewable energy (RE) includes small hydro, bio-power and waste-to-energy.',
@@ -368,7 +368,8 @@ const topic: Topic = {
               'Use each March Executive Summary for 2006 to 2013. Group capacity by thermal, nuclear, and hydro and other renewables for all historical dates.',
               'Use the monthly Installed Capacity reports from March 2014. Check the historical and monthly figures in their overlap.',
             ],
-            nextRelease: '2026-12-17 (estimated)',
+            checked: '2026-12-18',
+            nextRelease: '2027-01-15 (estimated)',
           },
         },
         {
@@ -377,7 +378,7 @@ const topic: Topic = {
             slug: 'non-fossil-capacity-share',
             title: 'Non-fossil share of power capacity in India, 1947 to 2026',
             subtitle: 'Non-fossil and other renewable shares of utility capacity, India.',
-            punches: { office: 'CEA', unit: '%', period: '31 OCT 2026' },
+            punches: { office: 'CEA', unit: '%', period: '30 NOV 2026' },
             status: ['Method break'],
             note: 'Non-fossil is nuclear, hydro and other renewables. The other renewables line starts in March 2008.',
             sources: [CEA_GROWTH, CEA_EXECUTIVE, CEA_CAPACITY],
@@ -404,31 +405,32 @@ const topic: Topic = {
             ],
             processing: [
               'Add nuclear, hydro and other renewables. Divide by total capacity and multiply by 100.',
-              'Use the CEA published shares for March and October 2026.',
+              'Use the CEA published shares for March and November 2026.',
               'Keep reporting methods in separate lines.',
             ],
-            nextRelease: '2026-12-17 (estimated)',
+            checked: '2026-12-18',
+            nextRelease: '2027-01-15 (estimated)',
           },
         },
       ],
     },
     {
       title: 'Which states have the most renewable power?',
-      lede: 'Gujarat has the most renewable capacity, 56,289 MW, then Rajasthan, 52,134 MW. India had {{303463.48 lakh 2}} MW on 31 October 2026.',
+      lede: 'Gujarat has the most renewable capacity, 56,723 MW, then Rajasthan, 52,952 MW. India had {{309697.06 lakh 2}} MW on 30 November 2026.',
       blocks: [
-        { text: "The four states above 30,000 MW hold 56.84% of India's total. Tamil Nadu is fourth, with 30,401 MW." },
+        { text: "The four states above 30,000 MW hold 56.71% of India's total. Tamil Nadu is fourth, with 31,053 MW." },
         {
           chart: {
             kind: 'states',
             slug: 'renewable-capacity-by-state',
-            title: 'Renewable power capacity by state and UT, 31 Oct 2026',
+            title: 'Renewable power capacity by state and UT, 30 Nov 2026',
             subtitle: 'Solar, wind, bio-power, small hydro and large hydro, 36 states and UTs.',
-            punches: { office: 'MNRE', unit: 'MW', period: '31 OCT 2026' },
+            punches: { office: 'MNRE', unit: 'MW', period: '30 NOV 2026' },
             note: 'MNRE places each plant in the state where it stands, so its figures differ from CEA state tables.',
-            sources: [MNRE_STATES_2026_10],
+            sources: [MNRE_STATES_2026_11],
             format: { scale: 'none', decimals: 0, suffix: ' MW' },
             bins: [500, 2000, 5000, 10000, 30000],
-            data: { file: 'climate/renewable-capacity-by-state-2026-10.csv', where: { series: 'total_re', geography: STATES_AND_INDIA } },
+            data: { file: 'climate/renewable-capacity-by-state-2026-11.csv', where: { series: 'total_re', geography: STATES_AND_INDIA } },
             total: true,
             open: 'map',
             scale: 'seq',
@@ -439,11 +441,12 @@ const topic: Topic = {
               'Blank cells in the MNRE table stay blank. We do not set them to zero.',
             ],
             processing: [
-              'Take total renewable capacity for India and each of the 36 states and UTs from the MNRE state-wise table as on 31 October 2026.',
-              'Check that the state rows and "Others" add up to MNRE\'s India total of 3.03 lakh MW.',
+              'Take total renewable capacity for India and each of the 36 states and UTs from the MNRE state-wise table as on 30 November 2026.',
+              'Check that the state rows and "Others" add up to MNRE\'s India total of 3.10 lakh MW.',
               'Round the values to whole megawatts for display.',
             ],
-            nextRelease: '2026-12-14 (estimated)',
+            checked: '2026-12-18',
+            nextRelease: '2027-01-12 (estimated)',
           },
         },
       ],
@@ -486,7 +489,7 @@ const topic: Topic = {
     frequency: [
       ['Monsoon', 'Daily in the season, with a season report after 30 September.'],
       ['Temperature', 'One statement each January.'],
-      ['CEA and MNRE capacity', 'Monthly. Latest as on 31 Oct 2026.'],
+      ['CEA and MNRE capacity', 'Monthly. Latest as on 30 Nov 2026.'],
     ],
     revisions: [
       ['IMD', 'May revise the 2026 monsoon figures in its final report.'],
@@ -518,7 +521,7 @@ const topic: Topic = {
     CEA_GROWTH,
     CEA_EXECUTIVE,
     CEA_CAPACITY,
-    MNRE_STATES_2026_10,
+    MNRE_STATES_2026_11,
     WDI.co2,
   ],
   related: [

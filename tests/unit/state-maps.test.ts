@@ -38,7 +38,7 @@ describe('tile maps', () => {
   })
 
   it('retains the original precision in tooltips', () => {
-    expect(renderPlot(chart('renewable-capacity-by-state'), 'map', 'narrow').html).toContain('Andhra Pradesh: 17,678.66 MW')
+    expect(renderPlot(chart('renewable-capacity-by-state'), 'map', 'narrow').html).toContain('Andhra Pradesh: 18,622.03 MW')
   })
 })
 

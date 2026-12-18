@@ -3,7 +3,7 @@ First run pipeline/climate/extract_text.sh.
 Run: python3 -I pipeline/climate/parse_cea.py --work work/climate [periods ...]
 Writes <work>/cea_parsed.json for build_cea.py."""
 import argparse, os, re, sys, json
-PERIODS = ['2014-03','2015-03','2016-03','2017-03','2018-03','2019-03','2020-03','2021-03','2022-03','2023-03','2024-03','2025-03','2026-03','2026-10']
+PERIODS = ['2014-03','2015-03','2016-03','2017-03','2018-03','2019-03','2020-03','2021-03','2022-03','2023-03','2024-03','2025-03','2026-03','2026-11']
 ap = argparse.ArgumentParser()
 ap.add_argument('--work', default='work/climate')
 ap.add_argument('periods', nargs='*', default=PERIODS)

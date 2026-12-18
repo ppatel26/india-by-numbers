@@ -6,7 +6,7 @@ ap.add_argument('--work', default='work/climate')
 ap.add_argument('--out', default='research/data/climate')
 _a = ap.parse_args()
 d = json.load(open(os.path.join(_a.work, 'cea_parsed.json'))); out = _a.out
-asof = {'2014-03':'2014-03-31','2015-03':'2015-03-31','2016-03':'2016-03-31','2017-03':'2017-03-31','2018-03':'2018-03-31','2019-03':'2019-03-31','2020-03':'2020-03-31','2021-03':'2021-03-31','2022-03':'2022-03-31','2023-03':'2023-03-31','2024-03':'2024-03-31','2025-03':'2025-03-31','2026-03':'2026-03-31','2026-10':'2026-10-31'}
+asof = {'2014-03':'2014-03-31','2015-03':'2015-03-31','2016-03':'2016-03-31','2017-03':'2017-03-31','2018-03':'2018-03-31','2019-03':'2019-03-31','2020-03':'2020-03-31','2021-03':'2021-03-31','2022-03':'2022-03-31','2023-03':'2023-03-31','2024-03':'2024-03-31','2025-03':'2025-03-31','2026-03':'2026-03-31','2026-11':'2026-11-30'}
 rows=[]; share=[]
 for y,v in d.items():
     t=v['total_row']; r=v['res']
@@ -19,7 +19,7 @@ for y,v in d.items():
     assert abs(sh+wind+bio+wte+sol-rtot)<0.1, (y, sh+wind+bio+wte+sol, rtot)
     assert abs(therm+nuc+hyd+res-grand)<0.1, (y, therm+nuc+hyd+res, grand)
     note = 'RES revised by MNRE letter of 23.08.2017' if y in ('2014-03','2015-03','2016-03','2017-03') else ''
-    if y=='2026-10': note='latest monthly report'
+    if y=='2026-11': note='latest monthly report'
     cats=[(cname,coal),('lignite',lig),('gas',gas),('diesel',diesel),('nuclear',nuc),('large-hydro',hyd),('small-hydro',sh),('wind',wind),('bio-power',bio),('waste-to-energy',wte),('solar',sol)]
     for c,val in cats:
         if val is None: continue
