@@ -193,34 +193,34 @@ All six calculated anomalies round to the published values. The Pune annual mean
 
 ## Power capacity series extension
 
-All files in this section are from CEA and were read on 18 Nov 2026. The live listings give periods for the Executive Summary and General Review PDFs. The individual files give the edition titles below.
+All files in this section are from CEA and were read on 18 Nov 2026. The S14, S15 and Executive Summary download ids are the ones CEA used on 18 Dec 2026. The live listings give periods for the Executive Summary and General Review PDFs. The individual files give the edition titles below.
 
 | # | Release and table | Release date | URL | Local raw file | SHA-256 |
 | --- | --- | --- | --- | --- | --- |
 | S12 | Growth of Electricity Sector in India, 1947 to 2025, Table 2 | 3 Sep 2026 on the CEA list | https://cea.nic.in/whats-new/file?path=/home/cea_website/reports/general/en/Growth_Book_2025_1788430103505.pdf&mode=view | `raw/climate/ceagrowth2025alt/download` | `2cd402537db758d494038a3d12013de75d536b0fa4da84802d6aae856113b8e4` |
 | S13 | Executive Summary archive, March 2006 to March 2014 editions | Not stated | https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003&subSubHeadingId=10071&title=Executive%20Summary&lang=en | `raw/climate/ceaexec/download` | `b4509b96b582499407135edb404dfaca8e1cf5e0caf3288aafaaf0d4c218f949` |
-| S14 | All India Electricity Statistics, General Review 2020, Table 1.2 | 2020 edition, through March 2019 | https://cea.nic.in/api/dashboardReports/download-pdf/en/c7700cc7-e5a3-4857-a265-8037cc2ff061 | `raw/climate/ceareview2019/download` | `36b6bf2763a902b5d851c2662b4da85dc2fc1397c2e6b2bf6a4fd196ed3a06c0` |
-| S15 | All India Electricity Statistics, General Review 2025, Table 1.2 | 2025 edition, through March 2024 | https://cea.nic.in/api/dashboardReports/download-pdf/en/fa02d71e-25cc-4684-befd-4f840bb43dba | `raw/climate/ceareview2024/download` | `f710de8ee99efb4ae7b3381b32089ae60d766b863d978bff38b4f6354d8dd801` |
+| S14 | All India Electricity Statistics, General Review 2020, Table 1.2 | 2020 edition, through March 2019 | https://cea.nic.in/api/dashboardReports/download-pdf/en/1470f9b3-1eab-42fa-bcb0-a01eedec0f05 | `raw/climate/ceareview2019/download` | `36b6bf2763a902b5d851c2662b4da85dc2fc1397c2e6b2bf6a4fd196ed3a06c0` |
+| S15 | All India Electricity Statistics, General Review 2025, Table 1.2 | 2025 edition, through March 2024 | https://cea.nic.in/api/dashboardReports/download-pdf/en/6bfad7c3-53b4-4573-a401-77e79c24e03e | `raw/climate/ceareview2024/download` | `f710de8ee99efb4ae7b3381b32089ae60d766b863d978bff38b4f6354d8dd801` |
 | S16 | Growth of Electricity Sector in India, 1947 to 2023, Chart 8B | 2 Sep 2026 on the CEA list | https://cea.nic.in/whats-new/file?path=%2Fhome%2Fcea_website%2Freports%2Fgeneral%2Fen%2FGrowth_Book_2023_merged.pdf&mode=view | `raw/climate/ceagrowth2023/download` | `6c2a117a1b039e69a202b81fc826a7b860142c41f7ed0021ab87880fd56cd32d` |
 
 Executive Summary PDFs (S13). Each URL is `https://cea.nic.in/api/dashboardReports/download-pdf/en/<id>`. Each local path is `raw/climate/cea-exec-<year>/download`. Read the national total in the Installed Capacity table. Use the Growth of Installed Capacity Since Sixth Plans table in the March 2006 edition for 1998 to 2005. Use March 2014 only for comparison.
 
 | Edition | id | SHA-256 |
 | --- | --- | --- |
-| March 2006 | f81a5818-9dff-483a-bc0f-081b04c0bca4 | `1f1ae867ad5927aef10b9557f1136778ea2bfa57a12d574bb6be1a131e49943b` |
-| March 2007 | d41e49df-8379-423d-aea3-c8bb4695478c | `32192b2eb0da4d84746e2df72f02b7868572a85e5e2934690100ccdc87929755` |
-| March 2008 | c23317e4-78cc-456e-85e1-7144490c0a1b | `782a9e4c2c6f662109e8984c7d8a7ea46414fac03c3bcca05a60564aa7b4cf1c` |
-| March 2009 | 89584095-6d22-4081-9348-2016fc4b1b8e | `173c7d0f3fa00e24da2a9b10c8a150dd263cfd531a88d2774b2133e0dac39a80` |
-| March 2010 | 2bbef50d-aae6-4a59-9e74-b94c8cd84034 | `9572c2beee6696bbfbaab259c80f7407a331a847a957b18858c892c6663f994c` |
-| March 2011 | cbc3a9e1-3e10-43ea-860e-6dc25e6d2f1f | `71a4ade585b2bc66408502b8db43f9d1e01a6f48a93f6f0ec2430b9e979dcfb4` |
-| March 2012 | 6655a384-0a8e-48c7-9727-a76a4cf6ead2 | `4e1bad021940d38a88615e854ab9eb020717df6b5f76f7017361101af3d4c051` |
-| March 2013 | d94c4e69-89ae-4805-9c02-f966c4f20a6c | `d29438f8cd221a509d6e3f0a0585a4a4f616ae4d59ffdc6b8d68bf99ef75c325` |
-| March 2014 | 3c43ba1d-f204-45ec-b5df-01d4dacc9b73 | `71d6a650dcec1fa21f3912e6075d4739a4f015a77db79a2dcb6d1256a3d0b9a2` |
+| March 2006 | 25b291b8-4c32-45d3-b45b-fb27aab4b532 | `1f1ae867ad5927aef10b9557f1136778ea2bfa57a12d574bb6be1a131e49943b` |
+| March 2007 | f47d6229-780d-4f3c-aa52-377819e06653 | `32192b2eb0da4d84746e2df72f02b7868572a85e5e2934690100ccdc87929755` |
+| March 2008 | c6079a1a-2edb-45ab-a263-ecfe95faa060 | `782a9e4c2c6f662109e8984c7d8a7ea46414fac03c3bcca05a60564aa7b4cf1c` |
+| March 2009 | 582b8fd3-1492-46f6-bd76-af031155e610 | `173c7d0f3fa00e24da2a9b10c8a150dd263cfd531a88d2774b2133e0dac39a80` |
+| March 2010 | 30095822-3daf-4103-a9dd-0c3eac4e619e | `9572c2beee6696bbfbaab259c80f7407a331a847a957b18858c892c6663f994c` |
+| March 2011 | 133589ac-11aa-4df5-ae57-0c207b981110 | `71a4ade585b2bc66408502b8db43f9d1e01a6f48a93f6f0ec2430b9e979dcfb4` |
+| March 2012 | b51dfab7-8098-40b5-b4b5-aa40293d73ec | `4e1bad021940d38a88615e854ab9eb020717df6b5f76f7017361101af3d4c051` |
+| March 2013 | bbf560ea-d1c3-496e-bcd6-8a9ab9b399f7 | `d29438f8cd221a509d6e3f0a0585a4a4f616ae4d59ffdc6b8d68bf99ef75c325` |
+| March 2014 | 305d2db6-2342-435c-b114-203da33743fb | `71d6a650dcec1fa21f3912e6075d4739a4f015a77db79a2dcb6d1256a3d0b9a2` |
 
 Run `python3 -I pipeline/climate/build_cea_history.py` from the repository root. Keep the existing monthly CSVs as inputs. The script generates two CRLF CSVs. The `release` column identifies where each observation comes from. The `derived` column identifies calculations.
 
 - `historic-installed-capacity-1947-2013.csv` keeps the digits CEA prints, with grouping commas removed. It preserves each published source breakdown where available. It adds a derived `hydro-and-res` group for the historical stack. This group adds hydro to published RES, or to wind and the separately listed renewables where the legacy table uses those columns. Thermal and nuclear make up the other two bands. This grouping keeps the March 2008 small hydro transfer within one band. The chart starts a new stack with the detailed monthly sources in March 2014. Straight segments connect the selected historical dates within each method.
-- `non-fossil-share-of-capacity-1947-2026.csv` adds historical shares and keeps the monthly values. The non-fossil share is 100 times (nuclear + hydro + other renewables) divided by total installed capacity. The share of other renewables is 100 times RES divided by total. It starts in March 2008 with the newer small hydro split. The script rounds derived shares to two decimal places. It preserves the two shares that CEA prints in 2026, 53.21% for March and 55.45% for October. The `method` column records the coverage used by each segment.
+- `non-fossil-share-of-capacity-1947-2026.csv` adds historical shares and keeps the monthly values. The non-fossil share is 100 times (nuclear + hydro + other renewables) divided by total installed capacity. The share of other renewables is 100 times RES divided by total. It starts in March 2008 with the newer small hydro split. The script rounds derived shares to two decimal places. It preserves the two shares that CEA prints in 2026, 53.21% for March and 55.94% for November. The `method` column records the coverage used by each segment.
 - The booklet gives 31 December for 1947 and 1950 and 31 March for its other dates. The booklet and archive supply annual 31 March observations from 1997. Earlier years between published dates remain absent from the CSV.
 
 ### Overlap checks
@@ -258,7 +258,7 @@ The IMD monsoon and annual temperature files match their earlier checksums. The 
 
 ## Publisher check on 18 Dec 2026
 
-CEA and MNRE published capacity as on 30 Nov 2026, and the capacity CSVs now use it. They keep the March editions and replace the October 2026 rows with the November 2026 rows. The Oct 2026 PDF and all 13 March PDFs match their earlier checksums at the new CEA download ids. CEA prints a non-fossil share of 55.94% for 30 Nov 2026, the same as the share derived from its MW values. The MNRE state rows and "Others" add up to its India total of 309,697.06 MW within 0.03 MW. IMD Pune published its monthly climate summary for November 2026. No chart uses it.
+CEA and MNRE published capacity as on 30 Nov 2026, and the capacity CSVs now use it. They keep the March editions and replace the October 2026 rows with the November 2026 rows. The Oct 2026 PDF, all 13 March PDFs, the nine Executive Summary PDFs (S13) and the two General Review PDFs (S14, S15) match their earlier checksums at the new CEA download ids. CEA prints a non-fossil share of 55.94% for 30 Nov 2026, the same as the share derived from its MW values. The MNRE state rows and "Others" add up to its India total of 309,697.06 MW within 0.03 MW. IMD Pune published its monthly climate summary for November 2026. No chart uses it.
 
 | Release or file checked | Release date | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
