@@ -55,7 +55,7 @@ const releases: ReleasesPage = {
   hindi: 'रिलीज़ और सुधार',
   description: 'New publisher releases, the releases due next, and our corrections, for India by Numbers.',
   feed: 'Feed (RSS)',
-  checked: 'Page checked 16 Dec 2026',
+  checked: 'Page checked 18 Dec 2026',
   dueNext: {
     eyebrow: 'Upcoming',
     heading: 'Due next',
@@ -117,6 +117,14 @@ const releases: ReleasesPage = {
         kind: 'New period',
         charts: 'Consumer price inflation since 2012 · Inflation by state · Rural and urban inflation',
         topics: ['prices'],
+      },
+      {
+        released: '10 Dec 2026',
+        release: 'MNRE · Renewable power capacity by state, as on 30 Nov 2026',
+        detail: 'India 3.10 lakh MW, from 3.03 lakh MW on 31 Oct 2026.',
+        kind: 'New period',
+        charts: 'Renewable power capacity by state',
+        topics: ['climate'],
       },
       {
         released: '4 Dec 2026',
@@ -297,7 +305,7 @@ const releases: ReleasesPage = {
       },
     ],
     footnote:
-      "Not listed: daily FBIL reference rates, and CEA's Installed Capacity report as on 31 Oct 2026, because CEA states no release date.",
+      "Not listed: daily FBIL reference rates, and CEA's Installed Capacity report as on 30 Nov 2026, because CEA states no release date.",
   },
 }
 

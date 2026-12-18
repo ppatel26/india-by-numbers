@@ -185,7 +185,7 @@ Some CSVs were made in more than one step. Run the steps in this order:
 | `climate/build_rain.py` | `monsoon-rainfall-all-india-1901-2026` | IMD Pune |
 | `climate/build_subdiv.py` | `monsoon-2026-by-subdivision` (values transcribed from an IMD table image) | IMD |
 | `climate/build_cea.py` | `installed-capacity-by-source-2014-2026`, `non-fossil-share-of-capacity-2014-2026` | CEA |
-| `climate/build_mnre.py` | `renewable-capacity-by-state-2026-10` | MNRE |
+| `climate/build_mnre.py` | `renewable-capacity-by-state-2026-11` | MNRE |
 | `elections/get2026.sh` | None. Downloads archived ECI results pages for the 2026 assembly elections | ECI (Wayback Machine copies) |
 | `elections/extract_text.sh`, `elections/parse_d33.py` | None. Text of ECI report 33, its parsed rows, and decompressed results pages | ECI |
 | `elections/check_d33.py` | None. Checks that candidate votes add up to each constituency total | ECI |

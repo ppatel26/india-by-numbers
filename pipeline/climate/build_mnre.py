@@ -1,4 +1,4 @@
-"""State-wise renewable capacity on 31 Oct 2026, from the word boxes of the MNRE PDF (pdftotext -bbox).
+"""State-wise renewable capacity on 30 Nov 2026, from the word boxes of the MNRE PDF (pdftotext -bbox).
 First run pipeline/climate/extract_text.sh.
 Run: python3 -I pipeline/climate/build_mnre.py --work work/climate --out research/data/climate"""
 import argparse, os, re, csv, sys
@@ -36,14 +36,14 @@ for sn in data:
 g={r['name'].lower():r['slug'] for r in csv.DictReader(open(geo))}
 alias={'jammu & kashmir':'jammu-kashmir','andaman & nicobar islands':'andaman-nicobar','dadra & nagar haveli and daman & diu':'dnh-dd'}
 keys=['solar_total','wind','bio_power_total','small_hydro','large_hydro','total_re','solar_ground_mounted','solar_rooftop','solar_hybrid_component','solar_offgrid_kusum']
-with open(f'{out}/renewable-capacity-by-state-2026-10.csv','w',newline='') as f:
+with open(f'{out}/renewable-capacity-by-state-2026-11.csv','w',newline='') as f:
     w=csv.writer(f); w.writerow(['geography','name','period','series','value','unit','note'])
-    for k in keys: w.writerow(['india','India','2026-10-31',k,total[k],'MW','all-India total incl. "Others"'])
+    for k in keys: w.writerow(['india','India','2026-11-30',k,total[k],'MW','all-India total incl. "Others"'])
     for sn in sorted(data):
         nm=names[sn]; slug=alias.get(nm.lower()) or g.get(nm.lower())
         if nm=='Others': slug='others'
         assert slug, nm
         for k in keys:
-            w.writerow([slug,nm,'2026-10-31',k,data[sn].get(k,'') ,'MW','blank in source' if k not in data[sn] else ''])
+            w.writerow([slug,nm,'2026-11-30',k,data[sn].get(k,'') ,'MW','blank in source' if k not in data[sn] else ''])
     covered={alias.get(names[s].lower()) or g.get(names[s].lower()) for s in data}
     print('missing from geography:', set(g.values())-covered)

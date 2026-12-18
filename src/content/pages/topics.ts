@@ -178,7 +178,7 @@ const topics: TopicsPage = {
         'How fast is India moving its power capacity away from coal?',
         'Which states have the most solar, wind and other renewable capacity?',
       ],
-      latest: { date: '12 Nov 2026', label: 'MNRE state renewable capacity, 31 Oct 2026' },
+      latest: { date: '10 Dec 2026', label: 'MNRE state renewable capacity, 30 Nov 2026' },
       next: { date: 'Not announced', label: 'CEA and MNRE publish capacity every month.' },
     },
     trade: {
