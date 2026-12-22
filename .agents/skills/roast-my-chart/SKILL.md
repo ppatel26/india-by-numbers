@@ -16,6 +16,10 @@ The value of this review is that it is **complete and specific**: every caveat i
 
 ## 1. Get the chart
 
+For India by Numbers, check the evidence from [the six editorial audits](../chart-synthesis/reference/audits.md) separately from the flashcards. After corrections, use the blind comprehension protocol on both final widths. Report missing independent readings as untested.
+
+For India by Numbers, inspect the Table tab as well as the plot when the page is available. Check it and any affected standalone, survey or state profile tables against [the table rules](../chart-synthesis/reference/tables.md). Recheck the tables after fixes. An image alone cannot verify sorting, the number switch or accessible notes.
+
 - **Image** (screenshot, PNG, PDF, URL of a page): look at it carefully.
 - **Code**: if you can run it, render the chart to an image and look at the result. Many caveats only show once rendered (overplotting, contrast, overlapping labels, font size). Use the code to confirm what the image suggests (axis limits, sort order, palette).
 - **Code you can't run**: review the code, and say which caveats need the rendered chart to be checked.
@@ -31,7 +35,9 @@ Before judging, note for yourself what is actually there. Don't include this des
 - single chart, small multiples or dashboard; map or not
 - the message the chart seems to carry, from its title or emphasis
 
-This grounds every remark in the chart, not in generic advice.
+For India by Numbers, cover the labels in each width. Which marks does colour invite you to group? Restore the labels and check that inference against the data and the intended comparison. Fix false links and lost distinctions. Then inspect the saved image in greyscale. Position, labels or line styles must still identify the groups without hover.
+
+Check India by Numbers titles and explanatory text against [the chart copy rules](../chart-synthesis/reference/copy.md). Cover the title. Can the marks alone show the claimed comparison? Restore it and test each supporting sentence for removal. Quote the redundant wording or name the misreading a missing qualification would cause. [Read the footer in isolation](../chart-synthesis/reference/copy.md#audit-the-footer) and flag any ambiguous role or date.
 
 ## 3. Check every caveat
 
@@ -52,7 +58,7 @@ If you loaded this skill from a URL rather than from disk, fetch the raw files: 
 - **Flag** a caveat only when the chart shows what **Look for** describes, and the **Fine when** exception does not apply.
 - **Skip a whole file** only when its section cannot apply ("Maps": not a map, "Dashboards and data stories": a single chart).
 - **Can't tell?** If checking needs something you don't have (the raw data, the sample size, the audience), don't flag it: list it under "Couldn't check".
-- Don't add mistakes that aren't in the cards to the list. If something outside the cards is seriously wrong, mention it in one line at the end.
+- Count only flashcard violations. Report additional India by Numbers findings under “Copy checks” or “Table checks”. Name the affected line, row or column and the fix. Mention other serious issues outside the cards in one line at the end.
 
 ## 4. Write the roast
 
@@ -95,6 +101,6 @@ In this project, do not stop at an offer. Apply the fixes, then roast the new re
 - Check every caveat again, not only the flagged ones. A fix can cause a new problem.
 - Look at the desktop and the phone width. Map tiles, tick labels and legends wrap differently on a phone.
 - A fix in shared chart code (`src/lib/charts/`) changes other charts. Build before and after, list the charts that changed, and roast those too.
-- Repeat until no caveat is flagged. A caveat whose **Fine when** applies is not flagged: say which exception applies (for example, the site spec asks for descriptive titles).
+- Repeat until no caveat is flagged. When **Fine when** applies, name the exception. For example, a reference chart can keep a descriptive title because readers bring their own question.
 
 Report only the final roast, with the fixes made in each round.

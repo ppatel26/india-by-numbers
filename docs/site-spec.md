@@ -160,7 +160,7 @@ Follows OWID's grapher and data page, with the UK chart page's notes and "This c
 
 1. Header.
 2. Breadcrumb. Topic, then part. UK "This chart appears in", moved to the top.
-3. Chart frame (see "Chart components"). Title, subtitle, tabs, the state picker, the chart, the timeline, notes, the labelled hallmark and downloads. OWID grapher (`grapher/life-expectancy`); UK chart frame (`chart-feature-ranked-bar-picker.png`).
+3. Chart frame (see "Chart components"). Title, subtitle, tabs, the state picker, the chart, the timeline, notes, the compact hallmark and downloads. OWID grapher (`grapher/life-expectancy`); UK chart frame (`chart-feature-ranked-bar-picker.png`).
 4. Key facts. A ledger: Publisher; Release (title and link); Released on; Period covered; Unit; Geography; Base year; Status; Checked by us on; Last updated on this site; Next expected release. OWID key facts ("Unit", "Date range", "Last updated", "Next expected update").
 5. What you should know about this figure. Three to six plain bullets: what it measures, what it leaves out, comparability across states and years. OWID "What you should know about this indicator"; UK "About this data" notes.
 6. Method breaks and revisions. A dated list. Each item says what changed and whether values on each side compare. New (UK shows breaks only on the chart).
@@ -199,7 +199,7 @@ Our India-specific addition. It puts one state's figures beside India's on every
 1. Header.
 2. Title block. Kicker "State" or "Union territory", the name in English and Hindi, and a small tile map with this state's tile in lac.
 3. Geography note, when needed. For example, data before the state or UT was formed, or a merged UT. Links to `/how-we-check/#geography`.
-4. Key figures beside India. A ledger with one row per topic: indicator, this state's value, India's value, rank among the states and UTs with data ("8th of 36"), period, hallmark. Missing values say "No data" and why, for example "Not in survey sample".
+4. Key figures beside India. A ledger with one row per topic: indicator, this state's value, India's value, rank among states and UTs with comparable data ("8th of 36"), period, hallmark. Show a dash for missing figures and explain each reason once below the table.
 5. One section per topic, in topic order. Each has a heading, one or two sentences, and one or two compact charts: a line with this state in lac and India in ink, and a ranked bar with this state highlighted and an India reference line. A link: "See all Prices charts".
 6. Data gaps. A list of topics or charts with no data for this state.
 7. Sources used on this page.
@@ -283,7 +283,7 @@ About is visible on all screen sizes. The UK site hides it on small screens.
 | Stacked bar | Shares that add to 100%, for example workers by type of work | Segments in a fixed order, direct labels, total shown | UK `chart-type-stacked-sectors.png` |
 | Population pyramid | Age and sex structure | Men left, women right, five-year groups, a period selector | UK `chart-type-pyramid.png` |
 | Slope chart | Change between two periods for each state | One scale at both ends, name and value at both ends (on phones: India, the selected state and the largest movers only), India in ink, the selected state in lac, no line where an end is missing, a derived change column in the table | New (`kind: 'slope'`) |
-| Scatter | Two measures for each state, one period or the closest periods the data allow | One dot per state or UT, India as crossed reference lines with labels (not a dot), the selected state in lac with its label, both axes titled with units, labels on outliers only on phones, every dot a link that a keyboard reaches with a tooltip, no fitted line, a "No data" line, and the word association, never cause | New (`kind: 'scatter'`) |
+| Scatter | Two measures for each state, one period or the closest periods the data allow | One dot per state or UT, India as crossed reference lines with labels (not a dot), the selected state in lac, both axes titled with units, every place labelled at both widths, every dot a link that a keyboard reaches with a tooltip, no fitted line, a "No data" line, and the word association, never cause | New (`kind: 'scatter'`) |
 | Treemap | Part-to-whole with many parts, or two levels | Squarified tiles, at most two levels, a parent and its children never both counted, names and values inside a tile only where they fit, every part in the table with its exact value | New (`kind: 'treemap'`) |
 | Sankey | Flows that reconcile, for example receipts and spending | Two or three columns, at most 12 nodes a column, receipts into one pool and out to the heads (no band ties a receipt to a head), the build stops unless every node balances, two lists on phones | New (`kind: 'sankey'`) |
 | Two publishers, one axis | One measure from two publishers, for example SRS and UN life expectancy | The line kind, only when the unit and the definition match: the official series solid in ink, the other in a palette slot (dashed if modelled), the publisher in each label, both in the office punch and the sources, a know line on the method gap, never spliced. Otherwise panels with their own scale | Line |
@@ -309,7 +309,7 @@ Every chart, on every page, sits in the same frame. The order is fixed.
    - Method break: the definition, base year or geography changed inside the series.
 11. Group downloads separately, on the right or below on narrow screens. The PNG and SVG carry the title, hallmark, status marks and words, and chart path, so a reused image keeps its provenance. OWID download panel.
 
-The Table tab shows every value in the chart. For time series it adds "Absolute change" and "Relative change" columns for the selected range (OWID table). A missing value shows "No data" with the reason in the cell label.
+The Table tab shows every value in the chart. Keep published zeros numeric. Use a dash for gaps and label it "No data" or "Not applicable" for screen readers. Explain each distinct reason once in a numbered note.
 
 ## Data quality standards
 

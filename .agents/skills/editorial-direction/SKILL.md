@@ -1,0 +1,34 @@
+---
+name: editorial-direction
+description: Tests a finding against India by Numbers data and chooses a chart form. Use when deciding what a chart should say, writing a chart title, comparing chart types or keeping a reference view.
+---
+
+# Choose the reader’s question
+
+After the blind pass, run the [newsworthiness and significance challenge](../chart-synthesis/reference/audits.md) before selecting a finding. For a topic review, use audits 4 and 5 to check related measures and sequence. Set the lookup and its answer before a reader sees the final image.
+
+Keep two passes independent. For a blind pass, give an analyst only the data packet and a neutral definition. Ask for the comparison, calculation, strongest counterexample and plot. Freeze that answer before showing the site. If you have already seen the chart, use a separate project-free workspace for this pass.
+
+For the editorial pass, read the chart’s `know`, `processing`, notes and source definitions in `src/content/topics`. Recompute the proposed finding from `tableCsv(chart)`. Check the entire comparison set, not just the selected pair. Record the source rows, conversion, rounding, population, period and a reason the result might mislead. Test a nearby starting date or a wider history for time trends. Flag any change in coverage, unit or status between the proposed chart and its source table for the [footer audit](../chart-synthesis/reference/copy.md#audit-the-footer).
+
+Choose one direction:
+
+- **Reference** when the reader needs to find a place or date, or a ranking hides uncertainty. Keep the original view. For school spending, a missing rural sample rules out a confident claim about Chandigarh’s rank.
+- **Emphasis** when the plot already answers the question. Name the comparison and mark the relevant points.
+- **Reframe** when a scale, grouping or denominator impedes the comparison. For patents, compare grants across fields. Dividing grants by filings in the same year would mix cohorts.
+
+## Choose the form from the question
+
+State what the reader needs to compare before choosing a chart. Name one lookup beyond the headline that the chart should still support. For farm debt, can a reader find Tripura and see where it sits relative to India?
+
+For a table, use [the table rules](../chart-synthesis/reference/tables.md) to separate comparable values from shared exceptions. Pass the column choices and the reasons for gaps to synthesis. A companion table cannot rescue a lookup that fails in the saved chart.
+
+Compare the proposed form with a credible alternative for the same question. Include the convention a specialist in the subject would use. If you propose bars, including bars inside a table, compare them with a non-bar option. Keep bars when they make the comparison clearer. Never switch forms just to vary a batch.
+
+- Which flows offset a deficit? A waterfall shows when the running balance crosses zero. Ranked bars show the size of each flow but lose that crossing.
+- Where did rainfall reverse from June to July? A region-by-month heatmap keeps adjacent months together. Five overlapping lines make individual regions harder to follow.
+- Which fields drew similar filings but different grant counts? Paired bars on one scale let readers scan each column. A scatter plot shows the relationship, but similar counts can crowd the field labels.
+
+After unblinding, ask what Iris’s colours tell the reader to compare. Check that relationship against the data. Tell synthesis which marks belong together, which must stay distinct and whether colour helps. Preserve the meaning even if the house palette differs.
+
+Reject an unsupported finding even if the plot looks convincing. Use [the title rules](../chart-synthesis/reference/copy.md#choose-the-title) to draft the title. Pass it with the question, direction, calculation, limitation and lookup to `chart-synthesis`. Name the chosen form and what the alternative makes harder to see.
