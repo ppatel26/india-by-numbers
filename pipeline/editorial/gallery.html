@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chart review | India by Numbers</title>
+<link rel="icon" href="seal.svg">
+<style>
+@font-face{font-family:Hanken;src:url(HankenGrotesk-400.ttf)}
+@font-face{font-family:Hanken;src:url(HankenGrotesk-600.ttf);font-weight:600}
+@font-face{font-family:Marcellus;src:url(Marcellus.ttf)}
+* { box-sizing:border-box }
+:root { --lac:#99221f; --ink:#16181d; --slate:#555b68; --rule:#dcdad6 }
+body { margin:0 auto; max-width:1340px; color:var(--ink); font:16px/1.45 Hanken,sans-serif }
+header, .actions, .brand, nav, .switch, footer { display:flex; align-items:center }
+header, .actions, footer { justify-content:space-between; border-bottom:1px solid var(--rule) }
+header { margin:0 28px; padding:17px 0 }
+.brand { gap:10px; font:24px Marcellus,serif }
+header span, footer, .meta { color:var(--slate); font-size:14px }
+.layout { display:grid; grid-template-columns:258px minmax(0,1fr); margin:0 28px }
+aside { padding:18px 16px 0 0; border-right:1px solid var(--rule); position:sticky; top:0; align-self:start }
+#index { max-height:calc(100dvh - 190px); overflow:auto; scrollbar-width:thin; padding:4px }
+input { width:100%; font:inherit; padding:8px; border:1px solid var(--rule); margin-bottom:8px }
+h1 { font-size:19px; margin:0 0 12px; font-weight:600 }
+button, select { font:inherit; cursor:pointer; background:white; border:0; padding:0; color:inherit }
+button:hover, summary:hover, a:hover { color:var(--lac); text-decoration:underline; text-underline-offset:4px }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline:2px solid var(--lac); outline-offset:2px }
+[aria-pressed=true] { font-weight:600; color:var(--lac) }
+#index button { display:block; text-align:left; width:100%; padding:7px 0; font-size:15px }
+#index button::before { content:''; display:inline-block; width:6px; height:6px; margin:0 10px 2px 1px; border-radius:50% }
+#index [aria-pressed=true]::before { background:var(--lac) }
+#index span { color:var(--slate); font-variant-numeric:tabular-nums; margin-right:12px; font-size:14px }
+main { min-width:0 }
+.actions { margin:0 28px; gap:16px }
+nav { gap:24px }
+nav button { padding:18px 0 15px; border-bottom:3px solid transparent }
+nav [aria-pressed=true] { border-color:var(--lac) }
+.switch { gap:14px; font-size:14px; color:var(--slate) }
+.switch button { padding:10px 0 }
+#image { display:block; max-width:992px; margin:auto }
+#image.narrow { max-width:390px }
+#image img { display:block; width:100% }
+#image.iris { padding:20px }
+#review { max-width:710px; padding:26px 32px 4px; margin:auto }
+#review h2 { font-size:26px; line-height:1.15; margin:0 0 24px }
+#review h3 { font-size:17px; margin:16px 0 4px }
+p { margin:0 0 12px }
+#review + #image { border-top:1px solid var(--rule) }
+#review[hidden] + #image { border:0 }
+footer, details { margin:0 30px; padding:14px 0; border-top:1px solid var(--rule); border-bottom:0 }
+footer { gap:15px; flex-wrap:wrap }
+summary { cursor:pointer; font-weight:600 }
+details p { max-width:72ch; margin-top:12px }
+a { color:var(--lac); text-underline-offset:3px }
+footer a { margin-left:12px }
+.mobile { display:none }
+[hidden] { display:none!important }
+@media(max-width:1000px){
+  .layout { display:block; margin:0 }
+  aside { display:none }
+  .mobile { display:flex; align-items:center; justify-content:space-between; margin:0 16px; padding-top:8px }
+  select { max-width:72%; height:42px; padding-right:8px; text-overflow:ellipsis; font-weight:600 }
+  .mobile button { width:42px; height:42px; font-size:22px }
+  .actions { margin:0 16px }
+  header { margin:0 16px; padding:12px 0 }
+  .brand { font-size:20px }
+  .brand img { width:26px; height:26px }
+  footer, details { margin:0 16px }
+  #review { padding:20px 16px 4px }
+}
+@media(max-width:650px){
+  nav { width:100%; justify-content:space-between; gap:6px; font-size:15px }
+  nav button { padding:11px 0 8px }
+  .actions { flex-direction:column; gap:0; border:none }
+  .switch { width:100%; justify-content:center; border-block:1px solid var(--rule); gap:26px }
+  #image.iris { padding:12px 0 }
+  header span { font-size:13px }
+  footer a { margin:0 14px 0 0 }
+}
+</style>
+<header><div class="brand"><img src="seal.svg" alt="" width="32" height="32">India by Numbers</div><span id="count"></span></header>
+<div class="layout">
+  <aside><h1>Chart review</h1><input type="search" aria-label="Find a chart" placeholder="Find a chart or number"><div id="index"></div><p hidden id="empty">No matching charts.</p></aside>
+  <main>
+    <div class="mobile"><select aria-label="Chart"></select><button id="back" aria-label="Previous chart">←</button><button id="next" aria-label="Next chart">→</button></div>
+    <div class="actions">
+      <nav aria-label="Editorial stage"><button>Original</button><button>Iris</button><button>Synthesis</button><button>Roast</button><button>Final</button></nav>
+      <div class="switch"><button id="wide">Desktop</button><button id="narrow">Phone</button><span hidden>One Iris image</span></div>
+    </div>
+    <section id="review" hidden>
+      <h2></h2><h3>What got in the way</h3><p id="issue"></p>
+      <h3 id="verdict"></h3><p id="decision"></p><p id="limit"></p>
+      <p class="meta"><a id="card" target="_blank" rel="noopener">Data to Viz flashcard</a></p>
+      <h3>Draft under review</h3>
+    </section>
+    <a id="image" target="_blank" rel="noopener"><img alt=""></a>
+    <footer><span id="caption" aria-live="polite"></span><div><a id="save" download>Save image</a><a id="csv" download>Data CSV</a></div></footer>
+    <details><summary>Check the evidence</summary><p id="evidence"></p><p id="blind"></p><a id="source" target="_blank" rel="noopener">Source chart and methods</a></details>
+    <details><summary>How to read this comparison</summary><p>Original shows the source view. Iris shows the blind analyst’s plot at one size. Synthesis tries the finding in the house design. Roast compares the two approaches. Final shows the reviewed choice.</p><p>Tap an image for full resolution. These are editorial judgments, not results from a reader test. The three SIPRI charts are available only on the site.</p></details>
+  </main>
+</div>
+<script>
+const records = /* RECORDS */
+const $ = s => document.querySelector(s)
+$('#count').textContent = `${records.length} charts`
+$('input').oninput = event => {
+  const q = event.target.value.toLowerCase().trim()
+  records.forEach(({id,title,label,headline}, i) => {
+    $('#index').children[i].hidden = !`${id} ${title} ${label} ${headline}`.toLowerCase().includes(q)
+  })
+  $('#empty').hidden = !!$('#index button:not([hidden])')
+}
+const stages = [...document.querySelectorAll('nav button')]
+const [first, initialStage, size] = location.hash.slice(1).split('/')
+let index = Math.max(0, records.findIndex(r => r.id === first))
+let stage = stages.find(b => b.textContent.toLowerCase() === initialStage)?.textContent || 'Final'
+let width = ['wide','narrow'].includes(size) ? size : matchMedia('(max-width:650px)').matches ? 'narrow' : 'wide'
+function choose(i) {
+  index = (i + records.length) % records.length
+  show()
+  window.scrollTo(0,0)
+}
+records.forEach(({id,label}, i) => {
+  const button = document.createElement('button')
+  const number = document.createElement('span')
+  number.textContent = id
+  button.append(number, label)
+  button.onclick = () => choose(i)
+  $('#index').append(button)
+  $('select').add(new Option(`${id} · ${label}`, id))
+})
+$('select').onchange = e => choose(e.target.selectedIndex)
+$('#back').onclick = () => choose(index-1)
+$('#next').onclick = () => choose(index+1)
+for (const b of stages) b.onclick = () => { stage = b.textContent; show() }
+for (const b of document.querySelectorAll('.switch button')) b.onclick = () => { width = b.id; show() }
+function show() {
+  const r = records[index]
+  const iris = stage === 'Iris'
+  const roast = stage === 'Roast'
+  const view = roast ? 'synthesis' : stage.toLowerCase()
+  const image = iris ? `${r.id}.webp` : `${r.id}-${view}-${width}.png`
+  $('select').selectedIndex = index
+  ;[...$('#index').children].forEach((b,i) => b.setAttribute('aria-pressed', i === index))
+  for (const b of stages) b.setAttribute('aria-pressed', b.textContent === stage)
+  for (const b of document.querySelectorAll('.switch button')) {
+    b.hidden = iris
+    b.setAttribute('aria-pressed', b.id === width)
+  }
+  $('.switch span').hidden = !iris
+  $('#review').hidden = !roast
+  $('#review h2').textContent = r.question
+  for (const key of ['issue','decision','evidence']) $('#'+key).textContent = r[key]
+  $('#verdict').textContent = r.reference ? 'Keep the original view' : 'What changed in the final'
+  $('#limit').textContent = r.limit || ''
+  $('#card').hidden = !r.card
+  if (r.card) $('#card').href = `https://raw.githubusercontent.com/holtzy/dataviz-caveat-flashcards/main/png/${r.card}-horiz.png`
+  $('#image').className = iris ? 'iris' : width
+  $('#image img').alt = `${stage}: ${iris ? r.finding : stage === 'Final' ? r.headline : r.title}`
+  $('#image img').src = $('#image').href = $('#save').href = image
+  $('#csv').href = `${r.id}.csv`
+  $('#caption').textContent = { Original:'Original view', Iris:'Blind study · Fixed width', Synthesis:'First house draft', Roast:'Draft under review', Final:r.reference ? 'Final · Original view retained' : 'Final · Revised view' }[stage]
+  $('#blind').textContent = `Blind comparison: ${r.finding}`
+  $('#source').href = `https://indiabynumbers.org/charts/${r.slug}/`
+  history.replaceState(null, '', `#${r.id}/${stage.toLowerCase()}/${width}`)
+}
+show()
+$('#index [aria-pressed=true]').scrollIntoView({block:'nearest'})
+</script>
+</html>

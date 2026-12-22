@@ -12,6 +12,7 @@
     "preview": "wrangler dev --port 8788",
     "check": "astro check && tsc --noEmit -p worker",
     "test": "vitest run",
+    "editorial": "node pipeline/editorial/run.ts",
     "test:e2e": "playwright test",
     "deploy": "pnpm build && wrangler deploy --profile personal"
   },
