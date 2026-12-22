@@ -192,6 +192,7 @@ function agePyramid(period: '1951' | '1961' | '2026'): Chart {
   return {
     kind: 'pyramid',
     slug: `population-pyramid-${period}`,
+    editorial: historicalCensus ? { form: 'ageGap', reason: 'Show the sign of each difference and retain the pyramid for comparisons across years.', alternative: 'Pyramid' } : undefined,
     title: `Population by age and sex in India, ${period}`,
     subtitle: projected
       ? 'Share of all people in each age group and sex, India, 1 March.'
@@ -504,6 +505,7 @@ const topic: Topic = {
         {
           chart: {
             slug: 'population-by-census',
+            editorial: { form: 'reference', reason: 'Distinguish observed counts from projections along the full timeline.' },
             kind: 'line',
             title: "India's population, 1901 to 2026",
             subtitle: 'Census counts through 2011, then projections.',

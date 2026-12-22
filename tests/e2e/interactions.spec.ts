@@ -12,6 +12,9 @@ test('no script errors on any sample page @mobile', async ({ page }) => {
 test('chart tabs switch views, by mouse and keyboard', async ({ page }) => {
   await page.goto('/prices/')
   const frame = page.locator('[data-chart="cpi-inflation-by-state"]')
+  await expect(frame.getByRole('tabpanel')).toHaveAttribute('id', /-chart$/)
+  await expect(frame.locator('.chart:visible .w-wide .row')).toHaveCount(36)
+  await frame.getByRole('tab', { name: 'Map' }).click()
   await expect(frame.getByRole('tabpanel')).toHaveAttribute('id', /-map$/)
   await frame.getByRole('tab', { name: 'Table' }).click()
   await expect(frame.getByRole('table')).toBeVisible()
@@ -55,6 +58,7 @@ test('a table sorts by a column, then back to its own order, with India kept fir
 
 test('the tooltip shows a value on hover', async ({ page }) => {
   await page.goto('/prices/')
+  await page.locator('#cpi-inflation-by-state').getByRole('tab', { name: 'Map' }).click()
   await page.locator('[data-chart="cpi-inflation-by-state"] .tile[data-geo="kerala"]').first().hover()
   await expect(page.locator('.tip')).toContainText(/Kerala: -?\d+(\.\d+)?%/)
 })
@@ -137,6 +141,7 @@ test('pages fit a phone screen without sideways scrolling @mobile', async ({ pag
 
 test('the timeline steps the state map back to January', async ({ page }) => {
   await page.goto('/charts/cpi-inflation-by-state/')
+  await page.getByRole('tab', { name: 'Map' }).click()
   const slider = page.locator('[data-timeline] input[type="range"]')
   await slider.fill('0')
   await expect(page.locator('[data-timeline] output')).toHaveText('Jan 2026')
@@ -144,13 +149,27 @@ test('the timeline steps the state map back to January', async ({ page }) => {
   await expect(page.locator('[data-timeline] [data-step="10"]')).toBeHidden()
   const chart = page.locator('#cpi-inflation-by-state')
   await expect(chart.locator('h1')).toContainText('January 2026')
-  await expect(chart.locator('.hallmark')).toContainText('JAN 2026')
+  const period = chart.locator('.hallmark dd').first()
+  await expect(period).toHaveText('Jan 2026', { useInnerText: true })
   await expect(chart.locator('.provisional')).toBeHidden()
   await chart.getByRole('tab', { name: 'Chart' }).click()
   await expect(chart.locator('h1')).toContainText('November 2026')
+  await expect(period).toHaveText('Nov 2026', { useInnerText: true })
   await expect(chart.locator('.provisional')).toBeVisible()
   await chart.getByRole('tab', { name: 'Map' }).click()
   await expect(chart.locator('h1')).toContainText('January 2026')
+  await expect(period).toHaveText('Jan 2026', { useInnerText: true })
+})
+
+test('a historical map does not inherit the latest comparison or its date @mobile', async ({ page }) => {
+  await page.goto('/charts/patent-applications-by-state/?tab=map')
+  const chart = page.locator('#patent-applications-by-state')
+  await chart.getByRole('slider').fill('0')
+  await expect(chart.locator('h1')).toContainText('2023-24')
+  await expect(chart.locator('.subtitle:visible')).not.toContainText('2024–25')
+  await chart.getByRole('tab', { name: 'Chart' }).click()
+  await expect(chart.locator('h1')).toContainText('Tamil Nadu')
+  await expect(chart.locator('.subtitle:visible')).toContainText('2024–25')
 })
 
 test('each scatter dot opens its own state even in a dense cluster @mobile', async ({ page }) => {

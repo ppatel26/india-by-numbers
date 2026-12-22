@@ -20,7 +20,8 @@ function select(frame: Element, view: string, focus = false): void {
     tab.tabIndex = on ? 0 : -1
     const panel = document.getElementById(tab.getAttribute('aria-controls') ?? '')
     if (panel) {
-      if (on) hydrate(panel)
+      // The slider materializes each earlier map only when its period is selected.
+      if (on && !panel.querySelector('[data-timeline]')) hydrate(panel)
       panel.hidden = !on
     }
     if (on && focus) tab.focus()
@@ -50,7 +51,7 @@ function swap(from: HTMLElement, to: HTMLElement, focus: boolean): void {
   const view = from.querySelector<HTMLButtonElement>('[role="tab"][aria-selected="true"]')?.dataset.view
   from.hidden = true
   to.hidden = false
-  if (view) select(to, view)
+  if (view && to.querySelector(`[data-view="${view}"]`)) select(to, view)
   else {
     const openPanel = to.querySelector<HTMLElement>('.view:not([hidden])')
     if (openPanel) hydrate(openPanel)
@@ -210,7 +211,7 @@ function syncPeriod(frame: Element): void {
   const latest = steps[steps.length - 1]!
   const step = timeline.closest('[hidden]') ? latest : timeline.querySelector<HTMLElement>('[data-step]:not([hidden])')!
   frame.querySelector('.chart-title')!.textContent = step.dataset.title!
-  frame.querySelector('[data-hallmark-period]')!.textContent = step.dataset.periodLabel!.toUpperCase()
+  frame.querySelector('[data-hallmark-period]')!.textContent = step.dataset.periodLabel!.replaceAll('-', '–')
   const provisional = frame.querySelector<HTMLElement>('.provisional')
   if (provisional) provisional.hidden = step !== latest
 }

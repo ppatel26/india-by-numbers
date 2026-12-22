@@ -1,6 +1,5 @@
 import type { Source } from '~/content/types'
 import { formatDate, parsePeriod } from './period'
-import { SITE } from './site'
 
 /** "12 Nov 2026", "May 2026" when the publisher gives only a month, or "release date not stated". */
 export function releasedText(s: Source): string {
@@ -8,30 +7,27 @@ export function releasedText(s: Source): string {
   return /^\d{4}-\d{2}$/.test(s.released) ? parsePeriod(s.released, 'month').label : formatDate(s.released)
 }
 
-/** "Source: MoSPI, CPI release for October 2026, 12 Nov 2026. Checked 18 Nov 2026." */
-export function sourceLine(sources: readonly Source[], full = true, checked: string = SITE.checked): string {
-  // In a chart frame, a long list of releases shortens to the latest; the chart page lists them all.
-  if (!full && sources.length > 2) {
-    const [first] = sources
-    return `Sources: ${first!.publisher}, ${first!.release}, ${releasedText(first!)}, and ${sources.length - 1} more, listed on the chart page. Checked ${formatDate(checked)}.`
-  }
-  const list = sources.map((s) => `${s.publisher}, ${s.release}, ${releasedText(s)}`).join('; ')
-  return `Source${sources.length > 1 ? 's' : ''}: ${list}. Checked ${formatDate(checked)}.`
+/** Credit the issuing office on the plot. The directory groups some offices under a ministry. */
+function officeOf(publisher: string): string[] {
+  if (/\bNSO\b/.test(publisher)) return ['NSO']
+  if (/\bNSSO\b/.test(publisher)) return ['NSSO']
+  if (/\bCSO\b/.test(publisher)) return ['CSO']
+  if (publisher.includes('National Commission on Population')) return ['NCP']
+  if (publisher.includes('United Nations Population Division')) return ['UN DESA']
+  if (publisher.startsWith('IIPS')) return ['IIPS']
+  if (publisher === 'MoHFW and NHSRC') return ['MoHFW', 'NHSRC']
+  if (publisher === 'MoHFW') return ['MoHFW']
+  if (publisher === 'RBI (FBIL)') return ['RBI', 'FBIL']
+  if (publisher === 'Ministry of Education and NIEPA') return ['MoE', 'NIEPA']
+  return [publisherOf(publisher)]
 }
 
 /** True when `a` is a later release than `b`. A release marked `newest` is later than any other; else a stated date beats none. */
 export const newer = (a: Source, b: Source): boolean =>
   a.newest || b.newest ? !!a.newest && !b.newest : a.released !== 'not stated' && (b.released === 'not stated' || a.released > b.released)
 
-/** "Sources: ORGI (1 Jun 2022) · NCP, MoHFW (Jul 2020)": one entry per publisher, with its latest release. */
 export function sourceBrief(sources: readonly Source[]): string {
-  const latest = new Map<string, Source>()
-  for (const s of sources) {
-    const name = publisherOf(s.publisher)
-    const had = latest.get(name)
-    if (!had || newer(s, had)) latest.set(name, s)
-  }
-  return `Source${latest.size > 1 ? 's' : ''}: ${[...latest].map(([name, s]) => (s.released === 'not stated' ? name : `${name} (${releasedText(s)})`)).join(' · ')}`
+  return [...new Set(sources.flatMap(s => officeOf(s.publisher)))].join(' · ')
 }
 
 /** Unique sources, in first-seen order. */

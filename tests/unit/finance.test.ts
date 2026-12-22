@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { placed } from '~/content'
+import { presentation } from '~/lib/charts/editorial'
 import { currentAccount, payments } from '~/lib/charts/finance'
 import * as model from '~/lib/charts/model'
 
@@ -16,6 +17,10 @@ function refresh(chart: typeof upi) {
 afterEach(() => vi.restoreAllMocks())
 
 describe('UPI growth', () => {
+  it('distinguishes the months plotted from the index base', () => {
+    expect(presentation(upi)).toMatchObject({ period: 'Jun 2020 to Oct 2026', unit: 'multiples of Oct 2020' })
+  })
+
   it.each(['wide', 'narrow'] as const)('keeps every month and both October totals inside the %s SVG', (width) => {
     const html = payments(upi).plot(width).html
     expect(html.match(/data-tip="/g)).toHaveLength(77)

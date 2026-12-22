@@ -189,6 +189,7 @@ const topic: Topic = {
           chart: {
             kind: 'columns',
             slug: 'current-account-parts',
+            editorial: { form: 'currentAccount', reason: 'Show where the running balance crosses zero and keep the full history for lookup.', alternative: 'History' },
             checked: CHECKED,
             title: 'Parts of the current account, 2006-07 to 2025-26',
             subtitle: 'Net value of each part, US$ billion, India. Columns above zero bring money in, and columns below zero take it out.',
@@ -337,6 +338,7 @@ const topic: Topic = {
           chart: {
             kind: 'dots',
             slug: 'top-exports',
+            editorial: { form: 'exportsGain', reason: 'Order the leading exports by dollar gain and show both years.' },
             checked: CHECKED,
             title: 'Largest goods exports by commodity group, 2025-26',
             subtitle: 'The ten largest of 31 RBI commodity groups, US$ billion, with 2020-21 for comparison.',
@@ -443,6 +445,7 @@ const topic: Topic = {
           chart: {
             kind: 'bars',
             slug: 'trade-partners',
+            editorial: { form: 'reference', reason: 'Sorting by balance would separate the two largest trading partners.' },
             checked: CHECKED,
             title: 'India’s goods trade with its leading partners, 2025-26',
             subtitle: 'Top 12 of the 40 countries the RBI lists, by combined exports and imports in US$ billion.',

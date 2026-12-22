@@ -381,6 +381,7 @@ const topic: Topic = {
           chart: {
             kind: 'line',
             slug: 'maternal-mortality',
+            editorial: { form: 'reference', reason: 'Keep the missing bulletins visible and the target clear of the last estimates.' },
             title: 'Maternal mortality in India, 1997-98 to 2022-24',
             subtitle: 'Maternal deaths per 100,000 live births in three-year periods, except 1997–98 (two years).',
             punches: { office: 'ORGI', unit: 'per 1,00,000', period: '2022-24' },

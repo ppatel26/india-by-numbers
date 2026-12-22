@@ -5,7 +5,8 @@ import ChartFrame from '~/components/ChartFrame.astro'
 import StateSelect from '~/components/StateSelect.astro'
 import TopicTag from '~/components/TopicTag.astro'
 import { charts, partId, type Placed } from '~/content'
-import { citation, dateRange, descriptionOf, geographyOf, latestSource, nextReleaseText, picksOf, structuredData } from '~/lib/metadata'
+import { dataDetails } from '~/lib/charts/editorial'
+import { citation, descriptionOf, geographyOf, latestSource, nextReleaseText, picksOf, structuredData } from '~/lib/metadata'
 import { formatDate } from '~/lib/period'
 import { SITE, checkedOf } from '~/lib/site'
 import { releasedText } from '~/lib/sources'
@@ -22,10 +23,11 @@ const { chart, topic } = placed
 const byState = chart.kind === 'states' || (chart.kind === 'dots' && !!chart.map)
 const origin = (Astro.site?.origin ?? '').replace(/\/$/, '')
 const cite = citation(placed, origin)
+const { tableUnit, fullPeriod } = dataDetails(chart)
 const facts = [
   ['Source', [...new Set(chart.sources.map((s) => s.publisher))].join('; ')],
-  ['Unit', chart.punches.unit],
-  ['Date range', dateRange(placed)],
+  ['Unit', tableUnit],
+  ['Date range', fullPeriod],
   ['Latest release', latestSource(chart) ? releasedText(latestSource(chart)!) : ''],
   ['Last updated', formatDate(checkedOf(chart))],
   ['Next expected update', nextReleaseText(chart)],

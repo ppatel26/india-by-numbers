@@ -389,6 +389,7 @@ const topic: Topic = {
           chart: {
             kind: 'dots',
             slug: 'chargesheeting-and-conviction-by-state',
+            editorial: { form: 'justice', reason: 'Compare police and court rates separately because the cases differ.' },
             checked: CHECKED,
             title: 'Charge-sheeting and conviction rates by state, 2024',
             subtitle: 'Share of cases closed by the police with a charge-sheet, and share of completed trials that ended in a conviction, IPC and BNS crimes, by state and UT.',

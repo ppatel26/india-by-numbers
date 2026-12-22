@@ -129,27 +129,27 @@ const howWeCheck: HowWeCheck = {
   part2: {
     eyebrow: 'Part 2 · The hallmark',
     heading: 'What does the mark on each figure say?',
-    lede: "Four punches, read left to right, like the hallmark on a silver coin. A status word follows when a figure isn't final.",
+    lede: 'Each chart names the source and says when we checked the figures. The line below gives the period the figures cover, the unit and any status that affects how to read them.',
     punches: [
       {
-        heading: '1 · Office',
-        example: 'MoSPI',
-        body: 'Who published it: MoSPI, RBI, ORGI and the others. Square corners, like an office stamp.',
+        heading: 'Source',
+        example: 'NSO',
+        body: 'The office that published the figures. Follow the short name on a chart to find the full publication.',
       },
       {
-        heading: '2 · Unit',
-        example: '% y/y',
-        body: 'What the number counts. "% y/y" is the change on the same month a year earlier. Round ends.',
+        heading: 'Unit',
+        example: 'minutes per day',
+        body: 'What the number measures. The Time Use Survey reports how many minutes people spend on an activity each day.',
       },
       {
-        heading: '3 · Assay seal',
+        heading: 'Checked',
         example: '',
-        body: 'Our mark: we traced the figure to a stored release file on the date shown.',
+        body: 'We traced the figure to a stored copy of the publication on this date. The publisher may have released it earlier.',
       },
       {
-        heading: '4 · Period',
-        example: 'OCT 2026',
-        body: 'When the figure applies: OCT 2026, Q1 2026-27, 2024, or 2022-24 for a span of years.',
+        heading: 'Period',
+        example: '2019–2024',
+        body: 'The dates the figures cover. The Time Use Survey compares two rounds five years apart.',
       },
     ],
     statusHeads: ['Status word, with a real figure', 'What it means', 'When it changes'],
@@ -257,7 +257,7 @@ const howWeCheck: HowWeCheck = {
       },
       {
         heading: 'No invented values',
-        body: 'Where a publisher gives no figure, we show "No data" and say why. Example: CPI has no rate for April and May 2020.',
+        body: 'A dash in a table means there is no figure for that cell. It does not mean zero. We explain known gaps below the table. For example, CPI has no rate for April and May 2020.',
       },
       {
         heading: 'No interpolation',

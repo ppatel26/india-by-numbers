@@ -1,17 +1,18 @@
 ---
 /**
  * The chart frame, in a fixed order: number, title, subtitle, tabs, views,
- * note, then the footer (hallmark, downloads, short source line). Every view is
+ * note, then the footer (linked hallmark and downloads). Every view is
  * rendered at build time; src/scripts/chart.ts switches tabs.
  */
 import ChartTable from './ChartTable.astro'
-import Hallmark from './Hallmark.astro'
+import Seal from './Seal.astro'
 import type { Chart } from '~/content/types'
 import type { PeriodLink } from '~/content'
-import { openView, renderPlot, viewsOf, type View } from '~/lib/charts'
+import { renderPlot, viewsOf, type View } from '~/lib/charts'
+import { presentation } from '~/lib/charts/editorial'
 import { timelineOf } from '~/lib/charts/model'
 import { surveyGuide } from '~/lib/charts/survey'
-import { sourceBrief } from '~/lib/sources'
+import { statusMark } from '~/lib/status'
 
 interface Props {
   chart: Chart
@@ -25,21 +26,34 @@ interface Props {
   hidden?: boolean
 }
 const { chart, number, page = false, periods = [], hidden = false } = Astro.props
-const views = viewsOf(chart)
-const open = openView(chart)
-const names: Record<View, string> = { chart: 'Chart', table: 'Table', map: 'Map' }
+const { title, subtitle, note, tableCopy, source, sourceLabel, checked, open, plot, alternative,
+  unit, originalUnit, tableUnit, period, fullPeriod, mapPeriod } = presentation(chart)
+const views = viewsOf(chart, alternative)
+const names: Record<View, string> = { chart: 'Chart', table: 'Table', map: 'Map', original: alternative ?? 'Original' }
 const id = `c-${chart.slug}`
 const Heading = page ? 'h1' : 'h3'
 const href = `/charts/${chart.slug}/`
 // The month-by-month map shows on the chart's own page only, to keep topic pages light.
 const steps = page && chart.kind === 'states' ? timelineOf(chart) : []
+const hasSourceView = !!alternative || steps.length > 0
 const survey = surveyGuide(chart)
+// Standalone images need the warning. Here the survey panel already carries it.
+function footnote(text?: string, warning = survey?.note) {
+  if (!warning || !text) return text
+  if (text === warning) return ''
+  return text.endsWith(` ${warning}`) ? text.slice(0, -warning.length - 1) : text
+}
+const plotNote = footnote(note)
+const sourceNote = footnote(chart.note)
+const tableNote = footnote(tableCopy?.note, survey?.tableNote)
 ---
 
 <figure class="chart" id={chart.slug} data-chart={chart.slug} aria-labelledby={`${id}-title`} hidden={hidden}>
   {number && <p class="label muted number">{number}</p>}
-  <Heading class="chart-title" id={`${id}-title`}>{page ? chart.title : <a href={href}>{chart.title}</a>}</Heading>
-  <p class="subtitle">{chart.subtitle}</p>
+  <Heading class="chart-title" id={`${id}-title`}>{page ? title : <a href={href}>{title}</a>}</Heading>
+  <p class:list={['subtitle', { 'plot-copy': tableCopy?.subtitle !== undefined, 'finding-copy': hasSourceView }]}>{subtitle}</p>
+  {hasSourceView && <p class="subtitle source-copy">{chart.subtitle}</p>}
+  {tableCopy?.subtitle && <p class="subtitle table-copy">{tableCopy.subtitle}</p>}
   {(periods.length > 1 || views.length > 1) && (
   <div class="controls">
   {periods.length > 1 && (
@@ -64,14 +78,14 @@ const survey = surveyGuide(chart)
   )}
   {survey && (
     <div class="survey" role="note" aria-label="Sampling uncertainty">
-      <p><strong>Survey estimates.</strong> Small differences between states can reflect sampling error. {survey.note}</p>
+      <p><strong>Survey estimates.</strong> <span class:list={{ 'plot-copy': survey.tableNote }}>{survey.note}</span>{survey.tableNote && <span class="table-copy">{survey.tableNote}</span>}</p>
       {survey.rows.length > 0 && (
         <details>
           <summary>Relative standard errors by state and UT</summary>
           <table>
             <thead><tr><th>State or UT</th>{survey.labels.map(label => <th>{label}</th>)}</tr></thead>
             <tbody>{survey.rows.map(row => (
-              <tr><th scope="row">{row.name}</th>{row.values.map(value => <td>{value ? `${value}%` : '–'}</td>)}</tr>
+              <tr><th scope="row">{row.name}</th>{row.values.map(value => <td aria-label={value ? undefined : 'No data'}>{value ? `${value}%` : '–'}</td>)}</tr>
             ))}</tbody>
           </table>
         </details>
@@ -80,7 +94,7 @@ const survey = surveyGuide(chart)
   )}
   {views.map((v) => {
     // On a chart's own page, keep the data table in the DOM so search engines and answer engines can read every row.
-    const lazy = hidden || (v !== open && (v === 'map' || (v === 'table' && !page)))
+    const lazy = hidden || v === 'original' || (v !== open && ((v === 'map' && !steps.length) || (v === 'table' && !page)))
     return (
       <div class:list={['view', v]} id={`${id}-${v}`} role={views.length > 1 ? 'tabpanel' : undefined} aria-labelledby={views.length > 1 ? `${id}-tab-${v}` : undefined} hidden={v !== open}>
         {lazy ? (
@@ -89,8 +103,8 @@ const survey = surveyGuide(chart)
               <ChartTable chart={chart} />
             ) : (
               <>
-                <div class="w-wide" set:html={renderPlot(chart, v, 'wide').html} />
-                <div class="w-narrow" set:html={renderPlot(chart, v, 'narrow').html} />
+                <div class="w-wide" set:html={plot('wide', v).html} />
+                <div class="w-narrow" set:html={plot('narrow', v).html} />
               </>
             )}
           </template>
@@ -99,7 +113,7 @@ const survey = surveyGuide(chart)
         ) : v === 'map' && steps.length > 0 ? (
           <div class="timeline" data-timeline>
             {steps.map((s, i) => (
-              <div data-step={i} data-title={s.chart.title} data-period-label={s.label} hidden={i !== steps.length - 1}>
+              <div data-step={i} data-title={i === steps.length - 1 ? title : s.chart.title} data-period-label={s.label} hidden={i !== steps.length - 1}>
                 {i !== steps.length - 1 ? (
                   <template data-lazy>
                     <div class="w-wide" set:html={renderPlot(s.chart, 'map', 'wide').html} />
@@ -122,22 +136,44 @@ const survey = surveyGuide(chart)
           </div>
         ) : (
           <>
-            <div class="w-wide" set:html={renderPlot(chart, v, 'wide').html} />
-            <div class="w-narrow" set:html={renderPlot(chart, v, 'narrow').html} />
+            <div class="w-wide" set:html={plot('wide', v).html} />
+            <div class="w-narrow" set:html={plot('narrow', v).html} />
           </>
         )}
       </div>
     )
   })}
-  {chart.note && <p class="note">Note: {chart.note}</p>}
+  {plotNote && <p class:list={['note', { 'plot-copy': tableCopy?.note !== undefined, 'finding-copy': hasSourceView }]}>Note: {plotNote}</p>}
+  {hasSourceView && sourceNote && <p class="note source-copy">Note: {sourceNote}</p>}
+  {tableNote && <p class="note table-copy">Note: {tableNote}</p>}
   <figcaption class="foot">
-    <Hallmark {...chart.punches} status={chart.status} checked={chart.checked} />
+    <div class="hallmark">
+      <div class="attribution">
+        <span class="publisher">{sourceLabel}: <a class="office" href={page ? '#sources' : `${href}#sources`} aria-label={`${source}: full sources`}>{source}</a></span>
+        <a class="checked" href="/how-we-check/#hallmark"><Seal size={16} />Checked {checked}</a>
+      </div>
+      <dl class="details">
+        <div><dt class="visually-hidden">Period</dt><dd>
+          <span class="chart-detail">{period}</span>
+          <span class="history-detail">{fullPeriod}</span>
+          {views.includes('map') && <span data-hallmark-period>{mapPeriod}</span>}
+        </dd></div>
+        <div><dt class="visually-hidden">Unit</dt><dd>
+          <span class="chart-detail">{unit}</span>
+          <span class="source-copy">{originalUnit}</span>
+          <span class="table-copy">{tableUnit}</span>
+        </dd></div>
+        {!!chart.status?.length && <div class="statuses"><dt class="visually-hidden">Status</dt><dd>
+          {chart.status.map(s => <span class:list={{ provisional: s === 'Provisional' }}><Fragment set:html={statusMark(s).html} />{s}</span>)}
+        </dd></div>}
+      </dl>
+    </div>
     <p class="files">
-      <span class="label muted">Download{steps.length ? ` (${chart.punches.period})` : ''}</span>
+      <span class="muted">Download{steps.length ? ` (${mapPeriod})` : ''}</span>
       {!chart.licence && <a href={`/charts/${chart.slug}.csv`} download title="The values in this chart, with unit and source on every row">CSV</a>}
       {chart.kind !== 'table' && (
         <>
-          <a href={`/charts/${chart.slug}.png`} download title="Image with title, hallmark and source line">PNG</a>
+          <a href={`/charts/${chart.slug}.png`} download title="Image with title, source and check date">PNG</a>
           <a href={`/charts/${chart.slug}.svg`} download title="Vector image, for print and editing">SVG</a>
         </>
       )}
@@ -145,7 +181,6 @@ const survey = surveyGuide(chart)
     {chart.licence && (
       <p class="source licence">{chart.licence.credit} Shown with permission: not under CC BY, and no data download. <a href={chart.licence.terms} rel="external">Terms</a></p>
     )}
-    <p class="source">{sourceBrief(chart.sources)}. <a href={page ? '#sources' : `${href}#sources`}>{page ? 'Full sources' : 'Details'}</a></p>
   </figcaption>
 </figure>
 
@@ -172,6 +207,16 @@ const survey = surveyGuide(chart)
   }
   .chart-title a:hover {
     text-decoration: underline;
+  }
+  figure:has(> :is(.original, .map):not([hidden])) .finding-copy,
+  figure:not(:has(> :is(.original, .map):not([hidden]))) .source-copy,
+  figure:not(:has(> .view.chart:not([hidden]))) .chart-detail,
+  figure:not(:has(> :is(.original, .table):not([hidden]))) .history-detail,
+  figure:not(:has(> .map:not([hidden]))) [data-hallmark-period],
+  .statuses:not(:has(dd span:not([hidden]))),
+  figure:has(> .table:not([hidden])) .plot-copy,
+  figure:not(:has(> .table:not([hidden]))) .table-copy {
+    display: none;
   }
   .subtitle {
     margin-top: 4px;
@@ -229,8 +274,11 @@ const survey = surveyGuide(chart)
   .view {
     margin-top: 24px;
   }
-  .view.chart, .view.map {
+  .view.chart, .view.map, .view.original {
     container-type: inline-size;
+  }
+  .original .subtitle {
+    margin-bottom: 16px;
   }
   .survey {
     margin-top: 16px;
@@ -293,15 +341,60 @@ const survey = surveyGuide(chart)
     color: var(--slate);
     max-width: 760px;
   }
-  /* Row 1: hallmark, then the downloads at the right. Row 2: the source line, full width. */
   .foot {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
+    align-items: start;
     gap: 12px 24px;
     margin-top: 20px;
-    padding-top: 16px;
+    padding-top: 12px;
     border-top: 1px solid var(--rule);
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--slate);
+  }
+  .attribution, .details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 20px;
+  }
+  .publisher, .checked, .statuses span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .office {
+    color: var(--ink);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+  .checked {
+    gap: 5px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .checked :global(.seal), .office:hover {
+    color: var(--lac);
+  }
+  .checked:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .details {
+    margin: 4px 0 0;
+    gap: 2px 16px;
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .details dd {
+    margin: 0;
+  }
+  .statuses dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
   }
   .source {
     grid-column: 1 / -1;
@@ -325,21 +418,30 @@ const survey = surveyGuide(chart)
     font-size: 13px;
     line-height: 20px;
   }
-  .files .label {
-    margin-right: 2px;
-  }
   .files a {
-    color: var(--slate);
-    text-decoration: none;
+    color: var(--ink);
+    font-weight: 500;
+    text-underline-offset: 3px;
   }
   .files a:hover {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    color: var(--lac);
   }
   @media (max-width: 720px) {
     .foot {
       grid-template-columns: minmax(0, 1fr);
+      padding-top: 4px;
+      row-gap: 4px;
+    }
+    .attribution {
+      gap: 0 16px;
+    }
+    .office, .checked {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .details {
+      margin-top: 0;
     }
     .files {
       order: 1;
@@ -360,7 +462,7 @@ const survey = surveyGuide(chart)
       min-height: 44px;
       padding: 0 10px;
     }
-    .files .label {
+    .files .muted {
       margin-right: 4px;
     }
   }

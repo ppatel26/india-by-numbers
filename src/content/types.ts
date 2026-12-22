@@ -152,7 +152,14 @@ interface ChartBase {
   title: string
   /** Row keys to emphasise in a comparison without changing the source order. */
   focus?: readonly string[]
-  /** Optional shorter or search-friendly <title> for the chart's own page; h1 stays title. */
+  /** Keep the catalogue title and data intact when the figure leads with a finding. */
+  editorial?: {
+    form: 'reference' | import('~/lib/charts/editorial').Finding
+    reason: string
+    /** Retain the source plot when it answers a different question. */
+    alternative?: string
+  }
+  /** Optional shorter or search-friendly <title> for the chart's own page. */
   seoTitle?: string
   /** Optional search description for the chart's own page and Dataset JSON-LD; overrides descriptionOf(). */
   seoDescription?: string

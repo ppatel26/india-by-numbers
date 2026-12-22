@@ -560,6 +560,7 @@ const topic: Topic = {
           chart: {
             kind: 'dots',
             slug: 'time-use-paid-unpaid-work',
+            editorial: { form: 'housework', reason: 'Show the signed gap alongside the participant averages in both surveys.' },
             checked: '2026-11-25',
             title: 'Time spent on paid and unpaid work by women and men, 2019 and 2024',
             subtitle: 'Average minutes a day for those who did each activity, ages 15-59, rural and urban India.',
@@ -713,6 +714,7 @@ const topic: Topic = {
           chart: {
             kind: 'line',
             slug: 'employment-by-industry-history',
+            editorial: { form: 'jobs', reason: 'Compare changes on one scale, then show every survey so reversals remain visible.' },
             title: 'Workers in India by broad industry, 1993-94 to 2025',
             subtitle: 'Share of workers of all ages in each industry, usual status, India.',
             punches: { office: 'MoSPI', unit: '% workers', period: '2025' },

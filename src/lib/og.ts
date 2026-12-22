@@ -8,7 +8,7 @@ import { join } from 'node:path'
 import type { Placed } from '~/content'
 import profile from '~/content/pages/state-profile'
 import { TOPICS, type Topic } from '~/content/types'
-import { openView, renderPlot } from './charts'
+import { presentation } from './charts/editorial'
 import { FONT } from './charts/axes'
 import { show } from './charts/model'
 import { tableOf } from './charts/table'
@@ -17,9 +17,9 @@ import { figureValue } from './figures'
 import { GRID, places, type Place } from './geography'
 import { embed, Markup, svg } from './markup'
 import { row } from './profile'
-import { textBlock, toPng, wrap } from './render'
+import { chartCredit, textBlock, toPng, wrap } from './render'
 import { shaped } from './shape'
-import { SITE, checkedOf } from './site'
+import { SITE } from './site'
 import { colors, pigments, resolveVars } from './tokens'
 
 const W = 1200
@@ -97,16 +97,16 @@ ${textBlock(f.label, x, 494, step - 30, 18, svg` fill="${ink}"`, 23, 2).el}
 export function chartImage(p: Placed): Buffer {
   const { chart, topic } = p
   const pig = pigments[topic.slug]
-  const head = textBlock(chart.title, 64, 112, 1072, 40, svg` font-weight="600" fill="var(--ink)"`, 50, 2)
-  const sub = textBlock(chart.subtitle, 64, 120 + head.height, 1072, 20, svg` fill="var(--slate)"`, 28, 2)
+  const view = presentation(chart)
+  const head = textBlock(view.title, 64, 112, 1072, 40, svg` font-weight="600" fill="var(--ink)"`, 50, 2)
+  const sub = textBlock(view.subtitle, 64, 120 + head.height, 1072, 20, svg` fill="var(--slate)"`, 28, 2)
   const top = 136 + head.height + sub.height
   const room = H - top - 70
-  const s = chart.kind === 'table' ? undefined : renderPlot(chart, openView(chart) === 'map' ? 'map' : 'chart', 'wide').html
+  const s = chart.kind === 'table' ? undefined : view.plot('wide').html
   const [, vw, vh] = s ? (s.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)!.map(Number) as [number, number, number]) : [0, 1, 1]
   const width = Math.min(1072, (room * vw) / vh)
   // A plot squeezed below half the card's width is unreadable: show the first rows of its table instead.
   const plot = s && width >= 536 ? embed(s, 64 + (1072 - width) / 2, top, width).el : tableRows(p, top, room)
-  const punches = [chart.punches.office, chart.punches.unit, chart.punches.period, ...(chart.status ?? [])].join('  ·  ')
   return page(
     svg`<rect width="${W}" height="10" fill="${pig.hex}"/>
 <rect x="64" y="52" width="12" height="12" fill="${pig.hex}"/>
@@ -114,8 +114,7 @@ export function chartImage(p: Placed): Buffer {
 <text x="1136" y="63" text-anchor="end" font-family="${DISPLAY}" font-size="20" fill="var(--lac)">INDIA BY NUMBERS</text>
 ${head.el}${sub.el}${plot}
 <line x1="64" x2="1136" y1="${H - 56}" y2="${H - 56}" stroke="var(--rule)"/>
-<text x="64" y="${H - 28}" font-family="${FONT.mono}" font-size="14" letter-spacing="0.6" fill="var(--ink)">${upper(punches)}</text>
-<text x="1136" y="${H - 28}" text-anchor="end" font-size="15" fill="var(--slate)">${chart.sources[0]?.publisher ?? ''} · checked ${checkedOf(chart).split('-').reverse().join('.')}</text>`,
+${chartCredit(view, chart, 64, 1136, H - 35, !s || width < 536)}`,
     colors.paper,
   )
 }

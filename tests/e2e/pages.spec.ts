@@ -54,7 +54,9 @@ test('chart files carry the right types and data', async ({ request }) => {
   expect(json.status).toContain('Provisional')
   const svg = await request.get('/charts/cpi-inflation-by-state.svg')
   expect(svg.headers()['content-type']).toContain('image/svg+xml')
-  expect(await svg.text()).toContain('Inflation by state and UT')
+  const image = await svg.text()
+  expect(image).toContain('Inflation exceeded the national rate in 10 states and UTs in November 2026')
+  expect(image).toContain('India 6.17%')
 })
 
 test('unknown pages return the 404 page', async ({ request }) => {

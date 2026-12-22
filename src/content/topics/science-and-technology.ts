@@ -368,6 +368,7 @@ const topic: Topic = {
           chart: {
             kind: 'bars',
             slug: 'patents-by-field',
+            editorial: { form: 'patents', reason: 'Use one scale to compare fields without treating grants as approvals of this year’s filings.' },
             checked: CHECKED,
             title: 'Patent applications and grants in India by field of invention, 2024-25',
             subtitle: 'Patent applications filed and patents granted in 2024-25, by the major field of invention the office assigns.',

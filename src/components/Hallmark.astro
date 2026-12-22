@@ -4,6 +4,7 @@ import Seal from './Seal.astro'
 import type { Status } from '~/content/types'
 import { formatDate } from '~/lib/period'
 import { SITE } from '~/lib/site'
+import { statusMark } from '~/lib/status'
 
 interface Props {
   office: string
@@ -14,14 +15,6 @@ interface Props {
   checked?: string
 }
 const { office, unit, period, status = [], checked = SITE.checked } = Astro.props
-const mark: Record<Status, string> = {
-  Provisional: 'provisional',
-  Projection: 'projection',
-  'Survey estimate': 'survey',
-  'Modelled estimate': 'modelled',
-  Snapshot: 'snapshot',
-  'Method break': 'break',
-}
 ---
 
 <div class="hallmark">
@@ -32,7 +25,7 @@ const mark: Record<Status, string> = {
     <span class="visually-hidden">Checked {formatDate(checked)}</span>
   </a>
   <span class="punch" data-hallmark-period>{period}</span>
-  {status.map((s) => <span class:list={['status', mark[s]]}>{s}</span>)}
+  {status.map((s) => <span class="status"><Fragment set:html={statusMark(s).html} />{s}</span>)}
 </div>
 
 <style>
@@ -76,45 +69,9 @@ const mark: Record<Status, string> = {
   .status {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     margin-left: 6px;
     font-size: 13px;
     font-weight: 500;
-  }
-  .status::before {
-    content: '';
-    width: 9px;
-    height: 9px;
-    border: 1.5px solid var(--ink);
-  }
-  .provisional::before {
-    border-radius: 50%;
-  }
-  .projection::before {
-    width: 14px;
-    height: 0;
-    border-width: 1.5px 0 0;
-    border-style: dashed;
-  }
-  .survey::before {
-    border-style: dotted;
-  }
-  .modelled::before {
-    width: 8px;
-    height: 8px;
-    border-style: dashed;
-    transform: rotate(45deg);
-  }
-  .snapshot::before {
-    width: 10px;
-    height: 10px;
-    border-width: 3px;
-    border-style: double;
-  }
-  .break::before {
-    width: 0;
-    height: 12px;
-    border-width: 0 0 0 2px;
-    border-style: dotted;
   }
 </style>

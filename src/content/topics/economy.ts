@@ -936,6 +936,7 @@ const topic: Topic = {
           chart: {
             kind: 'line',
             slug: 'upi-transactions',
+            editorial: { form: 'payments', reason: 'Index both series to the same month and keep rupee amounts for context.' },
             checked: '2026-11-25',
             title: 'UPI payments in India, June 2020 to October 2026',
             subtitle: 'Number and value of Unified Payments Interface (UPI) transactions each month, all India. Value at current prices.',

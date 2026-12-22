@@ -504,6 +504,7 @@ const topic: Topic = {
           chart: {
             kind: 'states',
             slug: 'school-spending-by-state',
+            editorial: { form: 'reference', reason: 'Keep the map and uncertainty flags. Chandigarh has no rural sample.' },
             checked: '2026-11-25',
             title: 'Spending per school student by state, 2025',
             subtitle: 'Average annual household spending across all schools, excluding private coaching.',
@@ -570,6 +571,7 @@ const topic: Topic = {
           chart: {
             kind: 'states',
             slug: 'private-coaching-by-state',
+            editorial: { form: 'coaching', reason: 'Show which survey estimates exceed half, with the map available for lookup.' },
             checked: '2026-11-25',
             title: 'Students who take private coaching by state, 2025',
             subtitle: 'Share of school students who took private coaching or tuition in the current academic year.',

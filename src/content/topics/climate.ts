@@ -171,6 +171,7 @@ const topic: Topic = {
           chart: {
             kind: 'columns',
             slug: 'monsoon-2026-by-month',
+            editorial: { form: 'monsoon', reason: 'Adjacent months show reversals. The season has its own rainfall baseline.' },
             title: 'Monsoon rainfall by month, India and four regions, 2026',
             subtitle: 'Departure from the long-period average for each month and the season, 2026.',
             punches: { office: 'IMD', unit: '% from LPA', period: 'JUN-SEP 2026' },

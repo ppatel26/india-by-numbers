@@ -160,7 +160,7 @@ Follows OWID's grapher and data page, with the UK chart page's notes and "This c
 
 1. Header.
 2. Breadcrumb. Topic, then part. UK "This chart appears in", moved to the top.
-3. Chart frame (see "Chart components"). Title, subtitle, hallmark, status words, tabs Chart, Table, Map, the state picker, the timeline, the chart, notes, source line, actions (Download, Share). OWID grapher (`grapher/life-expectancy`); UK chart frame (`chart-feature-ranked-bar-picker.png`).
+3. Chart frame (see "Chart components"). Title, subtitle, tabs, the state picker, the chart, the timeline, notes, the labelled hallmark and downloads. OWID grapher (`grapher/life-expectancy`); UK chart frame (`chart-feature-ranked-bar-picker.png`).
 4. Key facts. A ledger: Publisher; Release (title and link); Released on; Period covered; Unit; Geography; Base year; Status; Checked by us on; Last updated on this site; Next expected release. OWID key facts ("Unit", "Date range", "Last updated", "Next expected update").
 5. What you should know about this figure. Three to six plain bullets: what it measures, what it leaves out, comparability across states and years. OWID "What you should know about this indicator"; UK "About this data" notes.
 6. Method breaks and revisions. A dated list. Each item says what changed and whether values on each side compare. New (UK shows breaks only on the chart).
@@ -295,23 +295,19 @@ Every chart, on every page, sits in the same frame. The order is fixed.
 
 1. Title. A plain noun phrase or a short sentence, with the place and, for one-period charts, the period. Examples: "Consumer price inflation in India", "Unemployment rate by state, 2025-26". UK titles follow this form: "Net migration to the UK", "Crime rate by police force area, year ending June 2026".
 2. Subtitle. One sentence that gives the measure, the unit and the period. Example: "Annual change in the Consumer Price Index (2024=100), %, Jan 2026 to Oct 2026."
-3. Hallmark. Four punches in mono, in this order:
-   - Office: the publisher, for example "MoSPI".
-   - Unit: "%", "₹ crore", "per 1,000 live births".
-   - Our check: "Checked 17 Nov 2026", linked to the check record.
-   - Period: "Oct 2026", "FY 2025-26", "NFHS-5 (2019-21)".
-4. Status words, when they apply. One or more, beside the hallmark:
+3. Tabs: Chart, optional original view, Table, Map. Show Map only when the chart has state data. The tab label "Chart" stays the same for every chart type. OWID tabs; UK view toggle.
+4. Controls: the state picker, filters and the number switch. OWID entity picker; UK add/remove picker.
+5. The chart. End labels on lines, value labels on bars. India in ink, the selected state in lac.
+6. Timeline. A range slider with the start, end and selected period. OWID and UK timeline.
+7. Notes. "Note:" lines for caveats that change how to read the chart. UK "Note:".
+8. Chart hallmark. Use plain text rather than ledger stamps. Start with "Source:" or "Sources:" and link the bold office shorthand to the full citations. Show each office once. Align the seal and the quieter "Checked 17 Nov 2026" link with the source. Keep mandatory licence credits.
+9. Below the credit, show the active view’s period and unit, such as "2019–2024" and "minutes per day". Separate distinct survey windows with commas. Keep age groups in the subtitle. Wrap between facts on narrow screens. Keep the field names Period, Unit and Status for screen readers only.
+10. Pair each applicable status word with its ledger symbol:
    - Provisional: the publisher marks the figure as provisional and will revise it.
    - Projection: a figure for a future period from a model. Draw projections as a dashed line.
    - Survey estimate: a figure from a sample survey. Show the margin of error when the publisher gives one.
    - Method break: the definition, base year or geography changed inside the series.
-5. Tabs: Chart, Table, Map. Show Map only when the chart has state data. The tab label "Chart" stays the same for every chart type. OWID tabs; UK view toggle.
-6. Controls: the state picker ("Add or remove states", with search and "Sort by"), filters, and the number switch. OWID entity picker; UK add/remove picker.
-7. The chart. End labels on lines, value labels on bars. India in ink, the selected state in lac.
-8. Timeline. A play button, the start year, a range slider, the end year. OWID and UK timeline.
-9. Notes. "Note:" lines for caveats that change how to read the chart. UK "Note:".
-10. Source line. "Source: MoSPI, Consumer Price Index, October 2026 release (12 Nov 2026)." Publisher, release title, release date.
-11. Actions: Download (PNG, SVG, CSV, metadata), Share (link with the current view), and Embed later. The PNG and SVG carry the title, hallmark, status words and source line, so a reused image keeps its provenance. OWID download panel.
+11. Group downloads separately, on the right or below on narrow screens. The PNG and SVG carry the title, hallmark, status marks and words, and chart path, so a reused image keeps its provenance. OWID download panel.
 
 The Table tab shows every value in the chart. For time series it adds "Absolute change" and "Relative change" columns for the selected range (OWID table). A missing value shows "No data" with the reason in the cell label.
 
@@ -349,7 +345,7 @@ A figure that cannot carry all of these does not publish. A figure from a portal
 
 ### Citation
 
-- On the chart: the source line (publisher, release, release date).
+- On the chart: short office names and the check date. In the source sections: publishers, release titles, release dates and links.
 - On the chart page: "How to cite this page" and "How to cite this data", in-line and full, with a dated snapshot URL. This follows OWID.
 - Example in-line citation: "MoSPI, CPI (2024=100), Oct 2026 release; India by Numbers."
 - One licence for our text, charts and code: CC BY 4.0 (to confirm). The footer, About page and every chart say the same thing. Publisher data stays under the publisher's terms. `/sources/` lists each publisher's terms and whether we have confirmed them.

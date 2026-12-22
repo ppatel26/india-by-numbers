@@ -433,6 +433,7 @@ const topic: Topic = {
           chart: {
             kind: 'scatter',
             slug: 'farm-income-and-debt-by-state',
+            editorial: { form: 'farmDebt', reason: 'Compare debt at similar incomes without losing the identity of any state.' },
             checked: CHECKED,
             title: 'Income and debt of agricultural households by state, 2018-19 and 2019',
             subtitle: 'Average monthly income per agricultural household, 2018-19, against the share of agricultural households in debt, 2019, by state. One dot per state.',

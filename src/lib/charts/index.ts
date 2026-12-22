@@ -16,12 +16,16 @@ import { renderScatter } from './scatter'
 import { renderSlope } from './slope'
 import { renderTreemap } from './treemap'
 
-export type View = 'chart' | 'map' | 'table'
+export type View = 'chart' | 'map' | 'table' | 'original'
 
 /** Views in tab order. Every chart has a table; by-state charts add a map. */
-export function viewsOf(chart: Chart): View[] {
+export function viewsOf(chart: Chart, alternative = chart.editorial?.alternative): View[] {
   if (chart.kind === 'table') return ['table']
-  return chart.kind === 'states' || (chart.kind === 'dots' && chart.map) ? ['chart', 'table', 'map'] : ['chart', 'table']
+  const views: View[] = ['chart']
+  if (alternative) views.push('original')
+  views.push('table')
+  if (chart.kind === 'states' || (chart.kind === 'dots' && chart.map)) views.push('map')
+  return views
 }
 
 export function openView(chart: Chart): View {
@@ -29,7 +33,7 @@ export function openView(chart: Chart): View {
 }
 
 /** The SVG for a chart or map view. The table view is HTML (see ChartTable.astro). */
-export function renderPlot(chart: Chart, view: 'chart' | 'map', width: Width): Markup {
+export function renderPlot(chart: Chart, view: Exclude<View, 'table'>, width: Width): Markup {
   switch (chart.kind) {
     case 'line':
       return renderLine(chart, width)
