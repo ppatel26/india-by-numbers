@@ -11,6 +11,16 @@ import { flagged, rse, warningKey } from './survey'
 
 const href = (p: Place) => `/states/${p.slug}/`
 
+// These findings open on the map. Keep the same emphasis in the ranked view,
+// without changing the colour scale or the selected-state outline.
+const mapFocus: Record<string, readonly string[]> = {
+  'clean-cooking-fuel-by-state': ['jharkhand'],
+  'women-in-panchayats-by-state': ['assam', 'uttar-pradesh'],
+  'human-trafficking-by-state': ['telangana', 'maharashtra'],
+  'missing-children-traced-by-state': ['odisha', 'punjab'],
+  'overnight-trip-households-by-state': ['rajasthan', 'tamil-nadu'],
+}
+
 /** "1.20 points above India (6.09%)" */
 function gapText(chart: Of<'states'>, data: StateData, y: number): string {
   const india = data.india
@@ -28,7 +38,8 @@ export function stateTip(chart: Of<'states'>, data: StateData, p: Place): string
   const ci = pt.interval ? `95% interval ${fmt(pt.interval[0], chart.format)} to ${fmt(pt.interval[1], chart.format)}` : ''
   const precision = rse(pt) ? `Relative standard error: ${rse(pt)}%` : flagged(chart, pt) && !pt.row.estimate_basis ? warningKey(chart) : ''
   const value = fmt(pt.y, { ...chart.format, decimals: undefined, scale: 'none' }, pt.raw)
-  return [`${p.name}: ${value}${pt.note ? ` (${pt.note})` : ''}`, ci, precision, gapText(chart, data, pt.y)].filter(Boolean).join('\n')
+  const gap = pt.row.estimate_basis === data.india?.row.estimate_basis ? gapText(chart, data, pt.y) : ''
+  return [`${p.name}: ${value}${pt.note ? ` (${pt.note})` : ''}`, ci, precision, gap].filter(Boolean).join('\n')
 }
 
 export function renderRanked(chart: Of<'states'>, width: Width): Markup {
@@ -47,7 +58,8 @@ export function renderRanked(chart: Of<'states'>, width: Width): Markup {
     return Math.max(v.text.length, v.alt?.length ?? 0)
   }))
   const key = warningKey(chart)
-  const m = { top: key ? 52 : 30, right: Math.max(56, longest * 7.4 + 10), bottom: 8, left: nameColumn(names, narrow) }
+  const intervals = !!chart.data.interval
+  const m = { top: key ? 52 : 30, right: intervals ? 108 : Math.max(56, longest * 7.4 + 10), bottom: 8, left: nameColumn(names, narrow) }
   // The no-data line wraps at the plot width.
   const perLine = Math.floor((W - 8) / 7)
   const missLines: string[] = []
@@ -70,23 +82,23 @@ export function renderRanked(chart: Of<'states'>, width: Width): Markup {
   const boxes: [number, number, number, number][] = []
   const body = rows.map((r, i) => {
     const y = m.top + i * rowH
+    const focus = mapFocus[chart.slug]?.includes(r.place.slug)
     const label = svg`<a href="${href(r.place)}"><text class="name" x="${m.left - 8}" y="${y + 14}" text-anchor="end" font-size="14" fill="var(--ink)">${names[i]}</text></a>`
     const pt = r.pt!
     const v = show(chart, pt)
     const x0 = x(Math.min(0, pt.y!))
     const x1 = x(Math.max(0, pt.y!))
     const ci = pt.interval
-    // The value belongs to the bar end, or past the whisker when the bar has a confidence
-    // interval, so the whisker never runs through it.
-    const barEnd = pt.y! >= 0 ? x1 : x0
-    const lx = ci ? Math.max(barEnd, x(ci[1])) + 5 : barEnd + 5
+    // Separate the estimate from the whisker tip, which represents the upper limit.
+    const lx = intervals ? W - 74 : x1 + 5
     boxes.push([lx - 3, lx + Math.max(v.text.length, v.alt?.length ?? 0) * 7.5 + 3, y + 2, y + rowH - 2])
     const whisker = ci
       ? svg`<path d="M${x(ci[0])} ${y + rowH / 2}H${x(ci[1])}M${x(ci[0])} ${y + 7}V${y + rowH - 7}M${x(ci[1])} ${y + 7}V${y + rowH - 7}" stroke="var(--slate)" fill="none"/>`
       : null
-    return svg`<g class="row" data-geo="${r.place.slug}" ${tipAttr(() => stateTip(chart, data, r.place))}>${label}
-<rect class="bar" x="${x0}" y="${y + 3}" width="${x1 - x0}" height="${rowH - 6}" fill="var(--other)"/>${whisker}
-<text class="value" x="${lx}" y="${y + 14}" paint-order="stroke" stroke="var(--paper)" stroke-width="4" font-size="14" fill="var(--ink)"${attr('data-alt', v.alt)}>${v.text}</text></g>`
+    return svg`<g class="row" data-geo="${r.place.slug}"${attr('font-weight', focus ? 600 : null)} ${tipAttr(() => stateTip(chart, data, r.place))}>${label}
+<rect class="bar" x="${x0}" y="${y + 3}" width="${x1 - x0}" height="${rowH - 6}" fill="${focus ? 'var(--year3)' : 'var(--other)'}"/>${whisker}
+<text class="value" x="${lx}" y="${y + 14}"${attr('text-anchor', intervals ? 'end' : null)} paint-order="stroke" stroke="var(--paper)" stroke-width="4" font-size="14" fill="var(--ink)"${attr('data-alt', v.alt)}>${v.text}</text>
+${ci && svg`<text x="${W - 1}" y="${y + 14}" text-anchor="end" font-size="14" fill="var(--slate)">${ci.join('–')}</text>`}</g>`
   })
 
   // The India line runs the full height but breaks around any value label it would cross.
@@ -109,7 +121,8 @@ export function renderRanked(chart: Of<'states'>, width: Width): Markup {
 
   const missNote = missLines.map((l, i) => svg`<text x="0" y="${rowsH + 22 + i * 17}" font-size="14" fill="var(--slate)">${l}</text>`)
   const guide = key ? svg`<text y="14" font-size="14" fill="var(--ink)">* ${key}</text>` : null
-  return frame(width, H, chart.title, svg`${guide}${indiaLine}<g class="rows">${body}</g>${missNote}`)
+  const heads = intervals && svg`<g font-size="13" font-weight="600" fill="var(--ink)" text-anchor="end"><text x="${W - 74}" y="${m.top - 12}">Rate</text><text x="${W - 1}" y="${m.top - 12}">95% CI</text></g>`
+  return frame(width, H, chart.title, svg`${guide}${indiaLine}${heads}<g class="rows">${body}</g>${missNote}`)
 }
 
 export interface Bin {
@@ -177,7 +190,8 @@ const unitAfter = (short: string, unit: string): string => {
 }
 
 function legendHeading(chart: Of<'states'>, data: StateData) {
-  const india = both(() => data.india ? `${chart.total ? 'India total' : 'India'}: ${show(chart, data.india).text}` : '')
+  const label = chart.total ? 'India total' : data.india?.row.estimate_basis ? `India (${chart.punches.period})` : 'India'
+  const india = both(() => data.india ? `${label}: ${show(chart, data.india).text}` : '')
   const sub =
     chart.scale === 'div' && !chart.total
       ? `${chart.short}${unitAfter(chart.short, chart.punches.unit)}: gap from India${chart.format?.unit === '%' ? ', percentage points' : ''}`
@@ -214,17 +228,24 @@ export function renderTiles(chart: Of<'states'>, width: Width): Markup {
   const b = chart.total ? [] : bins(chart, data)
   const abbreviations = new Set<string>()
   const compact = data.values.some((v) => Math.abs((v.pt?.y ?? 0) * (chart.format?.multiply ?? 1)) >= 1e4)
+  const focus = mapFocus[chart.slug]
   // Pattern ids must be unique on the page: a hidden view's pattern does not paint.
   const noData = `nodata-${chart.slug}-${width}`
   const tiles = data.values.map(({ place, pt }) => {
     const x = (place.col - 1) * (tileW + gap)
     const y = (place.row - 1) * (size + gap)
     const has = pt && pt.y !== null
-    const token = has && !chart.total ? binOf(b, pt.y!).token : undefined
+    const bin = has && !chart.total ? binOf(b, pt.y!) : undefined
+    const token = bin?.token
     const ink = token ? textOn(token) : 'var(--ink)'
     const fill = token ? colorVar(token) : has ? 'var(--grid)' : `url(#${noData})`
+    const highlighted = has && focus?.includes(place.slug)
     const mark = has && flagged(chart, pt) ? '*' : ''
     const v = tileValue(has ? pt.y! * (chart.format?.multiply ?? 1) : null, narrow, compact)
+    // A rounded tile must not appear to belong to the next colour band.
+    if (bin && v.text.endsWith('k') && !bin.test(parseFloat(v.text) * 1000 / (chart.format?.multiply ?? 1))) {
+      v.text = `<${v.text}`
+    }
     for (const label of [v.text, v.alt]) {
       const suffix = label?.match(/[a-z]+$/i)?.[0]
       if (suffix) abbreviations.add(suffix)
@@ -241,8 +262,8 @@ export function renderTiles(chart: Of<'states'>, width: Width): Markup {
       ? svg`<circle cx="${x + tileW / 2}" cy="${y + (narrow ? 34 : 51)}" r="${radius(pt.y!)}" fill="var(--s1)"/>` : null
     return svg`<a href="${href(place)}" class="tile" data-geo="${place.slug}" ${tipAttr(() => stateTip(chart, data, place))}>
 <rect x="${x}" y="${y}" width="${tileW}" height="${size}" rx="2" fill="${fill}"/>
-${place.type === 'ut' ? svg`<path d="M${x + tileW - 10} ${y}h10v10z" fill="var(--paper)"/>` : null}${name}${symbol}
-<text x="${x + tileW / 2}" y="${y + size - (narrow ? 5 : 8)}" text-anchor="middle" font-size="14" fill="${ink}"${attr('data-alt', v.alt)}>${v.text}</text></a>`
+${place.type === 'ut' ? svg`<path d="M${x + tileW - 10} ${y}h10v10z" fill="var(--paper)"/>` : null}${name}${symbol}${highlighted && svg`<path d="M${x + 3} ${y + size - 2}h${tileW - 6}" stroke="${ink}" stroke-width="2"/>`}
+<text x="${x + tileW / 2}" y="${y + size - (narrow ? 5 : 8)}" text-anchor="middle" font-size="14" fill="${ink}"${attr('font-weight', highlighted ? 600 : null)}${attr('data-alt', v.alt)}>${v.text}</text></a>`
   })
   const mapW = GRID.cols * (tileW + gap)
   const mapH = GRID.rows * (size + gap)
@@ -267,10 +288,13 @@ ${place.type === 'ut' ? svg`<path d="M${x + tileW - 10} ${y}h10v10z" fill="var(-
     }
     lines.push(line)
   }
-  const offset = lines.length * 20
+  // Spell out the tile codes beside the figures so the pair is identifiable on a phone.
+  const named = data.values.flatMap(({ place, pt }) => focus?.includes(place.slug) && pt?.y != null
+    ? [`${place.name}${narrow ? ` (${place.code})` : ''}: ${show(chart, pt).text}`] : [])
+  const offset = (lines.length + named.length) * 20
   const legend = svg`<g class="legend" transform="translate(${lx},${ly})">
 <text y="12" font-size="14" font-weight="600" fill="var(--ink)"${attr('data-alt', head.india.alt)}>${head.india.text}</text>
-${lines.map((line, i) => svg`<text y="${32 + i * 20}" font-size="14" fill="var(--slate)">${line}</text>`)}
+${lines.map((line, i) => svg`<text y="${32 + i * 20}" font-size="14" fill="var(--slate)">${line}</text>`)}${named.map((label, i) => svg`<text y="${32 + (lines.length + i) * 20}" font-size="14" font-weight="600" fill="var(--ink)">${label}</text>`)}
 <g transform="translate(0,${offset - 20})">
 ${items.map((it, i) => svg`<rect x="0" y="${46 + i * 24}" width="16" height="16" rx="2" fill="${it.fill}"/><text x="24" y="${58 + i * 24}" font-size="14" fill="var(--ink)">${it.label}</text>`)}
 <path d="M0 ${54 + items.length * 24}h16v16h-16z" fill="var(--slate)"/><path d="M8 ${54 + items.length * 24}h8v8z" fill="var(--paper)"/>

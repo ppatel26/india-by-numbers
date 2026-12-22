@@ -58,10 +58,17 @@ export function renderArea(chart: Of<'area'>, width: Width): Markup {
 
   const tOf = new Map(xs.map((p) => [p.x, p.t]))
   const notes = timeNotes(chart, { xOf: (v) => (tOf.has(v) ? x(tOf.get(v)!) : undefined), y, top: m.top, bottom: H - m.bottom, right: W - m.right, series })
-  // Outlining the layers would erase small totals in the early years.
-  const areas = stacks.flatMap((g) =>
-    g.series.map((s, i) => svg`<path d="${shape(g.layers[i]!) ?? ''}" fill="${colorVar(s.color)}"/>`),
-  )
+  // Separate neighbouring bands in greyscale, not the parts of one band. Skip
+  // hairline layers: outlining them would erase small totals in the early years.
+  const areas = stacks.flatMap((g) => g.series.map((s, i) => {
+    const layer = g.layers[i]!
+    const below = g.layers[i - 1]
+    const visible = (d: SeriesPoint<Record<string, number>>) => y(d[0]) - y(d[1]) > 1.5
+    const seam = below && g.series[i - 1]!.color !== s.color
+      ? shape.lineY0().defined((d, j) => visible(d) && visible(below[j]!))(layer) : null
+    return svg`<path d="${shape(layer) ?? ''}" fill="${colorVar(s.color)}"/>
+${seam ? svg`<path d="${seam}" stroke="var(--paper)" stroke-width="0.8" fill="none"/>` : null}`
+  }))
   // End labels name the bands of the latest stack. Parts that share a name and colour (coal and
   // lignite) are one band: one label, at the band's middle, with its total and a swatch.
   const last = end.xs.at(-1)!

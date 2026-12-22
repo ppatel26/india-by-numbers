@@ -11,6 +11,9 @@ import type { Point } from '~/lib/data'
 export type Width = 'wide' | 'half' | 'narrow' | 'page'
 export const WIDTH: Record<Width, number> = { wide: 912, half: 444, narrow: 358, page: 1200 }
 
+/** The marks and axis ticks already carry the scale selected by the reader. */
+export const panelHeading = (label: string) => label.replace(/, (?:₹ lakh )?crore$/, '')
+
 export const FONT = {
   ui: "'Hanken Grotesk', system-ui, sans-serif",
   mono: "'Geist Mono', ui-monospace, monospace",
@@ -100,6 +103,12 @@ export function xLabels(ticks: readonly { x: number; label: string }[], y: numbe
     const l = anchor === 'end' ? tx - w : anchor === 'start' ? tx : tx - w / 2
     return { ...t, anchor, tx, l, r: l + w }
   })
+  // Two long dates can share the space under the end labels on a narrow line chart.
+  const [first, last] = placed
+  if (edges && placed.length === 2 && first && last && first.r + 10 > last.l &&
+      first.r + 10 <= last.x && last.x + last.r - last.l <= edges.right) {
+    placed[1] = { ...last, anchor: 'start', tx: last.x, l: last.x, r: last.x + last.r - last.l }
+  }
   const kept: typeof placed = []
   for (const tick of placed.reverse()) {
     if (!kept.length || tick.r + 10 <= kept[0]!.l) kept.unshift(tick)
@@ -128,6 +137,8 @@ export function timeTicks(pts: readonly Point[], x: (t: number) => number, max: 
     return firsts.filter((_, i) => (last - i) % step === 0).map((p) => ({ x: x(p.t), label: p.label }))
   }
   if (spans) {
+    // Two centred financial years can collide after edge alignment. Use the full range instead.
+    if (max === 2 && pts.length > 1) return [pts[0]!, pts.at(-1)!].map(p => ({ x: x(p.t), label: p.label }))
     // Count back from the last period, so the axis always names where the data ends.
     const step = Math.max(1, Math.ceil(pts.length / max))
     const last = pts.length - 1

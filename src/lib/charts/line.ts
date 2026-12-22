@@ -4,7 +4,7 @@ import type { Point } from '~/lib/data'
 import { svg, attr, type Markup } from '~/lib/markup'
 import { colorVar } from '~/lib/tokens'
 import { parsePeriod } from '~/lib/period'
-import { WIDTH, frame, note, noteWidth, yRoom, hit, spread, tickRoom, timeTicks, xLabels, yGrid, yScale, yTicks, type Width } from './axes'
+import { WIDTH, frame, note, noteWidth, panelHeading, yRoom, hit, spread, tickRoom, timeTicks, xLabels, yGrid, yScale, yTicks, type Width } from './axes'
 import { legend, legendItemWidth } from './dots'
 import { drawn, show, tipLine, when, type Of, type SeriesData } from './model'
 import { timeNotes } from './notes'
@@ -50,10 +50,43 @@ interface Panel {
   series: SeriesData[]
 }
 
+// Use the same stroke across bases and panels. Only add patterns when a key
+// is needed or lines trade places. Existing dashes mean survey design or
+// projection, so never borrow them to distinguish groups on those charts.
+function linePatterns(series: SeriesData[], small: boolean) {
+  const patterns = new Map<SeriesData['color'], string>()
+  if (series.some((s) => s.dash)) return patterns
+  const colors = [...new Set(series.map((s) => s.color))].sort()
+  if (colors.length < 2) return patterns
+  if (!small && !series.some((s, i) => {
+    const values = new Map(s.points.map((p) => [p.t, p.y]))
+    return series.slice(i + 1).some((other) => {
+      if (s.color === other.color) return false
+      let above = false
+      let below = false
+      for (const p of other.points) {
+        const v = values.get(p.t)
+        if (v == null || p.y === null) continue
+        if (p.y > v) above = true
+        if (p.y < v) below = true
+      }
+      return above && below
+    })
+  })) return patterns
+  // The ink reference sorts first and stays solid. Sort by token, not by
+  // legend order, so moving a series never changes its stroke.
+  const styles = ['6 3', '2 2', '7 3 2 3']
+  colors.slice(1).forEach((color, i) => patterns.set(color, styles[i % styles.length]!))
+  return patterns
+}
+
+const sample = (s: SeriesData, x: number, y: number, pattern?: string) =>
+  svg`<path d="M${x} ${y}h21" stroke="${colorVar(s.color)}" stroke-width="2.5"${attr('stroke-dasharray', pattern)}/>`
+
 export function renderLine(chart: Of<'line'>, width: Width): Markup {
   const all = drawn(chart).map((s) => (chart.extendTo ? extend(s, chart.extendTo) : s))
   const panels: Panel[] = chart.panels
-    ? chart.panels.map((p) => ({ label: p.label, series: all.filter((s) => p.series.includes(s.key)) }))
+    ? chart.panels.map((p) => ({ label: panelHeading(p.label), series: all.filter((s) => p.series.includes(s.key)) }))
     : [{ series: all }]
   const narrow = width === 'narrow' || width === 'half'
   const times = all.flatMap((s) => s.points.map((p) => p.t))
@@ -67,24 +100,37 @@ export function renderLine(chart: Of<'line'>, width: Width): Markup {
   // The shared scale covers every series except those in panels with their own scale.
   const ownKeys = new Set((chart.panels ?? []).filter((p) => p.own).flatMap((p) => p.series))
   const values = all.filter((s) => !ownKeys.has(s.key)).flatMap((s) => s.points.flatMap((p) => (p.y === null ? [] : [p.y])))
-  const extra = [chart.band?.to, ...(chart.refs ?? []).map((r) => r.y)].filter((v) => v !== undefined)
+  const sharedRefs = chart.panels?.flatMap(p => p.own ? [] : p.refs?.map(r => r.value) ?? []) ?? []
+  const extra = [chart.band?.to, ...(chart.refs ?? []).map((r) => r.y), ...sharedRefs].filter((v) => v !== undefined)
+  const patterns = linePatterns(all, panels.length > 1)
+  // Survey panels reserve dashes for calendar years. Use rings for the
+  // men's series instead, including the key and annotated observations.
+  const hollow = panels.length > 1 && !patterns.size && all.some((s) => s.dash) ? 's2' : undefined
   const body = panels.map((panel, i) => {
     const ox = (i % perRow) * (panelW + 24)
     const oy = Math.floor(i / perRow) * (panelH + 24)
     const own = chart.panels?.[i]?.own
-    const scaleOn = own ? panel.series.flatMap((s) => s.points.flatMap((p) => (p.y === null ? [] : [p.y]))) : [...values, ...extra]
-    return svg`<g transform="translate(${ox},${oy})">${linePanel(chart, panel, panelW, panelH, scaleOn, domain, narrow, panels.length > 1, own)}</g>`
+    const refs = chart.panels?.[i]?.refs?.map(r => ({ y: r.value, label: r.label, below: true })) ?? chart.refs
+    const scaleOn = own ? [...panel.series.flatMap(s => s.points.flatMap(p => p.y ?? [])), ...(refs ?? []).map(r => r.y)] : [...values, ...extra]
+    return svg`<g transform="translate(${ox},${oy})">${linePanel({ ...chart, refs }, panel, panelW, panelH, scaleOn, domain, narrow, panels.length > 1, patterns, hollow, own)}</g>`
   })
   // Small multiples carry no end labels, so two or more series need a key above the panels.
   // One entry per name and colour. A colour worn by several names is each panel's own series,
   // which the panel title already names, so it gets no entry.
   const named = [...new Map(all.map((s) => [`${s.label}|${s.color}`, s])).values()]
   const seen = named.filter((s) => named.filter((o) => o.color === s.color).length === 1)
+  // A shared benchmark can itself span several bases. Name it once by its
+  // latest label, even when all other lines are named by the panel headings.
+  if (panels.length > 1 && patterns.size && !seen.length) {
+    const shared = all.findLast((s) => panels.every((panel) => panel.series.includes(s)))
+    if (shared) seen.push(shared)
+  }
   const keyRows: SeriesData[][] = []
-  if (panels.length > 1 && seen.length > 1 && panels.some((p) => p.series.some((s) => s.label !== p.label))) {
+  const itemWidth = (s: SeriesData) => legendItemWidth(s.label) + (patterns.size ? 12 : 0)
+  if (panels.length > 1 && (seen.length > 1 || patterns.size) && panels.some((p) => p.series.some((s) => s.label !== p.label))) {
     let used = 0
     for (const item of seen) {
-      const width = legendItemWidth(item.label)
+      const width = itemWidth(item)
       if (keyRows.length === 0 || used + width > W) {
         keyRows.push([])
         used = 0
@@ -94,15 +140,25 @@ export function renderLine(chart: Of<'line'>, width: Width): Markup {
     }
   }
   const keyH = keyRows.length * 26
+  const key = keyRows.map((row, i) => {
+    const y = 12 + i * 26
+    if (!patterns.size) return legend(row, row.filter((s) => s.color === hollow).map((s) => s.key), y)
+    let x = 0
+    return svg`<g class="key">${row.map((s) => {
+      const at = x
+      x += itemWidth(s)
+      return svg`${sample(s, at, y - 4, patterns.get(s.color))}<text x="${at + 28}" y="${y}" font-size="14" fill="var(--ink)">${s.label}</text>`
+    })}</g>`
+  })
   return frame(
     width,
     keyH + rows * panelH + (rows - 1) * 24,
     chart.title,
-    svg`${keyRows.map((row, i) => legend(row, [], 12 + i * 26))}<g transform="translate(0,${keyH})">${body}</g>`,
+    svg`${key}<g transform="translate(0,${keyH})">${body}</g>`,
   )
 }
 
-function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values: number[], domain: [number, number], narrow: boolean, small: boolean, own = false): Markup {
+function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values: number[], domain: [number, number], narrow: boolean, small: boolean, patterns: ReadonlyMap<SeriesData['color'], string>, hollow?: SeriesData['color'], own = false): Markup {
   const endLabels = !small
   // A single measure can span several survey designs. Report its latest observed level
   // beside the trend, even when panels use different vertical scales.
@@ -140,7 +196,8 @@ function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values
     return c
   }
   const phoneRoom = Math.max(...panel.series.map((s) => Math.max(twoLines(s.label), lastLine(s))), 6) * 7.6 + 16
-  const m = { top, right: endLabels ? Math.min(labelRoom, narrow ? phoneRoom : Infinity, W * (narrow ? 0.4 : 0.22)) : 12, bottom: 28, left: yRoom(values, axis, f) }
+  const sampleW = patterns.size && endLabels ? 25 : 0
+  const m = { top, right: endLabels ? Math.min(labelRoom, narrow ? phoneRoom : Infinity, W * (narrow ? 0.4 : 0.22)) + sampleW : 12, bottom: 28, left: yRoom(values, axis, f) }
   const pts = panel.series.flatMap((s) => s.points)
   const x = scaleLinear().domain(domain).range([m.left, W - m.right])
   const y = yScale(values, [H - m.bottom, m.top], axis)
@@ -156,7 +213,7 @@ function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values
   // End labels name the series that reach the right edge. A series that stops earlier (an old
   // base, an old survey design) is named in the tooltip and the table instead. A long name wraps
   // to the room at the right, so it never runs off the frame.
-  const room = m.right - 8
+  const room = m.right - 8 - sampleW
   const perLine = Math.max(8, Math.floor(room / 7.6))
   const endItems = endLabels
     ? panel.series.flatMap((s) => {
@@ -165,9 +222,13 @@ function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values
         const v = show(chart, last, s)
         const full = `${v.text} ${when(last.label)}`
         const long = narrow || Math.max(full.length, (v.alt ?? '').length + full.length - v.text.length) > perLine
-        const value = long ? v.text : full
-        const alt = v.alt && (long ? v.alt : `${v.alt} ${when(last.label)}`)
-        return [{ s, p: last, v, value, alt, names: wrapLines(s.label, perLine, 2), y: y(last.y!) }]
+        // Distinguish a monthly endpoint from a nearby labelled month, even if
+        // there is no room for the full date (e.g. a partial December after November).
+        const month = long && /^[A-Z][a-z]{2} \d{4}$/.test(last.label) && chart.callouts?.some(c => c.series === s.key && c.x !== last.x)
+          && Math.max(v.text.length, v.alt?.length ?? 0) + 5 <= perLine ? `${last.label.slice(0, 3)}: ` : ''
+        const value = long ? month + v.text : full
+        const alt = v.alt && (long ? month + v.alt : `${v.alt} ${when(last.label)}`)
+        return [{ s, p: last, v, value, alt, names: wrapLines(s.label, perLine, sampleW ? 3 : 2), y: y(last.y!) }]
       })
     : []
   const nameRows = Math.max(1, ...endItems.map((e) => e.names.length))
@@ -177,9 +238,11 @@ function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values
   const ends = placedEnds.map(({ s, p, value, alt, names, ly }) => {
     // A label pushed away from its dot gets a short grey connector, so it never reads as data.
     const moved = Math.abs(ly + 3 - y(p.y!)) > 9
+    const labelX = x(p.t) + 8 + sampleW
+    const swatch = sampleW ? sample(s, x(p.t) + 8, ly - 6, patterns.get(s.color)) : null
     return svg`${moved ? svg`<path d="M${x(p.t) + 3} ${y(p.y!)}L${x(p.t) + 6} ${ly + 3}" stroke="var(--slate)" fill="none"/>` : null}<circle cx="${x(p.t)}" cy="${y(p.y!)}" r="3" fill="${colorVar(s.color)}"/>
-${names.map((n, i) => svg`<text x="${x(p.t) + 8}" y="${ly - 2 + i * 14}" font-size="14" font-weight="600" fill="var(--ink)">${n}</text>`)}
-<text x="${x(p.t) + 8}" y="${ly - 2 + names.length * 14}" font-size="14" fill="var(--ink)"${attr('data-alt', alt)}>${value}</text>`
+${swatch}${names.map((n, i) => svg`<text x="${labelX}" y="${ly - 2 + i * 14}" font-size="14" font-weight="600" fill="var(--ink)">${n}</text>`)}
+<text x="${labelX}" y="${ly - 2 + names.length * 14}" font-size="14" fill="var(--ink)"${attr('data-alt', alt)}>${value}</text>`
   })
 
   const notes = timeNotes(chart, {
@@ -193,9 +256,13 @@ ${names.map((n, i) => svg`<text x="${x(p.t) + 8}" y="${ly - 2 + i * 14}" font-si
     left: m.left,
     right: W - m.right,
     series: panel.series,
+    hollow,
     spanY: heading - 2,
     endLabeled,
-    avoid: endBoxes,
+    // A zero line through a number can look like a minus sign.
+    avoid: ticks.includes(0) && ticks[0]! < 0
+      ? [...endBoxes, { l: m.left, r: W - m.right, t: y(0) - 1, b: y(0) + 1 }]
+      : endBoxes,
     edge: W,
     step: chart.step,
     strict: narrow,
@@ -210,7 +277,7 @@ ${names.map((n, i) => svg`<text x="${x(p.t) + 8}" y="${ly - 2 + i * 14}" font-si
     const start = annotationStart(r.since)
     if (start >= right) return null
     return svg`<line x1="${start}" x2="${right}" y1="${y(r.y)}" y2="${y(r.y)}" stroke="var(--slate)" stroke-dasharray="2 3"/>
-${note(right - 4, y(r.y) - 5, r.label, 'end')}`
+${note(right - 4, y(r.y) + (r.below ? 18 : -5), r.label, 'end')}`
   })
   // The key names the band and the reference lines above the plot, not on top of the lines.
   const keyY = heading + (chart.spans?.length ? 24 : 0) + 6
@@ -224,13 +291,14 @@ ${note(right - 4, y(r.y) - 5, r.label, 'end')}`
     : null
 
   const segs = panel.series.map((s) => segments(s.points, !chart.step && !chart.joined))
-  const lines = panel.series.map((s, i) =>
-    segs[i]!.map((seg) =>
-      seg.length === 1
-        ? svg`<circle cx="${x(seg[0]!.t)}" cy="${y(seg[0]!.y!)}" r="2.5" fill="${colorVar(s.color)}"/>`
-        : svg`<path d="${path(seg) ?? ''}" fill="none" stroke="${colorVar(s.color)}" stroke-width="${s.color === 'ink' ? 2 : 1.75}" stroke-linejoin="round"${attr('stroke-dasharray', s.dash ? '5 4' : undefined)}/>`,
-    ),
-  )
+  const lines = panel.series.map((s, i) => segs[i]!.map((seg) => {
+    const ring = s.color === hollow
+    const dot = (p: Point) => ring
+      ? svg`<circle cx="${x(p.t)}" cy="${y(p.y!)}" r="2.5" fill="var(--paper)" stroke="${colorVar(s.color)}" stroke-width="1.5"/>`
+      : svg`<circle cx="${x(p.t)}" cy="${y(p.y!)}" r="2.5" fill="${colorVar(s.color)}"/>`
+    if (seg.length === 1) return dot(seg[0]!)
+    return svg`<path d="${path(seg) ?? ''}" fill="none" stroke="${colorVar(s.color)}" stroke-width="${s.color === 'ink' || patterns.has(s.color) ? 2 : 1.75}" stroke-linejoin="round"${attr('stroke-dasharray', s.dash ? '5 4' : patterns.get(s.color))}/>${ring && !s.dash ? [dot(seg[0]!), dot(seg.at(-1)!)] : null}`
+  }))
 
   // "No data" inside each hole wide enough to label, at the height of the line it interrupts.
   // One note per stretch of axis: a hole shared by several series is labelled once.
@@ -259,7 +327,7 @@ ${note(right - 4, y(r.y) - 5, r.label, 'end')}`
   // a shared readout. A benchmark repeated verbatim in every panel stays unqualified.
   const groups = [...byLabel.values()].map((group) => {
     const ambiguous = small && chart.series.some((s) => s.label === group[0]!.label && !panel.series.some((p) => p.key === s.key))
-    return { group, prefix: ambiguous ? `${panel.label?.split(',')[0]} · ` : '' }
+    return { group, prefix: ambiguous ? `${panel.label?.split(/,| · /)[0]} · ` : '' }
   })
   const hits = sorted.map((p, i) => {
     const prev = sorted[i - 1]
@@ -278,13 +346,16 @@ ${note(right - 4, y(r.y) - 5, r.label, 'end')}`
 
   // Sparse survey rounds bunch at the end. In a small trend panel, give the
   // first and last observations priority over intermediate calendar ticks.
+  const plotWidth = W - m.left - m.right
   const timeLabels = latest && sorted.length > 1 && sorted.length <= 20
     ? [sorted[0]!, sorted.at(-1)!].map((p) => ({ x: x(p.t), label: p.label }))
-    : timeTicks(sorted, x, Math.min(narrow || small ? 5 : 8, tickRoom(W - m.left - m.right, sorted.at(-1)?.label ?? '2026')), narrow ? 3 : 0)
+    : timeTicks(sorted, x, Math.min(narrow || small ? 5 : 8, tickRoom(plotWidth, sorted.at(-1)?.label ?? '2026')), narrow ? 3 : 0)
+  // The last date can use the space below the end labels. Keep the first clear of the y-axis.
+  const edges = { left: m.left, right: endLabels ? W : W - m.right }
   return svg`${panel.label ? svg`<text x="0" y="14" font-size="14" font-weight="600" fill="var(--ink)">${panel.label}</text>` : null}
 ${latest && level ? svg`<text x="0" y="33" font-size="14" fill="var(--ink)">${latest.p.label}: <tspan font-weight="600"${attr('data-alt', level.alt)}>${level.text}</tspan></text>` : null}
 ${key}${bandEl}${yGrid(y, ticks, m.left, W - m.right, f)}${refs}${notes.under}
-${xLabels(timeLabels, H - m.bottom, { left: m.left, right: W - m.right })}
+${xLabels(timeLabels, H - m.bottom, edges)}
 ${noData}${lines}${notes.over}${ends}<g class="hits">${hits}</g>`
 }
 

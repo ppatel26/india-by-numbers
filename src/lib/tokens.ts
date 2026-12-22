@@ -19,10 +19,11 @@ export const colors = {
   'silver-dim': '#E9E3E0',
   'on-light-dim': '#463C26',
   lac: '#99221F',
-  other: '#AEB3BB',
+  // Context marks still carry data. Keep at least 3:1 on paper, row bands and the no-data hatch.
+  other: '#818790',
   /** Bar and column fills for India: a softer ink, so many bars do not read as one black block. */
   'ink-fill': '#3D424C',
-  'other-line': '#9AA0A8',
+  'other-line': '#757C88',
   s1: '#CC2827',
   s2: '#00909C',
   s3: '#7233BB',
@@ -31,8 +32,8 @@ export const colors = {
   s6: '#AA8726',
   s7: '#A11C6C',
   s8: '#C46C23',
-  // Survey rounds, oldest to newest. Even the lightest mark needs contrast on paper.
-  year1: '#509C9F',
+  // Survey rounds, oldest to newest. The lightest mark also sits on highlighted rows.
+  year1: '#46969A',
   year2: '#267B80',
   year3: '#10585E',
   year4: '#063237',

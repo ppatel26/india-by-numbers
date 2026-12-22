@@ -2,7 +2,7 @@ import { scaleBand, scaleLinear } from 'd3-scale'
 import { svg, type Markup } from '~/lib/markup'
 import { colorVar, fillVar } from '~/lib/tokens'
 import { WIDTH, frame, hit, tickRoom, xLabels, yGrid, yRoom, yScale, yTicks, type Width } from './axes'
-import { KEY_ROW, legend, legendRows } from './dots'
+import { KEY_ROW, legendLayout } from './dots'
 import { drawn, tipLine, type Of } from './model'
 import { timeNotes } from './notes'
 
@@ -41,11 +41,26 @@ export function renderColumns(chart: Of<'columns'>, width: Width, inPanel = fals
   }
   // Both grouped and stacked columns need a key when colour identifies the series.
   const signKey = chart.sign && !inPanel ? signLegend(chart.sign) : null
-  const keyRows = !chart.sign && series.length > 1 ? legendRows(series, W) : 0
-  const seriesKey = keyRows ? legend(series, [], 12, W) : null
-  const keyH = signKey ? 24 : keyRows ? 8 + keyRows * KEY_ROW : 0
-  const H = (narrow ? 260 : 340) + keyH
   const at = (x: string) => series.map((s) => ({ s, p: s.points.find((q) => q.x === x) })).filter((v) => v.p?.y != null)
+  const key = !chart.sign && series.length > 1 ? legendLayout(series, W) : []
+  const keyRows = (key.at(-1)?.row ?? -1) + 1
+  // Successive bases of the same series have one colour, not two identical keys.
+  const successive = chart.breaks?.length && series.every((s) => s.color === series[0]!.color)
+  const seriesKey = keyRows ? svg`<g class="key">${key.map(({ s, x, row }, i) => {
+    const y = 12 + row * KEY_ROW
+    if (successive) return svg`<text x="${x}" y="${y}" font-size="14" fill="var(--ink)">${i ? '→ ' : ''}${s.label}</text>`
+    // The swatch locates this part in the stack, including years with no split.
+    const first = s.points.find((p) => p.y !== null)
+    const parts = first && chart.stacked ? at(first.x).map((v) => v.s) : [s]
+    const h = 16 / parts.length
+    return svg`<rect x="${x}" y="${y - 12}" width="11" height="16" fill="var(--rule)"/>
+<rect x="${x}" y="${y + 4 - h * (parts.indexOf(s) + 1)}" width="11" height="${h}" fill="${fillVar(s.color)}"/>
+<text x="${x + 16}" y="${y}" font-size="14" fill="var(--ink)">${s.label}</text>`
+  })}</g>` : null
+  const keyH = signKey ? 24 : keyRows ? 8 + keyRows * KEY_ROW : 0
+  // Adjacent callouts can share a column top. Keep their rows below the event key.
+  const capRoom = chart.markers?.length ? (chart.callouts?.length ?? 0) * 18 : 0
+  const H = (narrow ? 260 : 340) + keyH + capRoom
   // A stack diverges at zero: positive parts rise from it and negative parts hang below it, so
   // parts of mixed sign (a trade deficit beside a services surplus) never overlap.
   const sums = xs.map((p) => at(p.x).reduce(([lo, hi], v) => (v.p!.y! < 0 ? [lo + v.p!.y!, hi] : [lo, hi + v.p!.y!]) as [number, number], [0, 0] as [number, number]))
@@ -55,7 +70,7 @@ export function renderColumns(chart: Of<'columns'>, width: Width, inPanel = fals
   const m = { top: (ruled ? 40 : 16) + keyH, right: 12, bottom: 30, left: yRoom(values, chart.y, chart.format) }
   // A few wide columns get more air between them, so the fill does not read as one dark block.
   const x = scaleBand<string>().domain(xs.map((p) => p.x)).range([m.left, W - m.right]).paddingInner(xs.length <= 24 ? 0.38 : 0.2)
-  const y = yScale(values, [H - m.bottom, m.top], chart.y)
+  const y = yScale(values, [H - m.bottom, m.top + capRoom], chart.y)
 
   // The whole-period columns (the year after its seasons) sit apart, behind a dashed rule.
   const isWhole = (k: string) => chart.whole?.includes(k) ?? false
@@ -78,7 +93,10 @@ export function renderColumns(chart: Of<'columns'>, width: Width, inPanel = fals
         const to = from + val
         if (val < 0) down = to
         else up = to
-        return svg`<rect x="${bx}" y="${y(Math.max(from, to))}" width="${x.bandwidth()}" height="${Math.abs(y(from) - y(to))}" fill="${fill}"/>`
+        const height = Math.abs(y(from) - y(to))
+        const seam = from !== 0 && height > 1 && Math.abs(y(from) - y(0)) > 1
+        return svg`<rect x="${bx}" y="${y(Math.max(from, to))}" width="${x.bandwidth()}" height="${height}" fill="${fill}"/>
+${seam ? svg`<line x1="${bx}" x2="${bx + x.bandwidth()}" y1="${y(from)}" y2="${y(from)}" stroke="var(--paper)" stroke-width="0.8"/>` : null}`
       }
       const w = x.bandwidth() / here.length
       return svg`<rect x="${bx + i * w}" y="${Math.min(y(0), y(val))}" width="${w}" height="${Math.abs(y(val) - y(0))}" fill="${fill}"/>`
@@ -89,7 +107,8 @@ export function renderColumns(chart: Of<'columns'>, width: Width, inPanel = fals
   const widest = Math.max(...xs.map((p) => p.label.length)) * 8 + 8
   // Wrap to the width xLabels keeps for each label (8.5 px a character, 10 px apart), or it drops one.
   const chars = Math.floor((x.step() - 10) / 8.5)
-  const wrapped = xs.map((p) => wrapTick(p.label, chars))
+  // On phones the month range alone identifies each season; the note names the seasons.
+  const wrapped = xs.map((p) => wrapTick(narrow && chart.whole ? p.label.replace(/^.+, /, '') : p.label, chars))
   const tickLines = x.step() < widest && xs.length <= 12 && wrapped.every((w) => w.length <= 3 && w.every((l) => l.length <= chars)) ? Math.max(...wrapped.map((w) => w.length)) : 1
   const step = x.step() >= widest || tickLines > 1 ? 1 : Math.max(1, Math.ceil(xs.length / Math.min(narrow ? 4 : 9, tickRoom(W - m.left - m.right, xs.at(-1)?.label ?? '2026'))))
   // Multiple events in a calendar year (two Hajs in 2006) still get separate bars,
@@ -102,7 +121,7 @@ export function renderColumns(chart: Of<'columns'>, width: Width, inPanel = fals
         if (!events) return []
         return [{ x: (x(events[0]!.x)! + x(events.at(-1)!.x)! + x.bandwidth()) / 2, label: String(year) }]
       })
-    : xs.filter((_, i) => i % step === 0).map((p, i) => ({ x: x(p.x)! + x.bandwidth() / 2, label: tickLines > 1 ? wrapped[i]!.join('\n') : p.label }))
+    : xs.filter((_, i) => i % step === 0 || i === xs.length - 1).map((p, i) => ({ x: x(p.x)! + x.bandwidth() / 2, label: tickLines > 1 ? wrapped[i]!.join('\n') : p.label }))
 
   // The top of each column, for callouts that must clear their neighbours.
   const caps = xs.map((p, i) => {

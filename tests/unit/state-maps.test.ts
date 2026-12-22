@@ -12,14 +12,24 @@ describe('tile maps', () => {
       if (!viewsOf(chart).includes('map')) continue
       const map = renderPlot(chart, 'map', 'narrow').html
       expect(map, chart.slug).not.toMatch(/undefined|NaN/)
-      const labels = [...map.matchAll(/text-anchor="middle" font-size="14"[^>]*?\bfill="[^"]+"(?: data-alt="([^"]+)")?>([^<]+)<\/text>/g)]
+      const labels = [...map.matchAll(/text-anchor="middle" font-size="14"[^>]*?(?: data-alt="([^"]+)")?>([^<]+)<\/text>/g)]
       expect(labels, chart.slug).toHaveLength(36)
       for (const [, alt, value] of labels) {
-        for (const label of [value, alt].filter(Boolean)) {
-          expect(label, chart.slug).toMatch(/^(–|-?[\d.]+(k|M|L|Cr)?)$/)
-          expect(label!.length, `${chart.slug}: ${label}`).toBeLessThanOrEqual(5)
+        for (const raw of [value, alt].filter(Boolean)) {
+          const label = raw!.replace('&lt;', '<')
+          expect(label, chart.slug).toMatch(/^(–|<\d+k|-?[\d.]+(k|M|L|Cr)?)$/)
+          expect(label.length, `${chart.slug}: ${label}`).toBeLessThanOrEqual(5)
         }
       }
+    }
+  })
+
+  it('keeps Delhi’s ₹19,951 below the ₹20,000 colour boundary in both layouts', () => {
+    for (const width of ['wide', 'narrow'] as const) {
+      const map = renderPlot(chart('school-spending-by-state'), 'map', width).html
+      const delhi = map.split('data-geo="delhi"')[1]!.split('</a>')[0]!
+      expect(delhi).toContain('19,951')
+      expect(delhi).toContain('>&lt;20k</text>')
     }
   })
 

@@ -20,7 +20,7 @@ interface Box {
   r: number
   b: number
 }
-const overlaps = (a: Box, b: Box): boolean => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t
+export const overlaps = (a: Box, b: Box): boolean => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t
 
 /** Lines of "No data: A, B." that wrap at `chars` characters. */
 export function wrapList(head: string, names: readonly string[], chars: number): string[] {
@@ -64,6 +64,18 @@ function target(p: Center, points: Center[]): string {
     cell = clipped
   }
   return cell.map(([x, y]) => `${(p.cx + x).toFixed(2)},${(p.cy + y).toFixed(2)}`).join(' ')
+}
+
+type Mark = ScatterPoint & Center & { r: number; fill: string; label: Markup; leader?: Markup }
+
+/** Both automatic and hand-labelled scatters use the same left-to-right links and touch targets. */
+export function scatterMarks(chart: Of<'scatter'>, sx: SeriesData, sy: SeriesData, at: Mark[]): Markup {
+  const marks = [...at].sort((a, b) => a.cx - b.cx).map(p => {
+    const tip = () => [p.place.name, `${sx.label}: ${show(chart, p.x, sx).text}`, `${sy.label}: ${show(chart, p.y, sy).text}`].join('\n')
+    const aria = `${p.place.name}: ${sx.label} ${show(chart, p.x, sx).text}; ${sy.label} ${show(chart, p.y, sy).text}`
+    return svg`<g class="pt" data-geo="${p.place.slug}"${tipAttr(tip)}>${p.leader}<a href="/states/${p.place.slug}/" aria-label="${aria}"><circle class="dot" cx="${p.cx}" cy="${p.cy}" r="${p.r}" fill="${p.fill}" stroke="var(--paper)" stroke-width="1.25" pointer-events="none"/><polygon points="${target(p, at)}" fill="transparent"/></a>${p.label}</g>`
+  })
+  return svg`<g class="pts">${marks}</g>`
 }
 
 /** The states and UTs with a value on both measures, and India's pair. */
@@ -181,20 +193,15 @@ export function renderScatter(chart: Of<'scatter'>, width: Width): Markup {
     labelOf.set(p.place.slug, free)
   }
 
-  const tipFor = (p: ScatterPoint) => () => [p.place.name, `${sx.label}: ${show(chart, p.x, sx).text}`, `${sy.label}: ${show(chart, p.y, sy).text}`].join('\n')
-  // Keyboard order runs left to right.
-  const marks = [...at]
-    .sort((a, b) => a.cx - b.cx)
-    .map((p) => {
-      const l = labelOf.get(p.place.slug)
-      const name = plotName(p.place)
-      // A dot with no label still carries one, shown only when its state is selected.
-      const label = l
-        ? svg`<text class="pt-label" x="${l.x}" y="${l.y}" text-anchor="${l.anchor}" font-size="14" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3">${name}</text>`
-        : svg`<text class="pt-label sel-label" display="none" x="${p.cx + r + 3}" y="${p.cy + 4}" font-size="14" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3">${name}</text>`
-      const aria = `${p.place.name}: ${sx.label} ${show(chart, p.x, sx).text}; ${sy.label} ${show(chart, p.y, sy).text}`
-      return svg`<g class="pt" data-geo="${p.place.slug}"${tipAttr(tipFor(p))}><a href="/states/${p.place.slug}/" aria-label="${aria}"><circle class="dot" cx="${p.cx}" cy="${p.cy}" r="${r}" fill="var(--slate)" stroke="var(--paper)" stroke-width="1.25" pointer-events="none"/><polygon points="${target(p, at)}" fill="transparent"/></a>${label}</g>`
-    })
+  const marks = at.map((p) => {
+    const l = labelOf.get(p.place.slug)
+    const name = plotName(p.place)
+    // A dot with no label still carries one, shown only when its state is selected.
+    const label = l
+      ? svg`<text class="pt-label" x="${l.x}" y="${l.y}" text-anchor="${l.anchor}" font-size="14" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3">${name}</text>`
+      : svg`<text class="pt-label sel-label" display="none" x="${p.cx + r + 3}" y="${p.cy + 4}" font-size="14" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3">${name}</text>`
+    return { ...p, r, fill: 'var(--slate)', label }
+  })
   const missNote = missLines.map((line, i) => svg`<text x="0" y="${bottom + 62 + i * 17}" font-size="14" fill="var(--slate)">${line}</text>`)
-  return frame(width, H, chart.title, svg`${titles}${grid}${xGrid}${indiaMarks}<g class="pts">${marks}</g>${missNote}`)
+  return frame(width, H, chart.title, svg`${titles}${grid}${xGrid}${indiaMarks}${scatterMarks(chart, sx, sy, marks)}${missNote}`)
 }

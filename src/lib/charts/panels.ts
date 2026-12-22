@@ -2,7 +2,7 @@
 import { scaleLinear } from 'd3-scale'
 import type { Axis } from '~/content/types'
 import { embed, svg, type Markup } from '~/lib/markup'
-import { WIDTH, frame, type Width } from './axes'
+import { WIDTH, frame, panelHeading, type Width } from './axes'
 import { drawn, type Of } from './model'
 import { signLegend } from './columns'
 
@@ -65,7 +65,7 @@ export function renderPanels<C extends Paneled>(chart: C, width: Width, one: (c:
       const x = j * (cell + GAP)
       const plot = embed(html, x, y + HEAD, w)
       return {
-        el: svg`<text x="${x}" y="${y + 16}" font-size="14" font-weight="600" fill="var(--ink)">${p.label}${p.note ? svg`<tspan dx="8" font-weight="400" fill="var(--slate)">${p.note}</tspan>` : null}</text>${plot.el}`,
+        el: svg`<text x="${x}" y="${y + 16}" font-size="14" font-weight="600" fill="var(--ink)">${panelHeading(p.label)}${p.note ? svg`<tspan dx="8" font-weight="400" fill="var(--slate)">${p.note}</tspan>` : null}</text>${plot.el}`,
         height: plot.height,
       }
     })

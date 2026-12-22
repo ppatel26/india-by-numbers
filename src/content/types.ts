@@ -30,6 +30,7 @@ export type Status = 'Provisional' | 'Projection' | 'Survey estimate' | 'Modelle
 /** Chart colours. `ink` is India, `s1` the selected state. See src/styles/tokens.css. */
 export type Color = 'ink' | 'slate' | 'other' | 's1' | 's2' | 's3' | 's4' | 's5' | 's6' | 's7' | 's8'
   | 'year1' | 'year2' | 'year3' | 'year4' | 'rule'
+  | 'div-1' | 'div-2' | 'div-3'
 
 export interface Source {
   publisher: string
@@ -147,6 +148,8 @@ interface TimeNotes {
 interface ChartBase {
   slug: string
   title: string
+  /** Row keys to emphasise in a comparison without changing the source order. */
+  focus?: readonly string[]
   /** Optional shorter or search-friendly <title> for the chart's own page; h1 stays title. */
   seoTitle?: string
   /** Optional search description for the chart's own page and Dataset JSON-LD; overrides descriptionOf(). */
@@ -192,7 +195,7 @@ export type Chart =
         /** Shaded range, for example the RBI tolerance band; `since` is the x where it starts. */
         band?: { from: number; to: number; label: string; since?: string }
         /** Reference lines, with an optional start period for each line. */
-        refs?: readonly { y: number; label: string; since?: string }[]
+        refs?: readonly { y: number; label: string; since?: string; below?: boolean }[]
         /** Small multiples: one panel per group of series keys. */
         panels?: readonly Panel[]
         /** Draw steps: a value holds until the next one (policy rates). */
