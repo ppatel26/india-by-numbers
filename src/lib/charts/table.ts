@@ -6,7 +6,7 @@ import { decimalsOf, fmt, formatNumber, type Shown } from '~/lib/format'
 import { INDIA, isPlace, places } from '~/lib/geography'
 import { seq, type Token } from '~/lib/tokens'
 import { rowName } from './dots'
-import { gapDecimals, gapFormat, seriesOf, standing, statesOf, type Of, type SeriesData } from './model'
+import { estimatePeriod, gapDecimals, gapFormat, seriesOf, standing, statesOf, type Of, type SeriesData } from './model'
 import { checkFlows, nodeName } from './flows'
 import { scatterData } from './scatter'
 import { changeFormat, slopeRows } from './slope'
@@ -18,23 +18,33 @@ export interface Cell {
   raw: string
   /** Heat-table colour for this cell. */
   fill?: Token
+  note?: string
+  empty?: 'No data' | 'Not applicable'
 }
 
 export interface TableModel {
   columns: string[]
-  rows: { key: string; head: string; cells: Cell[] }[]
+  rows: { key: string; head: string; cells: Cell[]; missingReason?: string }[]
 }
 
-const none: Cell = { shown: { text: 'No data' }, raw: '' }
-const dash: Cell = { shown: { text: '–' }, raw: '' }
+const none: Cell = { shown: { text: '–' }, raw: '', empty: 'No data' }
+const dash: Cell = { shown: { text: '–' }, raw: '', empty: 'Not applicable' }
+
+function measure(chart: Chart, s: SeriesData): string {
+  const panel = 'panels' in chart && chart.panels?.find(p => p.series.includes(s.key))
+  if (!panel) return s.label
+  if (panel.tableLabel && panel.series.length === 1) return panel.tableLabel
+  const name = panel.tableLabel ?? panel.label
+  return name === s.label ? name : `${name}: ${s.label}`
+}
 
 /** Keep raw precision for sorting and downloads. Round long decimal tails only for display. */
 function cell(chart: Chart, p: Point | undefined, s?: SeriesData): Cell {
-  if (!p || p.y === null) return none
+  if (!p || p.y === null) return p?.note ? { ...none, note: p.note } : none
   const format = s?.format ?? chart.format
   const decimals = decimalsOf(p.raw) > 4 ? format?.decimals ?? 2 : undefined
   const v = formatNumber(p.y, { ...format, decimals, scale: 'none' }, p.raw)
-  return p.note ? { shown: { text: `${v.text} (${p.note})`, alt: v.alt && `${v.alt} (${p.note})` }, raw: p.raw } : { shown: v, raw: p.raw }
+  return { shown: v, raw: p.raw, note: p.note }
 }
 
 export function tableOf(chart: Chart): TableModel {
@@ -57,11 +67,9 @@ export function tableOf(chart: Chart): TableModel {
       // One column per measure: series with the same panel and label (one measure on two
       // bases, or two survey designs) share a column, since their periods do not overlap.
       const series = seriesOf(chart)
-      const panelOf = (key: string) => (chart.kind === 'line' ? chart.panels?.find((p) => p.series.includes(key))?.label : undefined)
       const groups = new Map<string, SeriesData[]>()
       for (const s of series) {
-        const panel = panelOf(s.key)
-        const name = panel && panel !== s.label ? `${panel}: ${s.label}` : s.label
+        const name = measure(chart, s)
         groups.set(name, [...(groups.get(name) ?? []), s])
       }
       const xs = [...new Map(series.flatMap((s) => s.points).map((p) => [p.x, p])).values()].sort((a, b) => b.t - a.t)
@@ -84,17 +92,26 @@ export function tableOf(chart: Chart): TableModel {
       if (chart.kind === 'dots' && keys.includes(INDIA)) keys.sort((a, b) => Number(b === INDIA) - Number(a === INDIA))
       const label = (k: string) => categories?.labels?.[k] ?? rowName(k, false)
       const head = categories?.rowHead ?? (chart.kind === 'pyramid' ? 'Age group' : chart.kind === 'dots' && (chart.by ?? 'geography') === 'geography' ? 'State or UT' : 'Category')
+      const seats = chart.kind === 'bars' && chart.series.every(s => s.note === 'seats_label')
+      const headings = series.map(s => {
+        if (seats) {
+          const { period, assembly_seats } = s.points[0]!.row
+          return `${s.label} ${period}, ${assembly_seats} seats`
+        }
+        return series.some(other => other !== s && other.label === s.label) ? measure(chart, s) : s.label
+      })
       return {
-        columns: [head, ...series.map((s) => s.label)],
-        // A category missing from a series (a party that did not stand) is a dash, not missing data;
-        // a row the chart marks as missing carries its note.
-        rows: keys.map((k) => ({
-          key: k,
-          head: label(k),
-          cells: series.map((s) =>
-            s.points.some((p) => p.x === k) ? cell(chart, s.points.find((p) => p.x === k), s) : categories?.missing?.[k] ? { shown: { text: categories.missing[k]! }, raw: '' } : dash,
-          ),
-        })),
+        columns: [seats ? 'Party' : head, ...headings],
+        rows: keys.map((key) => {
+          const cells = series.map(s => {
+            const p = s.points.find(p => p.x === key)
+            if (!p && !categories?.missing?.[key]) return dash
+            const value = cell(chart, p, s)
+            if (seats && p?.y != null) return { raw: value.raw, shown: { text: `${value.shown.text} (${p.row.seats_won})` } }
+            return value
+          })
+          return { key, head: label(key), cells, missingReason: cells.some(c => c.empty) ? categories?.missing?.[key] : undefined }
+        }),
       }
     }
   }
@@ -108,25 +125,46 @@ function statesTable(chart: Of<'states'>): TableModel {
     ...(india ? [{ key: INDIA, head: 'India', pt: india }] : []),
     ...data.values.map((v) => ({ key: v.place.slug, head: v.place.name, pt: v.pt })),
   ]
-  const gapCol = !chart.total
+  const mixedPeriods = !!india?.row.estimate_basis
+  const gapCol = !chart.total && india?.y != null && !mixedPeriods
   const rankCol = !chart.noRank
   const ciCol = rows.some((r) => r.pt?.interval)
-  const interval = (p?: Point): Cell => (p?.interval ? { shown: { text: `${fmt(p.interval[0], chart.format)} to ${fmt(p.interval[1], chart.format)}` }, raw: p.interval.join(' to ') } : { shown: { text: '' }, raw: '' })
+  const interval = (p?: Point): Cell => (p?.interval ? { shown: { text: `${fmt(p.interval[0], chart.format)} to ${fmt(p.interval[1], chart.format)}` }, raw: p.interval.join(' to ') } : none)
+  const projections = chart.data.file === 'population/population-growth-by-state-2011-2026.csv'
+  const elections = chart.data.file === 'elections/women-mlas-by-state.csv'
+  const extra = projections ? ['2011 base, thousands', '2026 projection, thousands'] : elections ? ['Election year'] : mixedPeriods ? ['Period'] : []
   return {
-    columns: ['State or UT', chart.punches.unit, ...(ciCol ? ['95% interval'] : []), ...(gapCol ? ['Gap from India'] : []), ...(rankCol ? [`Rank (of ${data.values.filter((v) => v.pt?.y != null).length})`] : [])],
+    columns: ['State or UT', chart.punches.unit, ...extra, ...(ciCol ? ['95% interval'] : []), ...(gapCol ? ['Gap from India'] : []), ...(rankCol ? [`Rank (of ${data.values.filter((v) => v.pt?.y != null).length})`] : [])],
     rows: rows.map((r) => {
       const has = r.pt && r.pt.y !== null
       const gap = has && india?.y != null && r.key !== INDIA ? +(r.pt!.y! - india.y).toFixed(d) : null
       const st = r.key === INDIA ? undefined : standing(data, r.key)
       const rank = st && { rank: chart.better === 'low' ? st.bottom : st.top }
+      const value = cell(chart, r.pt)
+      const details: Cell[] = []
+      if (projections) {
+        // extend_population.py publishes both counts in the note, not in separate fields.
+        const counts = value.note?.match(/^2011 base: ([\d,]+) thousand\. 2026 projection: ([\d,]+) thousand\.$/)
+        if (counts) value.note = undefined
+        for (const count of [counts?.[1], counts?.[2]]) {
+          const raw = count?.replaceAll(',', '')
+          details.push(raw ? { raw, shown: formatNumber(Number(raw), { scale: 'none' }) } : none)
+        }
+      } else if (elections || mixedPeriods) {
+        const year = elections ? r.pt?.row.election_year : estimatePeriod(r.pt)
+        if (year) value.note = undefined
+        details.push(year ? { raw: year, shown: { text: year } } : dash)
+      }
+      const absent = r.key === INDIA ? dash : none
       return {
         key: r.key,
         head: r.head,
+        missingReason: !has ? chart.missing?.[r.key] : undefined,
         cells: [
-          r.pt?.y == null && chart.missing?.[r.key] ? { shown: { text: `No data: ${chart.missing[r.key]}` }, raw: '' } : cell(chart, r.pt),
+          value, ...details,
           ...(ciCol ? [interval(r.pt)] : []),
-          ...(!gapCol ? [] : [gap === null ? { shown: { text: r.key === INDIA ? '' : 'No data' }, raw: '' } : { shown: { text: (gap > 0 ? '+' : '') + fmt(gap, gapFormat(chart.format, d)) }, raw: gap.toFixed(d) }]),
-          ...(!rankCol ? [] : [rank ? { shown: { text: String(rank.rank) }, raw: String(rank.rank) } : { shown: { text: '' }, raw: '' }]),
+          ...(!gapCol ? [] : [gap === null ? absent : { shown: { text: (gap > 0 ? '+' : '') + fmt(gap, gapFormat(chart.format, d)) }, raw: gap.toFixed(d) }]),
+          ...(!rankCol ? [] : [rank ? { shown: { text: String(rank.rank) }, raw: String(rank.rank) } : absent]),
         ],
       }
     }),
@@ -140,14 +178,16 @@ function scatterTable(chart: Of<'scatter'>): TableModel {
   const keys = [INDIA, ...places.map((p) => p.slug)].filter((k) => k !== INDIA || at(sx, k) || at(sy, k))
   return {
     columns: ['State or UT', sx.label, sy.label],
-    rows: keys.map((k) => ({
-      key: k,
-      head: rowName(k, false),
-      cells: [sx, sy].map((s) => {
-        const p = at(s, k)
-        return p?.y == null && chart.missing?.[k] ? { shown: { text: `No data: ${chart.missing[k]}` }, raw: '' } : cell(chart, p, s)
-      }),
-    })),
+    rows: keys.map((key) => {
+      const points = [sx, sy].map(s => ({ s, p: at(s, key) }))
+      const missingReason = points.some(({ p }) => p?.y == null) ? chart.missing?.[key] : undefined
+      return {
+        key,
+        head: rowName(key, false),
+        missingReason,
+        cells: points.map(({ s, p }) => cell(chart, p, s)),
+      }
+    }),
   }
 }
 
@@ -158,16 +198,16 @@ function slopeTable(chart: Of<'slope'>): TableModel {
   const f = changeFormat(a.format ?? chart.format, d)
   const shown = new Set(rows.map((r) => r.key))
   const all = [...rows, ...places.filter((p) => !shown.has(p.slug)).map((p) => ({ key: p.slug, a: undefined, b: undefined, change: undefined }))]
-  const miss = (k: string): Cell => (chart.missing?.[k] ? { shown: { text: `No data: ${chart.missing[k]}` }, raw: '' } : none)
   return {
     columns: ['State or UT', a.label, b.label, 'Change'],
     rows: all.map((r) => ({
       key: r.key,
       head: rowName(r.key, false),
+      missingReason: r.change === undefined ? chart.missing?.[r.key] : undefined,
       cells: [
-        r.a ? cell(chart, r.a, a) : miss(r.key),
-        r.b ? cell(chart, r.b, b) : miss(r.key),
-        r.change === undefined ? { shown: { text: '' }, raw: '' } : { shown: { text: fmt(r.change, f) }, raw: r.change.toFixed(d) },
+        cell(chart, r.a, a),
+        cell(chart, r.b, b),
+        r.change === undefined ? none : { shown: { text: fmt(r.change, f) }, raw: r.change.toFixed(d) },
       ],
     })),
   }
@@ -184,9 +224,9 @@ function treemapTable(chart: Of<'treemap'>): TableModel {
     key: p.x,
     head: chart.labels?.[p.x] ?? p.x,
     cells: [
-      ...(chart.parent ? [{ shown: { text: group(p) || '–' }, raw: group(p) }] : []),
+      ...(chart.parent ? [group(p) ? { shown: { text: group(p) }, raw: group(p) } : dash] : []),
       cell(chart, p, data.series),
-      ...(shares ? [] : [p.y === null ? { shown: { text: '' }, raw: '' } : { shown: { text: shareText(p.y, data.total) }, raw: ((p.y / data.total) * 100).toFixed(1) }]),
+      ...(shares ? [] : [p.y === null ? none : { shown: { text: shareText(p.y, data.total) }, raw: ((p.y / data.total) * 100).toFixed(1) }]),
     ],
   }))
   const pub = data.published
@@ -209,11 +249,11 @@ function sankeyTable(chart: Of<'sankey'>): TableModel {
     columns: ['From', 'To', unit],
     rows: flows.map((f) => {
       const v = formatNumber(f.value, { scale: 'none' }, f.raw)
-      const derived = f.row.derived === 'derived' ? ' (derived)' : ''
+      const note = f.row.derived === 'derived' ? 'Calculated from the published figures' : undefined
       return {
         key: `${f.from}|${f.to}`,
         head: nodeName(chart, f.from),
-        cells: [{ shown: { text: nodeName(chart, f.to) }, raw: nodeName(chart, f.to) }, { shown: { text: v.text + derived, alt: v.alt && v.alt + derived }, raw: f.raw }],
+        cells: [{ shown: { text: nodeName(chart, f.to) }, raw: nodeName(chart, f.to) }, { shown: v, raw: f.raw, note }],
       }
     }),
   }
@@ -289,7 +329,7 @@ export const heat = (edges: readonly number[], v: number): Token => {
 }
 
 /** One row per published value: who or what, when, the value as published, its unit, status and note. */
-function observations(chart: Chart): { entity: string; series: string; pt: Point; y?: string; x?: string }[] {
+function observations(chart: Chart): { entity: string; series: string; pt: Point; y?: string; suffix?: string }[] {
   if (chart.kind === 'states') {
     const d = statesOf(chart)
     return [...(d.india ? [{ entity: 'India', series: chart.short, pt: d.india }] : []), ...d.values.flatMap((v) => (v.pt ? [{ entity: v.place.name, series: chart.short, pt: v.pt }] : []))]
@@ -308,7 +348,7 @@ function observations(chart: Chart): { entity: string; series: string; pt: Point
   }
   const defs = chart.kind === 'pyramid' ? [chart.left, chart.right] : chart.kind === 'scatter' ? [chart.x, chart.y] : 'series' in chart ? chart.series : []
   const def = (key: string) => defs.find((d) => d.key === key)
-  const obs = seriesOf(chart).flatMap((s) => s.points.map((pt) => ({ entity: entity(pt), series: label(s), pt, y: def(s.key)?.y, x: def(s.key)?.x })))
+  const obs = seriesOf(chart).flatMap((s) => s.points.map((pt) => ({ entity: entity(pt), series: label(s), pt, y: def(s.key)?.y, x: def(s.key)?.x, suffix: s.format?.suffix })))
   // Rows that still share entity, series and period (a season, an area, or the parts of a summed
   // series) are told apart by the text columns that differ between them.
   const key = (o: (typeof obs)[number]) => `${o.entity}|${o.series}|${o.pt.row.period ?? o.pt.label}`
@@ -323,8 +363,12 @@ function observations(chart: Chart): { entity: string; series: string; pt: Point
   })
 }
 
-/** A series that plots a column other than `value` (a share beside a count) takes the chart's unit, not the row's. */
-const unitOf = (chart: Chart, pt: Point, s?: { y?: string }): string => (s?.y && s.y !== 'value' ? chart.punches.unit : (pt.row.unit ?? chart.punches.unit))
+/** A secondary column can have a different unit from the row's default value. */
+function unitOf(chart: Chart, pt: Point, y?: string, suffix?: string): string {
+  const column = chart.kind === 'states' ? chart.data.y : y
+  if (column && column !== 'value') return suffix?.trim() || chart.punches.unit
+  return pt.row.unit ?? chart.punches.unit
+}
 
 const SOURCE_COLUMNS = ['period', 'value', 'unit', 'status', 'note', 'sources'] as const
 
@@ -335,12 +379,12 @@ export function tableCsv(chart: Chart): string {
     const t = tableOf(chart)
     return csvFormatRows([[...t.columns, 'sources'], ...t.rows.map((r) => [r.head, ...r.cells.map((c) => c.raw), sources])]) + '\n'
   }
-  const lines = observations(chart).map(({ entity, series, pt, y }) => [
+  const lines = observations(chart).map(({ entity, series, pt, y, suffix }) => [
     entity,
     series,
     pt.row.period ?? pt.label,
     pt.raw,
-    unitOf(chart, pt, { y }),
+    unitOf(chart, pt, y, suffix),
     pt.row.status ?? pt.row.estimate ?? '',
     pt.note ?? '',
     sources,

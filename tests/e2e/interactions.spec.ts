@@ -43,7 +43,9 @@ test('a table sorts by a column, then back to its own order, with India kept fir
   const up = await nums()
   expect(up).toEqual([...up].sort((a, b) => a - b))
   // Missing values sort last either way.
-  await expect(table.locator('tbody tr').last().locator('td').nth(0)).toContainText('No data')
+  const missing = table.locator('tbody tr').last().locator('td').first()
+  await expect(missing).toHaveText('–')
+  await expect(missing).toHaveAccessibleName('No data')
   await value.getByRole('button').click()
   await expect(value).not.toHaveAttribute('aria-sort')
   expect(await heads.allTextContents()).toEqual(before)
@@ -55,6 +57,18 @@ test('the tooltip shows a value on hover', async ({ page }) => {
   await page.goto('/prices/')
   await page.locator('[data-chart="cpi-inflation-by-state"] .tile[data-geo="kerala"]').first().hover()
   await expect(page.locator('.tip')).toContainText(/Kerala: -?\d+(\.\d+)?%/)
+})
+
+test('the number switch preserves shared table notes', async ({ page }) => {
+  await page.goto('/charts/central-government-money/?tab=table')
+  const table = page.getByRole('table').first()
+  const value = table.locator('td[data-key="450733"]')
+  await expect(value.locator('[data-alt]')).toHaveText('450,733')
+  await page.getByRole('button', { name: 'Lakh · crore' }).first().click()
+  await expect(value.locator('[data-alt]')).toHaveText('4,50,733')
+  await expect(value.locator('sup')).toHaveText('1')
+  await expect(value).toHaveAccessibleDescription('Calculated from the published figures')
+  await expect(page.getByRole('tabpanel').getByText(/Calculated from the published figures/)).toHaveCount(1)
 })
 
 test('the number switch changes million to crore and is remembered', async ({ page }) => {

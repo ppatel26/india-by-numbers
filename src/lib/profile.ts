@@ -5,7 +5,7 @@
 import { placed } from '~/content'
 import type { MeasureRow } from '~/content/pages/state-profile'
 import { select, type Point } from './data'
-import { byState, show, standing, statesOf, type Of, type StateData } from './charts/model'
+import { byState, estimatePeriod, show, standing, statesOf, type Of, type StateData } from './charts/model'
 import { ordinal } from './format'
 import { formatDate, longPeriod } from './period'
 
@@ -49,14 +49,21 @@ export const rankText = (r: Rank): string => `${r.joint ? 'Joint ' : ''}${ordina
 
 /** The page's opening sentence, from infant mortality. */
 export function standfirst(r: Row | undefined, state: string): string | undefined {
-  if (!r?.value || !r.data.india) return undefined
-  return `In ${periodOf(r.chart)}, ${shown(r, r.value)} in every 1,000 babies born in ${state} died before their first birthday, against ${shown(r, r.data.india)} across India.`
+  if (!r?.value) return undefined
+  const period = estimatePeriod(r.value) ?? periodOf(r.chart)
+  const compare = r.data.india ? `, against ${shown(r, r.data.india)} across India` : ''
+  return `In ${period}, ${shown(r, r.value)} in every 1,000 babies born in ${state} died before their first birthday${compare}.`
 }
 
 export function row(spec: MeasureRow, slug: string): Row {
   const chart = measureChart(spec)
   const data = statesOf(chart)
   const value = data.values.find((v) => v.place.slug === slug)?.pt
+  const period = estimatePeriod(value)
+  if (period) {
+    data.values = data.values.filter(v => estimatePeriod(v.pt) === period)
+    if (estimatePeriod(data.india) !== period) data.india = undefined
+  }
   const extra = spec.labelFrom ? select(chart.data).find((r) => r[chart.data.x ?? 'geography'] === slug)?.[spec.labelFrom] : undefined
   return {
     spec,
@@ -76,5 +83,4 @@ export function periodOf(chart: Of<'states'>): string {
 }
 
 const shown = (r: Row, p?: Point) => (p ? show(r.chart, p).text : '')
-
 

@@ -7,9 +7,11 @@ import StateSelect from '~/components/StateSelect.astro'
 import TileNav from '~/components/TileNav.astro'
 import TopicTag from '~/components/TopicTag.astro'
 import Strip from '~/components/state/Strip.astro'
+import TableNotes from '~/components/TableNotes.astro'
+import { footnotes } from '~/lib/table-notes'
 import profile from '~/content/pages/state-profile'
 import { topic } from '~/content'
-import { show } from '~/lib/charts/model'
+import { estimatePeriod, show } from '~/lib/charts/model'
 import { places, type Place } from '~/lib/geography'
 import { formatDate } from '~/lib/period'
 import { rankText, row, standfirst } from '~/lib/profile'
@@ -29,15 +31,23 @@ interface Props {
 }
 const { place, prev, next } = Astro.props
 const sections = profile.sections.map((sec) => {
-  const rows = sec.measures.map((m) => row(m, place.slug))
-  return { sec, t: topic(sec.topic), rows }
+  const notes = footnotes(sec.topic)
+  const rows = sec.measures.map(m => {
+    const r = row(m, place.slug)
+    const reason = !r.value ? r.chart.missing?.[place.slug] : estimatePeriod(r.value) ? undefined : r.value.note
+    return { ...r, stateRef: notes.ref(reason), indiaRef: notes.ref(m.indiaNote) }
+  })
+  return { sec, t: topic(sec.topic), rows, notes }
 })
 const lede = standfirst(sections.find((s) => s.sec.topic === 'health')?.rows[0], place.name)
-const missing = sections.flatMap((s) => s.rows.filter((r) => !r.value).map((r) => ({ t: s.t, r })))
+const missing = sections.map(({ t, rows }) => ({
+  topic: t.name,
+  measures: rows.filter(r => !r.value).map(r => r.label),
+})).filter(group => group.measures.length)
 const kind = place.type === 'ut' ? profile.typeLabel.ut : profile.typeLabel.state
 // Period, unit, status and publisher in one line; the full source is on the chart page.
 const sub = (r: (typeof sections)[number]['rows'][number]) =>
-  [r.chart.punches.period, r.chart.punches.unit, ...(r.chart.status ?? []).filter((s) => s !== 'Method break'), r.chart.punches.office].join(' · ')
+  [estimatePeriod(r.value) ?? r.chart.punches.period, r.chart.punches.unit, ...(r.chart.status ?? []).filter((s) => s !== 'Method break'), r.chart.punches.office].join(' · ')
 ---
 
 <Base title={`${place.name}: figures beside India`} description={lede ?? `${place.name} beside India on prices, jobs, health, education and more.`} imageAlt={`${place.name} beside India`} pageState={place.slug}>
@@ -68,9 +78,10 @@ const sub = (r: (typeof sections)[number]['rows'][number]) =>
     <span><i class="bar"></i>{profile.stripKey.india}</span>
     <span><i class="tick"></i>{profile.stripKey.others}</span>
     <span class="muted">{profile.stripKey.ends}</span>
+    <span class="muted ranks">{profile.stripKey.ranks}</span>
   </div>
 
-  {sections.map(({ sec, t, rows }) => (
+  {sections.map(({ sec, t, rows, notes }) => (
     <section class="wrap topic" id={t.slug} aria-labelledby={`${t.slug}-h`}>
       <div class="lead">
         <TopicTag topic={t} />
@@ -97,20 +108,19 @@ const sub = (r: (typeof sections)[number]['rows'][number]) =>
                     <span class="label muted">{sub(r)}</span>
                   </div>
                 </th>
-                <td class="v" data-label={profile.columns.state(place.name)}>
-                  {r.value ? <span data-alt={show(r.chart, r.value).alt}>{show(r.chart, r.value).text}</span> : <span class="muted">No data</span>}
-                  {r.value?.note && <span class="muted note">{r.value.note}</span>}
+                <td class="v" data-label={profile.columns.state(place.name)} aria-describedby={r.stateRef?.id} aria-label={r.value ? undefined : 'No data'}>
+                  {r.value ? <span data-alt={show(r.chart, r.value).alt}>{show(r.chart, r.value).text}</span> : <span class="muted">–</span>}{r.stateRef && <sup aria-hidden="true">{r.stateRef.n}</sup>}
                 </td>
-                <td class="i" data-label={profile.columns.india}>
-                  {r.data.india && !r.spec.noIndia ? <span data-alt={show(r.chart, r.data.india).alt}>{show(r.chart, r.data.india).text}</span> : <span class="muted">–</span>}
-                  {r.spec.indiaNote && <span class="muted note">{r.spec.indiaNote}</span>}
+                <td class="i" data-label={profile.columns.india} aria-describedby={r.indiaRef?.id} aria-label={r.spec.noIndia ? 'Not applicable' : r.data.india?.y == null ? 'No data' : undefined}>
+                  {r.data.india?.y != null && !r.spec.noIndia ? <span data-alt={show(r.chart, r.data.india).alt}>{show(r.chart, r.data.india).text}</span> : <span class="muted">–</span>}{r.indiaRef && <sup aria-hidden="true">{r.indiaRef.n}</sup>}
                 </td>
-                <td class="r" data-label={profile.columns.rank}>{r.rank ? rankText(r.rank) : <span class="muted">–</span>}</td>
+                <td class="r" data-label={profile.columns.rank} aria-label={r.rank ? undefined : 'Not ranked'}>{r.rank ? rankText(r.rank) : <span class="muted">–</span>}</td>
                 <td class="strip-col"><Strip row={r} /></td>
               </tr>
             ))}
           </tbody>
         </table>
+        <TableNotes prefix={notes.prefix} notes={notes.notes} />
         <p class="foot muted">{sec.footnote} {profile.checked(formatDate(latestChecked(rows.map((r) => r.chart))))}</p>
       </div>
     </section>
@@ -121,8 +131,8 @@ const sub = (r: (typeof sections)[number]['rows'][number]) =>
       <p class="label muted">{profile.gaps.eyebrow}</p>
       <h2 class="display" id="gaps-h">{profile.gaps.heading(place.name)}</h2>
       <dl>
-        {missing.map(({ t, r }) => (
-          <div><dt class="label">{t.name}: {r.label}</dt><dd>{profile.noData(place.name)} in {r.chart.title.replace(/,? [^,]*$/, '')}.</dd></div>
+        {missing.map(({ topic, measures }) => (
+          <div><dt class="label">{topic}</dt><dd>{measures.join('; ')}</dd></div>
         ))}
         {profile.gaps.rows.map((g) => (
           <div><dt class="label">{g.heading}</dt><dd>{g.body}</dd></div>
@@ -287,10 +297,6 @@ const sub = (r: (typeof sections)[number]['rows'][number]) =>
   td {
     vertical-align: middle !important;
   }
-  .note {
-    display: block;
-    font-size: 13px;
-  }
   .foot {
     margin-top: 12px;
     font-size: 13px;
@@ -343,6 +349,7 @@ const sub = (r: (typeof sections)[number]['rows'][number]) =>
   }
   /* Tablets: the strip plot goes, so the table fits without a sideways scroll. */
   @media (max-width: 900px) {
+    .key span:not(.ranks),
     .strip-col {
       display: none;
     }
@@ -417,10 +424,6 @@ const sub = (r: (typeof sections)[number]['rows'][number]) =>
     .i::before,
     .r::before {
       margin-bottom: 9px;
-    }
-    .note {
-      font-size: 12px;
-      line-height: 17px;
     }
     .tags {
       flex-wrap: nowrap;

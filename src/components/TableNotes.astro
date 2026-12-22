@@ -1,0 +1,34 @@
+---
+interface Props {
+  prefix: string
+  notes: string[]
+  missing?: boolean
+}
+const { prefix, notes, missing } = Astro.props
+---
+
+{(missing || notes.length > 0) && (
+  <div class="table-notes">
+    {missing && <span>– No data</span>}
+    {notes.map((note, i) => <span id={`${prefix}-note-${i + 1}`}><sup aria-hidden="true">{i + 1}</sup>{note}</span>)}
+  </div>
+)}
+
+<style>
+  .table-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 20px;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--slate);
+  }
+  sup, :global(.ruled sup) {
+    color: var(--slate);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 0;
+    margin-inline: 3px;
+  }
+</style>

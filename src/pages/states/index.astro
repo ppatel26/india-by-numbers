@@ -7,7 +7,8 @@ import { placed } from '~/content'
 import { renderTiles } from '~/lib/charts/states'
 import { byState, statesOf } from '~/lib/charts/model'
 import { places } from '~/lib/geography'
-import { sourceLine } from '~/lib/sources'
+import { sourceBrief } from '~/lib/sources'
+import { formatDate } from '~/lib/period'
 import { checkedOf } from '~/lib/site'
 
 const maps = states.map.measures.map((m, i) => {
@@ -42,7 +43,7 @@ const groups = [
         <div class="w-wide" set:html={renderTiles(x.chart, 'wide').html} />
         <div class="w-narrow" set:html={renderTiles(x.chart, 'narrow').html} />
         {x.chart.note && <p class="note">Note: {x.chart.note}</p>}
-        <figcaption class="note">{sourceLine(x.chart.sources, true, checkedOf(x.chart))}</figcaption>
+        <figcaption class="note"><a href={`/charts/${x.slug}/#sources`}>{sourceBrief(x.chart.sources)}</a> · Checked {formatDate(checkedOf(x.chart))}</figcaption>
       </figure>
     ))}
   </section>

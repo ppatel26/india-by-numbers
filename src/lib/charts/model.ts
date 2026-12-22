@@ -77,6 +77,9 @@ export interface StateData {
   values: StateValue[]
 }
 
+/** SRS gives a pooled period instead of the row year for small states and UTs. */
+export const estimatePeriod = (pt?: Point) => pt?.row.estimate_basis?.split(' ').at(-1)
+
 /**
  * One series of a by-state dots or bars chart as a 'states' chart: for its Map
  * tab, and for state pages. Default: the mapped series, else the sort series, else the last.
@@ -93,7 +96,6 @@ export function asStates(chart: Of<'dots'> | Of<'bars'>, key?: string): Of<'stat
     scale: map?.scale,
     better: map?.better,
     short: s.label,
-    missing: chart.kind === 'dots' ? chart.missing : undefined,
   }
 }
 

@@ -3,6 +3,9 @@ import { charts, placed } from '~/content'
 import { renderPlot, viewsOf } from '~/lib/charts'
 import { byState, statesOf } from '~/lib/charts/model'
 import { flagged, surveyGuide, warningKey } from '~/lib/charts/survey'
+import { tableOf } from '~/lib/charts/table'
+import { row, standfirst } from '~/lib/profile'
+import { answerOf } from '~/lib/metadata'
 
 const chart = (slug: string) => placed(slug).chart
 
@@ -53,6 +56,26 @@ describe('tile maps', () => {
 })
 
 describe('survey comparisons', () => {
+  it('compares infant mortality only within each reporting period', () => {
+    const spec = { chart: 'infant-mortality-by-state', label: 'Infant mortality' }
+    const c = chart(spec.chart)
+    const map = renderPlot(c, 'map', 'narrow').html
+    const tile = (slug: string) => map.split(`data-geo="${slug}"`)[1]!.split('</a>')[0]!
+    expect(tile('goa')).toContain('three-year pooled 2022-24')
+    expect(tile('goa')).not.toContain('below India')
+    expect(tile('kerala')).toContain('16 below India')
+    expect(answerOf(c)).toBeUndefined()
+    const table = tableOf(c)
+    expect(table.columns).toEqual(['State or UT', 'per 1,000', 'Period'])
+    expect(table.rows.find(r => r.key === 'goa')!.cells[1]!.raw).toBe('2022-24')
+    const goa = row(spec, 'goa')
+    const kerala = row(spec, 'kerala')
+    expect(goa.rank?.of).toBe(15)
+    expect(kerala.rank?.of).toBe(21)
+    expect(standfirst(goa, 'Goa')).toMatch(/^In 2022-24, 7 .*first birthday\.$/)
+    expect(standfirst(kerala, 'Kerala')).toContain('against 24 across India')
+  })
+
   it('keeps the published relative standard errors aligned with dot series and states', () => {
     const guide = surveyGuide(chart('household-spending-by-state'))!
     expect(guide.labels).toEqual(['Rural', 'Urban'])

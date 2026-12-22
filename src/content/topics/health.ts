@@ -1129,8 +1129,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How does health differ across the states?',
-      lede: 'A baby born in Chhattisgarh is four and a half times as likely to die before age one as a baby born in Kerala: 36 per 1,000 against 8.',
+      title: 'How do infant and maternal mortality vary by state?',
+      lede: 'For infant deaths, the SRS reports 2024 alone for 21 states and UTs. For the other 15, it pools births and deaths across 2022-24. Compare rates within each group.',
       blocks: [
         {
           chart: {
@@ -1140,8 +1140,10 @@ const topic: Topic = {
             subtitle: 'Deaths before age one, 36 states and UTs. Smaller states and UTs: 2022-24.',
             related: ['infant-mortality', 'birth-death-rates-by-state'],
             punches: { office: 'ORGI', unit: 'per 1,000', period: '2024' },
+            tableCopy: { unit: 'deaths per 1,000 live births' },
+            coverage: '2024 or 2022–24 pooled',
             status: ['Survey estimate'],
-            note: "Compare each state with its own group. Manipur's rate of 2 deaths per 1,000 live births rests on a small sample.",
+            note: 'Compare rates within each period. Manipur’s estimates rest on just 130 SRS sample units.',
             sources: [withTable(SRS_BULLETIN_2024, 'Table 1')],
             format: { decimals: 0 },
             // LATER: the board draws pooled (2022-24) rates with a dotted tile edge, from `estimate_basis`.
@@ -1150,6 +1152,7 @@ const topic: Topic = {
             open: 'map',
             scale: 'seq',
             better: 'low',
+            noRank: true,
             short: 'Infant mortality',
             know: [
               'The infant mortality rate counts deaths before age one for every 1,000 live births.',
@@ -1167,16 +1170,17 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Uttar Pradesh had the highest maternal mortality ratio in 2022-24, at 154 per {{100000 plain 0}} live births. Kerala had the lowest, at 24.' },
+        { text: 'For maternal deaths, every state estimate covers 2022-24. Kerala and Tamil Nadu were just one death apart per {{100000 plain 0}} live births, well within the survey’s margin of error.' },
         {
           chart: {
             kind: 'states',
             slug: 'maternal-mortality-by-state',
             title: 'Maternal mortality by state, 2022-24',
-            subtitle: 'Deaths from pregnancy or childbirth, 19 states. The chart shows 95% confidence intervals.',
+            subtitle: 'Deaths from pregnancy or childbirth per 100,000 live births in 19 states.',
             punches: { office: 'ORGI', unit: 'per 1,00,000', period: '2022-24' },
             status: ['Survey estimate'],
-            note: 'SRS groups the other states and UTs into one ratio. The intervals are wide: small gaps may not be real.',
+            note: 'The bar chart’s whiskers show 95% confidence intervals. SRS groups the remaining states and UTs together.',
+            tableCopy: { note: 'SRS groups the remaining states and UTs together.' },
             sources: [withTable(SRS_MMR_2022_24, 'Table 1')],
             format: { decimals: 0 },
             // Whiskers show the 95% confidence interval SRS publishes for each state.

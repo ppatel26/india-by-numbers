@@ -39,7 +39,7 @@ export interface ProfileSection {
   /** Measure rows, in order. Values come from the topic's by-state charts. */
   measures: readonly MeasureRow[]
   /** Footnote under the rows; the "Checked" date is appended. */
-  footnote: string
+  footnote?: string
 }
 
 export interface StateProfile {
@@ -47,11 +47,10 @@ export interface StateProfile {
   onThisPage: (n: number) => string
   picker: string
   locator: string
-  stripKey: { heading: string; india: string; others: string; ends: string }
+  stripKey: { heading: string; india: string; others: string; ends: string; ranks: string }
   columns: { measure: string; state: (state: string) => string; india: string; rank: string; strip: string }
   seeAll: (topic: string) => string
   checked: (date: string) => string
-  noData: (state: string) => string
   sections: readonly ProfileSection[]
   gaps: {
     eyebrow: string
@@ -71,12 +70,12 @@ const stateProfile: StateProfile = {
     india: 'India',
     others: 'Each other state and UT with data',
     ends: 'Ends show the lowest and highest values.',
+    ranks: 'A dash means no figure or rank. Ranks include only states and UTs with data.',
   },
   // Ledger column headings.
   columns: { measure: 'Measure', state: (state) => state, india: 'India', rank: 'Rank', strip: 'Among states and UTs' },
   seeAll: (topic) => `See all ${topic} charts`,
   checked: (date) => `Checked ${date}.`,
-  noData: (state) => `No data for ${state}`,
   sections: [
     {
       topic: 'prices',
@@ -86,7 +85,6 @@ const stateProfile: StateProfile = {
         { label: 'Inflation, rural', chart: 'cpi-inflation-by-state', pick: { where: { sector: 'rural' } } },
         { label: 'Inflation, urban', chart: 'cpi-inflation-by-state', pick: { where: { sector: 'urban' } } },
       ],
-      footnote: 'Ranks count only states and UTs with data.',
     },
     {
       topic: 'economy',
@@ -98,7 +96,7 @@ const stateProfile: StateProfile = {
         { label: 'Workers in small firms', chart: 'small-firm-workers-by-state' },
       ],
       footnote:
-        "Ranks count only states and UTs with data. State accounts are on base 2011-12, so they aren't comparable with India's GDP figures on base 2022-23. Factory jobs (ASI) and small-firm workers (ASUSE) come from different surveys, so don't add them.",
+        'Do not compare state accounts (base 2011-12) with GDP on base 2022-23. Factory jobs and small-firm workers come from different surveys. Do not add them.',
     },
     {
       topic: 'population',
@@ -109,7 +107,7 @@ const stateProfile: StateProfile = {
         { label: 'Sex ratio at birth', chart: 'sex-ratio-at-birth-by-state', series: '2022-24' },
         { label: 'People living in towns', chart: 'urban-share-by-state' },
       ],
-      footnote: 'Ranks count only states and UTs with data. SRS figures are sample estimates.',
+      footnote: 'SRS figures are sample estimates.',
     },
     {
       topic: 'jobs',
@@ -121,7 +119,7 @@ const stateProfile: StateProfile = {
         { label: "Women's unpaid domestic and care work", chart: 'women-unpaid-work-by-state' },
       ],
       footnote:
-        "Ranks count only states and UTs with data. Annual rates use usual status (ps+ss). Monthly rates use current weekly status, so they aren't comparable with annual rates. Unpaid work is minutes a day from the Time Use Survey 2024.",
+        'Annual rates use usual status (ps+ss). Do not compare them with monthly rates, which use current weekly status. Unpaid work is in minutes per day (Time Use Survey 2024).',
     },
     {
       topic: 'living-standards',
@@ -136,7 +134,7 @@ const stateProfile: StateProfile = {
         { label: 'Rural households in debt', chart: 'household-debt-by-state', series: 'rural' },
       ],
       footnote:
-        'Ranks count only states and UTs with data. All values are survey estimates. Spending is in rupees at current prices, without imputation for free items (HCES 2023-24). Households in debt are as on 30 June 2018 (AIDIS 2019), when Jammu and Kashmir included Ladakh. Small states and UTs have small samples and wide errors.',
+        'HCES 2023-24 measures spending at current prices and excludes the value of free items. AIDIS 2019 measures debt on 30 June 2018, when Jammu and Kashmir included Ladakh. Small samples make estimates less precise in small states and UTs.',
     },
     {
       topic: 'agriculture',
@@ -148,7 +146,7 @@ const stateProfile: StateProfile = {
         { label: 'Wheat yield, kg per hectare', chart: 'wheat-yield-by-state', series: '2024-25' },
       ],
       footnote:
-        'Ranks count only states with data. Income, debt and loans are survey estimates for rural agricultural households, from NSS round 77: income for July 2018 to June 2019 at current prices, debt for 2019, with Jammu and Kashmir including Ladakh, and no value for Goa and the UTs, including Delhi. Wheat yield is for 2024-25, from Agricultural Statistics at a Glance 2024-25 (DA&FW).',
+        'NSS round 77 covers rural agricultural households. Income is at current prices for July 2018 to June 2019. Debt and loans are for 2019. Wheat yield comes from Agricultural Statistics at a Glance 2024-25.',
     },
     {
       topic: 'health',
@@ -163,7 +161,7 @@ const stateProfile: StateProfile = {
         { label: 'Deaths registered', chart: 'registration-of-births-and-deaths-by-state', series: 'deaths' },
         { label: 'People with a disability', chart: 'disability-by-state' },
       ],
-      footnote: 'Ranks count only states and UTs with data. SRS, NFHS and NSS figures are survey estimates. Infant mortality is a 2022-24 average for smaller states and UTs and a 2024 value for the others, so ranks mix the two. Deaths registered is a share of the deaths ORGI estimates, and ORGI caps it at 100%.',
+      footnote: 'SRS, NFHS and NSS figures are survey estimates. Infant mortality ranks cover only places with the same reporting period. India has a rate for 2024 only. ORGI caps registered deaths at 100% of estimated deaths.',
     },
     {
       topic: 'education',
@@ -176,13 +174,13 @@ const stateProfile: StateProfile = {
         { label: 'Spending per school student', chart: 'school-spending-by-state' },
         { label: 'Students in government schools', chart: 'government-school-share-by-state' },
       ],
-      footnote: 'Ranks count only states and UTs with data. A gross enrolment ratio can pass 100 when pupils outside the age group enrol. NSS values are survey estimates, with wide errors in small states and UTs.',
+      footnote: 'Gross enrolment can exceed 100% when pupils outside the age group enrol. NSS estimates are less precise in small states and UTs.',
     },
     {
       topic: 'science-and-technology',
       heading: 'Science and technology',
       measures: [{ label: 'Patent applications by Indian applicants', chart: 'patent-applications-by-state' }],
-      footnote: 'A count, not a rate: states with more people and more firms file more. 2024-25, all routes, by the address of the Indian applicant. Lakshadweep has no value.',
+      footnote: 'Counts cover all filing routes by applicant address. Larger states tend to file more applications.',
     },
     {
       topic: 'elections',
@@ -192,7 +190,6 @@ const stateProfile: StateProfile = {
         { label: "Women's turnout", chart: 'lok-sabha-turnout-by-state', pick: { where: { series: 'turnout_women' } }, indiaNote: 'India excl. Surat' },
         { label: "'None of the above' votes", chart: 'nota-share-by-state' },
       ],
-      footnote: 'Ranks count only states and UTs with data.',
     },
     {
       topic: 'crime-and-justice',
@@ -210,7 +207,7 @@ const stateProfile: StateProfile = {
         { label: 'Cases pending in district courts', chart: 'district-court-pendency-by-state' },
       ],
       footnote:
-        'Ranks count only states and UTs with data. Recorded crime rows have no rank: a higher recorded rate can mean better registration, not more crime, and NCRB says states should not be compared on crime figures alone. Crimes against Scheduled Castes and Scheduled Tribes are per lakh people of each group at Census 2011. Prisons as on 31 Dec 2024. Pending cases are a count on 30 Jul 2026, not a rate.',
+        'We omit crime ranks because better registration can raise recorded rates. Rates for Scheduled Castes and Scheduled Tribes use each group’s 2011 Census population. Prison figures are for 31 Dec 2024. Pending cases are counts on 30 Jul 2026.',
     },
     {
       topic: 'transport',
@@ -222,7 +219,7 @@ const stateProfile: StateProfile = {
         { label: 'Households that made an overnight trip', chart: 'overnight-trip-households-by-state' },
       ],
       footnote:
-        "Ranks count only states and UTs with data. Road deaths are deaths within 30 days of the accident, from police records, so a low value can mean fewer records as well as fewer deaths. The two-wheeler share is a survey estimate, with wide errors in small states and UTs. The overnight trip share is a survey estimate from the tourism survey, which isn't comparable with the travel survey.",
+        'Police records cover deaths within 30 days of a crash. Underreporting can lower the count. Two-wheeler estimates are less precise in small states and UTs. Do not compare overnight trips from the tourism survey with the travel survey.',
     },
     {
       topic: 'climate',

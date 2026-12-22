@@ -17,14 +17,20 @@ export function picksOf(chart: Chart): Pick[] {
 }
 
 /** The periods a chart covers, from the period column of every row it reads. */
-export function dateRange(p: Placed): string {
-  const rows = picksOf(p.chart).flatMap((k) => select(k))
+export function dateRange(p: { chart: Chart }): string {
+  return observationRange(p.chart).label
+}
+
+export function observationRange(chart: Chart) {
+  const rows = picksOf(chart).flatMap((k) => select(k))
   const periods = [...new Set(rows.map((r) => r.period ?? r.date ?? r.effective_date).filter((x): x is string => !!x))]
-  if (periods.length === 0) return p.chart.punches.period
+  if (periods.length === 0) return { count: 0, label: chart.punches.period }
   const sorted = periods.map((x) => ({ x, t: safeT(x) })).sort((a, b) => a.t - b.t)
   const label = (x: string) => (Number.isNaN(safeT(x)) ? x : parsePeriod(x, yyMmOf(periods)).label)
-  if (sorted.length <= 3) return sorted.map((s) => label(s.x)).join(', ')
-  return `${label(sorted[0]!.x)} to ${label(sorted.at(-1)!.x)}`
+  return {
+    count: sorted.length,
+    label: sorted.length <= 3 ? sorted.map((s) => label(s.x)).join(', ') : `${label(sorted[0]!.x)} to ${label(sorted.at(-1)!.x)}`,
+  }
 }
 
 const safeT = (x: string): number => {
@@ -96,6 +102,7 @@ const trimAtWord = (text: string, max: number): string => {
  * Undefined for chart kinds with no single latest value.
  */
 export function answerOf(chart: Chart): string | undefined {
+  if (chart.kind === 'states' && chart.noRank) return undefined
   if (byState(chart)) {
     // Each measure a by-state chart draws, keeping only the chronologically latest period.
     const series = chart.kind === 'dots' || chart.kind === 'bars' ? chart.series.filter((s) => !s.hidden) : [undefined]

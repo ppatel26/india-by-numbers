@@ -6,7 +6,7 @@
 import TileNav from '../TileNav.astro'
 import type { Home } from '~/content/pages/home'
 import { placed } from '~/content'
-import { byState, show, statesOf } from '~/lib/charts/model'
+import { byState, estimatePeriod, show, statesOf } from '~/lib/charts/model'
 import { place, places } from '~/lib/geography'
 import { rankIn, rankText } from '~/lib/profile'
 
@@ -45,7 +45,9 @@ const sentence = (slug: string): string => {
         <div class="pair">
           <div class="per-state">
             {data.values.map((v) =>
-              v.pt?.y != null ? (
+              estimatePeriod(v.pt) !== estimatePeriod(data.india) ? (
+                <p class="bar-row" data-geo={v.place.slug}><span class="muted">{estimatePeriod(v.pt)} only</span></p>
+              ) : v.pt?.y != null ? (
                 <p class="bar-row" data-geo={v.place.slug}><span class="bar state" style={share(v.pt.y)}></span><strong data-alt={show(chart, v.pt).alt}>{show(chart, v.pt).text}</strong></p>
               ) : (
                 <p class="bar-row" data-geo={v.place.slug}><span class="muted">No data</span></p>

@@ -113,6 +113,8 @@ export interface Breakpoint {
 /** One small multiple: a group of series keys, with its own label, and optionally its own scale. */
 export interface Panel {
   label: string
+  /** Short measure name when the table prints full counts or puts units in cells. */
+  tableLabel?: string
   series: readonly string[]
   /** This panel gets its own value scale (and its first series' units). */
   own?: boolean
@@ -155,8 +157,18 @@ interface ChartBase {
   /** Optional search description for the chart's own page and Dataset JSON-LD; overrides descriptionOf(). */
   seoDescription?: string
   subtitle: string
+  /** Replace plot instructions in the table. An empty string hides the line. */
+  tableCopy?: {
+    subtitle?: string
+    note?: string
+    unit?: string
+    /** Short versions of source notes. Unrecognised notes appear in full. */
+    footnotes?: Readonly<Record<string, string>>
+  }
   /** Hallmark punches: office, unit, period. */
   punches: { office: string; unit: string; period: string }
+  /** Use when the row dates alone do not describe all reporting periods. */
+  coverage?: string
   status?: readonly Status[]
   note?: string
   sources: readonly Source[]

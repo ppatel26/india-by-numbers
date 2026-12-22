@@ -53,26 +53,28 @@ export function surveyGuide(chart: Chart) {
   const rows = places.filter(p => errors.some(e => e.has(p.slug))).map(p => ({
     name: p.name, values: errors.map(e => e.get(p.slug)),
   })).sort((a, b) => a.name.localeCompare(b.name))
-  let note = 'State margins of error are not shown.'
+  let note = 'Small differences may reflect sampling error. State margins are not shown.'
+  let tableNote: string | undefined
   if (rows.length) {
     note = 'Higher relative standard errors mean less precise estimates.'
     if (chart.kind === 'dots') {
       const largest = rows.flatMap(row => row.values.flatMap((value, i) =>
         value ? [{ value, name: row.name, series: series[i]!.label }] : [],
       )).sort((a, b) => Number(b.value) - Number(a.value))[0]!
-      note += ` The largest reported here is ${largest.value}% (${largest.name}, ${largest.series}).`
+      note += ` Highest: ${largest.value}% (${largest.name}, ${largest.series}).`
     }
     if (chart.slug === 'household-debt-by-state') note += ` Errors cover only ${rows.length} major states.`
   } else if (chart.kind === 'states' && chart.data.interval) {
-    note = 'Whiskers show 95% confidence intervals. See the table for bounds.'
+    note = chart.note ?? 'Whiskers show 95% confidence intervals.'
+    tableNote = 'Overlapping 95% confidence intervals can make rankings uncertain.'
   } else if (['school-spending-by-state', 'government-school-share-by-state', 'private-coaching-by-state'].includes(chart.slug)) {
     note = 'MoSPI did not design this survey for state estimates.'
   } else if (chart.slug === 'infant-mortality-by-state' || chart.slug === 'birth-death-rates-by-state') {
     note = 'Manipur’s estimates rest on just 130 SRS sample units.'
   } else if (chart.slug === 'facility-births-by-state') {
-    note = 'The NFHS-6 fact sheets give percentages for both rounds, not the unweighted number of births behind each state estimate. Counts of households or women interviewed cannot substitute for births.'
+    note = 'The NFHS-6 fact sheets omit the unweighted number of births for both rounds.'
   } else if (chart.slug === 'stunting-by-state') {
     note = 'Andaman and Nicobar Islands and Lakshadweep have small samples.'
   }
-  return { note, rows, labels: series.map(s => s.label) }
+  return { note, tableNote, rows, labels: series.map(s => s.label) }
 }

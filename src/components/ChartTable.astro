@@ -4,6 +4,8 @@ import { heat, pinOf, sortOf, tableOf } from '~/lib/charts/table'
 import { fmt } from '~/lib/format'
 import { colorVar, textOn } from '~/lib/tokens'
 import { isPlace } from '~/lib/geography'
+import { chartNotes } from '~/lib/table-notes'
+import TableNotes from './TableNotes.astro'
 
 interface Props {
   chart: Chart
@@ -11,6 +13,7 @@ interface Props {
 const { chart } = Astro.props
 const t = tableOf(chart)
 const sort = sortOf(chart, t)
+const notes = chartNotes(chart.slug, t, chart.tableCopy?.footnotes)
 // "Rank (of 35)": the count hides on phones, so the header fits on one line. Screen readers still hear it.
 const label = (c: string) => c.match(/^(Rank)( \(of \d+\))$/)
 const bins = chart.kind === 'table' ? chart.bins : undefined
@@ -30,26 +33,39 @@ const legend = bins?.map((e, i, all) => ({ fill: heat(bins, e), label: i === all
   <table class="ruled">
     <caption class="visually-hidden">{chart.title}</caption>
     <thead>
-      <tr>{t.columns.map((c, i) => <th scope="col" class:list={{ num: i > 0 }} data-sort={sort[i]?.first}>{(() => {
+      <tr>{t.columns.map((c, i) => <th scope="col" class:list={{ num: i > 0 }} data-sort={sort[i]?.first} aria-describedby={notes.columns[i]?.id}>{(() => {
         const m = label(c)
         const text = m ? <>{m[1]}<span class="of">{m[2]}</span></> : c
-        return sort[i] ? <button type="button">{text}</button> : text
+        const marker = notes.columns[i] && <sup aria-hidden="true">{notes.columns[i].n}</sup>
+        return sort[i] ? <button type="button">{text}{marker}</button> : <>{text}{marker}</>
       })()}</th>)}</tr>
     </thead>
     <tbody>
-      {t.rows.map((r, j) => (
-        <tr data-geo={isPlace(r.key) || r.key === 'india' ? r.key : undefined} data-pin={pinOf(chart, r.key)}>
-          <th scope="row" data-key={sort[0]?.keys[j]}>{isPlace(r.key) ? <a href={`/states/${r.key}/`}>{r.head}</a> : r.head}</th>
-          {r.cells.map((c, i) => (
-            <td class="num" data-key={sort[i + 1]?.keys[j]} data-alt={c.shown.alt} style={c.fill && `background:${colorVar(c.fill)};color:${textOn(c.fill)}`}>{c.shown.text}</td>
-          ))}
-        </tr>
-      ))}
+      {t.rows.map((r, j) => {
+        const { head, cells } = notes.rows[j]!
+        return (
+          <tr data-geo={isPlace(r.key) || r.key === 'india' ? r.key : undefined} data-pin={pinOf(chart, r.key)}>
+            <th scope="row" data-key={sort[0]?.keys[j]} aria-describedby={head?.id}>
+              {isPlace(r.key) ? <a href={`/states/${r.key}/`}>{r.head}</a> : r.head}{head && <sup aria-hidden="true">{head.n}</sup>}
+            </th>
+            {r.cells.map((c, i) => (
+              <td class="num" data-key={sort[i + 1]?.keys[j]} aria-label={c.empty} aria-describedby={cells[i]?.id}
+                style={c.fill && `background:${colorVar(c.fill)};color:${textOn(c.fill)}`}>
+                {c.shown.alt ? <span data-alt={c.shown.alt}>{c.shown.text}</span> : c.shown.text}{cells[i] && <sup aria-hidden="true">{cells[i].n}</sup>}
+              </td>
+            ))}
+          </tr>
+        )
+      })}
     </tbody>
   </table>
 </div>
+<TableNotes prefix={notes.prefix} notes={notes.notes} missing={notes.missing} />
 
 <style>
+  td[aria-label] {
+    color: var(--slate);
+  }
   .heat-key {
     display: flex;
     flex-wrap: wrap;
