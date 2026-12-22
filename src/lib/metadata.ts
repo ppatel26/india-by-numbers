@@ -6,7 +6,7 @@ import { latest, select, type Point } from './data'
 import { INDIA, places, type Place } from './geography'
 import { formatDate, parsePeriod, yyMmOf } from './period'
 import { SITE, checkedOf } from './site'
-import { releasedText } from './sources'
+import { newer, releasedText } from './sources'
 
 /** Every pick a chart reads. */
 export function picksOf(chart: Chart): Pick[] {
@@ -58,7 +58,7 @@ export function nextReleaseText(chart: Chart): string {
 
 /** The latest release among a chart's sources. */
 export const latestSource = (chart: Chart): Source | undefined =>
-  [...chart.sources].filter((s) => /^\d{4}/.test(s.released)).sort((a, b) => b.released.localeCompare(a.released))[0] ?? chart.sources[0]
+  chart.sources.reduce<Source | undefined>((a, s) => (!a || newer(s, a) ? s : a), undefined)
 
 /** A row's own period ("2024", "2022-24"), as a label. */
 const periodLabel = (p: string | undefined): string | undefined => {

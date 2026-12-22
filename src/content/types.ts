@@ -37,6 +37,12 @@ export interface Source {
   /** Publisher release date: YYYY-MM-DD; YYYY-MM or YYYY when the publisher gives no day; or 'not stated'. */
   released: string
   url: string
+  /**
+   * This release carries the chart's newest figures, though the publisher states no date for it.
+   * Short source lines and "Latest release" then give no date, so an older dated release of the same
+   * publisher doesn't pass for the date of the latest data.
+   */
+  newest?: true
 }
 
 /** Select rows from one CSV in research/data. */

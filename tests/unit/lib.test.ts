@@ -10,6 +10,8 @@ import { EMBLEM_ALT, hasEmblem } from '~/lib/emblems'
 import { both, compactNumber, fmt, formatNumber, ordinal } from '~/lib/format'
 import { formatDate, longPeriod, parsePeriod, yyMmOf } from '~/lib/period'
 import { match, normalise, SYNONYMS, type Entry } from '~/lib/search'
+import { sourceBrief } from '~/lib/sources'
+import { latestSource } from '~/lib/metadata'
 
 describe('formatNumber', () => {
   it('keeps the publisher digits', () => {
@@ -163,5 +165,21 @@ describe('prose counts', () => {
     expect(proseHtml(s)).toContain('India&#39;s <span data-alt="121.09 crore">1.211 billion</span> people &amp; ')
     expect(strayMarker('{{1.2 crores 1}}')).toBe(true)
     expect(strayMarker(s)).toBe(false)
+  })
+})
+
+describe('source dates', () => {
+  // CEA's growth booklet is dated, but the newest figures come from a monthly report with no date.
+  const booklet = { publisher: 'Central Electricity Authority (CEA)', release: 'Growth booklet', released: '2026-09-03', url: '' }
+  const monthly = { publisher: 'Central Electricity Authority (CEA)', release: 'Monthly report', released: 'not stated', url: '' }
+
+  it('gives a publisher the date of its latest dated release', () => {
+    expect(sourceBrief([booklet, monthly])).toBe('Source: CEA (3 Sep 2026)')
+  })
+
+  it('gives no date when the newest figures come from an undated release', () => {
+    const newest = { ...monthly, newest: true as const }
+    expect(sourceBrief([booklet, newest])).toBe('Source: CEA')
+    expect(latestSource({ sources: [booklet, newest] } as never)?.release).toBe('Monthly report')
   })
 })

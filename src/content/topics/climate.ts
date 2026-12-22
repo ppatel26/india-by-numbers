@@ -67,6 +67,8 @@ const CEA_CAPACITY: Source = {
   release: 'Installed Capacity reports, March editions 2014 to 2026 and the report as on 30 Nov 2026',
   released: 'not stated',
   url: 'https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003&subSubHeadingId=10014&lang=en',
+  // The 30 Nov 2026 figures come from this report, not from the growth booklet of 3 Sep 2026.
+  newest: true,
 }
 
 const MNRE_STATES_2026_11: Source = {

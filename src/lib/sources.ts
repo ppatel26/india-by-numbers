@@ -19,13 +19,17 @@ export function sourceLine(sources: readonly Source[], full = true, checked: str
   return `Source${sources.length > 1 ? 's' : ''}: ${list}. Checked ${formatDate(checked)}.`
 }
 
+/** True when `a` is a later release than `b`. A release marked `newest` is later than any other; else a stated date beats none. */
+export const newer = (a: Source, b: Source): boolean =>
+  a.newest || b.newest ? !!a.newest && !b.newest : a.released !== 'not stated' && (b.released === 'not stated' || a.released > b.released)
+
 /** "Sources: ORGI (1 Jun 2022) · NCP, MoHFW (Jul 2020)": one entry per publisher, with its latest release. */
 export function sourceBrief(sources: readonly Source[]): string {
   const latest = new Map<string, Source>()
   for (const s of sources) {
     const name = publisherOf(s.publisher)
     const had = latest.get(name)
-    if (!had || (s.released !== 'not stated' && (had.released === 'not stated' || s.released > had.released))) latest.set(name, s)
+    if (!had || newer(s, had)) latest.set(name, s)
   }
   return `Source${latest.size > 1 ? 's' : ''}: ${[...latest].map(([name, s]) => (s.released === 'not stated' ? name : `${name} (${releasedText(s)})`)).join(' · ')}`
 }
