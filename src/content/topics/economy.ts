@@ -139,8 +139,8 @@ const IMF_IFS: Source = {
 
 const FBIL_ARCHIVE: Source = {
   publisher: 'RBI (FBIL)',
-  release: 'Reference Rate Archive, US dollar, working days 1 Jan to 21 Dec 2026',
-  released: '2026-12-21',
+  release: 'Reference Rate Archive, US dollar, working days 1 Jan to 22 Dec 2026',
+  released: '2026-12-22',
   url: 'https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx',
 }
 
@@ -785,7 +785,7 @@ const topic: Topic = {
       title: 'How many rupees does a US dollar cost?',
       lede: 'A US dollar cost ₹88.31 on average in 2025-26, up from ₹4.76 in 1950. At the end of March 2026 it cost ₹94.65.',
       blocks: [
-        { text: 'On 21 December 2026 a dollar cost ₹92.3532, down from ₹92.3659 on 18 December. On 16 December the rupee was at its strongest since 11 March 2026, when a dollar cost ₹91.9257. For the year, it was weakest on 20 May 2026, at ₹96.8441.' },
+        { text: 'On 22 December 2026 a dollar cost ₹92.6505, up from ₹92.3532 on 21 December. On 16 December the rupee was at its strongest since 11 March 2026, when a dollar cost ₹91.9257. For the year, it was weakest on 20 May 2026, at ₹96.8441.' },
         {
           periods: [
             {
@@ -796,7 +796,7 @@ const topic: Topic = {
                 slug: 'usd-inr-daily',
                 title: 'The rupee in 2026, day by day',
                 subtitle: 'FBIL reference rate on each working day. A higher line means a weaker rupee.',
-                punches: { office: 'FBIL', unit: '₹ per US$', period: '21 DEC 2026' },
+                punches: { office: 'FBIL', unit: '₹ per US$', period: '22 DEC 2026' },
                 sources: [FBIL_ARCHIVE, RBI_HOME],
                 format: { unit: '₹', decimals: 2 },
                 series: [
@@ -809,17 +809,16 @@ const topic: Topic = {
                 ],
                 know: [
                   'The FBIL reference rate is the benchmark rate for the rupee against the US dollar, set by Financial Benchmarks India each working day.',
-                  'A higher value means a weaker rupee: more rupees for one dollar.',
                   'The RBI home page confirms the rate for 15 December 2026, as at 1:00 pm.',
                   'Weekends and market holidays have no rate.',
                 ],
                 processing: [
-                  'Read the US dollar rate for each working day from 1 January to 21 December 2026 in the RBI Reference Rate Archive (source FBIL). pipeline/refresh/refresh.py reads the archive each weekday.',
-                  'Check 15 December 2026 against the "Current Rates" box on the RBI home page, and 7 to 21 December 2026 against a second read of the archive on 22 December 2026.',
+                  'Read the US dollar rate for each working day from 1 January to 22 December 2026 in the RBI Reference Rate Archive (source FBIL). pipeline/refresh/refresh.py reads the archive each weekday.',
+                  'Check 15 December 2026 against the "Current Rates" box on the RBI home page, and 7 to 22 December 2026 against a second read of the archive on 22 December 2026.',
                   "Keep the publisher's four decimals in the data. Days with no rate have no row.",
                 ],
                 checked: '2026-12-22',
-                nextRelease: '2026-12-22 (estimated)',
+                nextRelease: '2026-12-23 (estimated)',
               },
             },
 
@@ -833,7 +832,7 @@ const topic: Topic = {
                 subtitle: 'Monthly average of the daily reference rate. A higher line means a weaker rupee.',
                 punches: { office: 'RBI', unit: '₹ per US$', period: 'DEC 2026' },
                 status: ['Provisional'],
-                note: 'December 2026 covers 1 to 21 December. February 2021 averages only 8 days.',
+                note: 'December 2026 covers 1 to 22 December and can change.',
                 sources: [RBI_ARCHIVE_LONG, FBIL_RATES, FBIL_ARCHIVE],
                 format: { unit: '₹', decimals: 2 },
                 series: [{ key: 'monthly', label: 'Rupees per US dollar', color: 'ink', file: 'economy/usd-inr-monthly.csv' }],
@@ -844,10 +843,9 @@ const topic: Topic = {
                   { series: 'monthly', x: '2026-07' },
                 ],
                 know: [
-                  'Each value is the average of the reference rates for the working days of that month. A higher value means a weaker rupee.',
+                  'Each value is the average of the reference rates for the working days of that month.',
                   'The rupee was strongest in January 2008, at an average of ₹39.37 per dollar, and weakest in July 2026, at ₹95.82.',
                   'RBI set the reference rate until 9 July 2018. Financial Benchmarks India (FBIL) has set it since 10 July 2018.',
-                  'December 2026 is a part month and can change.',
                   'FBIL gives no rate for 1 to 15 February 2021 or for 19 February 2021, so that month averages 8 days.',
                 ],
                 processing: [
@@ -857,7 +855,7 @@ const topic: Topic = {
                   'Check the financial-year average of the daily rates, 1999-00 to 2025-26, against RBI Handbook Table 133. All are within ₹0.08.',
                 ],
                 checked: '2026-12-22',
-                nextRelease: '2026-12-22 (estimated)',
+                nextRelease: '2026-12-23 (estimated)',
               },
             },
             {
