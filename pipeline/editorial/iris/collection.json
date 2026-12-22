@@ -1,0 +1,3048 @@
+[
+  {
+    "id": "002",
+    "slug": "population-pyramid-2026",
+    "sha256": "adcfc0f8625e9a59d37460cdf612a40859f84021e9629104da4cf0b4be57a36a",
+    "verdict": "annotate",
+    "finding": "India’s 2026 projection puts 12.63 crore people in the largest age group, 25–29, compared with 10.87 crore children under five.",
+    "evidence": "Adding both sexes gives 126,286,000 people aged 25–29 and 108,710,000 under five. The next largest group, 20–24, totals 123,529,000.",
+    "reason": "The pyramid shows the narrower base for both sexes, but the projection label sits in the footer. Move it up and add the combined counts for ages 25–29 and under five instead of asking readers to add the two sides.",
+    "rows": [
+      1,
+      5,
+      6,
+      18,
+      22,
+      23
+    ]
+  },
+  {
+    "id": "003",
+    "slug": "population-pyramid",
+    "sha256": "5c0523b73869aa769d22fd8d9c959764f2dde110a90d4df283d5d03e429823aa",
+    "verdict": "annotate",
+    "finding": "In 2011, children aged 10–14 made up 11% of Indians with a stated age and outnumbered under-fives by nearly 2 crore.",
+    "evidence": "The two sexes total 132,709,212 at ages 10–14 and 112,806,778 under five. The 34 records sum to 1,206,365,175 people with a stated age.",
+    "reason": "The original pyramid shows the peak at ages 10–14 on both sides and clearly defines whose ages count. Add the combined 11% share from the stacked bars without giving up the separate scales for boys and girls.",
+    "rows": [
+      1,
+      3,
+      18,
+      20
+    ]
+  },
+  {
+    "id": "005",
+    "slug": "population-pyramid-1951",
+    "sha256": "591566e7dbd1ae61a12a0e17528bb87adb56246fb18385b5b97d32b98c21803f",
+    "verdict": "keep",
+    "finding": "In July 1951, India had 31% more children under five than children aged 5–9.",
+    "evidence": "The totals for both sexes were 54,392,904 and 41,577,421. Dividing the difference by the older group gives 30.8%.",
+    "reason": "The pyramid’s broad base shows the jump from ages 5–9 to under five separately for boys and girls. The stacked bars quantify the jump but make the female shares harder to compare across ages.",
+    "rows": [
+      1,
+      2,
+      18,
+      19
+    ]
+  },
+  {
+    "id": "006",
+    "slug": "fertility-rate-india",
+    "sha256": "0a4dd14bc504f8923485947fede304b65ad7ae1b751b054964eb37fc28db8404",
+    "verdict": "annotate",
+    "finding": "India’s fertility rate fell below the replacement level of 2.1 children per woman in 2020 and reached 1.9 in 2024.",
+    "evidence": "The survey put fertility at 2.1 in 2019, 2.0 in 2020 and 1.9 in 2024. The UN projections for 2025 and 2026 are separate.",
+    "reason": "The original labels the 2026 projection, but the survey line crosses 2.1 almost on top of the 2.0 gridline. Mark 2020 at 2.0 so readers can date the crossing without guessing.",
+    "rows": [
+      70,
+      71,
+      75
+    ]
+  },
+  {
+    "id": "007",
+    "slug": "fertility-rate-by-state-projected",
+    "sha256": "3756b92adc1d6637f48422ad9e25b18e38f049ce5bbeed33f09e795f52f82f6d",
+    "verdict": "annotate",
+    "finding": "The 2026–30 projections assume 2.64 children per woman in Bihar, against 2.12 in Madhya Pradesh and 1.81 across India.",
+    "evidence": "Among the 22 states and union territories shown, Bihar’s assumption exceeds the next highest by 0.52 and the national figure by 0.83.",
+    "reason": "The original’s 2.1 replacement line is more useful than a national line for spotting which states exceed replacement. Label Madhya Pradesh at 2.12 and Bihar at 2.64 to distinguish a narrow margin from a large one.",
+    "rows": [
+      1,
+      10,
+      16
+    ]
+  },
+  {
+    "id": "008",
+    "slug": "fertility-rate-by-state",
+    "sha256": "21a2e1d8d2af2604d2e1ad1b58c9bf3c47162990511e6057d0e463b68e965512",
+    "verdict": "rethink",
+    "finding": "From 2019 to 2024, fertility fell by 0.4 children per woman in Gujarat, twice the national decline of 0.2.",
+    "evidence": "Both started at 2.1. In 2024 the survey estimated 1.7 for Gujarat and 1.9 for India.",
+    "reason": "Sorting the paired dots by 2024 fertility puts Gujarat midway down the chart despite the largest fall. Bars ranked by the fall show twice the national decline at a glance, though the two rates need separate labels.",
+    "rows": [
+      1,
+      7,
+      24,
+      30
+    ]
+  },
+  {
+    "id": "009",
+    "slug": "birth-death-rates-india",
+    "sha256": "e6ab83caf50abc692d7fe7c6e46221442c5499c677e53b1e51a3bfcda255d130",
+    "verdict": "annotate",
+    "finding": "In India, births exceeded deaths by 22 per 1,000 people in 1971 and by 11.9 in 2024.",
+    "evidence": "Subtract the survey death rate from the birth rate: 36.9 − 14.9 = 22.0 in 1971 and 18.3 − 6.4 = 11.9 in 2024.",
+    "reason": "The original separates survey data from projections but labels only the projected endpoints. Add the survey gaps of 22 and 11.9 per 1,000 to show how much the lines converged before the projections begin.",
+    "rows": [
+      22,
+      75,
+      99,
+      152
+    ]
+  },
+  {
+    "id": "010",
+    "slug": "birth-death-rates-by-state-projected",
+    "sha256": "c8d97aa3151461c328ea94acb7038c78110f3e5c70ccc12df0ed5f16da741a38",
+    "verdict": "annotate",
+    "finding": "In 2026–30, births are projected to exceed deaths each year by 16 per 1,000 people in Bihar and 1.5 in Tamil Nadu.",
+    "evidence": "Bihar’s gap is 22.0 − 6.0 = 16.0. Tamil Nadu’s is 10.6 − 9.1 = 1.5. The first is about 10.7 times the second.",
+    "reason": "The original ranks by birth rate, yet Bihar and Tamil Nadu already bookend the chart as they do when ranked by the gap. Label those two spans so readers can compare 16 with 1.5 without subtracting four dot positions.",
+    "rows": [
+      10,
+      22,
+      33,
+      45
+    ]
+  },
+  {
+    "id": "011",
+    "slug": "birth-death-rates-by-state",
+    "sha256": "a8db70c7f68b6328872583dc619f1c44ebf1ee34397db15e7230040eb0205b7d",
+    "verdict": "annotate",
+    "finding": "In 2024, Bihar and Tripura both had 5.9 deaths per 1,000 people, but Bihar had 26.8 births per 1,000 against Tripura’s 15.",
+    "evidence": "The survey estimates give identical death rates. The birth rates differ by 26.8 − 15.0 = 11.8 per 1,000 people.",
+    "reason": "Both plots rank by birth rate, but the original leaves readers to line up two hollow dots many rows apart. Label Bihar and Tripura’s shared estimate of 5.9 and retain the caution about small survey samples.",
+    "rows": [
+      5,
+      26,
+      42,
+      63
+    ]
+  },
+  {
+    "id": "012",
+    "slug": "sex-ratio-at-birth-india",
+    "sha256": "b74829dce1df1ba4b954b1b363a51f4fb865a8c3f69068668f5f9a828a751990",
+    "verdict": "annotate",
+    "finding": "India’s sex ratio at birth rose from a survey low of 880 girls per 1,000 boys in 2003–05 to 918 in 2022–24.",
+    "evidence": "The three-year survey averages rose by 38 girls per 1,000 boys overall, despite a fall from 909 in 2011–13 to 896 in 2015–17.",
+    "reason": "The original’s three-year labels distinguish survey averages from annual estimates better than midpoint years alone. Add the 2003–05 low of 880 beside the trough to give the labelled endpoint of 918 a comparison within the same survey.",
+    "rows": [
+      55,
+      63,
+      67,
+      74
+    ]
+  },
+  {
+    "id": "013",
+    "slug": "sex-ratio-at-birth-by-state-projected",
+    "sha256": "40348eca4e4bbf1faceebd402b0987fa76a2f08d90925f500e2ae464d32569a3",
+    "verdict": "annotate",
+    "finding": "The 2026 projections assume 949 girls per 1,000 boys at birth in Kerala and Chhattisgarh, compared with 882 in Haryana.",
+    "evidence": "The two highest assumptions are 949, or 67 above Haryana’s 882. The national assumption is 905.",
+    "reason": "The original keeps the 1,000 line in view, but its dots leave readers to estimate the tie. Label both 949s and India’s 905 as the ranked plot does.",
+    "rows": [
+      15,
+      21,
+      6,
+      1
+    ]
+  },
+  {
+    "id": "014",
+    "slug": "sex-ratio-at-birth-by-state",
+    "sha256": "40246e81af2b26f487215fe9a4d2dfd9f2e04d6ead5d4ba4708073678b6fc950",
+    "verdict": "rethink",
+    "finding": "From 2018–20 to 2022–24, Gujarat and Uttarakhand had the largest estimated rise in girls born per 1,000 boys: 28 each, versus 11 for India.",
+    "evidence": "Gujarat rose from 877 to 905 and Uttarakhand from 844 to 872. India rose from 907 to 918.",
+    "reason": "The original ranks states by the latest estimate, so Uttarakhand sits last despite tying for the largest rise. Change bars put both gains of 28 together and keep the two estimates alongside.",
+    "rows": [
+      7,
+      30,
+      22,
+      45,
+      1,
+      24
+    ]
+  },
+  {
+    "id": "015",
+    "slug": "sex-ratio-of-registered-births-by-state",
+    "sha256": "6fa2cf2ff0728143643442b376d6229a30c342b23342dd18cca2c66335d216c3",
+    "verdict": "annotate",
+    "finding": "In 2024, Arunachal Pradesh alone among 35 reporting states and UTs registered more girls than boys: 1,050 girls per 1,000 boys.",
+    "evidence": "The next highest ratio was 984 in the Andaman and Nicobar Islands. India recorded 933, excluding Sikkim, which had no figure.",
+    "reason": "The original names every state, which the stacked dots cannot do. Label Arunachal Pradesh at 1,050 as the only point beyond 1,000 and mark Sikkim’s blank row as unavailable.",
+    "rows": [
+      3,
+      30,
+      1,
+      23
+    ]
+  },
+  {
+    "id": "016",
+    "slug": "population-growth-india",
+    "sha256": "520a7342e69953e67689decca0ecdfa1bc0549817715aef7a9fcd511877be9e3",
+    "verdict": "rethink",
+    "finding": "India’s projected annual population growth of 1.096% in 2011–26 was less than half the 1961–71 peak of 2.24%.",
+    "evidence": "Half of 2.24% is 1.12%. The 2001–11 census rate of 1.643% also appears as the projection baseline and is shown once.",
+    "reason": "The original line shows the slowdown, but a point at the end of a period can look like a single year’s rate. Interval bars label the full periods and make the 15-year projection distinct from the census decades.",
+    "rows": [
+      7,
+      11,
+      12,
+      13
+    ]
+  },
+  {
+    "id": "017",
+    "slug": "population-growth-by-state-2026",
+    "sha256": "aa9f3e4559c8e27d34c6cd692f27a0fe1e12fb256abe3106064f0c8d6e6754d3",
+    "verdict": "rethink",
+    "finding": "Uttar Pradesh leads India’s 2011–26 projections for people added, at 4.30 crore, despite a lower growth rate than Bihar’s.",
+    "evidence": "Uttar Pradesh adds 24.2859 − 19.9812 = 4.3047 crore (21.54%). Bihar adds 13.2265 − 10.4099 = 2.8166 crore (27.06%).",
+    "reason": "The map gives 34.26% and 162.52% the same shade and says little about how many people those rates represent. The two bar columns show why Uttar Pradesh adds the most people, at the cost of omitting places outside both top fives.",
+    "rows": [
+      35,
+      6
+    ]
+  },
+  {
+    "id": "018",
+    "slug": "population-growth-by-state",
+    "sha256": "7b32689ffcad750087d0d3bae235f91e07cfc2025d5c30104c3ca4caeac89199",
+    "verdict": "keep",
+    "finding": "Nagaland’s population fell 0.58% from 2001 to 2011, the only decline among 34 states and UTs with data. India grew 17.70%.",
+    "evidence": "Nagaland was below zero. Kerala had the next lowest change, +4.91%. Ladakh and Telangana have no separate figures.",
+    "reason": "The original gives Nagaland its own negative colour band and uses hatching for missing figures. The dots show how far the extremes lie from the rest, but most states lose their names.",
+    "rows": [
+      26,
+      18,
+      1,
+      19,
+      33
+    ]
+  },
+  {
+    "id": "019",
+    "slug": "urban-share-india",
+    "sha256": "704083871a2e62310047fbcf525b107c95393e21b35ac8e95eabbe1c74e5d28e",
+    "verdict": "annotate",
+    "finding": "India’s reported urban share roughly tripled from 10.29% in 1911 to 31.14% in 2011, though the census definition of urban changed.",
+    "evidence": "The census shares give 31.14 ÷ 10.29 = 3.03 times. The 2026 projection is 4.87 percentage points above 2011.",
+    "reason": "The original already separates the projection with a dashed line. Add the two census labels from the new plot and keep the warning that the definition of urban changed.",
+    "rows": [
+      2,
+      12,
+      27
+    ]
+  },
+  {
+    "id": "020",
+    "slug": "urban-share-by-state-2026",
+    "sha256": "68c1cfab64ea11f906c486c86793565837e66fa8782a49a3b546603b685f544c",
+    "verdict": "annotate",
+    "finding": "The 2026 urban share projections put Gujarat and Nagaland just above 50%, and Telangana and Maharashtra just below it.",
+    "evidence": "Gujarat 50.20%, Nagaland 50.13%, Telangana 49.78% and Maharashtra 49.35% all fall within one percentage point of half.",
+    "reason": "The map shows every state, but the 40–60% colour band groups both sides of half together. Call out the two states just above 50% and the two just below rather than dropping the rest of the map.",
+    "rows": [
+      12,
+      26,
+      33,
+      22
+    ]
+  },
+  {
+    "id": "021",
+    "slug": "urban-share-by-state",
+    "sha256": "cf538be587943f80601db4a3a25a77206f3179ae28afcf67f8603502adf82d9e",
+    "verdict": "keep",
+    "finding": "In 2011, 7 of 34 states and UTs with data were majority urban. Mizoram was just above half at 52.11% and Tamil Nadu just below at 48.40%.",
+    "evidence": "Mizoram ranked seventh and Tamil Nadu eighth by urban share. India was 31.14% urban. Ladakh and Telangana have no values.",
+    "reason": "The full ranking lets readers compare every reported share with India’s 31.1% line. The shorter plot makes the 50% split clearer but leaves out 24 places with data.",
+    "rows": [
+      25,
+      32,
+      1,
+      19,
+      33
+    ]
+  },
+  {
+    "id": "022",
+    "slug": "population-projection",
+    "sha256": "89a5d63625c6f20a2c52bfa14dcc52a37e6f0d91bad90fd1d8bcb9a973ac0cdb",
+    "verdict": "annotate",
+    "finding": "India’s projected average annual population gain in 2031–36 is 8.70 million, 52% below the 18.21 million recorded in 2001–11.",
+    "evidence": "The census increase was 182,117,541 people in ten years. The projected increase is 43,513 thousand people in five years. These annual averages do not show individual years.",
+    "reason": "Keep the distinction between census and projection. Show levels so readers can find the projected population in a specific year without reconstructing it from average gains.",
+    "rows": [
+      37,
+      38,
+      21,
+      26
+    ]
+  },
+  {
+    "id": "023",
+    "slug": "indians-abroad",
+    "sha256": "0c5eb2125506394514884cbb9cc87f3984ef07ff7d305cedfd93a40afe81da2a",
+    "verdict": "keep",
+    "finding": "Among people born in India who lived abroad, men outnumbered women by 52.7 lakh in 2024, up from 14.3 lakh in 1990.",
+    "evidence": "Men minus women gives 52,70,641 in 2024 and 14,33,682 in 1990. Both counts rose over the period.",
+    "reason": "The original labels the total, men and women directly, so readers can follow all three trends. The two-line version highlights the widening gap but gives the total only for 2024.",
+    "rows": [
+      16,
+      24,
+      9,
+      17
+    ]
+  },
+  {
+    "id": "024",
+    "slug": "indians-abroad-by-country",
+    "sha256": "cade409b79dfeb8fa05866083741d9530ffee1452446a870a66a2bd3ae3a46e2",
+    "verdict": "annotate",
+    "finding": "In 2024, the UAE counted 32.49 lakh Indian citizens and the US counted 31.65 lakh people born in India, similar totals by different measures.",
+    "evidence": "The UAE count was 32,48,545 and the US count was 31,65,238. The difference was 83,307, but citizenship and birthplace are not equivalent.",
+    "reason": "Both paired plots show the close 2024 counts, and the new labels give exact comparisons in lakh. Both titles need a caveat: the UAE, Saudi Arabia, Kuwait, Oman and Qatar count Indian citizens, while the other five use birthplace.",
+    "rows": [
+      6,
+      9
+    ]
+  },
+  {
+    "id": "025",
+    "slug": "fertility-rate-comparison",
+    "sha256": "42e90afdacc330e947637fce4e68fedf47885129a3fe289f21ab7878e5744427",
+    "verdict": "annotate",
+    "finding": "Fertility rates in India, Nepal and Sri Lanka ranged from 2.54 to 5.21 births per woman in 1990. All three were near 1.98 in 2023.",
+    "evidence": "Nepal, India and Sri Lanka went from 5.211, 4.045 and 2.541 to 1.984, 1.975 and 1.974. The gap narrowed from 2.670 to 0.010 births per woman.",
+    "reason": "The original’s 2.1 line puts the rates in context, but the three dots near 2 are almost indistinguishable. Highlight the three rows together and label how far apart they started.",
+    "rows": [
+      12,
+      9,
+      13,
+      4,
+      1,
+      5
+    ]
+  },
+  {
+    "id": "026",
+    "slug": "cpi-inflation",
+    "sha256": "56848c13ec24470b1b0f7b794cdcbc3f65542452dc9ff51f026700c1a23362ea",
+    "verdict": "annotate",
+    "finding": "India’s consumer inflation rose every month from 2.74% in January 2026 to 6.17% in November.",
+    "evidence": "All 10 changes in the 2024-base series were positive. The rate rose 3.43 percentage points. November is provisional.",
+    "reason": "Keep the original timeline for its RBI target band and base changes. Label the ten consecutive rises that the monthly columns reveal within the steep final stretch.",
+    "rows": [
+      385,
+      387,
+      390,
+      392,
+      394,
+      395
+    ]
+  },
+  {
+    "id": "027",
+    "slug": "cpi-inflation-long-run",
+    "sha256": "7429393306ddbb389f7bd91e274489281f6eaaf802a3dd43614220bb12b11225",
+    "verdict": "annotate",
+    "finding": "In India, inflation for industrial workers went from 2.7 percentage points above the national rate in 2019–20 to 1.2 points below in 2020–21.",
+    "evidence": "Industrial workers versus all India: 7.5% vs 4.8%, then 5.0% vs 6.2%. Gaps are in percentage points.",
+    "reason": "The original shows both inflation rates directly, while the gap bars make the reversal easier to spot. Label the swing from 2.7 points above to 1.2 below where the lines cross in 2020–21.",
+    "rows": [
+      27,
+      41,
+      28,
+      42
+    ]
+  },
+  {
+    "id": "028",
+    "slug": "cpi-inflation-by-state",
+    "sha256": "268a354823e0b8f263c331794b26d01de51707dc582b1a3075ffa12395544029",
+    "verdict": "rethink",
+    "finding": "In November 2026, consumer inflation was 9.13% in Puducherry and 2.80% in Mizoram, against India’s 6.17%.",
+    "evidence": "The highest and lowest rates differed by 6.33 percentage points. 10 of 36 states and union territories exceeded India’s provisional rate.",
+    "reason": "The tile map shows regional patterns, but Uttar Pradesh at 6.24% and Bihar at 6.14% share a colour despite falling on opposite sides of India’s 6.17%. Ranked dots show which ten places exceeded the national rate.",
+    "rows": [
+      28,
+      25,
+      1,
+      35,
+      6
+    ]
+  },
+  {
+    "id": "029",
+    "slug": "cpi-inflation-by-division",
+    "sha256": "a246f5c34e85b8b5132859b3d6b47b9014b13616eecdb786ae90068748b7db40",
+    "verdict": "keep",
+    "finding": "India’s annual inflation in October 2026 was 10.14% for personal care and miscellaneous items and 10.06% for restaurants and accommodation.",
+    "evidence": "The two fastest rises were 0.08 percentage points apart. Food and beverages ranked third at 8.51%.",
+    "reason": "Both charts rank the divisions and label the near tie at the top. The original’s 6.09% all-items line shows which divisions outpaced overall inflation, a more useful comparison than the 10% line.",
+    "rows": [
+      12,
+      11,
+      1
+    ]
+  },
+  {
+    "id": "030",
+    "slug": "cpi-weights-by-division",
+    "sha256": "54a263d24d830200da0886f8143dc4905f3be80bad6ef0c11b9858bab7585348",
+    "verdict": "rethink",
+    "finding": "Food and beverages (36.75%) and housing, water and fuels (17.66%) account for 54.41% of India’s 2024-base CPI basket.",
+    "evidence": "The two largest weights add to 54.41% of the published 100%. The other ten add to 45.59%.",
+    "reason": "The treemap makes food stand out, but leaves no room for the 1.52% recreation weight. Ranked bars label every share, and the strip shows that the two largest divisions together outweigh the other ten.",
+    "rows": [
+      1,
+      4,
+      13
+    ]
+  },
+  {
+    "id": "031",
+    "slug": "cpi-inflation-by-division-2026",
+    "sha256": "38a3a4a4e2f0bd9967da15b1231a3f18df67a44a5fd59ced78d5a75b155266cb",
+    "verdict": "annotate",
+    "finding": "India’s food and beverage inflation overtook overall inflation in February 2026 and reached 8.51% in October, against 6.09% overall.",
+    "evidence": "Food and beverages vs all items: 2.11% vs 2.74% in January, 3.35% vs 3.21% in February. The provisional October gap was 2.42 percentage points.",
+    "reason": "The original keeps the separate food price index, but the three lines nearly merge in February. Label the full food and beverages division at 3.35% against 3.21% overall, as in the wider panels.",
+    "rows": [
+      1,
+      51,
+      2,
+      52,
+      10,
+      60
+    ]
+  },
+  {
+    "id": "032",
+    "slug": "cpi-inflation-by-group-2012",
+    "sha256": "1cf9a05f119359b14408ec436f6cabf10303ad614b737028c2110f3a06b7be82",
+    "verdict": "rethink",
+    "finding": "India’s food and beverage prices fell 1.85% year on year in December 2025 while overall consumer prices rose 1.33%.",
+    "evidence": "December rates: food and beverages −1.85%, fuel and light 1.97%, clothing and footwear 1.44%, urban housing 2.86% and all items 1.33%.",
+    "reason": "The original repeats the all-items line for easy comparison, but squeezes 14 years into each narrow panel. Wider rows make the 2020 gap and periods below zero easier to see, and the December column separates falling food prices from rising prices overall.",
+    "rows": [
+      178,
+      356,
+      707,
+      529,
+      880
+    ]
+  },
+  {
+    "id": "033",
+    "slug": "cpi-inflation-rural-urban",
+    "sha256": "099189536922bafa998129cb7db8b42d96ec3c871ce0b3255be1c0902e8c5311",
+    "verdict": "annotate",
+    "finding": "Rural inflation was higher in 111 of 177 reported months. The widest gap went the other way: urban inflation led by 2.65 points in May 2019.",
+    "evidence": "Rural led in 111 months, urban in 65 and both tied once. Excluding five months with different bases leaves 107 rural leads in 172 months. The sample shows the widest gap and the tie.",
+    "reason": "Iris labels the largest reversal and explains the lockdown gap. Keep the shaded 2013 warning because rural and urban prices used different bases for five months.",
+    "rows": [
+      101,
+      137,
+      287,
+      323
+    ]
+  },
+  {
+    "id": "034",
+    "slug": "repo-rate",
+    "sha256": "4548a1f2c26bf155fac16ce2c55dce6d7a18334774f48f524e47bd48dfe55b88",
+    "verdict": "keep",
+    "finding": "The RBI raised India’s repo rate from 5.25% in December 2025 to 5.50% in October 2026 and 6% on 4 December 2026.",
+    "evidence": "The increases of 0.25 and 0.50 percentage points totalled 0.75 points. The November snapshot repeated October’s rate.",
+    "reason": "The close-up separates the October and December increases, but the original already labels the return to 6%. Its single timeline also shows the 2011 policy change and how long the rate stayed at 4%.",
+    "rows": [
+      69,
+      71,
+      72,
+      73,
+      74
+    ]
+  },
+  {
+    "id": "035",
+    "slug": "gdp-growth-quarterly",
+    "sha256": "62fa70c247714c6bfcbdabcffb44e480d8df98fcb5fb2601085059c319607629",
+    "verdict": "annotate",
+    "finding": "India’s real GDP grew 22.6% in April–June 2021 but was still 5.7% below its April–June 2019 level.",
+    "evidence": "The 23.1% fall came first. Starting at 100, multiply by 0.769 and then by 1.226 to get 94.28. Both rates use the 2011–12 base.",
+    "reason": "The original columns already label both swings and mark the base change. Add the 5.7% shortfall so readers can see why the rebound did not erase the fall.",
+    "rows": [
+      33,
+      37
+    ]
+  },
+  {
+    "id": "036",
+    "slug": "gdp-growth-annual",
+    "sha256": "4a9b901332da9565177452a508e7d8bdb2c901e80987a4eba08bf8f68f266862",
+    "verdict": "annotate",
+    "finding": "India’s real GDP shrank in six of the 75 years from 1951–52 to 2025–26, with the 2020–21 fall ending 40 straight years of growth.",
+    "evidence": "Six rates were negative, including −0.06% in 1966–67. All 40 rates between the falls of 1979–80 and 2020–21 were positive.",
+    "reason": "The original labels the two deepest falls, but the 0.06% dip in 1966–67 almost disappears at zero. Keep the columns and mark the six declines and the 40 years of growth.",
+    "rows": [
+      7,
+      15,
+      16,
+      22,
+      29,
+      70
+    ]
+  },
+  {
+    "id": "037",
+    "slug": "gva-sector-shares",
+    "sha256": "f3ba4ff3ac1da3a6d301a15c3fd7bb2b9681d1a87bc35cfcfd2fc21741911ffb",
+    "verdict": "rethink",
+    "finding": "Services made up 54.03% of India’s gross value added in 2025–26, almost matching the primary sector’s 54.04% share in 1950–51.",
+    "evidence": "The reported shares at current prices differ by 0.01 percentage point. The base year changed in 2022–23.",
+    "reason": "The stacked areas show how the sectors add to 100%, but readers must compare the top band with the bottom one. Lines on the same scale make the two 54% shares and the changes in rank easier to see.",
+    "rows": [
+      1,
+      228
+    ]
+  },
+  {
+    "id": "038",
+    "slug": "income-per-person-by-state",
+    "sha256": "554f62fa732e6ba9a639b73de3b9363648ee7276c681b0d70da6c2f1934fc4a5",
+    "verdict": "annotate",
+    "finding": "In 2024–25, income per person in Sikkim and Goa exceeded three times India’s figure of ₹2,05,324.",
+    "evidence": "Three times the India figure was ₹6,15,972. Sikkim recorded ₹6,46,183 and Goa ₹6,36,703. Delhi came next at ₹4,92,592.",
+    "reason": "The map makes the four missing figures visible and already gives Sikkim and Goa the darkest shade. Borrow the bars’ three-times-India comparison and explain that the national figure uses net national income.",
+    "rows": [
+      1,
+      27,
+      10,
+      9
+    ]
+  },
+  {
+    "id": "039",
+    "slug": "gsdp-growth-by-state",
+    "sha256": "29d6051b412f88d3ce5cdd6b57680368cdbb59495561033b186bc9b8d08c3e4c",
+    "verdict": "keep",
+    "finding": "Six of the 30 Indian states and union territories with data recorded real economic growth of at least 10% in 2024–25.",
+    "evidence": "Arunachal Pradesh grew 13.8%, Goa 12.0%, Mizoram 11.3%, Tamil Nadu 11.2%, Uttar Pradesh 10.8% and Manipur 10.4%. The count excludes India.",
+    "reason": "The original ranks all 30 rates, marks India’s 6.4% and names the six places without data. The dots highlight ties, but small differences such as 6.3% and 6.5% nearly disappear against the reference line.",
+    "rows": [
+      4,
+      9,
+      20,
+      26,
+      29,
+      18
+    ]
+  },
+  {
+    "id": "040",
+    "slug": "iip-growth",
+    "sha256": "27022bc4d7cfed8deff4dddb7159a7d7e253f2f235ed511f98767ba33931994c",
+    "verdict": "keep",
+    "finding": "India’s industrial output rose an estimated 13.2% year on year in October 2026, after a 0.9% fall in October 2025.",
+    "evidence": "The October growth rate rose 14.1 percentage points, from −0.9% to a provisional 13.2%. Both use the 2022–23 base.",
+    "reason": "The line shows how much deeper the April 2020 fall was than other declines and marks both base changes. The heatmap aligns the two Octobers, but gives −57.3% and −10.5% the same shade.",
+    "rows": [
+      234,
+      246
+    ]
+  },
+  {
+    "id": "041",
+    "slug": "iip-growth-by-sector",
+    "sha256": "c816ec3cd4057de64431fab1236f63f358ef519d1f6e5b765d926b7b83396ce9",
+    "verdict": "rethink",
+    "finding": "India’s mining and quarrying output fell an estimated 0.6% year on year in October 2026, after a 6.2% fall in September.",
+    "evidence": "October’s quick estimate of −0.6% was 5.6 percentage points above September’s final −6.2%. Both rates were below zero.",
+    "reason": "The original bars lead with the overall index, but the −6.2% label crowds the mining row. Paired dots separate the two rates and show the 5.6-point improvement while both remain below zero.",
+    "rows": [
+      8,
+      4
+    ]
+  },
+  {
+    "id": "042",
+    "slug": "factory-jobs-and-gva",
+    "sha256": "26f5d25a7cfca51f40e715e1a7c47c514e5956fe916d17245f8aaf018a8f81f3",
+    "verdict": "rethink",
+    "finding": "By 2024–25, value added at current prices in India’s registered factories reached 4.41 times its 2008–09 level, against 1.85 times for jobs.",
+    "evidence": "Divide 2024–25 by 2008–09 before rounding: ₹26.94 versus ₹6.11 lakh crore and 2.10 versus 1.13 crore people. Value added includes price changes.",
+    "reason": "The separate panels preserve levels, but the jobs panel says crore while its axis says million. A common starting point makes the 4.41 versus 1.85 comparison direct, with final totals in Indian units.",
+    "rows": [
+      18,
+      34,
+      1,
+      17
+    ]
+  },
+  {
+    "id": "043",
+    "slug": "factory-jobs-by-state",
+    "sha256": "5419661e90652793f4308354ad2fde12765d5ff7701fb23759014902c4684b15",
+    "verdict": "rethink",
+    "finding": "Tamil Nadu, Maharashtra, Gujarat and Uttar Pradesh accounted for 49.8% of India’s registered factory jobs in 2024–25.",
+    "evidence": "The four states totalled 1,04,52,677 of the reported 2,09,96,913 people. Lakshadweep was blank, so the denominator is the India row.",
+    "reason": "The map covers every state and union territory, but Maharashtra and Gujarat have nearly identical circles. Ranked bars with a running share show how four states reach 49.8%, at the cost of omitting smaller totals.",
+    "rows": [
+      32,
+      22,
+      12,
+      35,
+      1
+    ]
+  },
+  {
+    "id": "044",
+    "slug": "small-firm-workers-by-state",
+    "sha256": "91fbc49ea96a9888d7ee89488b46de087097b4693840f92f2d2be2dcd923762d",
+    "verdict": "rethink",
+    "finding": "In 2025, Uttar Pradesh, West Bengal and Maharashtra had 34% of India’s workers in unincorporated non-farm firms.",
+    "evidence": "The three states had 4.355 crore of India’s 12.805 crore workers, or 34.01%.",
+    "reason": "The tile map helps readers find their state, but similar circles make Karnataka and Bihar hard to compare. The ranked dots use one scale in lakh and put the three largest states together.",
+    "rows": [
+      1,
+      35,
+      37,
+      22
+    ]
+  },
+  {
+    "id": "045",
+    "slug": "small-firms-india",
+    "sha256": "dc4011d953a50b179c5a6ed1747851a718e93e9ba046dbf963d38f793b0c7c5f",
+    "verdict": "annotate",
+    "finding": "India’s unincorporated non-farm firms had about 164 workers per 100 firms in both 2021–22 and 2023–24.",
+    "evidence": "Workers divided by firms, times 100: 163.96 and 164.31. Both rounds ran October to September.",
+    "reason": "The gap before the 2025 dots makes the change in survey dates clearer than a shaded row. Add the ratio from the bars to show that firms and worker counts grew together across the earlier rounds.",
+    "rows": [
+      1,
+      5,
+      3,
+      7
+    ]
+  },
+  {
+    "id": "046",
+    "slug": "central-government-money",
+    "sha256": "cb737da409600dd03c7af90f3c3268e3269f7bd9347b0149fd27821696e7d2a7",
+    "verdict": "keep",
+    "finding": "In 2024–25, the Centre paid ₹2.42 lakh crore more in interest than it spent on defence and subsidies combined.",
+    "evidence": "In ₹ crore: 11,15,575 for interest minus 4,50,733 for defence and 4,22,606 for subsidies leaves 2,42,236.",
+    "reason": "The flow diagram shows how both sides balance and gives each spending category its own share. The bars make the interest comparison easier, but group two expenses and need the original note that defence excludes pensions.",
+    "rows": [
+      6,
+      8,
+      7
+    ]
+  },
+  {
+    "id": "047",
+    "slug": "usd-inr-daily",
+    "sha256": "afd4b2bdcb90bfa1a3ff57386b636fe45aa38cde62b73c416bc56514e0b95a9a",
+    "verdict": "annotate",
+    "finding": "On 8 October 2026, a US dollar cost ₹96.77, about 7 paise below its 20 May high, before falling to ₹92.14 by 17 December.",
+    "evidence": "The two highest working-day rates were ₹96.8441 and ₹96.7733, a difference of 7.08 paise. The last rate was ₹92.1442.",
+    "reason": "The original labels the May high and December endpoint, but October looks almost level with May. Add the October rate and the 7-paise gap without marking every working day.",
+    "rows": [
+      89,
+      185,
+      232
+    ]
+  },
+  {
+    "id": "048",
+    "slug": "usd-inr-monthly",
+    "sha256": "0ba6058a83d7327321ec77e05ccb3d4df4bca5416cd0ce27851c511aa87917b6",
+    "verdict": "annotate",
+    "finding": "The monthly average cost of a US dollar first passed ₹80 in September 2022 and ₹90 in December 2025, 39 months later.",
+    "evidence": "First months above ₹70, ₹80 and ₹90: September 2018 (₹72.22), September 2022 (₹80.23) and December 2025 (₹90.09). The gaps were 48 and 39 months.",
+    "reason": "The original leaves room to see the 2008 low and July 2026 high. Borrow just the ₹80 and ₹90 dates to show the 39-month gap, and keep the note that December 2026 ends on the 17th.",
+    "rows": [
+      240,
+      241,
+      288,
+      289,
+      327,
+      328
+    ]
+  },
+  {
+    "id": "049",
+    "slug": "usd-inr-annual",
+    "sha256": "74760d4f073c223a064536ed3ea9369e4c2c9dd093c04d09fcc798333832fb97",
+    "verdict": "keep",
+    "finding": "A US dollar cost ₹30.65 on average in 1992–93, up 71% from ₹17.94 in 1990–91.",
+    "evidence": "RBI financial-year averages rose from ₹17.9428 through ₹24.4737 to ₹30.6488. The two-year rise was 70.8%.",
+    "reason": "The original distinguishes IMF estimates with a dashed line and marks the 1991 reform. The highlighted two-year rise is easier to measure in the new chart, but it loses that historical context.",
+    "rows": [
+      21,
+      22,
+      23
+    ]
+  },
+  {
+    "id": "051",
+    "slug": "digital-payments-by-system",
+    "sha256": "21ff3c2d87e0388d99c33771ccd139e9cee3d43ef99f233ff6fa90b6022ae562",
+    "verdict": "keep",
+    "finding": "In 2025–26, UPI handled 690 times as many payments as RTGS in India, but RTGS moved 7.2 times as much money.",
+    "evidence": "UPI and RTGS recorded 24,161.69 and 35.00 crore payments, worth ₹314.23 and ₹2,273.73 lakh crore respectively. Ratios use unrounded data.",
+    "reason": "The original labels actual totals, so readers can see that IMPS handled more payments even as its share fell. The share bars hide that growth; change the original count labels to crore to match the heading.",
+    "rows": [
+      12,
+      11,
+      24,
+      23
+    ]
+  },
+  {
+    "id": "052",
+    "slug": "card-payments",
+    "sha256": "b4c0c97f70ef468da7635c99364daae5f5e546aae4d2e4e8b26a7a86da1da894",
+    "verdict": "annotate",
+    "finding": "In India, credit cards overtook debit cards in payment value in January 2021 and in payment count in January 2023.",
+    "evidence": "In January 2021, credit and debit payments totalled ₹64,737 crore and ₹63,157 crore. In January 2023, counts were 2,593.52 lakh and 2,510.09 lakh.",
+    "reason": "The original shows both the fall in debit payments and the rise in credit payments, which the share lines cannot separate. Label the two crossings in January 2021 and January 2023 to show the two-year gap.",
+    "rows": [
+      162,
+      239,
+      32,
+      109
+    ]
+  },
+  {
+    "id": "053",
+    "slug": "gdp-per-person-comparison",
+    "sha256": "f00f1bbb83e2a088414232c1379cd56301db497f2f0bf8fad17d56e5d77f8bad",
+    "verdict": "annotate",
+    "finding": "At purchasing power parity, India’s GDP per person rose from 19% of the world average in 1990 to 46% in 2025.",
+    "evidence": "In constant 2021 international dollars, India and the world averaged 2,140 and 11,275 in 1990, then 10,039 and 21,914 in 2025.",
+    "reason": "The original shows how much GDP per person rose in each country, including Pakistan, whose share of the world average fell. Add India’s 19% and 46% beside the highlighted row to show how far it caught up.",
+    "rows": [
+      9,
+      16,
+      1,
+      8
+    ]
+  },
+  {
+    "id": "054",
+    "slug": "current-account-balance",
+    "sha256": "146d2602bf1d05a63436afe2008c9a5adf2d2f37130cd2292733723687e7e138",
+    "verdict": "annotate",
+    "finding": "India’s current account deficit stayed below 1% of GDP for three years after reaching 2.04% in 2022-23.",
+    "evidence": "On the same GDP base, the balance went from −2.04% to −0.72%, −0.58% and a provisional −0.61% in 2025-26.",
+    "reason": "The original’s red and blue columns make deficits and surpluses easy to spot, but the last GDP base change has no label. Name the 2022-23 break and flag the next three deficits below 1% on that same base.",
+    "rows": [
+      36,
+      37,
+      38,
+      39
+    ]
+  },
+  {
+    "id": "056",
+    "slug": "remittances",
+    "sha256": "3444aa4fa2811ca92a471dca35437ce53e740040879628a8b10afc997c75c8b2",
+    "verdict": "annotate",
+    "finding": "Private transfers to India, mostly money sent home by Indians abroad, rose 93.5% from 2020-21 to 2025-26.",
+    "evidence": "Receipts rose from US$80.185 billion to US$155.120 billion. The increase of US$74.935 billion was 93.5% of the starting value.",
+    "reason": "The original labels the first and last receipts, but the line alone leaves readers to estimate the recent rise. Mark US$80.2 billion in 2020-21 and the 93.5% increase since then.",
+    "rows": [
+      15,
+      20
+    ]
+  },
+  {
+    "id": "057",
+    "slug": "merchandise-exports-imports",
+    "sha256": "4550e55dce5c58c538e83c984119cbf624af185543f9d36d3fd81b53c6368f3f",
+    "verdict": "annotate",
+    "finding": "India’s goods trade deficit widened by US$49.8 billion in 2025-26 as imports rose US$53.8 billion and exports rose US$4.0 billion.",
+    "evidence": "Customs data show imports up US$53.8467 billion and exports up US$4.0255 billion. The gap rose from US$283.4269 billion to US$333.2481 billion.",
+    "reason": "The original labels both lines clearly, but readers have to subtract rounded figures to get the deficit. Label the gap directly as US$333.2 billion, up US$49.8 billion in a year.",
+    "rows": [
+      38,
+      39,
+      77,
+      78,
+      116,
+      117
+    ]
+  },
+  {
+    "id": "059",
+    "slug": "top-imports",
+    "sha256": "269af6a2a41a271b452786282896c489fca7d27727fc259635e67ddae20119c1",
+    "verdict": "keep",
+    "finding": "From 2020-21 to 2025-26, India’s import bills for crude oil and petroleum products, electronics and gold each more than doubled.",
+    "evidence": "In US$ billion, oil rose from 82.7 to 173.9 (+110%), electronics from 54.3 to 116.2 (+114%) and gold from 34.6 to 72.0 (+108%).",
+    "reason": "The original paired dots show how much more India spent on oil than on electronics or gold in both years. The growth bars make doubling easy to check, but those three similar lengths hide large differences in spending.",
+    "rows": [
+      2,
+      12,
+      9,
+      19,
+      10,
+      20
+    ]
+  },
+  {
+    "id": "061",
+    "slug": "forex-reserves",
+    "sha256": "442e38a7f6869d3b57d080ede73af67310c426c5c24fabb7d0cbed7cad6c037e",
+    "verdict": "annotate",
+    "finding": "In the year to March 2026, the value of India’s gold reserves rose US$37.2 billion while total reserves rose just US$22.8 billion.",
+    "evidence": "From March 2025 to March 2026, gold rose from US$78.176 billion to US$115.395 billion. Foreign currency assets fell US$15.274 billion. Total reserves rose from US$668.326 billion to US$691.108 billion.",
+    "reason": "The stacked areas preserve the long history of reserves, but gold’s moving base makes its latest gain hard to read. Add the US$37.2 billion rise in gold and US$15.3 billion fall in foreign currency assets beside the latest values.",
+    "rows": [
+      115,
+      116,
+      57,
+      58,
+      289,
+      290
+    ]
+  },
+  {
+    "id": "062",
+    "slug": "unemployment-rate-monthly",
+    "sha256": "0076ea9976b0ae5cc861d4de08e3b821ba3a31c707668d4434c662dea4a1af75",
+    "verdict": "annotate",
+    "finding": "India’s urban unemployment rate exceeded the rural rate by 2.4 percentage points in November 2026, up from 1.3 in May.",
+    "evidence": "Urban minus rural, ages 15+: 6.4% − 5.1% in May and 6.3% − 3.9% in November. The rural rate fell more.",
+    "reason": "The original’s three clean lines make the monthly pattern easier to follow than dots at every month. Add the May and November gap labels so readers can see how much faster rural unemployment fell.",
+    "rows": [
+      34,
+      14,
+      40,
+      20
+    ]
+  },
+  {
+    "id": "063",
+    "slug": "urban-unemployment-quarterly",
+    "sha256": "8cf7487983caa8bede28d8e2244d0ef74b2a0d1be122ae08a65ca822da1293ee",
+    "verdict": "keep",
+    "finding": "In urban India in July to September 2026, unemployment was 18.9% for ages 15–29 and 6.8% for all ages 15 and over.",
+    "evidence": "The rates differ by 12.1 percentage points in the same quarter under the new design. The 15+ group includes ages 15–29.",
+    "reason": "The original already separates the survey designs and labels both latest rates. The new plot highlights the youth peak instead of the overall peak, but its quarterly markers add little to the comparison.",
+    "rows": [
+      32,
+      64
+    ]
+  },
+  {
+    "id": "064",
+    "slug": "labour-force-by-sex-annual",
+    "sha256": "4adb00ed1deab0e722e41ef03c0601c21e30323927fdc0ce338c1ded82ece609",
+    "verdict": "annotate",
+    "finding": "In India in 2025, women and men aged 15+ both had 3.1% unemployment, yet 40.0% of women and 79.1% of men were in the labour force.",
+    "evidence": "Participation differed by 39.1 percentage points. Unemployment uses each sex’s labour force as the denominator, unlike participation.",
+    "reason": "Keep the original’s three panels for the history and survey breaks. The 2025 unemployment dots coincide, so label the shared 3.1% rate alongside the very different participation rates shown by the bars.",
+    "rows": [
+      112,
+      128,
+      16,
+      32
+    ]
+  },
+  {
+    "id": "066",
+    "slug": "time-use-participation",
+    "sha256": "7c8b4a89bc416773568aaef449a923715b0ab352ee0c633e074d2de725cf6429",
+    "verdict": "annotate",
+    "finding": "From 2019 to 2024, the share of Indians aged 15–59 doing unpaid care on the survey day rose from 32.8% to 41.0% for women and 16.2% to 21.4% for men.",
+    "evidence": "From 2019 to 2024 the increase was 8.2 percentage points for women and 5.2 points for men. These are shares of all people in each group.",
+    "reason": "The original’s open and filled dots show the direction of change in less space than twelve columns. Label the two unpaid care increases, 8.2 and 5.2 percentage points, so readers need not estimate them from the axis.",
+    "rows": [
+      3,
+      6,
+      9,
+      12
+    ]
+  },
+  {
+    "id": "067",
+    "slug": "women-unpaid-work-by-state",
+    "sha256": "093c4d960d7c4f749a67dac73e9876dc18be0f3b0aa03455f9811ff1c6a46cb0",
+    "verdict": "annotate",
+    "finding": "In 2024, women and girls aged 6+ averaged 6h 27m of unpaid housework and care a day in Arunachal Pradesh, an hour more than in Ladakh.",
+    "evidence": "Arunachal Pradesh averaged 387 minutes, Ladakh 327 and India 283. These estimates include those who did no such work.",
+    "reason": "The tile map makes places easy to find, but its colour bands hide the size of the lead. Borrow the ranked chart’s hours and minutes to show the full hour between Arunachal Pradesh and Ladakh.",
+    "rows": [
+      4,
+      19,
+      1
+    ]
+  },
+  {
+    "id": "068",
+    "slug": "employment-status",
+    "sha256": "deddd5edeab334fe3c47ab4bd034775a7859633b4687ae32e133f787bfc7bec2",
+    "verdict": "rethink",
+    "finding": "In India, regular wage or salary work went from 0.9 percentage points behind casual labour in 2022–23 to 1.9 points ahead in 2023–24.",
+    "evidence": "Regular minus casual: 20.9% − 21.8% in 2022–23 and 21.7% − 19.8% in 2023–24. Both use all workers in the same survey-year series.",
+    "reason": "The original separates regular and casual work into different panels, making the crossover hard to spot. Plot their difference around zero for comparable survey years and retain the three shares below, with calendar years separate.",
+    "rows": [
+      27,
+      43,
+      28,
+      44
+    ]
+  },
+  {
+    "id": "070",
+    "slug": "employment-by-industry",
+    "sha256": "e6bf6a791a42a04b93f89ed12a5f9bf66903abe9f5c6371642a822be99db90ac",
+    "verdict": "annotate",
+    "finding": "In 2025, agriculture accounted for 59.8% of India’s women workers and 43.0% of all workers.",
+    "evidence": "The difference is 16.8 percentage points. The 43.0% includes women. Neither percentage measures women’s share of agricultural jobs.",
+    "reason": "The original’s purple bars already distinguish women while retaining the earlier surveys. Borrow the two-bar chart’s explicit comparison of women with all workers so readers know what the 59.8% refers to.",
+    "rows": [
+      37,
+      28
+    ]
+  },
+  {
+    "id": "071",
+    "slug": "youth-unemployment",
+    "sha256": "5205d1442660aebd094c5be9e9b99da0ccbdcaa5012c05f29adc2be598e74364",
+    "verdict": "annotate",
+    "finding": "In India in 2025, the urban–rural unemployment gap for ages 15–29 was 10.3 percentage points for women and 3.6 for men.",
+    "evidence": "Towns and cities minus villages: 18.9% − 8.6% for young women and 11.8% − 8.2% for young men. Each rate uses that group’s labour force.",
+    "reason": "The original shows how youth unemployment changed within each area, but readers must compare endpoints across panels. Add the paired plot’s 2025 urban–rural gaps of 10.3 points for women and 3.6 for men.",
+    "rows": [
+      64,
+      112,
+      80,
+      128
+    ]
+  },
+  {
+    "id": "072",
+    "slug": "women-labour-force-by-state",
+    "sha256": "734a0425d35bd661bc43aa3b8dc3c7cdea4005c5a24e6c3b7abf7c512d929182",
+    "verdict": "keep",
+    "finding": "In 2025, 66.7% of women aged 15+ in Sikkim worked or looked for work, compared with 13.1% in Delhi and 40.0% across India.",
+    "evidence": "Sikkim and Delhi differed by 53.6 percentage points. The 40.0% national estimate comes directly from the India record.",
+    "reason": "The ranked bars make the extremes obvious, but imply more precision than small samples support. The map already prints every rate, flags small samples and lets readers find neighbouring states.",
+    "rows": [
+      31,
+      10,
+      1
+    ]
+  },
+  {
+    "id": "073",
+    "slug": "unemployment-by-state",
+    "sha256": "8b5cfb2f4eba481c0a1cfecfd85e9dc969b167aa7e6bcc36d4f7f4b2d3b129ff",
+    "verdict": "annotate",
+    "finding": "In 2025, Himachal Pradesh and Haryana both had 4.5% unemployment at ages 15+, but rates for ages 15–29 were 19.8% and 11.8% respectively.",
+    "evidence": "The two youth estimates differ by 8.0 percentage points. Their matching 15+ rates include those young people.",
+    "reason": "The original’s youth ranking is easier to scan for high unemployment, but it puts Haryana and Himachal Pradesh far apart. Label their matching 4.5% overall rates and the eight-point youth gap highlighted by the alternative order.",
+    "rows": [
+      13,
+      12,
+      50,
+      49
+    ]
+  },
+  {
+    "id": "074",
+    "slug": "women-labour-force-comparison",
+    "sha256": "1e88f18a50e3626b6f05884e36ccfb5bd0b48a48273b600e8ce8ffb8e0b7064e",
+    "verdict": "annotate",
+    "finding": "Women’s labour force participation was 6.1 percentage points lower in Bangladesh than in India in 1990 but 6.3 points higher in 2024.",
+    "evidence": "ILO estimates for women aged 15+: Bangladesh minus India was 24.207% − 30.257% in 1990 and 38.708% − 32.415% in 2024. Gaps use unrounded rates.",
+    "reason": "The original already places Bangladesh next to India and highlights India. Label both countries’ endpoints to show the reversal without adding a change column for every country.",
+    "rows": [
+      10,
+      9,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "075",
+    "slug": "household-spending-by-state",
+    "sha256": "9f9df3ea0256984625879321a05b1cb739e31e065ddfba363bd34c0580cf7688",
+    "verdict": "annotate",
+    "finding": "In 2023–24, urban spending per person exceeded rural spending by ₹27 a month in Lakshadweep and ₹4,568 in Chandigarh.",
+    "evidence": "Lakshadweep: ₹6,377 minus ₹6,350. Chandigarh: ₹13,425 minus ₹8,857. These were the smallest and largest gaps across 36 states and union territories.",
+    "reason": "The original ranks rural spending clearly, but the two Lakshadweep dots look like a tie. Label the ₹27 and ₹4,568 gaps as estimates and retain the warning about small samples.",
+    "rows": [
+      20,
+      57,
+      7,
+      44
+    ]
+  },
+  {
+    "id": "076",
+    "slug": "household-spending-over-time",
+    "sha256": "4f8d7b1b54656759bfb09a4f9169b1f98f11a484153e76d9cebeb8335a27a439",
+    "verdict": "keep",
+    "finding": "From 2022–23 to 2023–24, monthly spending per person rose by ₹122 in urban India and ₹71 in rural India at 2011–12 prices.",
+    "evidence": "In the two rounds using the new method, urban spending rose from ₹3,510 to ₹3,632 and rural spending from ₹2,008 to ₹2,079.",
+    "reason": "The original’s broken lines show both method changes and the long interval between surveys. The paired dots give exact rupee amounts but make the 11-year gap look like a single year.",
+    "rows": [
+      11,
+      12,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "077",
+    "slug": "food-share-of-spending",
+    "sha256": "34ae4ccd9ff15817abc6d77012af70fbb335bbd91b70c27af6f6c44eaf29b0e2",
+    "verdict": "annotate",
+    "finding": "From 2022–23 to 2023–24, food’s share of spending rose by 0.66 percentage points in rural India and 0.51 in urban India.",
+    "evidence": "Rural food shares rose from 46.38% to 47.04% and urban shares from 39.17% to 39.68%. Both rounds used the same survey method.",
+    "reason": "The original shows the earlier falls well, but the two short upward lines at the right are easy to miss. Add the latest changes of 0.66 and 0.51 percentage points beside the end labels.",
+    "rows": [
+      5,
+      6,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "078",
+    "slug": "rural-spending-by-item",
+    "sha256": "5cf0fb633381a87d5d83fc6d5c9c0f9d8b2bc422e51516583aa2ccdfd4bb6d1d",
+    "verdict": "rethink",
+    "finding": "In rural India in 2023–24, milk accounted for 8.44% of monthly spending per person, compared with 4.97% for cereals.",
+    "evidence": "The difference was 3.47 percentage points of total spending, not just the food budget.",
+    "reason": "The treemap shows how food and non-food divide the budget, but several small tiles have no labels. Two ranked bar lists keep the totals and let readers compare milk and cereals by length.",
+    "rows": [
+      6,
+      2
+    ]
+  },
+  {
+    "id": "079",
+    "slug": "food-share-by-state",
+    "sha256": "979c32549c20a4d7f4854f8a736c19c95ac7983f0962d44a7021ed3cbdb4827d",
+    "verdict": "annotate",
+    "finding": "In 2023–24, food took 57.27% of rural spending in Ladakh, compared with 40.32% in both Kerala and Delhi.",
+    "evidence": "Ladakh had the highest share. Kerala and Delhi tied for the lowest, 16.95 percentage points below Ladakh.",
+    "reason": "The original’s ranked dots already show the spread. Mark 50% more clearly and label the tied 40.32% values so readers can tell Delhi and Kerala apart from nearby Chandigarh.",
+    "rows": [
+      19,
+      18,
+      9
+    ]
+  },
+  {
+    "id": "080",
+    "slug": "food-share-change-by-state",
+    "sha256": "5151df1d5bc92b77d67b904cf2f33179e6ecb5f7914399be9c0f55fa03616622",
+    "verdict": "rethink",
+    "finding": "From 2022–23 to 2023–24, food’s share of rural spending rose most in Puducherry, up 2.99 percentage points, and fell most in Tripura, down 2.30.",
+    "evidence": "Puducherry went from 40.09% to 43.08%. Tripura went from 48.96% to 46.66%. These were the extremes across 36 states and union territories.",
+    "reason": "The original shows both years’ levels, but overlapping dots hide the direction of small changes. Bars extending left and right of zero make the rises and falls clear, with both shares printed alongside.",
+    "rows": [
+      28,
+      65,
+      34,
+      71
+    ]
+  },
+  {
+    "id": "081",
+    "slug": "consumption-inequality",
+    "sha256": "06c6f6d136f0b5607a7781497ded3413afde0733869d9aa87243d9b2a7a13ffc",
+    "verdict": "keep",
+    "finding": "From 2022–23 to 2023–24, spending inequality fell in both rural and urban India, but remained higher in urban India.",
+    "evidence": "The Gini index fell from 0.266 to 0.237 in rural areas and from 0.314 to 0.284 in urban areas. The 2011–12 survey used a different method.",
+    "reason": "The original labels all six values and connects only the two comparable rounds. The paired dots show the urban–rural gap well, but the two falling lines show the recent decline more directly.",
+    "rows": [
+      2,
+      3,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "082",
+    "slug": "clean-cooking-fuel-by-state",
+    "sha256": "8c7e76f8cbcdd6afcf80b351361e134997cd1ac8a1d6e4beba7c36cb724078b6",
+    "verdict": "annotate",
+    "finding": "In 2022–23, among households with cooking arrangements, 31.7% in Jharkhand mainly used clean fuel, half the national share of 63.4%.",
+    "evidence": "The national share was exactly twice Jharkhand’s at the reported precision: 63.4% versus 31.7%.",
+    "reason": "The tile map shows where clean fuel use clusters, while the bars make the national comparison easier. Add the half-national comparison to the map and specify that the survey counts households with cooking arrangements.",
+    "rows": [
+      16,
+      1
+    ]
+  },
+  {
+    "id": "083",
+    "slug": "improved-drinking-water-by-state",
+    "sha256": "f5988dfb4d14937165aaf357a20398c76ec598c084b4b3fb2249ed57ef3c454c",
+    "verdict": "annotate",
+    "finding": "From 2018 to 2022–23, the share of Lakshadweep households using an improved drinking water source fell from 75.9% to 43.5%.",
+    "evidence": "Lakshadweep recorded a 32.4 percentage point fall. India’s share rose from 95.5% to 95.7%. No change was calculated for areas without comparable boundaries.",
+    "reason": "The original keeps every area visible, while the bars show only the largest changes. Label Lakshadweep’s 32.4-point fall and remove the line joining Jammu and Kashmir across different boundaries.",
+    "rows": [
+      55,
+      20,
+      38,
+      1
+    ]
+  },
+  {
+    "id": "084",
+    "slug": "internet-use-women-and-men",
+    "sha256": "dd0a21da478fd2571880264e241e913dd2fb7449e938a339be76b17a53091f78",
+    "verdict": "annotate",
+    "finding": "In 2022–23, the gender gap in recent internet use among people aged 15 and over was 1.6 percentage points in Mizoram and 27 in Chandigarh.",
+    "evidence": "In the past three months, 93.1% of men and 91.5% of women in Mizoram used the internet. In Chandigarh the shares were 92.2% and 65.2%.",
+    "reason": "The original ranks places by overall internet use, while the paired dots rank gaps. Label the short Mizoram span and the long Chandigarh span so readers can compare the gaps without losing the overall ranking.",
+    "rows": [
+      62,
+      25,
+      44,
+      7
+    ]
+  },
+  {
+    "id": "085",
+    "slug": "digital-skills",
+    "sha256": "053feaa1a47346c2c5f53e5b033247df59a00ca20303372f5f99ab2373e9f4a2",
+    "verdict": "annotate",
+    "finding": "Among Indians aged 15 to 24 in 2022–23, 76.9% of men and 64.9% of women had used copy and paste in the past three months.",
+    "evidence": "The gap was 12 percentage points, the widest of four tasks. The next largest was 10.9 points for sending a message with a file.",
+    "reason": "The original’s labelled bars already show all eight shares, but the gap column makes the 12-point difference easier to spot. Flag email as a reported ability, since only the other three measures refer to recent activity.",
+    "rows": [
+      7,
+      3,
+      6,
+      2
+    ]
+  },
+  {
+    "id": "086",
+    "slug": "bank-accounts-women-and-men",
+    "sha256": "558b3959b62b345b9e78c16b86a7f966385c64d4e0052686a607f5240e8bce8f",
+    "verdict": "rethink",
+    "finding": "In 2022–23, 94.3% of adult men and 84.5% of adult women in Sikkim had a bank or mobile money account, a gap of 9.8 percentage points.",
+    "evidence": "Sikkim’s gap was the largest. In Puducherry, the reported shares were equal at 98.6%. The survey counted individual and joint accounts.",
+    "reason": "Most dots crowd the right end of the original, making small gaps look like ties. Bars ranked by the gap distinguish Sikkim’s 9.8 points from Puducherry’s zero while the two columns preserve account ownership rates.",
+    "rows": [
+      68,
+      31,
+      65,
+      28
+    ]
+  },
+  {
+    "id": "087",
+    "slug": "household-debt-by-state",
+    "sha256": "a6a3ecb53b038ff62337c6229c3f8fd6596ea8b6286c8520c86a54f0a425677c",
+    "verdict": "annotate",
+    "finding": "On 30 June 2018, 67.2% of rural households in Telangana had outstanding cash debt, more than twice the urban share of 30.2%.",
+    "evidence": "The difference was 37 percentage points in Telangana, compared with 12.6 points across India (35.0% rural and 22.4% urban).",
+    "reason": "The original’s rural ranking puts Telangana first and makes its long span easy to see. Add the two percentages and the 37-point gap rather than making readers estimate them from the axis.",
+    "rows": [
+      26,
+      61,
+      35,
+      70
+    ]
+  },
+  {
+    "id": "088",
+    "slug": "household-assets-and-debt",
+    "sha256": "25625443fb41788a0c1adaf54c562c17c144e7f1725d61b6973b0a27616f86ae",
+    "verdict": "annotate",
+    "finding": "On 30 June 2018, cash debt averaged ₹1,20,336 per urban household in India, about twice the rural average of ₹59,748.",
+    "evidence": "₹1,20,336 divided by ₹59,748 is 2.01. Among households in debt alone, the averages were ₹5,36,861 urban and ₹1,70,533 rural, a ratio of 3.15.",
+    "reason": "The original uses one scale for both debt averages, which makes them easier to compare than the separate scales. Borrow the lakh labels and call out how the urban–rural ratio rises from about two to over three when only indebted households count.",
+    "rows": [
+      10,
+      7,
+      16,
+      13
+    ]
+  },
+  {
+    "id": "089",
+    "slug": "household-debt-by-lender",
+    "sha256": "487fed8507dec55cff7139fa4fcb0ddde30eb444b55ff9d00d168b61d272e5ea",
+    "verdict": "keep",
+    "finding": "On 30 June 2018, non-institutional lenders held 33.8% of rural household cash debt in India, compared with 12.9% of urban debt.",
+    "evidence": "The difference was 20.9 percentage points. Both shares refer to amounts owed, not counts of borrowers.",
+    "reason": "Both charts show the lender split with stacked bars and exact shares. The original fits the same six comparisons into less space and repeats rural or urban on each row.",
+    "rows": [
+      9,
+      12
+    ]
+  },
+  {
+    "id": "090",
+    "slug": "household-debt-by-interest-rate",
+    "sha256": "2659a230b945f58ed09d72c0799a31b3cf587aa34332d3cfe71ca0ab2009b257",
+    "verdict": "annotate",
+    "finding": "In rural India on 30 June 2018, 44% of non-institutional household debt carried 20–25% annual interest, versus 2.3% of institutional debt.",
+    "evidence": "The shares in the 20–25% interest band differed by 41.7 percentage points. Each uses the total rural cash debt owed to that lender type.",
+    "reason": "The original’s longer paired bars make rural and urban shares easier to compare within each lender type. Highlight the 20–25% row across both panels to draw attention to 44% versus 2.3% in rural India.",
+    "rows": [
+      26,
+      6
+    ]
+  },
+  {
+    "id": "091",
+    "slug": "rice-wheat-pulses-production",
+    "sha256": "f6604a30d9c2ede94d85685d0ae9d9bed83a2944af964d08e8214ef4fc44e5a8",
+    "verdict": "annotate",
+    "finding": "In 2024-25, India's rice harvest exceeded wheat by 32.24 million tonnes, more than the entire pulse harvest of 25.68 million tonnes.",
+    "evidence": "Rice 150.18 minus wheat 117.94 gives 32.24 million tonnes, 6.56 million more than pulses.",
+    "reason": "The original labels all three harvests clearly, but readers have to subtract the top two. Borrow the bracket and compare that gap with the pulse harvest.",
+    "rows": [
+      75,
+      150,
+      225
+    ]
+  },
+  {
+    "id": "092",
+    "slug": "crop-yields-over-time",
+    "sha256": "842a1d3c1c5c55bb7de4f056540b407c72b122df152af0bca6bd79b0e7dc9300",
+    "verdict": "annotate",
+    "finding": "In India, wheat yielded 5 kg less per hectare than rice in 1950-51 but 666 kg more in 2024-25.",
+    "evidence": "Wheat minus rice was 663 − 668 = −5 kg per hectare in 1950-51 and 3,595 − 2,929 = 666 in 2024-25.",
+    "reason": "The original’s thin lines make the early crossings easier to follow, but the initial 5 kg gap is too small to read. State it alongside wheat’s final 666 kg lead.",
+    "rows": [
+      1,
+      76,
+      75,
+      150
+    ]
+  },
+  {
+    "id": "093",
+    "slug": "wheat-yield-by-state",
+    "sha256": "30866c85d8f957b2433daa9807dac0f45aa32599479d48d4921c491f82fcb758",
+    "verdict": "annotate",
+    "finding": "From 2005-06 to 2024-25, wheat yield more than doubled in Uttarakhand but fell by 464 kg per hectare in Tripura.",
+    "evidence": "Uttarakhand rose from 1,633 to 3,310 kg per hectare, above twice 1,633 (3,266). Tripura fell from 2,636 to 2,172.",
+    "reason": "The original ranks current yields against India, while the paired rows make changes and missing years explicit. Keep the national line and label Uttarakhand’s gain and Tripura’s fall.",
+    "rows": [
+      55,
+      27,
+      53,
+      25
+    ]
+  },
+  {
+    "id": "094",
+    "slug": "farm-income-by-source",
+    "sha256": "d6eb5b7491570a314e15dac66f529ccbb54f58f1ff00722ff7660603d9d75536",
+    "verdict": "rethink",
+    "finding": "In 2018-19, Indian farm households with 0.41 to 1 hectare earned more from wages than crops. For those with 1.01 to 2 hectares, crops paid more.",
+    "evidence": "Monthly wages and salaries versus crop income were ₹3,906 versus ₹2,683 in the first group and ₹3,647 versus ₹5,269 in the second.",
+    "reason": "The ₹60,758 total sets the scale across the original’s four panels, shrinking the wage bars. Stacked shares show where crops overtake wages, though readers lose separate livestock amounts.",
+    "rows": [
+      11,
+      3,
+      12,
+      4
+    ]
+  },
+  {
+    "id": "095",
+    "slug": "farm-income-by-state",
+    "sha256": "6f76071d913242273a9fbceb4789110023ce1f790a394ca19d1f843bb509cb14",
+    "verdict": "rethink",
+    "finding": "In 2018-19, agricultural households in Meghalaya earned nearly six times as much per month on average as those in Jharkhand.",
+    "evidence": "₹29,348 divided by ₹4,895 is 5.996. The national monthly average was ₹10,218.",
+    "reason": "The map shows geography, but Meghalaya and Punjab share a colour and the amounts are rounded. Ranked dots show exact rupees and the distance from ₹10,218, though small state samples warrant caution.",
+    "rows": [
+      17,
+      11,
+      1
+    ]
+  },
+  {
+    "id": "096",
+    "slug": "farm-households-in-debt-by-state",
+    "sha256": "fcfd8178426f3bc71c49a07431c3c1cf642f9b3b14c4d132f156b0eda7da7e17",
+    "verdict": "keep",
+    "finding": "In 2019, over 90% of farm households owed money in Andhra Pradesh and Telangana, compared with 50.2% across India.",
+    "evidence": "The shares with an outstanding loan were 93.2% in Andhra Pradesh and 91.7% in Telangana, against 50.2% nationally.",
+    "reason": "The map puts Andhra Pradesh and Telangana next to each other in the darkest shade and prints both percentages. The bars clarify the national gap but lose that regional pattern.",
+    "rows": [
+      2,
+      25,
+      1
+    ]
+  },
+  {
+    "id": "098",
+    "slug": "farm-debt-by-land-size",
+    "sha256": "7de5a89e9b347aa3194a34a9e0c8c25e4d8740c1a0e3726d11ae201435b6976b",
+    "verdict": "keep",
+    "finding": "In 2019, Indian farm households with over 10 hectares owed 2.4 times as much on average as those with 4.01 to 10 hectares.",
+    "evidence": "₹7,91,132 ÷ ₹3,26,766 = 2.42. The shares in debt were 81.4% and 79.3%, a gap of 2.1 percentage points.",
+    "reason": "The original already aligns both measures and puts the values at the bar ends. Shading the last two land groups draws attention to the contrast, but the original shows it clearly in less space.",
+    "rows": [
+      15,
+      14,
+      7,
+      6
+    ]
+  },
+  {
+    "id": "099",
+    "slug": "farm-loans-by-source",
+    "sha256": "50c08cc52a8d92604c4e9e37d8eeac6b129ce1f408f4df7407cd8a63e82f9064",
+    "verdict": "annotate",
+    "finding": "In 2019, Indian farm households owed 44.5% of their loan debt to scheduled commercial banks and 20.5% to moneylenders.",
+    "evidence": "Professional moneylenders accounted for 14.0% of the amount owed and agricultural moneylenders for 6.5%. Combined, that is 20.5%.",
+    "reason": "The original keeps both types of moneylender together, while ranking splits them apart. Label their combined 20.5% next to the two bars for comparison with scheduled commercial banks.",
+    "rows": [
+      1,
+      8,
+      7
+    ]
+  },
+  {
+    "id": "100",
+    "slug": "farm-loans-banks-and-moneylenders",
+    "sha256": "810141484675d36236e4fb6b4c396100abeeb7b9b009700458939fde911465d2",
+    "verdict": "rethink",
+    "finding": "In 2019, farm households in Manipur owed 79.7% of their loan debt to non-institutional lenders, compared with 0.7% in Sikkim.",
+    "evidence": "The reported non-institutional shares differ by 79.0 percentage points. The national share was 30.7%.",
+    "reason": "The original’s equal-length stacks hide the label for Sikkim’s 0.7% share and suggest exact totals of 100%. Mirrored bars give both reported shares a common zero and room for labels.",
+    "rows": [
+      15,
+      22,
+      29
+    ]
+  },
+  {
+    "id": "101",
+    "slug": "land-possessed-by-farm-households",
+    "sha256": "d0f7593b3f3d9ea00b6efd4c2fa4fb7954c2d8d4436c711c1412b43f51c4bce2",
+    "verdict": "annotate",
+    "finding": "In July to December 2018, 62.9% of rural households in India had up to 0.40 hectares of land, compared with 34.8% of agricultural households.",
+    "evidence": "Add the two smallest classes within each group: 12.7% + 50.2% for all rural households and 0.6% + 34.2% for agricultural households.",
+    "reason": "Both versions show the reversal above 0.40 hectares with paired bars. Highlight the first two rows and give their combined shares so readers need not add four figures.",
+    "rows": [
+      8,
+      9,
+      1,
+      2
+    ]
+  },
+  {
+    "id": "102",
+    "slug": "operational-holdings-by-size",
+    "sha256": "12a0287c46c96b668d3ef80cae0a815ffbceddc07c0f4a1b097c119201dced96",
+    "verdict": "rethink",
+    "finding": "In 2018-19, holdings of up to one hectare made up 72.6% of rural India's operational holdings but covered 31.7% of the area operated.",
+    "evidence": "The two shares for marginal holdings differ by 40.9 percentage points. They use separate totals for holdings and area.",
+    "reason": "The original favours comparisons over time, but readers must match four similar shades across two panels. Separate survey columns put 72.6% beside 31.7% and distinguish kharif from rabi.",
+    "rows": [
+      16,
+      36
+    ]
+  },
+  {
+    "id": "103",
+    "slug": "farm-holdings-getting-smaller",
+    "sha256": "7e432e96d1b8db06622602715d61761177f8a4acbaeb32ef30798c48cbf1ee58",
+    "verdict": "rethink",
+    "finding": "From 2010-11 to 2015-16, India added 81 lakh operational holdings as average size fell from 1.15 to an estimated 1.08 hectares.",
+    "evidence": "146,454 minus 138,348 thousand is 81.06 lakh. The 2015-16 average is provisional. The comparison excludes 2005-06, which omits Jharkhand.",
+    "reason": "The lines show the opposing trends but connect a census that excluded Jharkhand to the later counts. Separate rows mark that break and make it clear that only the latest average size is provisional.",
+    "rows": [
+      2,
+      3,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "104",
+    "slug": "infant-mortality",
+    "sha256": "a6c207a6c708d251fedf0abb09b60dff9a148ebde477ab832d5a3aca7860d63a",
+    "verdict": "annotate",
+    "finding": "India’s rural and urban infant death rates were 56 deaths per 1,000 live births apart in 1971 and 10 apart in 2024.",
+    "evidence": "Rural minus urban: 138 − 82 = 56 in 1971 and 27 − 17 = 10 in 2024.",
+    "reason": "Keep the original’s national line and its note on the exclusion of Jammu and Kashmir. Label the rural–urban gap at both ends so readers can see the drop from 56 to 10 without subtracting three closely spaced labels.",
+    "rows": [
+      55,
+      109,
+      108,
+      162
+    ]
+  },
+  {
+    "id": "106",
+    "slug": "life-expectancy",
+    "sha256": "04dc7b14f52880b11277e7212cd68bfec4e9d9047ad9dc014ae737327ede2f6a",
+    "verdict": "annotate",
+    "finding": "In India, life expectancy at birth was 1.5 years higher for men in 1970–75 and 4.1 years higher for women in 2020–24.",
+    "evidence": "Women minus men: 49.0 − 50.5 = −1.5 years, then 72.8 − 68.7 = +4.1 years.",
+    "reason": "The original shows how much life expectancy rose for everyone and marks the exclusion of Jammu and Kashmir. Add the shift from a 1.5-year male lead to a 4.1-year female lead, since the early dots almost coincide.",
+    "rows": [
+      39,
+      77,
+      76,
+      114
+    ]
+  },
+  {
+    "id": "107",
+    "slug": "life-expectancy-by-state",
+    "sha256": "0f0d3d1f3d8c35146a411c79057516c487c41ced3c47dd2fcab52d0b77fe51f1",
+    "verdict": "annotate",
+    "finding": "In 2020–24, women’s life expectancy at birth exceeded men’s by 7.1 years in Himachal Pradesh and 0.9 years in Bihar.",
+    "evidence": "Himachal Pradesh: 78.4 − 71.3 = 7.1 years. Bihar: 70.0 − 69.1 = 0.9 years. India: 72.8 − 68.7 = 4.1 years.",
+    "reason": "The original’s order by overall life expectancy makes it easy to find the longest lifespans. Keep that order and add a gap column so readers can compare Himachal Pradesh and Bihar without estimating distances between dots.",
+    "rows": [
+      9,
+      32,
+      4,
+      27,
+      1,
+      24
+    ]
+  },
+  {
+    "id": "108",
+    "slug": "causes-of-death",
+    "sha256": "a725b8f0c3fa3f7ee8893242f5ed781d821166b62b5d0b13830c4443158b07e8",
+    "verdict": "rethink",
+    "finding": "The share of deaths from non-communicable diseases rose for both sexes in India, from 56.7% overall in 2021–23 to 60.1% in 2022–24.",
+    "evidence": "The two periods overlap. The share rose from 53.9% to 56.9% for women and 58.7% to 62.3% for men, up 3.4 percentage points overall.",
+    "reason": "The original’s dots almost overlap for injuries and ill-defined causes, and neither panel shows the national share. The paired bars take more space but show all three groups and give both estimates on each row.",
+    "rows": [
+      17,
+      21,
+      1,
+      5,
+      9,
+      13
+    ]
+  },
+  {
+    "id": "109",
+    "slug": "top-causes-of-death",
+    "sha256": "2e79b42171ddb6fdeb957c059ec8b5c5f45e0e49e3e0f2d006709d27b28be601",
+    "verdict": "keep",
+    "finding": "Heart and blood vessel diseases accounted for 32.1% of deaths in India in 2022–24, more than the next four named causes combined (24.6%).",
+    "evidence": "Cancer and other neoplasms, respiratory diseases, digestive diseases and respiratory infections totalled 7.0 + 6.0 + 5.9 + 5.7 = 24.6%. Ill-defined causes are separate.",
+    "reason": "The original’s three bars make the difference in digestive diseases easy to see: 7.7% of men’s deaths versus 3.4% of women’s. The frozen chart highlights the leading cause but leaves readers to compare the sex-specific numbers in columns.",
+    "rows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      10
+    ]
+  },
+  {
+    "id": "110",
+    "slug": "child-nutrition",
+    "sha256": "af9186edbc2a606e6f1139dbd5ba4ee560e72d2b18a4d5af1155d8c7d016f266",
+    "verdict": "annotate",
+    "finding": "From 2005–06 to 2023–24, stunting among India’s under-fives fell 18.7 percentage points and wasting fell 0.8 points (provisional).",
+    "evidence": "Under age five only: stunting fell from 48.0% to 29.3% and wasting from 19.8% to 19.0%. Earlier estimates cover a different group.",
+    "reason": "The original lines show the contrast between declining stunting and nearly flat wasting faster than three columns of bars. Label the under-five starting values of 48.0% and 19.8% so readers use the right 2005–06 estimates.",
+    "rows": [
+      7,
+      10,
+      11,
+      14
+    ]
+  },
+  {
+    "id": "111",
+    "slug": "births-in-health-facilities",
+    "sha256": "410b4d930f3bab78d384044f525037f8b52e104029f9e0f7c0765957555f9dee",
+    "verdict": "rethink",
+    "finding": "In India, the share of births in health facilities rose from 38.7% in 2005–06 to 78.9% in 2015–16 and a provisional 90.6% in 2023–24.",
+    "evidence": "For all births the increase was 40.2 percentage points, then 11.7 points. The 40.8% estimate for 2005–06 covers only the last two births.",
+    "reason": "The original shows the pace of change, but its two lines nearly meet at 2005–06. Separate rows make clear why 40.8% and 38.7% both appear that year and which one starts the comparison for all births.",
+    "rows": [
+      3,
+      4,
+      5,
+      7
+    ]
+  },
+  {
+    "id": "112",
+    "slug": "facility-births-by-state",
+    "sha256": "d10aa031fc34ddcc5cde8ff7ca9fe0f9b35e00ef777df2caf704ed5cdb8c0b72",
+    "verdict": "keep",
+    "finding": "From 2019–21 to 2023–24, the share of births in health facilities rose 16.5 percentage points in Nagaland and 2.0 in India (provisional).",
+    "evidence": "Nagaland rose from 45.7% to 62.2%; India rose from 88.6% to 90.6%. Nagaland was still 28.4 points below India.",
+    "reason": "The original shows both Nagaland’s largest gain and how far its final share remained below India’s on one scale. The change bars show small declines more clearly but move the starting and ending shares into numbers alone.",
+    "rows": [
+      18,
+      54,
+      1,
+      37
+    ]
+  },
+  {
+    "id": "113",
+    "slug": "childhood-vaccination",
+    "sha256": "90a5ac2d706ec7b1bb1d81ee4592af489d67a319eda303b7c36294e6f88f1304",
+    "verdict": "annotate",
+    "finding": "India’s two estimates of full childhood vaccination were 7.2 percentage points apart in 2019–21 and 4.5 apart in 2023–24 (provisional).",
+    "evidence": "For children aged 12–23 months, card only minus card or recall fell from 83.8 − 76.6 = 7.2 points to 87.1 − 82.6 = 4.5 points.",
+    "reason": "The original breaks the lines at the vaccine change and shows both long-term trends. Label the earlier card-seen group separately from card only, and mark the 7.2- and 4.5-point gaps after the break.",
+    "rows": [
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "114",
+    "slug": "anaemia-among-women",
+    "sha256": "b3bea3520e4e2f17ecf2c39497a8bd2b5dcec9d4ef3dccc3fbc31fb962b2ae0c",
+    "verdict": "rethink",
+    "finding": "In India, the share of women aged 15–49 with anaemia rose from 53.1% in 2015–16 to 57.0% in 2019–21.",
+    "evidence": "The rise was 3.9 percentage points. Both estimates include all women aged 15–49, regardless of marital status.",
+    "reason": "The original line shows the dip and rebound, but the two values at the 2005–06 break look like a small drop. Separate dot rows identify the two populations and make room to flag that both estimates exclude Nagaland.",
+    "rows": [
+      4,
+      5
+    ]
+  },
+  {
+    "id": "115",
+    "slug": "stunting-by-state",
+    "sha256": "041b4768d12b66cb015896443a87e49498b533de7a31834fa1e7538206b75594",
+    "verdict": "rethink",
+    "finding": "From 2019–21 to 2023–24, stunting among under-fives fell 11.4 percentage points in West Bengal and 6.2 in India (provisional).",
+    "evidence": "West Bengal fell from 33.8% to 22.4% and India from 35.5% to 29.3%. Lakshadweep rose from 32.0% to 34.1%.",
+    "reason": "The original ranks the latest shares well, but its three dots make the recent change hard to isolate. Signed bars reveal West Bengal’s 11.4-point fall and Lakshadweep’s rise, while dashes make Manipur’s missing estimate explicit.",
+    "rows": [
+      71,
+      107,
+      48,
+      85,
+      54,
+      91
+    ]
+  },
+  {
+    "id": "116",
+    "slug": "tobacco-use-by-state",
+    "sha256": "72ea830e67db7ce7cb2332420f2eeffda127e9cd1f759e1000ab7d0fafccc7b1",
+    "verdict": "annotate",
+    "finding": "In 2023–24, 61% of women aged 15 or older in Mizoram used tobacco, compared with 8.4% across India.",
+    "evidence": "Mizoram had the highest estimate for women among 35 states and UTs surveyed. Tripura was next at 47.7%.",
+    "reason": "The original shows every state and keeps Manipur’s earlier results visible. Borrow the labels for women in Mizoram and India, since the overlapping rings and dots make 61% and 8.4% hard to read.",
+    "rows": [
+      54,
+      38,
+      62
+    ]
+  },
+  {
+    "id": "117",
+    "slug": "overweight-by-state",
+    "sha256": "a29e4c0fdcb792dacc48414f9799b20072fdb2bb250b41119d47fb4c47650637",
+    "verdict": "rethink",
+    "finding": "In Lakshadweep, the share of women aged 15–49 who were overweight or obese rose from 33.5% in 2019–21 to 50.1% in 2023–24, while men’s share fell.",
+    "evidence": "From 2019–21 to 2023–24, women went from 7.8 percentage points below men to 23.8 points above them.",
+    "reason": "Four marks on one row make readers work out which way each group moved. The crossing lines show the reversal in Lakshadweep beside the national rise for both sexes, though they leave out other states.",
+    "rows": [
+      34,
+      108,
+      71,
+      145
+    ]
+  },
+  {
+    "id": "118",
+    "slug": "disability-by-state",
+    "sha256": "4a0b3f7265605e99503cb53eaaca5ac4fe0c48ba4cb8a3618d5def6d3c27dc4d",
+    "verdict": "keep",
+    "finding": "In 2018, 3.2% of people in Kerala and Odisha had a disability, four times the estimate for Manipur (0.8%).",
+    "evidence": "The estimates ranged from 0.8% to 3.2% across 34 states and UTs. India was at 2.2%.",
+    "reason": "The map names each state and flags estimates with larger sampling errors. The stacked dots show the tie at 3.2% clearly but leave most states unnamed.",
+    "rows": [
+      17,
+      25,
+      21,
+      1
+    ]
+  },
+  {
+    "id": "119",
+    "slug": "disability-by-type",
+    "sha256": "6cbff621eb3ead593fe39214dddd6a31a3ff67684057233ed113acc3d5b9bcc5",
+    "verdict": "keep",
+    "finding": "In 2018, 1.4% of people in India had a movement disability, more than four times the share with a hearing disability (0.3%).",
+    "evidence": "The all-person estimates were 1.4% for movement and 0.3% for hearing. For movement, the estimates were 1.2% for women and 1.5% for men.",
+    "reason": "The original puts women and men on adjacent bars with the same starting point, so the 1.2% and 1.5% estimates are easy to compare. The separate columns make readers look across the page for that gap.",
+    "rows": [
+      1,
+      3,
+      8,
+      15
+    ]
+  },
+  {
+    "id": "120",
+    "slug": "disability-aid-received",
+    "sha256": "baee0f24fff78d4cc52fb065f4c82736bf91c0cae843057a58f9f7ed9e8b8e29",
+    "verdict": "annotate",
+    "finding": "In India in 2018, 76.4% of people with a disability received no aid or help: 77.8% of women and 75.4% of men.",
+    "evidence": "Among people with a disability, 21.8% named the government as their main source and 1.8% named another organisation.",
+    "reason": "The original stacks show at a glance that most people in every group received no help. Borrow the 1.8% label for other organisations, which the narrow middle strip leaves out.",
+    "rows": [
+      9,
+      8,
+      7,
+      3,
+      6
+    ]
+  },
+  {
+    "id": "121",
+    "slug": "disability-government-aid-by-state",
+    "sha256": "a0555cbfbce311f1bd8337adbde286f8164dd076b922c5c82172f4c2ed30be99",
+    "verdict": "annotate",
+    "finding": "In 2018, the government was the main source of help for 61.2% of people with a disability in Puducherry and 57.1% in Telangana.",
+    "evidence": "Only these two of 34 states and UTs exceeded 50%. Goa was next at 49.7%, just below half. India stood at 21.8%.",
+    "reason": "The original keeps all 34 estimates, the national line and the warning about Goa’s small sample. Highlight the only two estimates above half, as the shorter chart does, without dropping the middle ranks.",
+    "rows": [
+      26,
+      31,
+      10,
+      1
+    ]
+  },
+  {
+    "id": "122",
+    "slug": "out-of-pocket-health-spending",
+    "sha256": "ffcfe177855cbbab95f92e5afac8697a3fa334018b4b6d7afc38cc3206f1fb15",
+    "verdict": "rethink",
+    "finding": "In 2023–24, government paid 43.5% of India’s total health spending and households paid 42.7% out of pocket, a gap of 0.8 points.",
+    "evidence": "Government led by 43.5 − 42.7 = 0.8 percentage points. WHO uses current spending in calendar 2023, with households at 43.89% and government at 39.02%.",
+    "reason": "The original preserves the longer history, but its four lines converge even though the two sources use different spending totals. The gap bars show the 0.8-point government lead in India’s accounts and keep the opposite WHO result separate.",
+    "rows": [
+      74,
+      61,
+      24,
+      48
+    ]
+  },
+  {
+    "id": "123",
+    "slug": "out-of-pocket-health-spending-by-state",
+    "sha256": "db598af34736c76b21a69c03fe7e54f200019badb4ae1ddf9cc8241b27f6851d",
+    "verdict": "annotate",
+    "finding": "In 2023–24, households paid over half of health spending in 6 of 21 states, with Uttar Pradesh highest at 67.1%.",
+    "evidence": "The six shares above 50% were 67.1%, 65.2%, 63.0%, 60.7%, 58.7%, 53.5%. The next was 47.0%.",
+    "reason": "The original bars make each state easy to compare with India’s 42.7%. Highlighting the six above 50% would also show where households paid most of the bill without losing the national line.",
+    "rows": [
+      20,
+      12,
+      22,
+      16,
+      10,
+      2
+    ]
+  },
+  {
+    "id": "124",
+    "slug": "infant-mortality-by-state",
+    "sha256": "e41a782561f3786f87a9f4f81082391f5b19311db17e8622f3545d16d5e3b956",
+    "verdict": "rethink",
+    "finding": "In 2024, Chhattisgarh had 36 infant deaths per 1,000 live births, compared with 8 in Kerala and 24 across India.",
+    "evidence": "The single-year rates differed by 28 deaths per 1,000. The 15 pooled estimates cover 2022–24 and are shown separately.",
+    "reason": "The map uses the same colours for single-year and pooled rates, so readers must check each asterisk. Separate columns keep all 36 places and make it clear which rates cover the same period.",
+    "rows": [
+      8,
+      18,
+      1
+    ]
+  },
+  {
+    "id": "125",
+    "slug": "maternal-mortality-by-state",
+    "sha256": "a43c6055c4f49e00fe90dc133452856eb845c30d74c425b832a0d74e898311c6",
+    "verdict": "keep",
+    "finding": "In 2022–24, Uttar Pradesh had 154 maternal deaths per 1,00,000 live births, over six times Kerala’s 24.",
+    "evidence": "154 divided by 24 is 6.4. India recorded 87 per 1,00,000 live births, the same as Rajasthan.",
+    "reason": "The original shows wide confidence intervals, including overlap between Kerala and Tamil Nadu. The bars centred on India make differences easy to read but cannot show that uncertainty from the supplied CSV.",
+    "rows": [
+      18,
+      10,
+      1,
+      15
+    ]
+  },
+  {
+    "id": "126",
+    "slug": "registration-of-births-and-deaths-by-state",
+    "sha256": "d9cc84e8906a1b110742326901efd9fb0cfbd0de22f62f57a484ac4c776f3e22",
+    "verdict": "annotate",
+    "finding": "In Nagaland in 2024, registered deaths were 26.8% of estimated deaths, while registered births exceeded the estimate.",
+    "evidence": "Nagaland’s birth figure was capped at 100%. The death figure was 26.8%, compared with 99.4% for India.",
+    "reason": "The original keeps all 36 places and makes Nagaland’s gap stand out. Label its 26.8% death figure and mark the 100% birth figure as capped, as the paired bars do, so readers know registrations exceeded the estimate.",
+    "rows": [
+      19,
+      56,
+      1
+    ]
+  },
+  {
+    "id": "127",
+    "slug": "life-expectancy-comparison",
+    "sha256": "bb5403a2d164a0bab14a634d178d9a8a06a04830bdc9a449582d795604e0cf5d",
+    "verdict": "annotate",
+    "finding": "Life expectancy at birth in Bangladesh was 2.8 years below India’s in 1990 and 2.7 years above it in 2023.",
+    "evidence": "Bangladesh rose from 55.822 to 74.672 years. India rose from 58.618 to 72.003 years. Differences use unrounded estimates.",
+    "reason": "Both plots link the two years, but the original highlights only India. Highlight Bangladesh too and label both countries’ endpoints to show how their order switched.",
+    "rows": [
+      10,
+      9,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "128",
+    "slug": "life-expectancy-srs-and-un",
+    "sha256": "bf3267888e925b27d8ea7f499dd16a9f9b778839dda9cd1ffe655730f4f62b1d",
+    "verdict": "annotate",
+    "finding": "The UN puts India’s life expectancy at birth at 67.3 years in 2021 and 72.0 in 2023, while India’s five-year estimate for 2020–24 was 70.6.",
+    "evidence": "The UN estimate went from 70.746 in 2019 to 67.282 in 2021 and 72.003 in 2023. The 70.6 figure covers five years, not one.",
+    "reason": "The original shows how closely the two estimates tracked each other over five decades. Borrow the close-up’s 67.3-year label at the UN low in 2021 and clarify that nearby Indian estimates cover five years.",
+    "rows": [
+      88,
+      90,
+      92,
+      38
+    ]
+  },
+  {
+    "id": "129",
+    "slug": "school-enrolment-trend",
+    "sha256": "86ffe6f5711aa56c9dc4c6f756b2087355dfd24eea86e3fe1505f60ffcca58d3",
+    "verdict": "annotate",
+    "finding": "India’s dropout rate in classes 9 and 10 fell from 16.4% in 2022–23 to 9.5% in 2025–26.",
+    "evidence": "The four rates in the new series were 16.4%, 14.1%, 11.5% and 9.5%, a fall of 6.9 percentage points.",
+    "reason": "The original keeps enrolment, ratios and dropout together and breaks the lines when methods change. Label the 16.4% and 9.5% ends of the latest dropout segment, as in the close-up, so readers need not compare across breaks.",
+    "rows": [
+      148,
+      149,
+      150,
+      151
+    ]
+  },
+  {
+    "id": "130",
+    "slug": "dropout-rate-by-state",
+    "sha256": "5de256a08ded383ca2b342137a7f0ed12c84d5a2c7eeb32b37dad383052ba47e",
+    "verdict": "annotate",
+    "finding": "In 2025–26, 18.1% of pupils in classes 9 and 10 dropped out in Karnataka, nearly twice India’s 9.5%.",
+    "evidence": "Karnataka had the highest rate, 18.1 ÷ 9.5 = 1.91 times the national rate. Ladakh followed at 16.8%.",
+    "reason": "The map lets readers find every state, but Karnataka and Gujarat share the darkest shade. Borrow the bars’ comparison of Karnataka’s 18.1% with India’s 9.5% without dropping the middle of the ranking.",
+    "rows": [
+      17,
+      1,
+      19
+    ]
+  },
+  {
+    "id": "131",
+    "slug": "ger-higher-secondary-by-state",
+    "sha256": "383663542f3cb2f13f35a04c070e77d17ee0f98f6e17a1ba0d988baa7621c7f3",
+    "verdict": "annotate",
+    "finding": "Chandigarh was the only state or union territory with a gross enrolment ratio above 100% in classes 11 and 12 in 2025–26.",
+    "evidence": "Chandigarh recorded 108.2%, ahead of Puducherry at 95.1%. The numerator includes pupils outside the usual age group.",
+    "reason": "The original ranks all states and marks India’s 61.7%, while the shorter version makes the 100% threshold explicit. Add that guide and explain why Chandigarh can exceed it.",
+    "rows": [
+      7,
+      28,
+      11
+    ]
+  },
+  {
+    "id": "132",
+    "slug": "pupils-per-teacher-by-state",
+    "sha256": "11a2b3440add54469c3162216a86e2bad222f6aba2f1afbc1e3f6c50ed0dff9f",
+    "verdict": "keep",
+    "finding": "In 2025–26, Jharkhand had 31 pupils per teacher in classes 9 and 10, more than twice the national ratio of 15.",
+    "evidence": "31 exceeds twice 15. The next highest ratio was 26 in Gujarat. These are staffing ratios, not class sizes.",
+    "reason": "The original puts Jharkhand’s 31 and Gujarat’s 26 beside the national line at 15 and names every state. The dot stacks show how common ratios of 9 and 10 are, but readers cannot tell which states share them.",
+    "rows": [
+      16,
+      1,
+      12
+    ]
+  },
+  {
+    "id": "133",
+    "slug": "school-facilities-by-state",
+    "sha256": "7e9da24c183042780e1239791ea8f225e8b8b34d10ff3cadf0d5cb321613fa4f",
+    "verdict": "annotate",
+    "finding": "In West Bengal, 97.2% of schools had working electricity in 2025–26, but just 19.7% had internet access.",
+    "evidence": "The gap was 77.5 percentage points in West Bengal, compared with 26.1 across India (93.5% versus 67.4%).",
+    "reason": "The full table lets readers check every facility in every state, but the biggest contrast sits in the last row. Call out West Bengal’s 77.5-point electricity and internet gap above the table, as the shorter bar table does.",
+    "rows": [
+      37,
+      1
+    ]
+  },
+  {
+    "id": "134",
+    "slug": "school-spending-by-level-and-type",
+    "sha256": "4d2f0c6899b1b37401e6f576435aee5b4c40243ec64ea3df6a1d64a4f8326efa",
+    "verdict": "keep",
+    "finding": "In 2025, Indian families spent about ten times as much per pupil at recognised unaided private schools as at government schools.",
+    "evidence": "Survey estimates for all levels were ₹28,693 and ₹2,863 per pupil for the academic year. Dividing gives 10.02.",
+    "reason": "The original starts all four bars together at each level and includes the all-school average of ₹12,616. Separate columns make the school types easy to follow down the page but lose that benchmark.",
+    "rows": [
+      13,
+      1
+    ]
+  },
+  {
+    "id": "136",
+    "slug": "government-school-share-by-state",
+    "sha256": "c562bac4e258185865178749dc591d536531987b5d0d55d83781b0fe9b886af2",
+    "verdict": "rethink",
+    "finding": "In 2025, an estimated 81.7% of pupils in Bihar attended government schools, compared with 55.9% across India.",
+    "evidence": "From pre-primary to class 12, Bihar’s estimated share exceeded India’s by 81.7 − 55.9 = 25.8 percentage points.",
+    "reason": "The map gives Meghalaya at 50.0% and Uttarakhand at 49.1% the same shade. Ranked bars keep every state visible and put those two estimates on a clear halfway line.",
+    "rows": [
+      6,
+      1
+    ]
+  },
+  {
+    "id": "138",
+    "slug": "college-enrolment-ratio",
+    "sha256": "6a2bc3237e38a018f1eecb44131c5cdf76e67b3d532cbb00472a3a38dbd6934a",
+    "verdict": "keep",
+    "finding": "India’s college enrolment ratio for women edged ahead of men’s in 2017–18 and was 2.3 percentage points higher by 2023–24.",
+    "evidence": "Women versus men: 23.8% versus 24.3% in 2016–17, 24.6% versus 24.5% in 2017–18 and 31.2% versus 28.9% in 2023–24.",
+    "reason": "The original already marks the 2017–18 crossover and shows that both enrolment ratios rose overall. The gap columns make the 0.1-point lead readable but hide the levels and the national total.",
+    "rows": [
+      6,
+      19,
+      7,
+      20,
+      13,
+      26
+    ]
+  },
+  {
+    "id": "139",
+    "slug": "college-enrolment-ratio-by-state",
+    "sha256": "3e5fdad6a6348a96da9c9635d6b05af1028c826b95e9c9b5ab78d510dc3f7b08",
+    "verdict": "annotate",
+    "finding": "In 2023–24, women’s college enrolment ratios topped 70% in Puducherry and Chandigarh, but men’s ratios were 22.7 points apart.",
+    "evidence": "Women: 72.8% and 71.2%. Men: 71.8% and 49.1%. Each ratio uses the population aged 18–23 of that sex.",
+    "reason": "The original places Puducherry and Chandigarh together near the top, but readers must estimate the gap from the axis. Label the men’s ratios of 71.8% and 49.1% as in the shorter plot, and keep the full ranking.",
+    "rows": [
+      26,
+      6,
+      63,
+      43
+    ]
+  },
+  {
+    "id": "140",
+    "slug": "college-gender-parity-index",
+    "sha256": "46a7d028c7cd3dea50deac16b5f61dc57bfc84ce0fc2f3339db52da2c965ed9c",
+    "verdict": "rethink",
+    "finding": "Among India’s Scheduled Tribes, women’s college enrolment ratio was below men’s in 2021–22 but above it in the next two years.",
+    "evidence": "Women’s ratio divided by men’s was 0.98 in 2021–22, 1.03 in 2022–23 and 1.08 in 2023–24. Equal ratios give 1.",
+    "reason": "The original lines meet at 1.01 in 2021–22 and two finish together at 1.08. Separate panels on the same scale show both ties and make the Scheduled Tribes dip to 0.98 easier to read.",
+    "rows": [
+      13,
+      14,
+      15
+    ]
+  },
+  {
+    "id": "141",
+    "slug": "college-gender-parity-index-by-state",
+    "sha256": "db4b9d69be70efb065ce0522730aca1539f6b7a5a2b849a226d002091b22e83a",
+    "verdict": "rethink",
+    "finding": "In 2023–24, three union territories had a college enrolment ratio for women more than twice that for men.",
+    "evidence": "The indices were 2.21 in Lakshadweep, 2.17 in Ladakh and 2.08 in Dadra and Nagar Haveli and Daman and Diu. Kerala followed at 1.46.",
+    "reason": "The map’s darkest band starts at 1.5, so readers must check the numbers to spot the three indices above 2. Dots measured from parity show both the distance above 2 and how little the four lowest ratios fall below 1.",
+    "rows": [
+      20,
+      19,
+      9,
+      18
+    ]
+  },
+  {
+    "id": "142",
+    "slug": "literacy-by-state",
+    "sha256": "76f81467694ca9a8110197efc23ede4b12b9c73372ab5ec2a911cf47afa69cdb",
+    "verdict": "annotate",
+    "finding": "The 2025 survey put literacy in Meghalaya 12.4 percentage points above Odisha’s, compared with 1.6 points in the 2011 Census.",
+    "evidence": "Ages 7 and over: 93.0% minus 80.6% in the survey and 74.43% minus 72.87% in the Census. The methods differ.",
+    "reason": "The full plot shows where the Census has no separate value, including Ladakh and Telangana. Borrow the paired labels for Meghalaya and Odisha to show how far apart the survey estimates are, and retain the warning about different methods and boundaries.",
+    "rows": [
+      24,
+      27,
+      60,
+      63
+    ]
+  },
+  {
+    "id": "143",
+    "slug": "literacy-and-college-enrolment-by-state",
+    "sha256": "99ce1be14451df5e47bb46ce0670aa120e73a1c3db0104a0462cb09ff5ff1a19",
+    "verdict": "annotate",
+    "finding": "Puducherry and Lakshadweep had similar literacy in 2025, but Puducherry’s 2023–24 college enrolment ratio was about ten times as high.",
+    "evidence": "Literacy at ages 7 and over was 94.7% and 93.8%. The gross enrolment ratios for ages 18–23 were 72.3% and 7.1% (10.18 times).",
+    "reason": "The original names the states and shows both national reference lines. Highlight Puducherry and Lakshadweep with the two values beside each point, as in the simpler scatter plot, to show the contrast without losing those references.",
+    "rows": [
+      28,
+      20,
+      63,
+      55
+    ]
+  },
+  {
+    "id": "144",
+    "slug": "mean-years-of-schooling-by-state",
+    "sha256": "d0d088895c03c2d1df91d6287d5936c8c51e25281cdaccb14cabf6cd43a634e0",
+    "verdict": "keep",
+    "finding": "In 2022–23, adults aged 25 and over averaged 5.5 more years of schooling in Goa than in Rajasthan or Andhra Pradesh.",
+    "evidence": "The survey estimated 11.6 years in Goa and 6.1 in both Rajasthan and Andhra Pradesh. The national average was 7.5 years.",
+    "reason": "The map names every state and shows the cluster of lower averages across Rajasthan, Madhya Pradesh and Uttar Pradesh. The stacked dots make the tie at 6.1 years easy to see but leave most places unnamed.",
+    "rows": [
+      11,
+      30,
+      3,
+      1
+    ]
+  },
+  {
+    "id": "145",
+    "slug": "patent-applications",
+    "sha256": "5a17133e7514b8b3c1ede477e90f2bf39f1d07b507582297bc7a6cf4f07165a1",
+    "verdict": "annotate",
+    "finding": "Indian residents filed 44.4% of patent applications in India in 2021–22, 52.3% in 2022–23 and 61.8% in 2024–25.",
+    "evidence": "Resident filings divided by published totals: 29,508 of 66,440, 43,301 of 82,811, 68,201 of 1,10,375, respectively.",
+    "reason": "The stacked columns show filing routes and the growth in total applications, which the share line loses. Mark the first resident majority in 2022–23 and the 61.8% share in 2024–25 so readers need not estimate half of each stack.",
+    "rows": [
+      17,
+      97,
+      18,
+      98,
+      20,
+      100
+    ]
+  },
+  {
+    "id": "146",
+    "slug": "patent-applications-by-state",
+    "sha256": "576f2e978892948eddc012126f5c71b09470575a7282e881a31e341e060182a9",
+    "verdict": "rethink",
+    "finding": "Tamil Nadu recorded 15,440 patent applications in 2024–25, just 824 fewer than Karnataka and Maharashtra combined.",
+    "evidence": "Karnataka (8,371) and Maharashtra (7,893) totalled 16,264, against 15,440 in Tamil Nadu.",
+    "reason": "The map helps readers find their state, but the scattered circles make the top three hard to compare. Ranked bars show how close Tamil Nadu came to Karnataka and Maharashtra combined; retain the full state list for lookup.",
+    "rows": [
+      30,
+      16,
+      20
+    ]
+  },
+  {
+    "id": "147",
+    "slug": "patents-per-person-and-income-by-state",
+    "sha256": "9c94ed327c4c8df22c2411e01a5637ba8a674ffdf49ad43d5e962d7dbc8866d6",
+    "verdict": "keep",
+    "finding": "In 2024–25, Chandigarh had 230 patent applications per million people against Delhi’s 114, at similar incomes per person.",
+    "evidence": "Chandigarh: ₹4,89,173 per person and 230.28 filings per million. Delhi: ₹4,92,592 and 113.79. The rate ratio is 2.02.",
+    "reason": "The scatter plot already puts Chandigarh almost directly above Delhi, with both places labelled. The paired bars give exact rates but leave out lower-income states and the wider pattern around India’s two reference lines.",
+    "rows": [
+      7,
+      40,
+      9,
+      42
+    ]
+  },
+  {
+    "id": "148",
+    "slug": "patent-applications-by-applicant-type",
+    "sha256": "f735f1b8c4a1247fdd6dfd5673c03089da6667b1d0cae8aa148cce17aaab84dc",
+    "verdict": "rethink",
+    "finding": "Educational institutions filed 55.2% of Indian applicants’ patent applications in 2024–25, more than all other groups combined.",
+    "evidence": "Education accounted for 37,681 filings. Individuals, companies and other bodies, startups and small entities together filed 30,520.",
+    "reason": "The five panels show each group’s trend but make readers add four bars to check whether education led all the others combined. Paired bars show the crossover and avoid treating 2020–21 as a comparable zero before education had its own category.",
+    "rows": [
+      5,
+      10,
+      15,
+      20,
+      25
+    ]
+  },
+  {
+    "id": "149",
+    "slug": "patents-granted",
+    "sha256": "014958df2c7f796bd97e849584e85e3b3e57391c2feb649beffc07f103839d6f",
+    "verdict": "annotate",
+    "finding": "India granted 33,504 patents in 2024–25, close to 34,134 in 2022–23 after a spike to 1,03,057 in 2023–24.",
+    "evidence": "Grants fell by 69,553 in a year, leaving the total 1.8% below 2022–23.",
+    "reason": "Both charts show the spike and split grants by holder. Label the last three totals as in the alternative so readers can see that the two years either side of the peak differ by just 630 grants.",
+    "rows": [
+      58,
+      59,
+      60
+    ]
+  },
+  {
+    "id": "150",
+    "slug": "patents-in-force",
+    "sha256": "4b8d39caa4c4cb93be543f4c4df18dec7607eab687a4787da274a426020212c4",
+    "verdict": "annotate",
+    "finding": "In 2024–25, patents in force in India rose by 3,513 for Indian holders and 3,722 for foreign holders.",
+    "evidence": "Indian holdings rose from 47,335 to 50,848; foreign holdings rose from 1,75,910 to 1,79,632.",
+    "reason": "The original lines and end labels already show the large gap in holdings. Add the annual gains beside those labels: the final slopes are too shallow to read the similar increases of 3,513 and 3,722.",
+    "rows": [
+      19,
+      20,
+      39,
+      40
+    ]
+  },
+  {
+    "id": "152",
+    "slug": "patent-applications-by-field",
+    "sha256": "3efcf7100feb589cddfbd27d45ec0a8f8aebe0c2887ae65e2f865ce80782e532",
+    "verdict": "rethink",
+    "finding": "Computer science and electronics plus mechanical engineering accounted for 43.8% of India’s patent applications in 2024–25.",
+    "evidence": "The two fields had 29,494 and 18,874 applications, or 48,368 of the published 1,10,375.",
+    "reason": "The treemap shows how the fields fit together, but several small tiles under ‘Other fields’ have no labels. The grouped bars name each field, show even the 322 miscellaneous filings and list the five recorded zeros separately.",
+    "rows": [
+      3,
+      8,
+      21
+    ]
+  },
+  {
+    "id": "153",
+    "slug": "rd-spending-comparison",
+    "sha256": "02e790505fa5cc5b47693c179cd7a9a7f0942b152132f1e11c385c9ee559b638",
+    "verdict": "keep",
+    "finding": "From 2000 to 2020, R&D spending fell from 0.76% to 0.65% of GDP in India and rose from 0.88% to 2.36% in China.",
+    "evidence": "The difference between China and India grew from 0.13 to 1.71 percentage points, using unrounded shares.",
+    "reason": "The original ranks economies by their 2020 share and highlights India just below China. Its horizontal links show their opposite moves more directly than the tilted links in the alternative, though the value columns give more precision.",
+    "rows": [
+      6,
+      1,
+      8,
+      3
+    ]
+  },
+  {
+    "id": "154",
+    "slug": "researchers-comparison",
+    "sha256": "2e139acb533af06d06564fe0312861541c7a782da018ab7ca606eecdb7f4df29",
+    "verdict": "annotate",
+    "finding": "From 2000 to 2020, researchers per million people rose from 111 to 259 in India and fell from 133 to 101 in Sri Lanka.",
+    "evidence": "India went from 110.63 to 259.26 researchers per million and Sri Lanka from 132.71 to 100.81. India’s 2020 rate was 2.57 times Sri Lanka’s.",
+    "reason": "The original keeps India and Sri Lanka adjacent in the 2020 ranking, but their 2000 rings are only a few pixels apart. Add the two pairs of rates from the alternative so readers can verify the reversal.",
+    "rows": [
+      6,
+      1,
+      7,
+      2
+    ]
+  },
+  {
+    "id": "155",
+    "slug": "journal-articles",
+    "sha256": "ab7eab02668c513e93742e65e59cce9cfd7edacf04e9b2880ec3cc0a9f9d3aeb",
+    "verdict": "annotate",
+    "finding": "India’s author-weighted count of science and engineering articles rose by 27,000 to 28,000 each year from 2021 to 2023.",
+    "evidence": "Subtracting each previous year’s count gives increases of 27,385.35, 27,391.96, 27,685.88 articles.",
+    "reason": "The line preserves the full rise to 2,28,174 articles in 2023, which the annual-change bars omit. Label the steep final stretch with the three successive gains of roughly 27,000 articles each.",
+    "rows": [
+      25,
+      26,
+      27,
+      28
+    ]
+  },
+  {
+    "id": "156",
+    "slug": "lok-sabha-turnout-by-sex",
+    "sha256": "83afa4e5d27e0cd02d4ba8dd851b093bf06f9495ca82ac0affa5768d1ebf789c",
+    "verdict": "annotate",
+    "finding": "Women’s Lok Sabha turnout trailed men’s by 15.4 percentage points in 1962 but led by 0.2 points in both 2019 and 2024.",
+    "evidence": "Women versus men: 46.6% versus 62.0% in 1962, 67.2% versus 67.0% in 2019 and 65.8% versus 65.6% in 2024. Three elections lack this split.",
+    "reason": "The three lines show how turnout converged and where the data stop, but they nearly coincide at the end. Label the 0.2-point lead in both elections, as the gap bars do.",
+    "rows": [
+      3,
+      39,
+      17,
+      53,
+      18,
+      54
+    ]
+  },
+  {
+    "id": "157",
+    "slug": "lok-sabha-electors",
+    "sha256": "a15ed8a0a22a076af86b9802b5ee5392369836f83524bbaaa39d980fcedcc572",
+    "verdict": "annotate",
+    "finding": "India’s Lok Sabha electorate grew from 17.32 crore in 1952 to 97.80 crore in 2024, with just one dip, from 1989 to 1991.",
+    "evidence": "Divide millions by 10 for crore. The roll grew 5.65 times overall. Only one of 17 changes was negative: 49.89 to 49.84 crore, a fall of 5 lakh.",
+    "reason": "The original line shows the long rise, but the 1991 label alone makes the small fall look like a pause. Label both 1989 and 1991 and use crore throughout instead of mixing billions and millions.",
+    "rows": [
+      1,
+      9,
+      10,
+      18
+    ]
+  },
+  {
+    "id": "158",
+    "slug": "women-candidates-and-mps",
+    "sha256": "79164038a40b4b3461e77bd4ae86e68ccbd1278952eb6ada8ab7189124434975",
+    "verdict": "annotate",
+    "finding": "In 2024, 74 more women stood for the Lok Sabha than in 2019, but four fewer won.",
+    "evidence": "The number of women candidates rose from 726 to 800. The number elected fell from 78 to 74.",
+    "reason": "The original panels show both trends in less space than the rows of bars. Label the final two columns in each panel so readers can see the rise of 74 candidates alongside the fall of four MPs.",
+    "rows": [
+      16,
+      17,
+      33,
+      34
+    ]
+  },
+  {
+    "id": "159",
+    "slug": "lok-sabha-turnout-by-state",
+    "sha256": "e4655a51a337df042522dd325e12bca7b930b42e3072288491797be9f2be0004",
+    "verdict": "keep",
+    "finding": "Lok Sabha turnout in 2024 ranged from 56.28% in Bihar to 84.98% in Lakshadweep, a gap of 28.70 percentage points.",
+    "evidence": "Among 36 states and UTs, the highest turnout was 18.88 points above India’s 66.10%. The lowest was 9.82 points below it.",
+    "reason": "The tiles show the cluster of high turnout in the northeast and still give exact rates. The ranked dots make the extremes easier to find but lose that regional pattern.",
+    "rows": [
+      1,
+      6,
+      20
+    ]
+  },
+  {
+    "id": "160",
+    "slug": "lok-sabha-seats-women-mps-by-state",
+    "sha256": "e070baaa97837f2c4d35313e51655a03bff8b0d154694379f2447569885468a2",
+    "verdict": "rethink",
+    "finding": "In December 2024, West Bengal had 11 women MPs in the Lok Sabha to Uttar Pradesh’s seven, despite having 38 fewer seats.",
+    "evidence": "Women held 11 of 42 seats in West Bengal and 7 of 80 in Uttar Pradesh. The difference in total seats was 80 minus 42.",
+    "reason": "The two bars per state separate women MPs from the total that includes them. One block per seat shows that relationship in a single row and makes it easy to compare West Bengal’s 11 of 42 with UP’s seven of 80.",
+    "rows": [
+      36,
+      72,
+      34,
+      70
+    ]
+  },
+  {
+    "id": "161",
+    "slug": "nota-share-by-state",
+    "sha256": "ab904ce75c2ed7d858c69d08be75ef1f8f4ca70430eaf4c006a69fec6ad814dc",
+    "verdict": "keep",
+    "finding": "In 2024, NOTA’s share of Lok Sabha votes in Bihar and in Dadra and Nagar Haveli and Daman and Diu was more than twice the national share.",
+    "evidence": "Bihar recorded 2.07% and the UT 2.06%. Both exceeded twice India’s 0.99%, or 1.98%. The denominator includes valid votes and NOTA.",
+    "reason": "The original puts all 36 bars on one baseline against a single national line. The split ranking highlights the two leaders but makes readers jump columns to compare the middle ranks.",
+    "rows": [
+      6,
+      9,
+      1
+    ]
+  },
+  {
+    "id": "162",
+    "slug": "lok-sabha-party-results-2024",
+    "sha256": "9a61ca2af35f2ca86f24fec20ba9266c0ff5f9f2beee6e219f6a02b86a3e45d1",
+    "verdict": "rethink",
+    "finding": "In 2024, the DMK won 22 Lok Sabha seats with 1.84% of India’s valid votes, while the BSP won none with 2.06%.",
+    "evidence": "The DMK won 22 of 543 seats (4.05%). Its vote share comes from ECI Report 33. ECI published the BSP’s vote share in Report 20.",
+    "reason": "The table gives full party names and flags how each vote share was obtained, but readers must convert seats to percentages themselves. Keep those details and add the gap bars so the DMK and BSP stand out on opposite sides of zero.",
+    "rows": [
+      8,
+      6
+    ]
+  },
+  {
+    "id": "163",
+    "slug": "assembly-elections-2025-2026",
+    "sha256": "7892644858ca4fd42053a30144b4f232f2449b9c8ceaac00aa97dce1ff79315a",
+    "verdict": "annotate",
+    "finding": "Provisional results give the BJP a majority on its own in Delhi in 2025 and in Assam and West Bengal in 2026.",
+    "evidence": "The BJP won 48 of 70 seats in Delhi, 82 of 126 in Assam and 208 of 294 in West Bengal. Each count exceeds half the assembly.",
+    "reason": "The seven panels show every party, including how close JD(U) came to the BJP in Bihar. Borrow the three-majority summary from the shorter chart without dropping the runners-up.",
+    "rows": [
+      1,
+      15,
+      55
+    ]
+  },
+  {
+    "id": "164",
+    "slug": "women-in-panchayats-by-state",
+    "sha256": "a1aaeb6d50e39eed0a0bfd153cad689e355fdb8062c7e8b2e6a29fc3bcb4ea83",
+    "verdict": "annotate",
+    "finding": "On 31 March 2025, women held 60.08% of elected panchayat seats in Assam, compared with 40.77% in Uttar Pradesh and 48.44% nationally.",
+    "evidence": "The gap between Assam and Uttar Pradesh was 19.31 percentage points. The national share comes from the India row. Eleven state or UT values are missing.",
+    "reason": "The hatched map shows where figures are missing better than a list of names. Add the 19.31-point gap between Assam and Uttar Pradesh because the colour bands hide its size.",
+    "rows": [
+      5,
+      33,
+      1
+    ]
+  },
+  {
+    "id": "165",
+    "slug": "women-mlas-by-state",
+    "sha256": "12172fe113d110645f5f0830aa4f349c3c53a675f3dbe03c613381452df707b5",
+    "verdict": "rethink",
+    "finding": "Women made up 21% of MLAs elected in Chhattisgarh in 2023, compared with 3% in Nagaland that same year.",
+    "evidence": "Both rows refer to 2023. The reported shares differ by 18 percentage points after rounding to whole percentages. Other elections span 2014 to 2025.",
+    "reason": "The map places elections from 2014 to 2025 side by side without dating each tile. Grouping by election year lets readers compare Chhattisgarh and Nagaland in 2023 without checking a separate table.",
+    "rows": [
+      5,
+      20
+    ]
+  },
+  {
+    "id": "166",
+    "slug": "crime-rate-by-state",
+    "sha256": "7ccd4751b4d7970d2c02290ce899a9c5b2bd4b5e10c6f34f0ea99215de0c3aa5",
+    "verdict": "annotate",
+    "finding": "In 2024, Kerala and Delhi each recorded more than three times India’s rate of 418.9 cognizable crimes per lakh people.",
+    "evidence": "Kerala recorded 1,389.0 and Delhi 1,360.2 per lakh. Three times the national rate was 1,256.7.",
+    "reason": "The map labels every state and UT, while the bars name just six. Add the three-times-India comparison beside the legend so readers can judge how far Kerala and Delhi sit above the national rate.",
+    "rows": [
+      18,
+      10,
+      1
+    ]
+  },
+  {
+    "id": "167",
+    "slug": "crime-rate-india",
+    "sha256": "731d1728c69968fea15448ba55a39f1ab40f6c298a75c33edf2d28a1fb557811",
+    "verdict": "keep",
+    "finding": "India’s recorded crime rate rose from 422.2 per lakh people in 2022 to 448.3 in 2023, with increases in both legal categories.",
+    "evidence": "From 2022 to 2023, the IPC rate rose from 258.1 to 270.3 and the special and local law rate from 164.1 to 178.0.",
+    "reason": "The original names each change in method right above the gap. The added values make the 2023 rise easier to check, but readers have to look below the chart to explain the breaks.",
+    "rows": [
+      8,
+      9,
+      18,
+      19,
+      28,
+      29
+    ]
+  },
+  {
+    "id": "168",
+    "slug": "murder-rate-by-state",
+    "sha256": "12782d2119c454452386c4d04e62eaa178eab6e522b435e195f9b0106aaccb16",
+    "verdict": "keep",
+    "finding": "Jharkhand recorded 3.7 murder cases per lakh people in 2024, nearly twice the rate of 1.9 in both Goa and India as a whole.",
+    "evidence": "Jharkhand’s rate was 3.7 ÷ 1.9 = 1.95 times India’s. Goa also reported 1.9.",
+    "reason": "The dots show that Goa matched India and reveal ties at 2.5 and 2.7, but most dots have no names. The map lets readers find every state and read its exact rate.",
+    "rows": [
+      16,
+      1,
+      11
+    ]
+  },
+  {
+    "id": "169",
+    "slug": "crimes-against-women-by-state",
+    "sha256": "785e6c77272ec8f4440220eeb8c4abfb7e1c036493261fbbb3f3d21ed5912680",
+    "verdict": "annotate",
+    "finding": "In 2024, Delhi recorded 130.7 crimes against women per lakh women and Telangana 128.6, both close to twice India’s 64.6.",
+    "evidence": "Twice 64.6 is 129.2. Delhi was 1.5 above that mark and Telangana 0.6 below.",
+    "reason": "The map puts Delhi, Telangana and Odisha in the same band above 100. Add the 129.2 benchmark from the bar comparison to show how close Delhi and Telangana came to twice the national rate.",
+    "rows": [
+      10,
+      33,
+      1
+    ]
+  },
+  {
+    "id": "171",
+    "slug": "prisons-india",
+    "sha256": "1b43dc5c10f355002d685a2d700410cd71dcf3ddc04a773d33df0d78969dc42c",
+    "verdict": "annotate",
+    "finding": "India’s prison occupancy fell from 131.4% in 2022 to 112.2% in 2024, when undertrials still made up 72.5% of prisoners.",
+    "evidence": "Occupancy fell 19.2 percentage points. Over the same two years, the undertrial share fell from 75.8% to 72.5%.",
+    "reason": "Separate panels make it clear that capacity and prisoners are different denominators. Borrow the full-capacity line and the 2022 and 2024 values to show how far occupancy fell and how far it remained above capacity.",
+    "rows": [
+      9,
+      11,
+      20,
+      22
+    ]
+  },
+  {
+    "id": "172",
+    "slug": "prison-occupancy-by-state",
+    "sha256": "33cd4f4af769ffcb8f05d422ab0446315c50ef38ba9c9393184007404ea66fb5",
+    "verdict": "rethink",
+    "finding": "On 31 December 2024, Delhi’s prisons held 194.6 prisoners per 100 places, compared with 163.5 in Meghalaya and 112.2 across India.",
+    "evidence": "Delhi was 94.6 percentage points above capacity and 31.1 points above Meghalaya, the next highest.",
+    "reason": "The map gives Delhi and Meghalaya the same darkest shade despite a 31.1-point gap. Ranked bars against a 100% line show both the gap and the extent of overcrowding, though the bars need more state labels.",
+    "rows": [
+      10,
+      24,
+      1
+    ]
+  },
+  {
+    "id": "173",
+    "slug": "undertrials-by-state",
+    "sha256": "81119c3c326dfb95dc4c31db6614ba22b5c3092f5a87de1e356cda4339abad41",
+    "verdict": "annotate",
+    "finding": "On 31 December 2024, only the Andaman and Nicobar Islands had fewer than half their prisoners on trial or under investigation (42.5%).",
+    "evidence": "The three lowest undertrial shares were 42.5% in the Andaman and Nicobar Islands, 50.0% in Sikkim and 51.3% in Madhya Pradesh.",
+    "reason": "The columns show why Sikkim at exactly 50% differs from a majority, but most bars are anonymous. Keep the labelled map and call out the 34 majorities and the two exceptions.",
+    "rows": [
+      2,
+      31,
+      21
+    ]
+  },
+  {
+    "id": "174",
+    "slug": "court-pendency-india",
+    "sha256": "fbdd7bc3f2d84ebe8bbba5e93558e0528f06837275110c4c66d18587470f5602",
+    "verdict": "annotate",
+    "finding": "From 2021 to 2025, India’s district and subordinate court backlog grew by 66.0 lakh cases, more than all 63.9 lakh pending in High Courts in 2025.",
+    "evidence": "4,76,57,328 minus 4,10,53,498 is 66,03,830 cases. That exceeds the 2025 High Court total of 63,90,530 by 2,13,300.",
+    "reason": "The original shows both backlogs in full, while the paired bars compare growth in one with the total in the other. Add the 66.0 lakh versus 63.9 lakh comparison in words so the zero for 2021 cannot be mistaken for an empty backlog.",
+    "rows": [
+      1,
+      5,
+      10
+    ]
+  },
+  {
+    "id": "175",
+    "slug": "district-court-pendency-by-state",
+    "sha256": "ff13769373d36e79153abbb3bfeed62b3c19b0ee588a594d3249f9ed4d5cb1b8",
+    "verdict": "rethink",
+    "finding": "Uttar Pradesh, Maharashtra, West Bengal and Bihar had 52.3% of India’s pending district and subordinate court cases on 30 July 2026.",
+    "evidence": "The four states had 2,60,79,700 of 4,99,11,920 pending cases. Uttar Pradesh alone accounted for 24.0%.",
+    "reason": "Readers have to compare circle areas and add four counts to see that four states hold over half the backlog. A share bar and ranked counts in lakh make that visible, with the full list still useful for smaller states.",
+    "rows": [
+      35,
+      22,
+      37,
+      6,
+      1
+    ]
+  },
+  {
+    "id": "176",
+    "slug": "crimes-against-scheduled-castes-by-state",
+    "sha256": "b30ddc2a1173832dd41e91c56b0716e9a2bfdd09fae010a4e27228876dfce451",
+    "verdict": "rethink",
+    "finding": "In 2024, Mizoram recorded 164.2 crimes per lakh Scheduled Caste people (2011 Census), more than twice Madhya Pradesh’s 68.5.",
+    "evidence": "164.2 ÷ 68.5 = 2.40. Both rates use the 2011 Census Scheduled Caste population. India’s rate was 27.7.",
+    "reason": "The darkest map band makes 164.2 in Mizoram look much like 68.5 in Madhya Pradesh. A common bar scale reveals the gap, but retain the map’s explicit distinction between missing and zero rates.",
+    "rows": [
+      25,
+      21,
+      1
+    ]
+  },
+  {
+    "id": "177",
+    "slug": "crimes-against-scheduled-tribes-by-state",
+    "sha256": "01605ca3e2dbb28da2343aa5f5dcba0e97d2484f9cab8b23c4bcd2833155943b",
+    "verdict": "keep",
+    "finding": "In 2024, Kerala recorded 29.9 crimes per lakh Scheduled Tribe people (2011 Census), more than three times India’s rate of 9.5.",
+    "evidence": "Three times 9.5 is 28.5. Kerala exceeded that mark, while Manipur (24.8) and Rajasthan (24.7) fell below it. Rates use Census 2011.",
+    "reason": "The map already gives Kerala its own top band and names the five places with no data. The bars sharpen the comparison with India but leave those five places unnamed.",
+    "rows": [
+      18,
+      1,
+      23,
+      30
+    ]
+  },
+  {
+    "id": "178",
+    "slug": "deaths-in-police-custody-by-cause",
+    "sha256": "e067a98e0b2dce6a648f061266a624fc631790669707ae1ce862cccdab8684ba",
+    "verdict": "keep",
+    "finding": "In 2024, police in India recorded 22 of 65 custody or lockup deaths as suicides and 28 as illness or death in hospital during treatment.",
+    "evidence": "The non-zero categories sum to 28 + 22 + 9 + 3 + 2 + 1 = 65. The first two accounted for 50 deaths.",
+    "reason": "The original labels all seven counts, including zero, and makes 28 versus 22 easy to compare. One dot per death uses more space without making the two longest rows easier to read.",
+    "rows": [
+      2,
+      1,
+      7,
+      5,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "179",
+    "slug": "prison-deaths-by-cause",
+    "sha256": "097eca8f496fd5ee152cf583b98c1f2f8a7a311cf3c82babaf17be6daeaaa848",
+    "verdict": "rethink",
+    "finding": "In India’s prisons in 2024, illness accounted for 1,652 deaths, over 13 times the 126 deaths by suicide.",
+    "evidence": "1,652 ÷ 126 = 13.1. These were the two largest recorded causes of death.",
+    "reason": "On the original scale, 1,652 deaths from illness reduce several other causes to slivers. Showing the overall share first and then the other 301 deaths separately lets readers compare even eight murders with twelve accidents.",
+    "rows": [
+      3,
+      4
+    ]
+  },
+  {
+    "id": "180",
+    "slug": "cases-against-police-human-right-violation",
+    "sha256": "6a7448312c2b5eece8722a32a2edb4ed05515b76ed4415c624fae4af204e1f18",
+    "verdict": "annotate",
+    "finding": "In 2024, 10 of India’s 13 human rights cases against state police involved deaths in custody or encounter killings.",
+    "evidence": "Six cases concerned deaths in custody and four concerned encounter killings. Three other categories had one each and illegal detention had none.",
+    "reason": "The original bars make the three one-case categories and the zero clear. Add the dot chart’s combined count of 10 out of 13 so readers can see the share involving deaths without counting dots.",
+    "rows": [
+      2,
+      1,
+      4,
+      5,
+      6,
+      3
+    ]
+  },
+  {
+    "id": "181",
+    "slug": "human-trafficking-by-state",
+    "sha256": "c66921b80ee8539bd094bb984a59181f2c28cbcf5ec24f14dbdc0451aad737a4",
+    "verdict": "annotate",
+    "finding": "In 2024, Telangana and Maharashtra accounted for 35.6% of human trafficking cases registered by anti-human trafficking units in India.",
+    "evidence": "Telangana had 423 cases and Maharashtra had 337. Together they had 760 of 2,135 registered cases.",
+    "reason": "The two largest circles sit side by side, and the map also shows where units registered no cases. Add the combined 760 of 2,135 figure from the ranked bars to give those circles a national comparison.",
+    "rows": [
+      33,
+      22,
+      1
+    ]
+  },
+  {
+    "id": "182",
+    "slug": "missing-children-traced-by-state",
+    "sha256": "0811dd6b6e9650ecaafd4c859f820d2642c5f979cb82362cdca46e97537236c9",
+    "verdict": "annotate",
+    "finding": "In 2024, Odisha traced 26.4% of missing children and Punjab 29.9%, compared with 67.1% nationally, including children missing from earlier years.",
+    "evidence": "Both shares were below 30%. The denominator includes new reports and children still missing from earlier years.",
+    "reason": "The map distinguishes the two missing shares from the two below 30%. Add the comparison with India’s 67.1% so readers can see the size of the gap for Odisha and Punjab without losing the other state labels.",
+    "rows": [
+      27,
+      29,
+      1
+    ]
+  },
+  {
+    "id": "183",
+    "slug": "defence-spending",
+    "sha256": "a52fb5a06c9ecf98040362acf1db7a208f728069019829027fe5ede2216b31ba",
+    "verdict": "annotate",
+    "finding": "Capital outlay accounts for nearly half the estimated rise in India’s defence spending excluding pensions from 2024–25 to 2025–26.",
+    "evidence": "The revised estimate adds ₹58,317 crore for capital and ₹58,805 crore for revenue over 2024–25. Capital accounts for 49.8% of the ₹1,17,122 crore increase.",
+    "reason": "The original stacked columns show total spending, which the two lines lose, but the shifting base hides how much capital added. Use lakh crore on the axis to match the subtitle, mark the estimates and label the two nearly equal increases.",
+    "rows": [
+      38,
+      39,
+      78,
+      79,
+      118,
+      119
+    ]
+  },
+  {
+    "id": "184",
+    "slug": "defence-share-of-spending",
+    "sha256": "02a47c8b9861b4ce876f3beac9f2bb16b82e1459cc7e5c6c38692eb757d1ad10",
+    "verdict": "annotate",
+    "finding": "Defence’s budgeted share of central spending in 2026–27 recovers a fifth of the fall from 1987–88 to 2022–23.",
+    "evidence": "The share fell from 17.53% to 9.52%, a drop of 8.01 percentage points. The 11.12% budget estimate is 1.60 points above the low, or 20% of that drop.",
+    "reason": "The original line shows the long decline clearly, but only the last point has a value. Add the 17.53% start and the 9.52% low, and distinguish the estimates so readers can judge the size of the rebound.",
+    "rows": [
+      1,
+      36,
+      40
+    ]
+  },
+  {
+    "id": "185",
+    "slug": "defence-budget-split-2026-27",
+    "sha256": "82174d26b2279dea627af872a05a47a7c4136a3ab765115ab6a4ae8d9d3fa08b",
+    "verdict": "rethink",
+    "finding": "Pay and pensions take 48.24% of India’s 2026–27 defence budget, almost matching the 48.12% for capital spending, upkeep and operations.",
+    "evidence": "Pay and allowances (26.40%) plus pensions (21.84%) exceed capital (27.95%) plus upkeep and operations (20.17%) by 0.12 percentage points. Civil organisations get 3.64%.",
+    "reason": "The original ranks the five budget heads well, but readers must add four numbers to spot the near tie. The paired stacks show the 0.12 percentage point gap in the totals and still label every head.",
+    "rows": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "id": "186",
+    "slug": "defence-exports",
+    "sha256": "8fcb8f884cb068128530ef985de094fdd1e4dce06d941ff44965279d41f11fe7",
+    "verdict": "annotate",
+    "finding": "Public sector firms accounted for 86% of the rise in India’s defence exports from 2024–25 to 2025–26.",
+    "evidence": "Public sector exports rose from ₹8,389 crore to ₹21,071 crore. That ₹12,682 crore rise was 85.7% of the total increase from ₹23,622 crore to ₹38,424 crore.",
+    "reason": "Both plots show where the sector split begins, but the original uses billions on the axis and crore in the subtitle. Label the last two columns in crore and call out the public sector’s 86% share of the increase.",
+    "rows": [
+      9,
+      10,
+      22,
+      23
+    ]
+  },
+  {
+    "id": "190",
+    "slug": "armed-forces-comparison",
+    "sha256": "30573a7f9e3f8ac0a1e3578113b551f130d92f67ec56a56005e2ca42d778f3cc",
+    "verdict": "keep",
+    "finding": "From 1990 to 2020, the gap between India and the world in armed forces personnel as a share of the labour force shrank by 69%.",
+    "evidence": "India’s share rose from 0.41% to 0.58% while the world share fell from 1.11% to 0.79%. Using unrounded shares, the gap fell from 0.698 to 0.215 percentage points.",
+    "reason": "The original puts India beside the world in the 2020 ranking, and the linked dots show the two moving in opposite directions. The paired bars give exact values but take more space and break the ranking.",
+    "rows": [
+      9,
+      16,
+      1,
+      8
+    ]
+  },
+  {
+    "id": "191",
+    "slug": "road-deaths-per-lakh-by-state",
+    "sha256": "d3be377d9367758af49cd6b905d26252b89321748d9542ba9094185db3b81df0",
+    "verdict": "annotate",
+    "finding": "In 2024, Tamil Nadu recorded 23.9 road deaths per lakh people, 1.9 times India’s rate of 12.6.",
+    "evidence": "Tamil Nadu: 23.9; India: 12.6. 23.9 ÷ 12.6 = 1.90.",
+    "reason": "The tile map helps readers find their state, but Tamil Nadu and three other places share its darkest shade. Add the dot plot’s comparison with India: 23.9 against 12.6 deaths per lakh.",
+    "rows": [
+      32,
+      1
+    ]
+  },
+  {
+    "id": "192",
+    "slug": "road-accident-severity-by-state",
+    "sha256": "c3360bfb1a9b455421b4263553e75b5480a4bb85fdaba86da92636f42b757254",
+    "verdict": "rethink",
+    "finding": "In 2024, Mizoram recorded 93.2 deaths per 100 road accidents, compared with 80.5 in Bihar and 36.3 across India.",
+    "evidence": "Mizoram: 93.2; Bihar: 80.5; India: 36.3.",
+    "reason": "The map gives Mizoram and Bihar the same shade despite a gap of 12.7 deaths per 100 recorded accidents. Ranked dots show that gap and the national rate together, but keep the warning that recording fewer minor accidents can raise the rate.",
+    "rows": [
+      25,
+      6,
+      1
+    ]
+  },
+  {
+    "id": "193",
+    "slug": "road-deaths-india",
+    "sha256": "a0cbf750f33ea7cadf7afe246a15fb1af6e9419cce32c0a8b60fe7eb6a5ac387",
+    "verdict": "annotate",
+    "finding": "India recorded 4% fewer road accidents in 2024 than in 2015, yet 21% more people died in them.",
+    "evidence": "Police recorded 5,05,770 accidents and 1,46,555 deaths in 2015, versus 4,87,707 accidents and 1,77,175 deaths in 2024.",
+    "reason": "The original’s separate scales make the dip in deaths easier to see than the shared scale does. Label 2015 in both panels to show how accident and death counts moved in opposite directions by 2024.",
+    "rows": [
+      57,
+      66,
+      24,
+      33
+    ]
+  },
+  {
+    "id": "194",
+    "slug": "road-deaths-per-lakh-india",
+    "sha256": "50f9d167dee91ec81f10bd5feeef96833463402d7061b789a2d8796b5a3e5f9d",
+    "verdict": "keep",
+    "finding": "India recorded 12.6 road deaths per lakh people in 2024, 4.7 times the rate of 2.7 in 1970.",
+    "evidence": "Deaths per lakh people: 2.7 in 1970, 10.4 in 2020 and 12.6 in 2024. 12.6 ÷ 2.7 = 4.67.",
+    "reason": "The original’s sparse dots distinguish the early gaps from the annual series and draw attention to the 2020 dip. The new line labels the starting rate, but marking every year makes that dip less distinct.",
+    "rows": [
+      1,
+      29,
+      33
+    ]
+  },
+  {
+    "id": "195",
+    "slug": "road-deaths-by-road-user",
+    "sha256": "4c48f4ccf3e26fa5b438f23b3f1b3adf63290a19826970d268a7066486e076c5",
+    "verdict": "rethink",
+    "finding": "Two-wheeler users accounted for 46.2% of India’s road deaths in 2024, up from 44.8% in 2023.",
+    "evidence": "46.2% minus 44.8% gives a rise of 1.4 percentage points, the largest among the nine groups.",
+    "reason": "The original dots show the large share of two-wheeler users, but the two years nearly overlap for most groups. Change bars separate a small fall from no change, while the two columns preserve the actual shares.",
+    "rows": [
+      12,
+      3
+    ]
+  },
+  {
+    "id": "196",
+    "slug": "helmet-and-seat-belt-deaths",
+    "sha256": "4a3a875107a0007c91000838046d8fedd8c268ff5e2fa8c86a6b336010cbdfcb",
+    "verdict": "keep",
+    "finding": "In India in 2024, passengers made up 48% of road deaths among people without seat belts and 27% among those without helmets.",
+    "evidence": "Passengers accounted for 6,977 of 14,466 deaths without seat belts and 14,652 of 54,122 without helmets.",
+    "reason": "The original bar lengths show the difference between 54,122 deaths without helmets and 14,466 without seat belts. Equal-length bars clarify the passenger shares but hide that difference in the totals unless readers check the labels.",
+    "rows": [
+      1,
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "id": "197",
+    "slug": "commute-mode-to-work",
+    "sha256": "d3bb7232ee6b2033b83161c5c84c4373535e33d4001de5bcc2f1a3073caeb7f7",
+    "verdict": "annotate",
+    "finding": "In India in 2025–26, 36.6% of rural workers aged 15+ travelling at least 1 km to work walked, compared with 13.5% of urban workers.",
+    "evidence": "Rural and urban shares: walk 36.6% and 13.5%; two-wheeler 37.1% and 52.3%.",
+    "reason": "The original puts values beside each bar, so readers can compare walking and two-wheelers without scanning across the table. Call out the 23.1 percentage point gap in walking to work between rural and urban areas.",
+    "rows": [
+      1,
+      11,
+      4,
+      14
+    ]
+  },
+  {
+    "id": "198",
+    "slug": "two-wheeler-commute-by-state",
+    "sha256": "6ce24d7bd8f4774ab6572fa3fb20c05e7ed7c5c0e3268ac40e4b9db98a4a6295",
+    "verdict": "keep",
+    "finding": "In 2025–26, 92.7% of workers aged 15+ travelling at least 1 km to work mainly used two-wheelers in Puducherry, against 42.6% nationally.",
+    "evidence": "Puducherry: 92.7%; India: 42.6%.",
+    "reason": "The ranked dots make Puducherry’s distance from the national estimate clear, but they give every estimate equal prominence. The map flags less precise estimates, including Nagaland’s 5.7%, which matters when comparing places.",
+    "rows": [
+      28,
+      1
+    ]
+  },
+  {
+    "id": "199",
+    "slug": "commute-mode-to-school",
+    "sha256": "941a71cee88c763eccfefe84e6b856d05d83a5f896ad55fe3432c9fe799a1c7a",
+    "verdict": "annotate",
+    "finding": "In 2025–26, Indian students aged 6+ travelling at least 1 km to study most often walked in rural areas (40.5%) or took a bus in cities (33.7%).",
+    "evidence": "Rural and urban shares: walk 40.5% and 29.6%; bus 27.5% and 33.7%.",
+    "reason": "The original already puts walking and buses first and labels each bar directly. Borrow the new headline to point out that the most common mode switches from walking in rural areas to buses in urban areas.",
+    "rows": [
+      1,
+      11,
+      7,
+      17
+    ]
+  },
+  {
+    "id": "200",
+    "slug": "overnight-trip-mode",
+    "sha256": "82bd54a22bda7c81b6fb48e8af3058fb8390c8825ad6e08a8af8f2f8b23b2784",
+    "verdict": "keep",
+    "finding": "In India in 2025–26, bus use on overnight trips was higher among rural households (59.3% vs 51.1%), while intercity rail use was higher in cities.",
+    "evidence": "Rural and urban shares: bus 59.3% and 51.1%; inter-city rail 14.0% and 22.7%.",
+    "reason": "The original’s first two pairs of bars show the rural lead for buses and the urban lead for intercity rail, with percentages at the tips. The extra national column narrows the bars without making that reversal clearer.",
+    "rows": [
+      4,
+      12,
+      6,
+      14
+    ]
+  },
+  {
+    "id": "201",
+    "slug": "overnight-trip-households-by-state",
+    "sha256": "c6282cc8848faf3df893e491bfacafcec3a506e109c4bf35f80ad9106b66dad7",
+    "verdict": "annotate",
+    "finding": "In 4 states and union territories, over half of households reported an overnight trip in 2025–26, compared with 36.1% across India.",
+    "evidence": "Lakshadweep: 62.9%; Arunachal Pradesh: 59.6%; Mizoram: 58.6%; Nagaland: 57.5%; India: 36.1%. The next highest share was 47.6%.",
+    "reason": "The map’s darkest shade already picks out the four places above 50% and shows that three are in the Northeast. Borrow the count and the 36.1% national comparison from the ranked plot without losing the geography.",
+    "rows": [
+      20,
+      4,
+      25,
+      26,
+      30,
+      1
+    ]
+  },
+  {
+    "id": "202",
+    "slug": "overnight-trips-by-purpose",
+    "sha256": "790644764dce9521fff253805763936b88e0dcbb88de34c1f653d392c5af98d9",
+    "verdict": "rethink",
+    "finding": "India’s 2025–26 survey recorded 12.2 overnight health trips per 100 rural households in 365 days, twice the urban rate of 6.1.",
+    "evidence": "Per 100 households in 365 days: 12.2 rural and 6.1 urban health trips, against 4.0 rural and 13.5 urban holiday trips.",
+    "reason": "The original puts 365-day and 30-day counts in one list, with totals that dwarf individual purposes. Separate the periods as in the new chart so readers compare health trips within the same year, and put each total beside its heading.",
+    "rows": [
+      3,
+      13,
+      1,
+      11
+    ]
+  },
+  {
+    "id": "203",
+    "slug": "overnight-trip-spending-by-purpose",
+    "sha256": "764ee959ed0c5fcf068ac3a7dc93ed5dffd903bf2506c95fd5a7ff808303c9d8",
+    "verdict": "annotate",
+    "finding": "In India in 2025–26, an overnight health trip cost urban households ₹41,649 on average, ₹12,195 more than rural households.",
+    "evidence": "Urban average ₹41,649 minus rural average ₹29,454 = ₹12,195 per health trip.",
+    "reason": "The original’s labelled bars show the cost per trip and retain the averages for each group of four purposes. Add the ₹12,195 urban and rural gap for health trips that the paired dots highlight.",
+    "rows": [
+      3,
+      13
+    ]
+  },
+  {
+    "id": "204",
+    "slug": "overnight-trip-spending-by-item",
+    "sha256": "3d8200eee4e9506fb52f614844c7a0ac8146247bc1633f71c1ad0fa3384c58b6",
+    "verdict": "rethink",
+    "finding": "In India in 2025–26, households spent ₹1,243 on shopping and ₹732 on transport per overnight social trip, on average.",
+    "evidence": "Shopping accounted for 48.9% of the ₹2,543 average cost of a social trip. It exceeded transport by ₹511.",
+    "reason": "The original’s eight bar panels make large medical costs stand out but scatter the costs of one social trip across the page. The matrix puts ₹1,243 for shopping beside ₹732 for transport and shows the ₹2,543 total in the same row.",
+    "rows": [
+      22,
+      14,
+      70
+    ]
+  },
+  {
+    "id": "205",
+    "slug": "monsoon-rainfall",
+    "sha256": "5faec83fdfc54ca9324df700ec085f1cd590cb6c6f48b48af53731102cc3ced1",
+    "verdict": "annotate",
+    "finding": "India’s 2026 monsoon was its driest since 2015, with rainfall 12.6% below the 1971–2020 average.",
+    "evidence": "Provisional rainfall was 759.4 mm in 2026. All ten seasons after 2015 (758.2 mm) and before 2026 were wetter. Only 12 of the previous 125 seasons were drier.",
+    "reason": "Keep the full history of departures from IMD’s 868.6 mm average. Label the latest shortfall and the record low so readers can judge the scale of the deficit.",
+    "rows": [
+      126,
+      241,
+      252
+    ]
+  },
+  {
+    "id": "207",
+    "slug": "monsoon-2026-by-subdivision",
+    "sha256": "245be1b10d885ab2ce41e602b503b0caf7e25a47c53b5e3d5fb9f5f9dd304628",
+    "verdict": "annotate",
+    "finding": "In the 2026 monsoon, 28 of India’s 36 weather subdivisions had less rain than usual, but IMD classed only 17 as deficient.",
+    "evidence": "Rows 9–36 are below zero. IMD rates rows 9–19 normal and 20–36 deficient. The provisional shortfalls range from 1% in Gujarat Region to 44% in Arunachal Pradesh.",
+    "reason": "The original names all 36 subdivisions and shows the national benchmark, while the grouped dots name only three. Keep the ranked list and add the count of 11 places where rainfall fell short but still qualified as normal.",
+    "rows": [
+      8,
+      9,
+      19,
+      20,
+      36
+    ]
+  },
+  {
+    "id": "208",
+    "slug": "annual-temperature-anomaly",
+    "sha256": "e9c6270cde97c68583c5907608d359d2ab3a1490fd2a60b8f913201b7ae48a23",
+    "verdict": "annotate",
+    "finding": "India’s mean air temperature over land exceeded the 1991–2020 average for 11 years in a row, from 2015 to 2025.",
+    "evidence": "2014 was 0.0221°C below average. All 11 values in rows 115–125 were positive, from +0.0374°C in 2020 to +0.6531°C in 2024. The 2025 figure was +0.28°C.",
+    "reason": "The original line makes the long rise and the two warmest years easy to spot. Borrow the shading for 2015–25 to show that even the dip in 2020 stayed above average.",
+    "rows": [
+      114,
+      115,
+      120,
+      124,
+      125
+    ]
+  },
+  {
+    "id": "209",
+    "slug": "temperature-2025-by-season",
+    "sha256": "04e7beff066e7bf7081f58a3a8e45dc8076392fd476be8b17010e5c9b7fc7758",
+    "verdict": "keep",
+    "finding": "In 2025, India’s winter was 1.17°C warmer than the 1991–2020 winter average, while October to December was 0.10°C cooler than usual.",
+    "evidence": "The four seasonal differences were +1.17°C, +0.29°C, +0.09°C and −0.10°C. IMD separately reports +0.28°C for the year.",
+    "reason": "The original columns already show the large winter rise, the one cooler season and the separate annual figure. The horizontal bars add exact values, but turning the chart sideways does little to clarify the comparison.",
+    "rows": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "id": "210",
+    "slug": "power-capacity-by-source",
+    "sha256": "cc0441eb39e8d0289dff37e58f273eea05177d1484949d7bec5d906a791af559",
+    "verdict": "rethink",
+    "finding": "India’s solar capacity trailed wind and large hydro combined in March 2024 but led by 68.5 GW in November 2026.",
+    "evidence": "In March 2024 solar stood at 81.81 GW versus 92.81 GW combined. In November 2026, 180,537.42 − 59,769.02 − 52,314.66 = 68,453.74 MW. Both dates include off-grid capacity.",
+    "reason": "The original stack shows total capacity and marks changes in coverage clearly, but wind and large hydro sit on a moving base. A separate line for their sum makes the point where solar pulls ahead visible without asking readers to add two bands.",
+    "rows": [
+      98,
+      191,
+      177,
+      101,
+      194,
+      180
+    ]
+  },
+  {
+    "id": "211",
+    "slug": "non-fossil-capacity-share",
+    "sha256": "a7d35e55d0b77f459ca15ce1994b91467028158de841116444024c87be6600dc",
+    "verdict": "annotate",
+    "finding": "Non-fossil sources accounted for 48.04% of India’s installed power capacity in March 2025, 53.21% in March 2026 and 55.94% that November.",
+    "evidence": "March 2026 is the first observation above 50%. These three readings all include off-grid capacity. They measure capacity, not electricity generated.",
+    "reason": "The original marks each change in coverage more clearly than the small gaps in the new lines. Keep those markers and add a 50% guide with the March readings on either side of it.",
+    "rows": [
+      41,
+      42,
+      43
+    ]
+  },
+  {
+    "id": "212",
+    "slug": "renewable-capacity-by-state",
+    "sha256": "5e1210eab877e41acf5884ac8f4f263cac8395742dc7ecdbc5fb04d3133dfe48",
+    "verdict": "rethink",
+    "finding": "Gujarat and Rajasthan together accounted for 35.4% of India’s installed renewable power capacity on 30 November 2026.",
+    "evidence": "Gujarat’s 56,723.11 MW plus Rajasthan’s 52,952.47 MW divided by the reported India total of 309,697.06 MW gives 35.41%. The 36 local figures sum to 49.34 MW less than that total.",
+    "reason": "The tile map shows where capacity clusters, but the Gujarat and Rajasthan circles look almost the same size. The ranked dots and figures make their lead over Maharashtra easier to judge, at the cost of a longer chart.",
+    "rows": [
+      1,
+      12,
+      30
+    ]
+  },
+  {
+    "id": "213",
+    "slug": "co2-per-person-comparison",
+    "sha256": "d1487214140186fda6848006c762c31143a4fd063cee34a99b159ef89fa8de2e",
+    "verdict": "keep",
+    "finding": "India’s CO₂ emissions per person more than tripled from 1990 to 2024, yet were only 46% of the world average in 2024.",
+    "evidence": "India rose from 0.6945 to 2.1737 tonnes per person, a factor of 3.13. The 2024 world figure was 4.6938. The brief specifies CO₂, while the CSV says CO₂e. Both ratios use the supplied values.",
+    "reason": "The original already pairs the years on one scale and highlights India across the full row. The added number columns help with exact values but leave less room to distinguish the smaller changes in Pakistan and Bangladesh.",
+    "rows": [
+      9,
+      1,
+      8
+    ]
+  },
+  {
+    "id": "214",
+    "slug": "religion-in-india",
+    "sha256": "dbd4e992b04a6084e53f42ebd176b88008c637c3a9939f6bf0512c6f56194c14",
+    "verdict": "keep",
+    "finding": "In India’s 2011 Census, 79.80% of people reported being Hindu and 14.23% Muslim, or 94.03% together.",
+    "evidence": "Hindu 79.80% + Muslim 14.23% = 94.03% of India’s population.",
+    "reason": "The original labels all eight shares directly in less space. The new bars highlight the 94.03% total, but the divider gives the smaller groups less prominence.",
+    "rows": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "215",
+    "slug": "religion-change",
+    "sha256": "3778221c3fce82a63319cb59c4c9fcd4fc41278048238e7a2945b8a9b351caad",
+    "verdict": "annotate",
+    "finding": "From 1951 to 2011, the Hindu share of India’s population fell 5.18 percentage points and the Muslim share rose 4.32.",
+    "evidence": "Hindu: 84.98% to 79.80%. Muslim: 9.91% to 14.23%. The 1981 Census used the household head’s religion.",
+    "reason": "The original’s separate scales reveal trends in smaller groups, but slopes across panels can mislead. Add the two percentage-point changes from the shared scale and keep the 1981 break.",
+    "rows": [
+      1,
+      7,
+      8,
+      14
+    ]
+  },
+  {
+    "id": "216",
+    "slug": "places-of-worship-by-state",
+    "sha256": "2219607958d2e7f2133284aa5de9ca6d029f1801c6a0194dda9f1168e97f050f",
+    "verdict": "rethink",
+    "finding": "Three of 34 areas had more than twice India’s rate of places of worship in 2011.",
+    "evidence": "Lakshadweep (722.78), Himachal Pradesh (556.46) and Assam (512.15) exceeded twice the national rate of 248.86 per lakh residents. Goa was next at 408.90.",
+    "reason": "Use a ranked comparison with a national reference line. The map gives Maharashtra and West Bengal the same colour despite their rates falling on opposite sides of India’s rate.",
+    "rows": [
+      20,
+      14,
+      5,
+      11,
+      1
+    ]
+  },
+  {
+    "id": "217",
+    "slug": "places-of-worship-change-by-state",
+    "sha256": "e4832f8d7de2dda4062ac3ff2e15c91809611e004894e60c9d6a830bf3022544",
+    "verdict": "keep",
+    "finding": "From 2001 to 2011, places of worship per lakh people rose by 173.78 in Assam and fell by 120.20 in Tripura.",
+    "evidence": "Largest rise and fall among 33 comparable states and UTs: Assam 338.37 to 512.15; Tripura 402.35 to 282.15.",
+    "reason": "The original pairs both years for every comparable place, prints the changes and preserves Manipur’s lone 2011 value. The diverging bars make Assam and Tripura stand out but omit most states.",
+    "rows": [
+      4,
+      41,
+      26,
+      63
+    ]
+  },
+  {
+    "id": "218",
+    "slug": "pilgrimage-trips",
+    "sha256": "35ef093969fcf4a6b6ae5d9e78cf43fa08df910c3532f24ebce74d1426a7ae4e",
+    "verdict": "annotate",
+    "finding": "In India in 2025–26, overnight religious trips outnumbered holidays by 11.5 per 100 rural households and 3.7 per 100 urban households.",
+    "evidence": "Overnight trips per 100 households: rural 15.5 minus 4.0; urban 17.2 minus 13.5. These are survey estimates.",
+    "reason": "The original puts rural and urban bars together for each purpose, making the holiday gap easy to see. Add the new chart’s comparison of religious trips with holidays within each area: 11.5 extra trips versus 3.7 per 100 households.",
+    "rows": [
+      6,
+      5,
+      10,
+      9
+    ]
+  },
+  {
+    "id": "219",
+    "slug": "vaishno-devi-pilgrims",
+    "sha256": "6cda572031aaba82277865b1f59c115fa29c4fcb87c510b1a5aa9c595cea3307",
+    "verdict": "annotate",
+    "finding": "Vaishno Devi registrations rose from 17.20 lakh in 2020 to 95.22 lakh in 2023, still 9.73 lakh below the 2012 peak.",
+    "evidence": "Registrations: 17,20,357 in 2020 and 95,22,225 in 2023. The 2012 high of 1,04,95,269 was 9,73,044 higher.",
+    "reason": "The original line explains the 2020 closure and labels the latest count. Borrow the 2012 peak label and the gap of 9.73 lakh so readers can judge how far registrations recovered.",
+    "rows": [
+      27,
+      35,
+      38
+    ]
+  },
+  {
+    "id": "220",
+    "slug": "amarnath-yatris",
+    "sha256": "6b83298ca031a95f37bf4a5a06591bd430a9d6fffd0ad34d94dafb1364063c03",
+    "verdict": "annotate",
+    "finding": "Amarnath visits rose from 3.65 lakh in 2022 to 5.12 lakh in 2024, still 1.23 lakh below the 2011 peak.",
+    "evidence": "Yatris in lakh: 3.65, 4.45 and 5.12 in 2022–24. The 2011 high was 6.35. Counts are missing for 2020 and 2021.",
+    "reason": "The original line already breaks across the missing years and shows the rise after the gap. Borrow the columns’ labels for the 2011 peak and the 2022 restart so readers can compare both with 2024.",
+    "rows": [
+      17,
+      28,
+      29,
+      30
+    ]
+  },
+  {
+    "id": "221",
+    "slug": "haj-pilgrims",
+    "sha256": "128b27dd76ec79da8d3bd69efbf8002a256358a39fc1c51fe60e6be639baaa4d",
+    "verdict": "annotate",
+    "finding": "The Haj Committee of India sent 1,39,964 pilgrims in 2024, just 23 fewer than in 2019.",
+    "evidence": "1,39,987 pilgrims in 2019 minus 1,39,964 in 2024 gives 23. These are pilgrim counts, not quotas.",
+    "reason": "The 2019 and 2024 bars look identical at this scale. Add the exact counts and the 23-person difference, but skip the quota markers because most sit right on the bar tops.",
+    "rows": [
+      31,
+      36
+    ]
+  },
+  {
+    "id": "222",
+    "slug": "mother-tongues",
+    "sha256": "87d2eff5c0c5c186266ae20354c5fbd97a4fa27c44ff6a8983461d61f3b75799",
+    "verdict": "keep",
+    "finding": "In 2011, 51.66% of people in India reported Hindi or Bengali as their mother tongue.",
+    "evidence": "Hindi 43.63% + Bengali 8.03% = 51.66% of India’s population.",
+    "reason": "The original ranks all 15 groups and puts their combined share in the subtitle. Highlighting Hindi and Bengali gives a useful subtotal but draws attention away from close neighbours such as Marathi and Telugu.",
+    "rows": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "223",
+    "slug": "religion-by-state",
+    "sha256": "8d295db6c9323b5ccdd8bc6ce93c2c89ca1a13d9112020a30888dd9d08eff471",
+    "verdict": "annotate",
+    "finding": "In Manipur in 2011, 41.39% of people were Hindu and 41.29% Christian, a gap of 0.10 percentage points.",
+    "evidence": "41.39% minus 41.29% = 0.10 percentage points. Neither group reached half of Manipur’s population.",
+    "reason": "The original keeps every state in view, while the paired dot plots isolate just two. Call out Manipur’s 0.10-point gap because the Muslim segment separates the nearly equal Hindu and Christian segments.",
+    "rows": [
+      16,
+      90
+    ]
+  },
+  {
+    "id": "224",
+    "slug": "mother-tongues-by-state",
+    "sha256": "7ad17ceebe00d3c3fe8e7a435c8a77a856f1687baba22a5eef81332a0e4b7594",
+    "verdict": "rethink",
+    "finding": "In 2011, the three leading mother tongues accounted for 32.99% of people in Nagaland and 99.75% in Uttar Pradesh.",
+    "evidence": "Nagaland: 12.34 + 11.68 + 8.97 = 32.99%. Uttar Pradesh: 94.08 + 5.42 + 0.25 = 99.75%.",
+    "reason": "The table names all three groups but makes readers add three numbers per row. Lead with ranked stacked bars to show the contrast between Nagaland and Uttar Pradesh, and retain the table for names and exact shares.",
+    "rows": [
+      19,
+      27
+    ]
+  }
+]

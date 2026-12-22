@@ -1,0 +1,92 @@
+[
+  {
+    "id": "151",
+    "slug": "patents-by-field",
+    "finding": "Communication and biomedical inventions each drew about 10,000 applications. India granted 6,723 communication patents and 2,701 biomedical patents.",
+    "sha256": "8bc182cf56a7a9a1bebb81518eb203f5e14c071c578a6a6956afce1bf28e5c06"
+  },
+  {
+    "id": "050",
+    "slug": "upi-transactions",
+    "finding": "From October 2020 to October 2026, UPI payment counts grew 12.3-fold while the average payment fell from ₹1,864 to ₹1,238.",
+    "sha256": "d6bd18ab42579735e2408967a62498522f653afe86c44a62839814460c42cab5"
+  },
+  {
+    "id": "170",
+    "slug": "chargesheeting-and-conviction-by-state",
+    "finding": "In 2024, police filed charge-sheets in about 91% of closed cases in both places. Convictions accounted for 87.9% of completed trials in Puducherry and 7.1% in West Bengal.",
+    "sha256": "0db412bce29371b1f12e5b7d07b93fe5720368890c474986d398986860df7004"
+  },
+  {
+    "id": "065",
+    "slug": "time-use-paid-unpaid-work",
+    "finding": "Among Indians aged 15–59 who did unpaid housework, women averaged 219 minutes more a day than men in 2024, against 220 in 2019.",
+    "sha256": "939857e01f8c91b092ed9f07817993faaf5c74123385adc8672b3c987186b281"
+  },
+  {
+    "id": "206",
+    "slug": "monsoon-2026-by-month",
+    "finding": "Central India’s rainfall swung from 50.3% below average in June 2026 to 33% above in July, ending the monsoon just 2.6% short.",
+    "sha256": "e8e2d8a4d4bc845e3c98964b7625622629e4bf8e1354d90ab1b8ea5eb9818067"
+  },
+  {
+    "id": "097",
+    "slug": "farm-income-and-debt-by-state",
+    "finding": "Kerala and Mizoram were ₹49 apart in monthly income, yet 69.9% of farm households in Kerala had a loan, against 8.0% in Mizoram.",
+    "sha256": "e19d6a2d42c275d6ea3e0cab1ad8060c838e6560ff86fbc901dbe47bb2f54983"
+  },
+  {
+    "id": "055",
+    "slug": "current-account-parts",
+    "finding": "In 2025–26, services and private transfers covered India’s goods deficit with US$24.1 billion to spare. Income and official transfers left a US$25.4 billion deficit.",
+    "sha256": "5a54796106519549eeb96d774dfb4acc480199c1371ebffe48dcbabc30efe895"
+  },
+  {
+    "id": "058",
+    "slug": "top-exports",
+    "finding": "India’s electronics exports rose 332% from 2020-21 to 2025-26, but engineering goods gained more in dollars.",
+    "sha256": "46fd6627882ea28ebf730785de0c7c1e82a30ffbb75f6acbdbb0718e3232e7c1"
+  },
+  {
+    "id": "069",
+    "slug": "employment-by-industry-history",
+    "finding": "Agriculture’s share fell 21.9 percentage points from 1993-94 to 2025. Construction gained 8.8 points, the largest increase.",
+    "sha256": "8428d4b712338deb6afbec177857a4a14bd5990a8eb107e8b643eeb6a48f09b3"
+  },
+  {
+    "id": "004",
+    "slug": "population-pyramid-1961",
+    "finding": "In India in 1961, women outnumbered men by 9.35 lakh at ages 20–24, the only age group with more women than men.",
+    "sha256": "81bdaa69dd7730100689600ce4e3b407cc188816eba4b4bc3fec578d9275c5e8"
+  },
+  {
+    "id": "137",
+    "slug": "private-coaching-by-state",
+    "finding": "In 2025, over half of school pupils took private coaching in four states: Tripura, West Bengal, Odisha and Bihar.",
+    "sha256": "402b58c0e1fff1b4ca0e617887552dd76e40df5665ffe1b45346f979b5d8cfc7"
+  },
+  {
+    "id": "105",
+    "slug": "maternal-mortality",
+    "finding": "India’s maternal deaths per lakh live births fell from 398 in 1997–98 to 87 in 2022–24, after two estimates of 88.",
+    "sha256": "76af3d1fc67191cdaae13e2e65f351543fce134cb2a53f1fd490d37fa56fdc7e"
+  },
+  {
+    "id": "135",
+    "slug": "school-spending-by-state",
+    "finding": "Chandigarh’s estimate of ₹49,711 per pupil was nearly twice Haryana’s ₹25,720, but Chandigarh had no rural sample and a large margin of error.",
+    "sha256": "7407836547c3cc8e9880213e0b1669905dc564c73898b8a43dc4401ef6b5a5b4"
+  },
+  {
+    "id": "001",
+    "slug": "population-by-census",
+    "finding": "India’s projected population of 142.6 crore in 2026 is 21.5 crore above the 2011 census count.",
+    "sha256": "e20798266cd33b6a821059129a339592ea344ab2168830c51d84c524bb3054e2"
+  },
+  {
+    "id": "060",
+    "slug": "trade-partners",
+    "finding": "Among India’s 12 largest goods trading partners in 2025-26, only the US bought more from India than it sold to India.",
+    "sha256": "2833c18bb0d2c4680d14a86dd1c91b5b44d1faa8ccac243c898bdebae6b0986a"
+  }
+]
