@@ -64,7 +64,7 @@ interface Comparison {
   status?: readonly Status[]
   /** Vertical reference lines, for example the replacement fertility rate. */
   refs?: readonly ValueRef[]
-  /** Added after the panel note. */
+  /** Coverage limits not already given in the legend or source. */
   note?: string
   /** YYYY-MM-DD: the day we checked this chart. Default 2026-11-25, when the first five were made. */
   checked?: string
@@ -87,7 +87,7 @@ export function comparison(c: Comparison): Chart {
     punches: { office: c.office ?? 'World Bank', unit: c.unit, period: c.latest },
     ...(c.licence ? { licence: c.licence } : {}),
     ...(c.status ? { status: c.status } : {}),
-    note: `Rings: ${base}. Dots: ${c.latest}. Every value comes from one WDI series, updated 11 Nov 2026.${c.note ? ` ${c.note}` : ''}`,
+    note: c.note,
     sources: c.sources,
     format: c.format,
     by: 'country',

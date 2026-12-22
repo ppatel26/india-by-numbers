@@ -211,9 +211,9 @@ const topic: Topic = {
   slug: 'crime-and-justice',
   name: 'Crime and justice',
   hindi: 'अपराध और न्याय',
-  question: 'How much crime do the police record, and how full are the prisons and courts?',
+  question: 'How much crime do police record, and how many cases are still in court?',
   standfirst:
-    'In 2024, the police recorded 418.9 cognizable crimes for every lakh people. Of all prisoners, 72.5% were undertrials.',
+    'The National Crime Records Bureau (NCRB) counts cases that police register, not all crimes. Its 2024 figures cover police investigations, trials and prisons. Court records extend to July 2026.',
   figures: [
     { chart: 'crime-rate-by-state', label: 'Cognizable crimes recorded per lakh people' },
     { chart: 'undertrials-by-state', label: 'Prisoners who are undertrials' },
@@ -222,8 +222,8 @@ const topic: Topic = {
   nextRelease: 'not announced',
   parts: [
     {
-      title: 'How much crime do the police record?',
-      lede: 'In 2024, the police recorded {{5885867 lakh 2}} cognizable crimes, or 418.9 for every lakh people. The new criminal law changed what NCRB counts, so 2024 is not exactly comparable with 2023.',
+      title: 'What counts towards the recorded crime rate?',
+      lede: 'In 2024, police registered {{5885867 lakh 2}} cognizable crimes. These are offences the police can investigate without a court order. NCRB counts only the most serious offence in each case.',
       blocks: [
         {
           chart: {
@@ -262,7 +262,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The national rate rose from 374.1 in 2015 to 487.8 in 2020, the highest in the series. NCRB does not explain the 2020 value in its tables. In 2024, special and local laws added 166.6 crimes per lakh people to the 252.3 under the IPC and the BNS.',
+          text: 'The national rate fell from 448.3 cases per lakh people in 2023 to 418.9 in 2024. The law changed on 1 July 2024. From then on, the total excluded offences such as simple hurt.',
         },
         {
           chart: {
@@ -270,10 +270,19 @@ const topic: Topic = {
             slug: 'crime-rate-india',
             checked: CHECKED,
             title: 'Recorded crime rate in India, 2015 to 2024',
-            subtitle: 'Cognizable crimes registered by the police per lakh people: all crimes, IPC and BNS crimes, and special and local law crimes.',
+            subtitle: 'Cognizable crimes registered by police per lakh people.',
             punches: { office: 'NCRB', unit: 'per lakh people', period: '2015-2024' },
             status: ['Method break'],
-            note: 'Lines break where NCRB changed its population base (2018, 2020) and where the BNS replaced the IPC (1 Jul 2024).',
+            note: 'NCRB changed its population base in 2018 and 2020. The BNS replaced the IPC on 1 July 2024.',
+            tableCopy: {
+              footnotes: {
+                'Technical Group on Population Projections, July 2020, National Commission on Population, MoHFW': 'MoHFW projections, Jul 2020',
+                'Technical Group on Population Projections, November 2019, National Commission on Population, MoHFW': 'MoHFW projections, Nov 2019',
+                'Registrar General of India estimated population of 2017, based on Census 2001 (Table 2A.1 note)': 'ORGI estimate based on Census 2001',
+                'not stated: the edition reprints the population of Crime in India 2016': 'Base unspecified, population from Crime in India 2015 or 2016',
+                'not stated: the edition reprints the population of Crime in India 2015': 'Base unspecified, population from Crime in India 2015 or 2016',
+              },
+            },
             sources: [cii2024v1, ...CII_EDITIONS],
             format: { decimals: 1 },
             y: { min: 0 },
@@ -299,8 +308,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many murders and crimes against women do the police record?',
-      lede: 'In 2024, the police recorded 27,049 murders, or 1.9 for every lakh people. They recorded {{441534 plain 0}} crimes against women, or 64.6 for every lakh women.',
+      title: 'How do rates of murder and crimes against women vary by state?',
+      lede: 'In 2024, police registered 27,049 murder cases across India, or 1.9 per lakh people. Kerala recorded 0.9 per lakh, despite an overall recorded crime rate above the national average.',
       blocks: [
         {
           chart: {
@@ -309,9 +318,9 @@ const topic: Topic = {
             noRank: true,
             checked: CHECKED,
             title: 'Recorded murder rate by state, 2024',
-            subtitle: 'Murder cases registered by the police per lakh people, by state and UT.',
+            subtitle: 'Cases registered by police per lakh people, including union territories.',
             punches: { office: 'NCRB', unit: 'per lakh people', period: '2024' },
-            note: 'Murder is Section 302 of the IPC and Section 103 of the BNS. NCRB says states should not be compared on crime figures alone.',
+            note: 'NCRB cautions against comparing states on recorded crime alone.',
             sources: [cii2024v1],
             format: { decimals: 1 },
             data: { file: MURDER, where: { period: '2024', indicator: 'murder-rate' }, x: 'geography' },
@@ -335,7 +344,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Kerala recorded the highest total crime rate in 2024, 1,389.0 per lakh people, but a murder rate of 0.9, below the India rate. For crimes against women, the recorded rate was 130.7 per lakh women in Delhi and 128.6 in Telangana, and 5.1 in Nagaland.',
+          text: 'For crimes against women, NCRB uses the female population rather than the whole population. Police registered {{441534 plain 0}} cases in 2024, or 64.6 per lakh women.',
         },
         {
           chart: {
@@ -373,12 +382,9 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many cases end in a charge-sheet or a conviction?',
-      lede: 'In 2024, the police filed a charge-sheet in 72.1% of the cases they closed. In the courts, 53.3% of completed trials ended in a conviction.',
+      title: 'How often do police file charge-sheets and courts convict?',
+      lede: 'In 2024, police filed charge-sheets in 72.1% of the cases they closed under the Indian Penal Code or the Bharatiya Nyaya Sanhita. Of the trials courts completed under those laws, 53.3% ended in conviction. The two rates cover different sets of cases.',
       blocks: [
-        {
-          text: 'In West Bengal, the police charge-sheeted 90.6% of the cases they closed, but 7.1% of completed trials ended in a conviction. In Mizoram, 95.6% of completed trials ended in a conviction.',
-        },
         {
           chart: {
             kind: 'dots',
@@ -418,12 +424,9 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How full are the prisons, and how many prisoners are undertrials?',
-      lede: "On 31 December 2024, India's prisons held {{509012 plain 0}} people, in space for {{453769 plain 0}}: an occupancy rate of 112.2%. Of these prisoners, 72.5% were undertrials.",
+      title: 'How crowded are prisons, and who is held there?',
+      lede: 'On 31 December 2024, India’s prisons held {{509012 plain 0}} people in space for {{453769 plain 0}}. Of those prisoners, {{368883 plain 0}} were undertrials, people whose cases were still under investigation or before a court.',
       blocks: [
-        {
-          text: 'An undertrial is a prisoner whose case is under investigation or trial, and who has not been convicted. Occupancy was highest at 131.4% in 2022. The undertrial share rose from 67.6% in 2014 to 77.1% in 2021, and was 72.5% in 2024.',
-        },
         {
           chart: {
             kind: 'line',
@@ -441,7 +444,7 @@ const topic: Topic = {
               { key: 'undertrials', label: 'Undertrial share', color: 'ink', file: PRISONS_TREND, where: { indicator: 'undertrial-share' }, note: 'note' },
             ],
             panels: [
-              { label: 'Occupancy rate', series: ['occupancy'] },
+              { label: 'Occupancy rate', series: ['occupancy'], refs: [{ value: 100, label: 'Full capacity' }] },
               { label: 'Undertrials, share of prisoners', series: ['undertrials'] },
             ],
             know: [
@@ -461,7 +464,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In 2024, prisons in Delhi held 194.6% of their capacity, and prisons in Meghalaya 163.5%. In 19 states and UTs, prisons held more people than their capacity.',
+          text: 'At the end of 2024, prisons in 19 states and union territories held more people than they had places for.',
         },
         {
           chart: {
@@ -472,6 +475,7 @@ const topic: Topic = {
             subtitle: 'Prisoners as a share of prison capacity on 31 December 2024, by state and UT. Above 100% means overcrowded.',
             punches: { office: 'NCRB', unit: '% of capacity', period: '31 Dec 2024' },
             note: 'The colour bands break at 100%. States in the darker bands hold more prisoners than places.',
+            tableCopy: { note: '' },
             sources: [psi2024],
             format: { unit: '%', decimals: 1 },
             data: { file: PRISONS, where: { indicator: 'occupancy-rate', sex: 'total' }, x: 'geography' },
@@ -496,7 +500,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In Bihar, 87.2% of prisoners were undertrials. In the Andaman and Nicobar Islands the share was 42.5%.',
+          text: 'Bihar’s prisons were 105.9% full and Delhi’s were 194.6% full. Yet undertrials made up almost the same share of prisoners: 87.2% in Bihar and 88.0% in Delhi.',
         },
         {
           chart: {
@@ -530,8 +534,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many cases wait in the courts?',
-      lede: 'On 30 July 2026, {{49911920 crore 2}} cases were pending in the district and subordinate courts, and {{6466970 lakh 2}} in the High Courts. The Supreme Court had 95,954.',
+      title: 'How many cases are pending in the courts?',
+      lede: 'On 31 December 2025, district and subordinate courts had {{47657328 crore 2}} cases pending. High Courts had {{6390530 lakh 2}} and the Supreme Court had 92,101.',
       blocks: [
         {
           chart: {
@@ -540,6 +544,7 @@ const topic: Topic = {
             checked: CHECKED_COURTS,
             title: 'Cases pending in the courts of India, 2021 to 2025',
             subtitle: 'Cases pending at the end of each year, in the district and subordinate courts and in the 25 High Courts. Panels have different scales.',
+            tableCopy: { subtitle: 'Cases pending at the end of each year in the district and subordinate courts and in the 25 High Courts.' },
             punches: { office: 'MoLJ', unit: 'cases', period: '2021-2025' },
             note: `From one Lok Sabha answer, which quotes NJDG. It gives 2021 and 2022 with no date. The values for 2023 to 2025 are as on 31 December. ${DOJ_CREDIT}`,
             sources: [ls3295],
@@ -568,7 +573,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'At the end of 2025, {{47657328 crore 2}} cases were pending in the district courts, against {{41053498 crore 2}} in 2021. On 16 July 2026, {{5437032 lakh 2}} district court cases had been pending for more than 10 years. Uttar Pradesh had the most pending cases on 30 July 2026, {{11990328 crore 2}}, then Maharashtra with {{6170497 lakh 2}}. These are counts, not rates: states with more people have more cases.',
+          text: 'On 30 July 2026, {{5451914 lakh 2}} of the {{49911920 crore 2}} cases pending in district and subordinate courts had been open for more than 10 years. The state totals count cases, not cases per person.',
         },
         {
           chart: {
@@ -577,6 +582,7 @@ const topic: Topic = {
             checked: CHECKED_COURTS,
             title: 'Cases pending in district courts by state, 30 Jul 2026',
             subtitle: 'Cases pending in the district and subordinate courts of each state and UT. A larger circle or a longer bar means more cases.',
+            tableCopy: { subtitle: 'Cases pending in the district and subordinate courts of each state and UT.' },
             punches: { office: 'MoLJ', unit: 'cases', period: '30 Jul 2026' },
             note: `A count, not a rate: states with more people have more cases. From a Lok Sabha answer of 7 Aug 2026, which quotes NJDG. ${DOJ_CREDIT}`,
             sources: [ls3371, rs597],
@@ -605,12 +611,9 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'What do the police record on crimes against Scheduled Castes and Scheduled Tribes, deaths in custody, trafficking and missing children?',
-      lede: 'In 2024, the police recorded 55,698 crimes against Scheduled Castes and 9,966 against Scheduled Tribes. NCRB recorded 65 deaths in police custody and 1,953 deaths in prisons.',
+      title: 'What does NCRB report on crimes against Scheduled Castes and Tribes, deaths in custody, trafficking and missing children?',
+      lede: 'For crimes against Scheduled Castes and Scheduled Tribes, NCRB uses each group’s 2011 Census population, not a 2024 projection. In 2024, police recorded 55,698 crimes against Scheduled Castes, or 27.7 per lakh Scheduled Caste residents.',
       blocks: [
-        {
-          text: 'For every lakh Scheduled Caste people, the police recorded 27.7 crimes against Scheduled Castes across India, 68.5 in Madhya Pradesh and 57.3 in Rajasthan. Uttar Pradesh recorded the most cases, 14,642. The rate of 164.2 in Mizoram comes from 2 cases and a very small Scheduled Caste population.',
-        },
         {
           chart: {
             kind: 'states',
@@ -649,7 +652,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'For every lakh Scheduled Tribe people, the police recorded 9.5 crimes against Scheduled Tribes across India, 29.9 in Kerala and 20.7 in Madhya Pradesh. Madhya Pradesh recorded the most cases, 3,165. Manipur recorded 3,399 cases in 2023 and 289 in 2024.',
+          text: 'Police recorded 9,966 crimes against Scheduled Tribes in 2024, or 9.5 per lakh Scheduled Tribe residents. Kerala recorded fewer cases than Madhya Pradesh (145 against 3,165) but a higher rate (29.9 against 20.7).',
         },
         {
           chart: {
@@ -658,9 +661,9 @@ const topic: Topic = {
             noRank: true,
             checked: CHECKED_PART6,
             title: 'Recorded crimes against Scheduled Tribes by state, 2024',
-            subtitle: 'Crimes against Scheduled Tribe people registered by the police, per lakh Scheduled Tribe people (Census 2011), by state and UT.',
+            subtitle: 'Cases registered by police per lakh Scheduled Tribe residents, using 2011 census populations.',
             punches: { office: 'NCRB', unit: 'per lakh ST people', period: '2024' },
-            note: 'A higher recorded rate can mean that more crimes are reported and registered. NCRB says states should not be compared on crime figures alone.',
+            note: 'Reporting varies. NCRB cautions against comparing states on recorded crime alone.',
             sources: [cii2024v2],
             format: { decimals: 1 },
             data: { file: SC_ST, where: { period: '2024', group: 'scheduled-tribes', indicator: 'crime-rate' }, x: 'geography' },
@@ -688,17 +691,17 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Of the 65 people who died in police custody in 2024, 40 were not on remand and 25 were on police or judicial remand. The police recorded illness or death in hospital as the cause for 28 people, and suicide for 22.',
+          text: 'For the 65 deaths in police custody in 2024, NCRB lists the causes police gave, not the findings of a court or an enquiry.',
         },
         {
           chart: {
             kind: 'bars',
             slug: 'deaths-in-police-custody-by-cause',
             checked: CHECKED_PART6,
-            title: 'Deaths in police custody by recorded cause, India, 2024',
-            subtitle: 'Deaths of people in police custody or lockup, by the cause that the police recorded, India.',
+            title: 'Deaths in police custody in India, 2024',
+            subtitle: 'Causes as reported by police, including deaths in lockups.',
             punches: { office: 'NCRB', unit: 'deaths', period: '2024' },
-            note: 'NCRB counts 65 deaths: 40 of people not on remand and 25 of people on police or judicial remand.',
+            note: 'Of 65 people who died, 25 were on remand.',
             sources: [cii2024v3],
             format: COUNT,
             by: 'cause',
@@ -735,7 +738,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Prisons recorded 1,953 deaths of inmates in 2024. Of these, 1,727 were natural deaths: 1,652 from illness and 75 from ageing. Of the 169 unnatural deaths, 126 were suicides. Rajasthan reported 57 deaths with the cause not known.',
+          text: 'Prisons report deaths separately. Of the 169 deaths they classified as unnatural in 2024, 126 were suicides.',
         },
         {
           chart: {
@@ -781,7 +784,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'NCRB has a category for "Cases Registered against State Police Personnel for Human Right Violation". In 2024 it lists 13 such cases across India: 6 for deaths in custody and 4 for encounter killings. None of the 13 was charge-sheeted in 2024.',
+          text: 'NCRB does not link individual deaths in custody to human rights cases against state police officers. Police filed no charge-sheets in this category in 2024.',
         },
         {
           chart: {
@@ -823,7 +826,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Anti-human trafficking units registered 2,135 cases in 2024: 1,125 under the IPC and 1,010 under the BNS. Telangana registered 423 cases and Maharashtra 337. The units counted 6,018 victims of trafficking, 2,297 of them below 18 years.',
+          text: 'A trafficking case can involve several people. In 2024, anti-human trafficking units registered 2,135 cases and counted 6,018 victims, including 2,297 children.',
         },
         {
           chart: {
@@ -833,6 +836,7 @@ const topic: Topic = {
             checked: CHECKED_PART6,
             title: 'Human trafficking cases by state, 2024',
             subtitle: 'Cases of human trafficking registered by anti-human trafficking units, IPC and BNS, by state and UT. Larger circles show more cases on the map.',
+            tableCopy: { subtitle: 'Cases of human trafficking registered by anti-human trafficking units, IPC and BNS, by state and UT.' },
             punches: { office: 'NCRB', unit: 'cases', period: '2024' },
             note: 'A count, not a rate: states with more people can have more cases. NCRB says states should not be compared on crime figures alone.',
             sources: [cii2024v3],
@@ -861,7 +865,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In 2024, 98,375 children were reported missing, and 48,800 children missing from earlier years were still untraced. Of these {{147175 plain 0}} children, the police traced 98,826 during 2024, or 67.1%. Of the children reported missing in 2024, 75,603 were girls.',
+          text: 'NCRB counts missing children separately from trafficking victims. In 2024, police traced 98,826 of {{147175 plain 0}} missing children (67.1%). The total includes 48,800 children still missing from earlier years.',
         },
         {
           chart: {
@@ -930,7 +934,7 @@ const topic: Topic = {
       ['Prisons', '31 December 2024, with India from 2014.'],
       ['Other 2024 data', 'Crimes against Scheduled Castes and Scheduled Tribes, deaths in police custody and in prisons, trafficking and missing children.'],
       ['India only', 'Deaths by cause, and cases against police for human rights violations.'],
-      ['Courts', 'District courts by state on 30 July 2026, and year-end totals for India from 2021. High Courts and the Supreme Court for India only.'],
+      ['Courts', 'District courts by state on 30 July 2026. National totals for 2021 and 2022 have no exact date. Those for 2023 to 2025 are for 31 December. High Courts and the Supreme Court for India only.'],
     ],
     missing: [
       'No crime figures for cities.',

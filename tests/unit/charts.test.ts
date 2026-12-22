@@ -6,6 +6,7 @@ import { depths, flowsOf, imbalances, layoutFlows } from '~/lib/charts/flows'
 import { squarify, type Rect } from '~/lib/charts/treemap'
 import { stack } from '~/lib/charts/slope'
 import { sortOf, tableOf } from '~/lib/charts/table'
+import { chartNotes } from '~/lib/table-notes'
 
 const area = (r: Rect) => r.w * r.h
 const overlap = (a: Rect, b: Rect) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y))
@@ -155,6 +156,39 @@ describe('proportional bars', () => {
 describe('sortable table columns', () => {
   const chart = (slug: string) => charts.find((c) => c.chart.slug === slug)!.chart
   const firsts = (slug: string) => sortOf(chart(slug), tableOf(chart(slug))).map((s) => s?.first)
+  it('keeps published zeroes numeric and gives each measure a distinct heading', () => {
+    const patents = tableOf(chart('patent-applications-by-field'))
+    const zero = patents.rows.find(r => r.head === 'Micro-biology')!.cells[1]!
+    expect(zero).toMatchObject({ raw: '0', shown: { text: '0' } })
+    expect(zero.empty).toBeUndefined()
+    const payments = tableOf(chart('digital-payments-by-system'))
+    expect(payments.columns.slice(1)).toEqual(['Payments: 2020-21', 'Payments: 2025-26', 'Value: 2020-21', 'Value: 2025-26'])
+    expect(payments.rows[0]!.cells[1]!.shown.text).toBe('241,616,886,000')
+  })
+  it('keeps the population counts and election years sortable instead of printing a note for each state', () => {
+    const growth = chart('population-growth-by-state-2026')
+    const t = tableOf(growth)
+    expect(sortOf(growth, t).slice(2, 4).map(col => col?.keys[0])).toEqual(['1210855', '1425908'])
+    expect(chartNotes(growth.slug, t).notes).toEqual([])
+    const mlas = tableOf(chart('women-mlas-by-state'))
+    expect(mlas.rows.find(r => r.key === 'andhra-pradesh')?.cells[1]?.raw).toBe('2024')
+    expect(chartNotes('mlas', mlas).notes).toEqual(['No legislative assembly'])
+  })
+  it('marks a shared column once, without losing a different reason for a missing cell', () => {
+    const estimate = { raw: '4', shown: { text: '4' }, note: 'Estimate' }
+    const notes = chartNotes('sample', {
+      columns: ['Period', 'Count'],
+      rows: [
+        { key: 'a', head: 'A', cells: [estimate] },
+        { key: 'b', head: 'B', cells: [estimate] },
+        { key: 'c', head: 'C', cells: [{ raw: '', shown: { text: '–' }, empty: 'No data', note: 'Not surveyed' }] },
+      ],
+    })
+    expect(notes.notes).toEqual(['Estimate', 'Not surveyed'])
+    expect(notes.columns[1]?.n).toBe(1)
+    expect(notes.rows.map(row => row.head?.n)).toEqual([undefined, undefined, 2])
+    expect(notes.missing).toBe(false)
+  })
   it('rounds IMF values for readers without changing the numeric sort key', () => {
     const annual = chart('usd-inr-annual')
     const table = tableOf(annual)

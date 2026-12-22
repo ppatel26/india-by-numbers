@@ -248,8 +248,8 @@ const topic: Topic = {
   slug: 'economy',
   name: 'Economy',
   hindi: 'अर्थव्यवस्था',
-  question: "How fast is India's economy growing now, and how does that compare with the past 75 years?",
-  standfirst: 'Real GDP grew by 7.9% in July to September 2026, down from 8.1% a year earlier.',
+  question: 'How fast is India’s economy growing?',
+  standfirst: 'India’s real GDP grew 7.9% in July to September 2026 compared with the same quarter in 2025. A year earlier, growth was 8.1%.',
   figures: [
     { chart: 'gdp-growth-quarterly', series: 'base-2022-23', label: 'Real GDP growth' },
     { chart: 'iip-growth', series: 'base-2022-23', label: 'Industrial output (quick estimate)' },
@@ -259,8 +259,8 @@ const topic: Topic = {
   nextRelease: 'IIP for November 2026, 28 Dec 2026',
   parts: [
     {
-      title: 'How fast is the economy growing?',
-      lede: 'The fastest quarter on the new base was January to March 2026, at 8.6%. On the old base, output fell 23.1% in April to June 2020, in the COVID-19 lockdown.',
+      title: 'How much has growth varied over time?',
+      lede: 'Real GDP measures output at constant prices. Since April 2023, quarterly growth at FY 2022-23 prices peaked at 8.6% in January to March 2026. The 23.1% fall in April to June 2020, during lockdown, uses FY 2011-12 prices.',
       blocks: [
         {
           chart: {
@@ -305,7 +305,7 @@ const topic: Topic = {
             nextRelease: '2027-02-26',
           },
         },
-        { text: "India's economy grew 7.8% in 2025-26. It shrank in six years since 1951, most in 2020-21, during COVID-19." },
+        { text: 'Provisional estimates put growth for April 2025 to March 2026 at 7.8%. Output fell in six of the 75 financial years from 1951-52 to 2025-26, most sharply in 2020-21.' },
         {
           chart: {
             kind: 'columns',
@@ -347,8 +347,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How has the economy moved from farming to services?',
-      lede: "In 1950-51 farming, forestry, fishing and mining made up 54% of India's output and services 31%. By 2025-26 services made up 54% and the primary sector 20%.",
+      title: 'How has each sector’s share of the economy changed?',
+      lede: 'Services accounted for 31% of gross value added in FY 1950-51 and 54% in FY 2025-26. The primary sector’s share fell from 54% to 20%. Unlike real GDP growth, these shares reflect changes in prices as well as production.',
       blocks: [
         {
           chart: {
@@ -393,16 +393,17 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'Which states are richest and poorest per person?',
-      lede: 'In 2024-25 income per person was highest in Sikkim, at {{₹646183 lakh 2}}, and lowest in Bihar, at ₹69,211. The national figure was {{₹205324 lakh 2}}.',
+      title: 'Where was income per person highest, and where did output grow fastest?',
+      lede: 'In FY 2024-25, income per person ranged from ₹69,211 in Bihar to {{₹646183 lakh 2}} in Sikkim. These are averages from state accounts, not household earnings.',
       blocks: [
-        { text: 'Income per person was above the national figure in 19 of the 32 states and UTs with data.' },
+        { text: 'Of the 32 states and union territories with figures, 19 exceeded India’s net national income per person of {{₹205324 lakh 2}}.' },
         {
           chart: {
             kind: 'states',
             slug: 'income-per-person-by-state',
             title: 'Income per person by state and UT, 2024-25',
             subtitle: 'Net state domestic product (NSDP) per person, at current prices. Darker means higher.',
+            tableCopy: { subtitle: 'Net state domestic product (NSDP) per person, at current prices.' },
             punches: { office: 'MoSPI', unit: '₹ a year', period: '2024-25' },
             note: 'The India value is net national income per person. Four states and UTs have no 2024-25 figure.',
             sources: [STATE_API, RBI_TABLE_9],
@@ -427,15 +428,15 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Arunachal Pradesh grew fastest in 2024-25, at 13.8%. The Andaman and Nicobar Islands grew slowest, at 4.5%.' },
+        { text: 'Growth figures for total output at constant prices cover 30 states and UTs in FY 2024-25. They range from 4.5% in the Andaman and Nicobar Islands to 13.8% in Arunachal Pradesh.' },
         {
           chart: {
             kind: 'states',
             slug: 'gsdp-growth-by-state',
             title: 'Economic growth by state and UT, 2024-25',
-            subtitle: 'Real gross state domestic product (GSDP), at constant 2011-12 prices.',
+            subtitle: 'Annual change in gross state domestic product at 2011-12 prices.',
             punches: { office: 'MoSPI', unit: '% y/y', period: '2024-25' },
-            note: 'The India value is GDP growth on base 2011-12, 6.4%, not the 7.2% headline. Six states and UTs have no data.',
+            note: 'Using the same base year as the states gives India 6.4% growth rather than the headline 7.2%.',
             sources: [STATE_API],
             format: { unit: '%', decimals: 1 },
             data: { file: 'economy/gsdp-growth-by-state.csv' },
@@ -462,18 +463,18 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How is industry doing month by month?',
-      lede: 'Industrial output grew 13.2% in October 2026, the fastest on base 2022-23, whose rates start in April 2024. A year earlier it fell 0.9%. Manufacturing rose 14.3%, and mining fell 0.6%.',
+      title: 'How fast is industrial output growing?',
+      lede: 'The quick estimate for October 2026 puts industrial output 13.2% above a year earlier. This is the fastest growth on the 2022-23 base, which starts in April 2024. In October 2025 output fell 0.9% year on year.',
       blocks: [
         {
           chart: {
             kind: 'line',
             slug: 'iip-growth',
             title: 'Industrial production growth in India, April 2006 to October 2026',
-            subtitle: 'Index of Industrial Production (IIP), all India. Each base has its own line.',
+            subtitle: 'Year-on-year change in the Index of Industrial Production by base year.',
             punches: { office: 'MoSPI', unit: '% y/y', period: 'OCT 2026' },
             status: ['Provisional', 'Method break'],
-            note: 'MoSPI gives no rate for April 2021, so the line has a gap.',
+            note: 'October 2026 is a quick estimate. MoSPI revised September to 6.3% and gives no rate for April 2021.',
             sources: [IIP_2004_API, IIP_API, IIP_RELEASE],
             format: { unit: '%', decimals: 1 },
             // The CSV has no row for April 2021, so the line breaks there (a two-month step).
@@ -522,7 +523,7 @@ const topic: Topic = {
             nextRelease: IIP_NEXT,
           },
         },
-        { text: 'Electricity and gas grew 21.0% in October 2026, the fastest on base 2022-23. MoSPI revised September 2026 from 6.7% to 6.3%. Mining fell in both months.' },
+        { text: 'In October, electricity and gas output rose 21.0% and manufacturing rose 14.3% from a year earlier. Mining fell 0.6%. For September, MoSPI revised growth for all industry from 6.7% to 6.3%.' },
         {
           chart: {
             kind: 'bars',
@@ -563,10 +564,10 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many people work in factories and small firms?',
-      lede: 'Registered factories engaged {{20996913 crore 2}} people in 2024-25. Small unincorporated firms outside farming had {{128051841 crore 2}} workers in 2025. Two different surveys count them.',
+      title: 'How many people work in factories and unincorporated firms?',
+      lede: 'The factory survey covers FY 2024-25. The survey of unincorporated firms covers January to December 2025. Both count unpaid workers, but their different periods and methods rule out a combined total.',
       blocks: [
-        { text: 'Factories engaged {{20996913 crore 2}} people in 2024-25, up from {{11327485 crore 2}} in 2008-09. Their gross value added was {{₹26941980600000 lakh-crore 2}} at current prices.' },
+        { text: 'The registered factory workforce grew from {{11327485 crore 2}} in FY 2008-09 to {{20996913 crore 2}} in FY 2024-25. That year, factories reported gross value added of {{₹26941980600000 lakh-crore 2}} at current prices.' },
         {
           chart: {
             kind: 'line',
@@ -577,6 +578,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: 'crore · ₹ lakh crore', period: '2024-25' },
             status: ['Survey estimate'],
             note: 'GVA is not adjusted for inflation. Factories in operation are in the table.',
+            tableCopy: { note: '', unit: 'counts · ₹ lakh crore' },
             sources: [ASI_SUMMARY, ASI_API],
             series: [
               {
@@ -606,8 +608,8 @@ const topic: Topic = {
               },
             ],
             panels: [
-              { label: 'Persons engaged, crore', series: ['persons'], own: true },
-              { label: 'Gross value added, ₹ lakh crore', series: ['gva'], own: true },
+              { label: 'Persons engaged, crore', tableLabel: 'Persons engaged', series: ['persons'], own: true },
+              { label: 'Gross value added, ₹ lakh crore', tableLabel: 'Gross value added', series: ['gva'], own: true },
             ],
             know: [
               'The Annual Survey of Industries (ASI) covers registered factories: 10 or more workers with power, or 20 or more without power, under sections 2m(i) and 2m(ii) of the Factories Act, 1948. It also covers registered bidi and cigar units.',
@@ -627,7 +629,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Tamil Nadu had the most factory jobs in 2024-25, at {{3147520 lakh 2}}, or 14.99% of the national total. Maharashtra had {{2747179 lakh 2}} and Gujarat {{2726813 lakh 2}}.' },
+        { text: 'Tamil Nadu accounted for 14.99% of India’s registered factory workforce in FY 2024-25, with {{3147520 lakh 2}} people. Maharashtra had {{2747179 lakh 2}} and Gujarat {{2726813 lakh 2}}.' },
         {
           chart: {
             kind: 'states',
@@ -635,6 +637,7 @@ const topic: Topic = {
             checked: '2026-11-25',
             title: 'Factory jobs by state and UT, 2024-25',
             subtitle: 'Persons engaged in registered factories, Annual Survey of Industries. Larger circles show more people on the map.',
+            tableCopy: { subtitle: 'Persons engaged in registered factories, Annual Survey of Industries.' },
             punches: { office: 'MoSPI', unit: 'persons', period: '2024-25' },
             status: ['Survey estimate'],
             note: 'MoSPI gives no separate estimate for Lakshadweep. Its factories are in the India total.',
@@ -661,7 +664,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Uttar Pradesh had the most workers in small unincorporated firms in 2025, at {{18562968 crore 2}}. West Bengal had {{13287026 crore 2}} and Maharashtra {{11702261 crore 2}}.' },
+        { text: 'The survey of unincorporated firms covers manufacturing, trade and other services outside the factory survey. In 2025, Uttar Pradesh had the most workers, at {{18562968 crore 2}}, followed by West Bengal ({{13287026 crore 2}}) and Maharashtra ({{11702261 crore 2}}).' },
         {
           chart: {
             kind: 'states',
@@ -669,6 +672,7 @@ const topic: Topic = {
             checked: '2026-11-25',
             title: 'Workers in small firms by state and UT, 2025',
             subtitle: 'Workers in unincorporated non-farm establishments, January to December 2025. Larger circles show more workers on the map.',
+            tableCopy: { subtitle: 'Workers in unincorporated non-farm establishments, January to December 2025.' },
             punches: { office: 'MoSPI', unit: 'workers', period: '2025' },
             status: ['Survey estimate'],
             note: 'Manufacturing, trade and other services. Construction and farming are not covered.',
@@ -693,7 +697,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Small firms had {{79246545 crore 2}} establishments and {{128051841 crore 2}} workers in 2025. In 2021-22 they had {{59702678 crore 2}} establishments and {{97887906 crore 2}} workers.' },
+        { text: 'Across India, the survey estimated {{79246545 crore 2}} establishments and {{128051841 crore 2}} workers in 2025. The estimates for October 2021 to September 2022 were {{59702678 crore 2}} establishments and {{97887906 crore 2}} workers.' },
         {
           chart: {
             kind: 'line',
@@ -704,6 +708,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: 'crore', period: '2025' },
             status: ['Survey estimate', 'Method break'],
             note: 'The first three rounds ran October to September. The 2025 round ran January to December, so its dots are not joined to the lines.',
+            tableCopy: { unit: 'counts', note: 'The first three rounds ran October to September. The 2025 round ran January to December.' },
             sources: [ASUSE_API, ASUSE_PRESS_NOTE],
             format: { scale: 'crore', decimals: 2 },
             joined: true,
@@ -732,21 +737,22 @@ const topic: Topic = {
       ],
     },
     {
-      title: "Where does the central government's money come from, and where does it go?",
-      lede: 'In 2024-25 the central government spent {{₹46528670000000 lakh-crore 2}}. Taxes, net of the states\' share, paid for {{₹25000390000000 lakh-crore 2}} of it. Borrowing and other liabilities covered {{₹15744310000000 lakh-crore 2}}, the fiscal deficit.',
+      title: 'How much did the central government spend beyond its receipts?',
+      lede: 'In FY 2024-25 the central government spent {{₹46528670000000 lakh-crore 2}}. Tax receipts after the states’ share came to {{₹25000390000000 lakh-crore 2}}. Borrowing and other liabilities covered the fiscal deficit of {{₹15744310000000 lakh-crore 2}}.',
       blocks: [
         {
-          text: 'Interest took {{₹11155750000000 lakh-crore 2}}, more than defence ({{₹4507330000000 lakh-crore 2}}) and subsidies ({{₹4226060000000 lakh-crore 2}}) together.',
+          text: 'Interest payments of {{₹11155750000000 lakh-crore 2}} exceeded spending on defence excluding pensions ({{₹4507330000000 lakh-crore 2}}) and subsidies ({{₹4226060000000 lakh-crore 2}}) combined.',
         },
         {
           chart: {
             kind: 'sankey',
             slug: 'central-government-money',
             checked: '2026-11-27',
-            title: "Where the central government's money came from and went, 2024-25",
-            subtitle: 'Receipts and borrowing of the central government, pooled, and its spending by head, ₹ lakh crore at current prices, 2024-25 accounts.',
-            punches: { office: 'RBI', unit: '₹ lakh crore', period: '2024-25' },
-            note: 'All money goes into one pool and out again: no tax pays for a particular head. Defence leaves out defence pensions, which are in other revenue spending.',
+            title: 'How India’s central government funded its spending, 2024-25',
+            subtitle: 'Receipts and borrowing flow into a single fund. Amounts are at current prices.',
+            tableCopy: { unit: '₹ crore' },
+            punches: { office: 'RBI', unit: '₹', period: '2024-25' },
+            note: 'Other revenue spending includes defence pensions.',
             sources: [RBI_T86_89],
             format: { unit: '₹', multiply: 1e7, scale: 'lakh crore', decimals: 2 },
             data: { file: 'economy/central-government-flows.csv', where: { period: '2024-25' } },
@@ -783,9 +789,9 @@ const topic: Topic = {
     },
     {
       title: 'How many rupees does a US dollar cost?',
-      lede: 'A US dollar cost ₹88.31 on average in 2025-26, up from ₹4.76 in 1950. At the end of March 2026 it cost ₹94.65.',
+      lede: 'A dollar cost ₹88.31 on average in FY 2025-26 and ₹94.65 at the end of March 2026. The estimated average for the calendar year 1950 was ₹4.76.',
       blocks: [
-        { text: 'On 24 December 2026 a dollar cost ₹92.8311, down from ₹92.9061 on 23 December. On 16 December the rupee was at its strongest since 11 March 2026, when a dollar cost ₹91.9257. For the year, it was weakest on 20 May 2026, at ₹96.8441.' },
+        { text: 'A lower daily rate means a stronger rupee. A dollar cost ₹92.8311 on 24 December 2026, down from ₹92.9061 on 23 December. At ₹91.9857 per dollar on 16 December, the rupee was at its strongest since 11 March (₹91.9257).' },
         {
           periods: [
             {
@@ -796,6 +802,7 @@ const topic: Topic = {
                 slug: 'usd-inr-daily',
                 title: 'The rupee in 2026, day by day',
                 subtitle: 'FBIL reference rate on each working day. A higher line means a weaker rupee.',
+                tableCopy: { subtitle: 'FBIL reference rate on each working day. A higher rate means a weaker rupee.' },
                 punches: { office: 'FBIL', unit: '₹ per US$', period: '24 DEC 2026' },
                 sources: [FBIL_ARCHIVE, RBI_HOME],
                 format: { unit: '₹', decimals: 2 },
@@ -830,6 +837,7 @@ const topic: Topic = {
                 slug: 'usd-inr-monthly',
                 title: 'The rupee since 1998, month by month',
                 subtitle: 'Monthly average of the daily reference rate. A higher line means a weaker rupee.',
+                tableCopy: { subtitle: 'Monthly average of the daily reference rate. A higher rate means a weaker rupee.' },
                 punches: { office: 'RBI', unit: '₹ per US$', period: 'DEC 2026' },
                 status: ['Provisional'],
                 note: 'December 2026 covers 1 to 24 December and can change.',
@@ -871,6 +879,7 @@ const topic: Topic = {
                 punches: { office: 'RBI · IMF', unit: '₹ per US$', period: '2025-26' },
                 status: ['Method break'],
                 note: 'The dashed line shows IMF estimates.',
+                tableCopy: { note: '' },
                 sources: [RBI_TABLE_133, RBI_TABLE_133_2002, IMF_IFS],
                 format: { unit: '₹', decimals: 2 },
                 series: [
@@ -920,8 +929,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How fast are digital payments growing?',
-      lede: 'UPI carried {{25466692000 crore 2}} payments in October 2026, worth {{₹31529290000000 lakh-crore 2}}. In June 2020 it carried {{1336931000 crore 2}} payments, worth {{₹2618350000000 lakh-crore 2}}.',
+      title: 'Which systems handle the most payments and move the most money?',
+      lede: 'In October 2026 the Unified Payments Interface (UPI) handled {{25466692000 crore 2}} domestic payments worth {{₹31529290000000 lakh-crore 2}}. The monthly figures start in June 2020 with {{1336931000 crore 2}} payments worth {{₹2618350000000 lakh-crore 2}}. The comparison uses October 2020 as its starting point.',
       blocks: [
         {
           chart: {
@@ -930,6 +939,7 @@ const topic: Topic = {
             checked: '2026-11-25',
             title: 'UPI payments in India, June 2020 to October 2026',
             subtitle: 'Number and value of Unified Payments Interface (UPI) transactions each month, all India. Value at current prices.',
+            tableCopy: { unit: 'payments · ₹ lakh crore', subtitle: 'Monthly domestic UPI payments at current prices, June 2020 to October 2026.' },
             punches: { office: 'RBI', unit: 'crore · ₹ lakh crore', period: 'OCT 2026' },
             status: ['Provisional'],
             note: 'Value is not adjusted for inflation.',
@@ -939,8 +949,8 @@ const topic: Topic = {
               { key: 'value', label: 'UPI', color: 'ink', file: PSI_MONTHLY, where: { item: 'upi', measure: 'value' }, format: CRORE_VALUE },
             ],
             panels: [
-              { label: 'Number of payments, crore', series: ['volume'], own: true },
-              { label: 'Value of payments, ₹ lakh crore', series: ['value'], own: true },
+              { label: 'Number of payments, crore', tableLabel: 'Payments', series: ['volume'], own: true },
+              { label: 'Value of payments, ₹ lakh crore', tableLabel: 'Total value', series: ['value'], own: true },
             ],
             know: [
               'UPI lets a person pay from a bank account by phone, to a mobile number, a UPI ID or a QR code.',
@@ -956,17 +966,18 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'In 2025-26 UPI carried {{241616886000 crore 0}} payments, far more than any other system. RTGS, the system for large transfers, moved the most money: {{₹2273726480000000 lakh-crore 1}}.' },
+        { text: 'Among the six systems compared, UPI handled the most domestic payments in FY 2025-26: {{241616886000 crore 0}}. RTGS, the system for large transfers, moved the most money: {{₹2273726480000000 lakh-crore 1}}.' },
         {
           chart: {
             kind: 'bars',
             slug: 'digital-payments-by-system',
             checked: '2026-11-25',
             title: 'Digital payments by system, India, 2020-21 and 2025-26',
-            subtitle: 'Number and value of payments in each financial year, all India. Value at current prices.',
+            subtitle: 'Domestic payment counts and values at current prices, April to March.',
             punches: { office: 'RBI', unit: 'crore · ₹ lakh crore', period: '2025-26' },
             status: ['Provisional'],
-            note: 'Each panel has its own scale. Value is not adjusted for inflation.',
+            note: 'Each panel has its own scale.',
+            tableCopy: { unit: 'payments · ₹ lakh crore', note: '' },
             sources: [RBI_PSI],
             by: 'item',
             rowHead: 'Payment system',
@@ -986,8 +997,8 @@ const topic: Topic = {
               { key: 'value-2025-26', label: '2025-26', color: 'ink', file: PSI_ANNUAL, where: { item: SYSTEMS, measure: 'value', period: '2025-26' }, format: { ...CRORE_VALUE, decimals: 1 } },
             ],
             panels: [
-              { label: 'Number of payments, crore', series: ['volume-2020-21', 'volume-2025-26'], own: true },
-              { label: 'Value of payments, ₹ lakh crore', series: ['value-2020-21', 'value-2025-26'], own: true },
+              { label: 'Number of payments, crore', tableLabel: 'Payments', series: ['volume-2020-21', 'volume-2025-26'], own: true },
+              { label: 'Value of payments, ₹ lakh crore', tableLabel: 'Value', series: ['value-2020-21', 'value-2025-26'], own: true },
             ],
             know: [
               'UPI and IMPS are instant transfers between bank accounts. NEFT settles transfers in batches through the day. RTGS settles each transfer at once, one by one, and carries large sums.',
@@ -1003,7 +1014,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Credit cards carried {{683320000 crore 2}} payments in October 2026, up from {{124855000 crore 2}} in June 2020. Debit card payments fell from {{300234000 crore 2}} to {{105041000 crore 2}} in the same months.' },
+        { text: 'Monthly domestic credit card payments rose from {{124855000 crore 2}} in June 2020 to {{683320000 crore 2}} in October 2026. Debit card payments fell from {{300234000 crore 2}} to {{105041000 crore 2}} over the same period.' },
         {
           chart: {
             kind: 'line',
@@ -1011,6 +1022,7 @@ const topic: Topic = {
             checked: '2026-11-25',
             title: 'Credit and debit card payments in India, June 2020 to October 2026',
             subtitle: 'Number and value of credit and debit card payments each month, all India. Value at current prices.',
+            tableCopy: { unit: 'payments · ₹ lakh crore' },
             punches: { office: 'RBI', unit: 'crore · ₹ lakh crore', period: 'OCT 2026' },
             status: ['Provisional'],
             note: 'Cash withdrawals at ATMs are not payments and are not included.',
@@ -1022,8 +1034,8 @@ const topic: Topic = {
               { key: 'debit-value', label: 'Debit cards', color: 's2', file: PSI_MONTHLY, where: { item: 'debit-cards', measure: 'value' }, format: CRORE_VALUE },
             ],
             panels: [
-              { label: 'Number of payments, crore', series: ['credit-volume', 'debit-volume'], own: true },
-              { label: 'Value of payments, ₹ lakh crore', series: ['credit-value', 'debit-value'], own: true },
+              { label: 'Number of payments, crore', tableLabel: 'Payments', series: ['credit-volume', 'debit-volume'], own: true },
+              { label: 'Value of payments, ₹ lakh crore', tableLabel: 'Value', series: ['credit-value', 'debit-value'], own: true },
             ],
             know: [
               'Each line adds payments at a point of sale (PoS) terminal and other card payments. RBI prints the two parts separately for each card type.',
@@ -1042,8 +1054,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: "How does India's income per person compare?",
-      lede: "India's GDP per person was 10,039 international dollars in 2025, up from 2,140 in 1990. China's was 25,067, and the world average 21,914.",
+      title: 'How does India’s output per person compare with other countries?',
+      lede: 'At equal purchasing power, India’s GDP per person rose from 2,140 international dollars in 1990 to 10,039 in 2025. China’s was 25,067 in 2025 and the world average was 21,914. These figures compare output, not the income households receive.',
       blocks: [
         {
           chart: comparison({

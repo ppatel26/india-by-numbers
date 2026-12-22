@@ -77,10 +77,10 @@ const APPLICANTS = [
 
 /** Categories of Indian applicants, in the order of the category table. */
 const APPLICANT_TYPES = [
-  ['educational institution', 'Educational institutions', 'ink'],
-  ['natural person', 'Individuals', 's2'],
+  ['educational institution', 'Educational institutions', 'year3'],
+  ['natural person', 'Individuals', 'ink'],
   ['other than natural person', 'Companies and other bodies', 'ink'],
-  ['startup', 'Startups', 's2'],
+  ['startup', 'Startups', 'ink'],
   ['small entity', 'Small entities', 'ink'],
 ] as const satisfies readonly (readonly [string, string, Color])[]
 
@@ -132,9 +132,9 @@ const topic: Topic = {
   slug: 'science-and-technology',
   name: 'Science and technology',
   hindi: 'विज्ञान और प्रौद्योगिकी',
-  question: 'How many patents do Indians file, and how much does India spend on research?',
+  question: 'How many patent applications does India receive, and how much does it spend on research?',
   standfirst:
-    'In 2024-25, {{110375 plain 0}} patent applications were filed in India, 61.79% of them by Indian residents. In 2005-06, residents filed 4,521 of 24,505.',
+    'The Indian Patent Office received {{110375 plain 0}} applications in FY 2024-25, up from 92,168 a year earlier. Indian residents accounted for most of the increase.',
   figures: [
     { chart: 'patent-applications', series: 'all applicants', label: 'Patent applications filed' },
     { chart: 'patent-applications', series: 'residents', label: 'Patent applications by Indian residents' },
@@ -143,8 +143,8 @@ const topic: Topic = {
   nextRelease: 'Annual report for 2025-26: not announced',
   parts: [
     {
-      title: 'How many patents do Indians apply for?',
-      lede: 'Indian residents filed 68,201 patent applications in 2024-25, up from 4,521 in 2005-06. Their share of all filings rose to 61.79%.',
+      title: 'Who files patent applications in India?',
+      lede: 'Residence depends on the first applicant’s address, not citizenship. A joint application counts once, even when the applicants live in different countries.',
       blocks: [
         {
           chart: {
@@ -180,7 +180,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Tamil Nadu filed the most applications in 2024-25, 15,440, then Karnataka, 8,371, and Maharashtra, 7,893.',
+          text: 'Of the 68,201 applications from Indian residents in FY 2024-25, more than one in five came from addresses in Tamil Nadu.',
         },
         {
           chart: {
@@ -218,7 +218,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Per million people, Chandigarh filed the most applications in 2024-25, 230.28, then Tamil Nadu, 199.70, and Punjab, 143.34. India had 48.26. States with a higher income per person tended to file more, but not always: Sikkim, the richest state per person, filed 18.52.',
+          text: 'Chandigarh had just 289 applications. But per million residents, that came to about 230 filings, compared with 200 in Tamil Nadu.',
         },
         {
           chart: {
@@ -230,6 +230,10 @@ const topic: Topic = {
             punches: { office: 'IP India · MoSPI · MoHFW', unit: '₹ a year · per million people', period: '2024-25' },
             status: ['Projection'],
             note: 'An association, not a cause. Applications per million people are our own calculation, on projected population. The lines mark India.',
+            tableCopy: {
+              subtitle: 'Net state domestic product per person at current prices and patent applications by Indian applicants per million people, 2024-25. For India, income is net national income per person.',
+              note: 'An association, not a cause. We calculated applications per million people using projected population.',
+            },
             sources: [ar2425, STATE_API, RBI_TABLE_9, PROJECTIONS],
             x: { key: 'income', label: 'Income per person, ₹ a year', color: 'slate', format: { unit: '₹', scale: 'lakh', decimals: 2 }, file: NSDP, where: { price_basis: 'current prices' } },
             y: { key: 'patents', label: 'Applications per million people', color: 'slate', format: { decimals: 2 }, file: PER_MILLION, where: { period: '2024-25' } },
@@ -259,7 +263,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Educational institutions filed 37,681 applications in 2024-25, more than half of all Indian filings. Individuals filed 17,170, and startups 2,680.',
+          text: 'Educational institutions accounted for more than four-fifths of the increase in resident filings from FY 2023-24 to FY 2024-25.',
         },
         {
           chart: {
@@ -297,8 +301,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many patents does India grant?',
-      lede: 'The office granted 33,504 patents in 2024-25, after {{103057 plain 0}} in 2023-24. Indian patentees received 10,682 of them.',
+      title: 'How many patents does India grant, and how many remain in force?',
+      lede: 'In FY 2023-24, the office granted {{103057 plain 0}} patents, more than the 92,168 applications it received. Applicants must request an examination, and a grant can come years after filing.',
       blocks: [
         {
           chart: {
@@ -331,7 +335,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'On 1 April 2025, {{230480 plain 0}} patents were in force in India. Indian patentees held 50,848 of them, up from 4,486 in 2005-06.',
+          text: 'Even as new grants fell in FY 2024-25, the number of patents still in force rose. It reached {{230480 plain 0}} on 1 April 2025, including patents granted in earlier years.',
         },
         {
           chart: {
@@ -358,7 +362,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Computer science and electronics had the most applications in 2024-25, 29,494, and the most patents granted, 10,058.',
+          text: 'The patent office assigns each application to one field. It has grouped pharmaceuticals with chemicals since FY 2022-23.',
         },
         {
           chart: {
@@ -369,6 +373,7 @@ const topic: Topic = {
             subtitle: 'Patent applications filed and patents granted in 2024-25, by the major field of invention the office assigns.',
             punches: { office: 'IP India', unit: 'applications · patents', period: '2024-25' },
             note: 'Chemical includes pharmaceuticals. Other fields include biotechnology, food, metallurgy, textiles and civil engineering.',
+            tableCopy: { subtitle: 'Applications and grants by field of invention, 2024-25.' },
             sources: [ar2425],
             format: COUNT,
             by: 'field',
@@ -396,7 +401,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Computer science and electronics took 29,494 of the {{110375 plain 0}} applications filed in 2024-25. Other fields took 12,114, led by biotechnology with 4,263.',
+          text: 'What falls under “Other fields”? Biotechnology alone accounted for more than a third of the 12,114 applications in that group in FY 2024-25.',
         },
         {
           chart: {
@@ -407,6 +412,10 @@ const topic: Topic = {
             subtitle: 'Patent applications filed in 2024-25, by the field of invention the office assigns, with the fields in the "other fields" group shown inside its box.',
             punches: { office: 'IP India', unit: 'applications', period: '2024-25' },
             note: 'Chemical includes pharmaceuticals. Fields with no applications have no tile, and the table lists them.',
+            tableCopy: {
+              subtitle: 'Patent applications filed in 2024-25 and their share of the total, by the field of invention the office assigns.',
+              note: 'Chemical includes pharmaceuticals. The “Part of” column identifies the fields grouped under “Other fields”, including those with no applications.',
+            },
             sources: [ar2425],
             format: COUNT,
             by: 'field',
@@ -442,23 +451,23 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How does India\'s research compare?',
-      lede: 'India spent 0.65% of its GDP on research and development in 2020, by the World Bank\'s figures. China spent 2.36%, and the world 2.46%.',
+      title: 'How much does India invest in research and development?',
+      lede: 'India spent 0.65% of GDP on research and development in 2020, down from 0.76% in 2000. This includes work done in India by businesses, universities, government and non-profits, whoever paid for it.',
       blocks: [
         {
           chart: comparison({
             slug: 'rd-spending-comparison',
             checked: CHECKED,
             file: 'wdi-rd-spending.csv',
-            title: 'Spending on research and development, India and other countries, 2000 and 2020',
-            subtitle: 'Gross domestic spending on research and development as a share of GDP, five rows with a value in both years.',
+            title: 'Research and development spending, 2000 and 2020',
+            subtitle: 'Domestic spending as a share of GDP in four countries and worldwide.',
             unit: '% of GDP',
             latest: '2020',
             base: '2000',
             countries: ['IND', 'CHN', 'IDN', 'LKA', 'WLD'],
             format: { unit: '%', decimals: 2 },
             sources: [WDI.rd],
-            note: 'Bangladesh, Nepal and Pakistan have no value for 2020, so they are left out.',
+            note: 'Bangladesh, Nepal and Pakistan lack 2020 figures.',
             know: [
               'Research and development spending counts the current and capital spending of firms, government, universities and non-profit bodies on research done in the country, whoever pays for it.',
               'The UNESCO Institute for Statistics collects the figures from national research surveys. In India the Department of Science and Technology (DST) runs the survey.',
@@ -468,7 +477,7 @@ const topic: Topic = {
           }),
         },
         {
-          text: 'India had 259 researchers for every million people in 2020, up from 111 in 2000. China had 1,600 and the world 1,652.',
+          text: 'Over the same period, the number of researchers per million people in India more than doubled, even as research spending took a smaller share of GDP.',
         },
         {
           chart: comparison({
@@ -483,7 +492,7 @@ const topic: Topic = {
             countries: ['IND', 'CHN', 'IDN', 'LKA', 'WLD'],
             format: { decimals: 0 },
             sources: [WDI.researchers],
-            note: 'Bangladesh, Nepal and Pakistan have no value for one of the two years, so they are left out.',
+            note: 'Bangladesh, Nepal and Pakistan lack data for one of the two years.',
             know: [
               'Researchers are professionals who do research or develop concepts, theories, models, techniques, instruments, software or methods. WDI divides their number by the mid-year population.',
               'The figures come from national research surveys. WDI notes that the timing and coverage of these surveys, and their methods, differ between countries.',
@@ -492,7 +501,7 @@ const topic: Topic = {
           }),
         },
         {
-          text: 'Researchers in India published {{228174.31 plain 0}} scientific and technical articles in 2023, up from 18,905 in 1996.',
+          text: 'India’s share of scientific and technical publications amounted to {{228174.31 plain 0}} articles in 2023. A paper with one of its three authors in India adds a third of an article to that total.',
         },
         {
           chart: {
@@ -521,7 +530,7 @@ const topic: Topic = {
   ],
   about: {
     intro:
-      'Patents come from the annual reports of the Indian patent office. Research spending and researchers come from the World Bank, to compare India with other countries.',
+      'The Indian Patent Office reports by financial year, April to March. The World Bank publishes calendar-year figures for research spending, researchers and journal articles.',
     publisher: [
       ['IP India', 'The Office of the Controller General of Patents, Designs, Trade Marks and Geographical Indications (CGPDTM), DPIIT. Its annual report gives the year\'s patent, design and trade mark figures.'],
       WDI_ABOUT,

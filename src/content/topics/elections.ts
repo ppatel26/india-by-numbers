@@ -197,10 +197,9 @@ const topic: Topic = {
   seoDescription:
     'India had {{978000000 crore 2 1}} voters in 2024 with 66.10% turnout; BJP won 240 seats and Congress 99. Official ECI voter, turnout and assembly data.',
   hindi: 'चुनाव',
-  // Home tile (S01) lists two questions; the first is used here.
-  question: 'What share of electors vote?',
+  question: 'Who votes in India, and who wins seats?',
   standfirst:
-    'India had {{978000000 crore 2 1}} electors in 2024, up from {{173200000 crore 2 1}} at the first general election in 1951-52.',
+    'For the 2024 Lok Sabha election, India’s statistics ministry (MoSPI) reports national turnout of 66.10% in its state table and 65.7% in its series by sex. It does not explain the difference.',
   // LATER: the board's figure punch says "ECI"; a Figure takes the chart's office (MoSPI, which compiles ECI data).
   // LATER: Figure 2 has a footnote on the board ("* MoSPI's Women and Men in India 2025 gives 66.10% in Table 5.7 and 65.7% in Table 5.6.").
   // Figure 3 reads 74 from chart 2.1 (Table 5.2); Table 5.3 (chart 3.2) also gives 74 of 543.
@@ -219,8 +218,8 @@ const topic: Topic = {
   nextRelease: 'not announced',
   parts: [
     {
-      title: 'How many people vote?',
-      lede: "In 2024, 65.8% of women electors voted, against 65.6% of men. Women's turnout was 46.6% in 1962 and first passed men's on record in 2019.",
+      title: 'When did women’s turnout overtake men’s?',
+      lede: 'In 2019, women voted at a higher rate than men for the first time on record. In 2024, turnout fell for both groups, to 65.8% for women and 65.6% for men.',
       blocks: [
         {
           chart: {
@@ -230,6 +229,7 @@ const topic: Topic = {
             subtitle: 'Women, men and all electors who voted at each general election.',
             punches: { office: 'MoSPI', unit: '% of electors', period: '1952-2024' },
             note: 'The 2024 total here is 65.7%. The headline figure and state charts use another MoSPI table: 66.10%.',
+            tableCopy: { note: 'MoSPI gives no figures by sex for 1952, 1957 or 1971. The 2024 total here is 65.7%. The headline figure and state breakdown use another MoSPI table: 66.10%.' },
             sources: [WMI_5_6],
             format: { decimals: 1, unit: '%' },
             y: { min: 40, max: 80, step: 10 },
@@ -263,13 +263,14 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'The number of electors fell only once, in 1991, from {{498900000 crore 2 1}} to {{498400000 crore 2 1}}.' },
+        { text: 'Even as turnout fell, the electoral roll grew from {{911900000 crore 2 1}} people in 2019 to {{978000000 crore 2 1}} in 2024.' },
         {
           chart: {
             kind: 'line',
             slug: 'lok-sabha-electors',
             title: 'Number of electors, 1952 to 2024',
             subtitle: 'Electors on the roll at each Lok Sabha general election.',
+            tableCopy: { unit: 'electors' },
             punches: { office: 'MoSPI', unit: 'crore', period: '1952-2024' },
             note: 'The first general election ran in 1951-52. The source dates it 1952.',
             sources: [WMI_5_6],
@@ -301,8 +302,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many women stand, and how many win?',
-      lede: 'In 2024, 800 women stood for the Lok Sabha and 74 won, 9.3% of them. Women candidates were more likely to win than men.',
+      title: 'How many women stand for the Lok Sabha, and how many win?',
+      lede: 'In 2024, women made up 9.6% of candidates in the 542 constituencies that went to the polls. Of the 800 women who stood, 9.3% won, compared with 6.2% of men who stood.',
       blocks: [
         {
           chart: {
@@ -314,6 +315,10 @@ const topic: Topic = {
             // The board marks the 1999 bar with "*" and starts the note's second sentence with "*".
             // LATER: no way to mark one column with a footnote symbol.
             note: 'The chart starts in 1957: there are no figures by sex for 1951-52.',
+            tableCopy: {
+              subtitle: 'Women who stood and women elected at each Lok Sabha election.',
+              note: 'The figures start in 1957 because there are no counts by sex for 1951-52.',
+            },
             sources: [WMI_5_2],
             format: { decimals: 0 },
             panels: [
@@ -355,17 +360,17 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'Which states vote the most?',
-      lede: 'Turnout in 2024 was highest in Lakshadweep, at 84.98%, and lowest in Bihar, at 56.28%. Among states with more than {{20000000 crore 0}} electors, Assam was highest, at 81.87%.',
+      title: 'How did the 2024 Lok Sabha election differ across states?',
+      lede: 'Across states and union territories, turnout ranged from 56.28% in Bihar to 84.98% in Lakshadweep. MoSPI’s state table puts India at 66.10%.',
       blocks: [
         {
           chart: {
             kind: 'states',
             slug: 'lok-sabha-turnout-by-state',
             title: 'Turnout by state and UT, 2024 general election',
-            subtitle: 'Electors who voted in each state and UT. Darker tiles mean higher turnout.',
+            subtitle: 'Share of registered electors who voted.',
             punches: { office: 'MoSPI', unit: '% of electors', period: '2024' },
-            note: "Tamil Nadu, outlined, was 70.14%, above India's 66.10%. Gujarat excludes Surat, where no poll was held.",
+            note: 'Gujarat excludes Surat, where no poll was held.',
             sources: [WMI_5_7],
             format: { decimals: 2, unit: '%' },
             data: { file: TURNOUT_BY_STATE, where: { series: 'turnout_total' }, x: 'geography' },
@@ -388,13 +393,14 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'West Bengal elected 11 women MPs, the most of any state, while 14 states and UTs elected none.' },
+        { text: 'On 20 December 2024, 14 states and UTs had no women MPs in the Lok Sabha. Kerala, with 20 seats, was one of them.' },
         {
           chart: {
             kind: 'bars',
             slug: 'lok-sabha-seats-women-mps-by-state',
             title: 'Lok Sabha seats and women MPs, states and UTs, 2024',
             subtitle: 'Seats in the 18th Lok Sabha, and seats held by women. Ranked by seats.',
+            tableCopy: { subtitle: 'Seats in the 18th Lok Sabha and seats held by women, by state and UT.' },
             punches: { office: 'MoSPI', unit: 'seats', period: '20 DEC 2024' },
             note: 'India: 74 women MPs of 543 seats, 13.62%. The 543 seats include Surat, won unopposed.',
             sources: [WMI_5_3],
@@ -440,9 +446,9 @@ const topic: Topic = {
             kind: 'states',
             slug: 'nota-share-by-state',
             title: 'NOTA share by state and UT, 2024 general election',
-            subtitle: 'Votes for "None of the above" (NOTA). Votes counted are valid votes plus NOTA.',
+            subtitle: '“None of the above” as a share of valid votes plus NOTA votes.',
             punches: { office: 'ECI', unit: '% of votes counted', period: '2024' },
-            note: 'We derive these shares from ECI constituency counts. Gujarat excludes Surat, where no poll was held.',
+            note: 'Gujarat excludes Surat, where no poll was held.',
             sources: [ECI_REPORT_33],
             format: { decimals: 2, unit: '%' },
             data: { file: NOTA_BY_STATE, where: { series: 'nota_share' }, x: 'geography' },
@@ -468,8 +474,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'Who won seats in 2024, and in the states since?',
-      lede: 'The Bharatiya Janata Party won 240 seats, with 36.93% of valid votes. The Indian National Congress came second, with 99 seats.',
+      title: 'Which parties won seats in the Lok Sabha and state assemblies?',
+      lede: 'Party vote shares exclude NOTA. In 2024, the Bharatiya Janata Party (BJP) won 36.93% of valid votes and 240 Lok Sabha seats. The Indian National Congress came second with 99 seats.',
       blocks: [
         {
           chart: {
@@ -511,13 +517,14 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'West Bengal recorded a provisional turnout of 92.47% in April 2026. Its previous highest was 84.72% in 2011.' },
+        { text: 'In Bihar’s 2025 assembly election, the BJP won more seats than any other party, but its 89 of 243 seats fell short of a majority.' },
         {
           chart: {
             kind: 'bars',
             slug: 'assembly-elections-2025-2026',
             title: 'State assembly elections, 2025 and 2026',
             subtitle: 'Share of assembly seats won by party, seven states and UTs.',
+            tableCopy: { subtitle: 'Share of assembly seats won by each party, with seats won in brackets.' },
             punches: { office: 'ECI', unit: '% of seats', period: '2025-2026' },
             status: ['Provisional'],
             // Board note said "West Bengal: results for 293 of 294 seats; ECI ordered a re-poll in
@@ -597,8 +604,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'Who holds elected office, and how many are women?',
-      lede: 'On 31 March 2025, women held {{1169896 plain 0}} of the {{2414943 plain 0}} elected seats in panchayats, 48.44%. In the state assemblies they held 389 of 4,110 seats, 9.46%.',
+      title: 'What share of panchayat and assembly seats do women hold?',
+      lede: 'On 31 March 2025, women held {{1169896 plain 0}} of the {{2414943 plain 0}} elected seats in village, block and district panchayats (48.44%).',
       blocks: [
         {
           chart: {
@@ -609,6 +616,14 @@ const topic: Topic = {
             subtitle: 'Women elected representatives as a share of all elected representatives in panchayats, by state and UT.',
             punches: { office: 'MoPR', unit: '% of seats', period: '31 MAR 2025' },
             note: 'The India share is derived from the national totals. Where panchayats were dissolved or are not covered, there is no value.',
+            tableCopy: {
+              subtitle: 'Women as a share of elected panchayat representatives. India uses national totals.',
+              note: '',
+              footnotes: {
+                ...Object.fromEntries(Object.values(NO_PANCHAYAT).filter(reason => reason.startsWith('Panchayats dissolved')).map(reason => [reason, 'Panchayats dissolved, elections pending'])),
+                [NO_PANCHAYAT.uttarakhand!]: 'Election held after 31 Mar 2025',
+              },
+            },
             sources: [MOPR_PRI_2025],
             format: { unit: '%', decimals: 2 },
             data: { file: PANCHAYATS, where: { measure: 'women share' }, x: 'geography' },
@@ -632,7 +647,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Assam had the highest share of women in panchayat seats, 60.08%, and Uttar Pradesh the lowest, 40.77%. In the assemblies, Chhattisgarh had the highest share of women MLAs, 21%, and Himachal Pradesh the lowest, 1%.',
+          text: 'The assembly figures cover elections held in different years, from 2014 to 2025. Women won 389 of the 4,110 seats in MoSPI’s table (9.46%).',
         },
         {
           chart: {
@@ -643,11 +658,13 @@ const topic: Topic = {
             subtitle: 'Women as a share of members elected to each state assembly, at the latest election MoSPI lists, 2014 to 2025.',
             punches: { office: 'MoSPI', unit: '% of MLAs', period: '2014-2025' },
             note: 'The election year differs by state. The data table gives it. MoSPI rounds each state share to a whole number.',
+            tableCopy: { note: 'MoSPI rounds each share to a whole percentage point.' },
             sources: [WMI_5_4],
             format: { unit: '%', decimals: 0 },
             data: { file: MLAS, where: { measure: 'women share', geography: STATES_AND_UTS }, x: 'geography', note: 'note' },
             open: 'map',
             scale: 'seq',
+            noRank: true,
             short: 'Women MLAs',
             missing: NO_ASSEMBLY,
             know: [

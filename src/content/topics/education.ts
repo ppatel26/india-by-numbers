@@ -244,9 +244,9 @@ const topic: Topic = {
   slug: 'education',
   name: 'Education',
   hindi: 'शिक्षा',
-  question: 'How many children are in school, and how far do they get?',
+  question: 'How does access to education vary across India?',
   standfirst:
-    'In 2025-26, {{247219766 crore 2}} children were enrolled from pre-primary to class 12, against {{246932680 crore 2}} in 2024-25.',
+    'Schools reported {{247219766 crore 2}} pupils from pre-primary to class 12 in 2025-26, little changed from {{246932680 crore 2}} a year earlier.',
   figures: [
     { chart: 'school-enrolment-trend', series: 'enrol-total-new', label: 'Students, pre-primary to class 12' },
     { chart: 'ger-higher-secondary-by-state', label: 'Enrolment ratio, classes 11 and 12' },
@@ -255,8 +255,8 @@ const topic: Topic = {
   nextRelease: 'not announced',
   parts: [
     {
-      title: 'How many children are in school?',
-      lede: 'Total enrolment barely changed in 2025-26. Primary enrolment (classes 1 to 5) fell from {{104381347 crore 2}} to {{101915874 crore 2}}.',
+      title: 'Which classes gained pupils and which lost them?',
+      lede: 'From 2024-25 to 2025-26, enrolment in classes 1 to 5 fell from {{104381347 crore 2}} to {{101915874 crore 2}}. Enrolment rose in pre-primary and in classes 9 to 12.',
       blocks: [
         {
           chart: {
@@ -267,6 +267,7 @@ const topic: Topic = {
             punches: { office: 'MoE', unit: 'crore · %', period: '2025-26' },
             status: ['Method break'],
             note: 'Lines break in 2018-19 and 2022-23, where the count changed method. Do not compare across them.',
+            tableCopy: { unit: 'students · %', note: 'The counting method changed in 2018-19 and again in 2022-23. Do not compare figures across either change.' },
             sources: SCHOOL_TREND_SOURCES,
             series: [
               ...trendSeries,
@@ -310,8 +311,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'Which states keep children in school?',
-      lede: 'In 2025-26 the dropout rate in classes 9 and 10 ranged from 18.1% in Karnataka to 1.3% in Chandigarh.',
+      title: 'Where are secondary school dropout rates highest?',
+      lede: 'In 2025-26, India’s dropout rate in classes 9 and 10 was more than twice the rate in classes 6 to 8 (3.6%).',
       blocks: [
         {
           chart: {
@@ -342,7 +343,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The enrolment ratio in classes 11 and 12 was 61.7 for India, 42.1 in Bihar and 91.9 in Kerala.',
+          text: 'Bihar’s dropout rate was close to India’s. Yet in classes 11 and 12, its enrolment ratio was 42.1 against 61.7 nationally. The two measures do not follow the same pupils.',
         },
         {
           chart: {
@@ -376,15 +377,15 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'Do schools have teachers, power and internet?',
-      lede: 'India had 15 pupils for each secondary teacher in 2025-26. Two in three schools (67.4%) had internet.',
+      title: 'What staff and facilities do schools have?',
+      lede: 'India had 15 pupils per secondary teacher in 2025-26. This ratio measures staffing, not class size.',
       blocks: [
         {
           chart: {
             kind: 'states',
             slug: 'pupils-per-teacher-by-state',
             title: 'Pupils per secondary teacher by state, 2025-26',
-            subtitle: 'Pupils for each teacher in classes 9 and 10, by state and UT.',
+            subtitle: 'Average for classes 9 and 10 combined.',
             punches: { office: 'MoE', unit: 'pupils', period: '2025-26' },
             sources: [udise2025_26],
             format: { decimals: 0 },
@@ -408,7 +409,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In West Bengal only one school in five (19.7%) had internet.',
+          text: 'Across all levels, 93.5% of schools reported working electricity and 67.4% reported internet access.',
         },
         {
           // Rows keep the CSV order, which is sorted by internet share.
@@ -449,18 +450,18 @@ const topic: Topic = {
     },
     {
       title: 'What do families spend on school?',
-      lede: 'In 2025 families spent ₹12,616 on average for each school student in the academic year. The figure was ₹2,863 in government schools and ₹28,693 in private unaided schools.',
+      lede: 'In the 2025 household survey, families reported spending about ten times as much per pupil at recognised private unaided schools as at government schools. Costs include transport, books and uniforms as well as fees.',
       blocks: [
         {
           chart: {
             kind: 'bars',
             slug: 'school-spending-by-level-and-type',
             checked: '2026-11-25',
-            title: 'Spending per school student by level and type of school, 2025',
-            subtitle: 'Average household spending per student in the current academic year, India.',
+            title: 'Spending per pupil by school type and level, 2025',
+            subtitle: 'Average household spending for the academic year, in current rupees.',
             punches: { office: 'MoSPI', unit: '₹ a year', period: '2025' },
             status: ['Survey estimate'],
-            note: 'Spending leaves out private coaching. Rupees at the prices of the 2025 survey.',
+            note: 'Excludes private coaching.',
             sources: [cmse2025, cmse2025Api],
             format: { unit: '₹', decimals: 0 },
             by: 'level',
@@ -497,7 +498,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Among states, spending per student ranged from ₹5,656 in Bihar to ₹25,720 in Haryana. Chandigarh had the highest value of any state or UT, ₹49,711.',
+          text: 'Across all school types, estimated spending per pupil was similar in Bihar (₹5,656) and Chhattisgarh (₹5,844).',
         },
         {
           chart: {
@@ -505,7 +506,7 @@ const topic: Topic = {
             slug: 'school-spending-by-state',
             checked: '2026-11-25',
             title: 'Spending per school student by state, 2025',
-            subtitle: 'Average household spending per student in the current academic year, all levels and types of school.',
+            subtitle: 'Average annual household spending across all schools, excluding private coaching.',
             punches: { office: 'MoSPI', unit: '₹ a year', period: '2025' },
             status: ['Survey estimate'],
             note: 'Small states and UTs have wide margins of error. Chandigarh has no rural sample.',
@@ -531,7 +532,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Government schools taught 55.9% of students. The share was 81.7% in Bihar and 15.3% in Goa.',
+          text: 'In Bihar and Chhattisgarh, just over four in five pupils attended government schools. Nationally, the survey put that share at 66.0% in rural areas and 30.1% in urban areas.',
         },
         {
           chart: {
@@ -563,7 +564,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In 2025, 27.0% of school students took private coaching. In Tripura the share was 78.6%, and in West Bengal 74.6%.',
+          text: 'The spending figures leave out private coaching. The survey estimated that 52.5% of pupils in Bihar took extra tuition, compared with 4.5% in Chhattisgarh.',
         },
         {
           chart: {
@@ -597,17 +598,16 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many young adults go to college?',
-      lede: 'In 2023-24 the college enrolment ratio was 30.0. Women have been ahead of men since 2017-18.',
+      title: 'How has college enrolment changed for women and men?',
+      lede: 'From 2011-12 to 2023-24, the college enrolment ratio rose from 19.7 to 31.2 for women and from 22.5 to 28.9 for men.',
       blocks: [
         {
           chart: {
             kind: 'line',
             slug: 'college-enrolment-ratio',
             title: 'College enrolment ratio in India by sex, 2011-12 to 2023-24',
-            subtitle: 'Gross enrolment ratio in higher education, people aged 18 to 23, India.',
+            subtitle: 'Higher education students of all ages per 100 people aged 18 to 23.',
             punches: { office: 'MoE', unit: 'GER 18-23', period: '2023-24' },
-            note: 'AISHE reports run two years behind. The 2023-24 report is the latest.',
             sources: [aisheTimeSeries, aishe2023_24],
             format: { decimals: 1 },
             y: { min: 0 },
@@ -639,7 +639,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The ratio ranged from 7.1 in Lakshadweep to 72.3 in Puducherry. Tamil Nadu, at 52.3, was highest among large states.',
+          text: 'A student from Bihar who enrols in Delhi adds to Delhi’s student count. The state ratios therefore cannot tell us what share of local school leavers go to college.',
         },
         {
           chart: {
@@ -696,7 +696,7 @@ const topic: Topic = {
           },
         },
         {
-          text: "AISHE compares women and men in college with the gender parity index: the women's enrolment ratio divided by the men's. It was 1.06 in 2019-20, fell to 1.01 in 2021-22 and rose to 1.08 in 2023-24.",
+          text: 'Among Scheduled Tribe students, women’s enrolment ratio was below men’s in 2021-22 but above it in the next two years. A gender parity index of 1 means the ratios match.',
         },
         {
           chart: {
@@ -707,6 +707,7 @@ const topic: Topic = {
             subtitle: "Often called the college sex ratio: women's college enrolment ratio divided by men's, India. Above 1, women are ahead.",
             punches: { office: 'MoE', unit: 'GPI 18-23', period: '2023-24' },
             note: 'The dotted line marks 1: the same enrolment ratio for women and men.',
+            tableCopy: { note: 'An index of 1 means the same enrolment ratio for women and men.' },
             sources: [aishe2023_24],
             format: { decimals: 2 },
             y: { min: 0.9, max: 1.15 },
@@ -734,7 +735,7 @@ const topic: Topic = {
           },
         },
         {
-          text: "In 2023-24 the index was below 1 in four states: Odisha (0.96), Gujarat (0.97), Arunachal Pradesh and Maharashtra (0.98). Small UTs swing the most: Lakshadweep's index ranged from 1.85 to 6.33 between 2019-20 and 2023-24.",
+          text: 'A high index can go with low enrolment. In Lakshadweep, the ratio was 10.0 for women and 4.5 for men in 2023-24. Both were well below the national figures.',
         },
         {
           chart: {
@@ -744,7 +745,7 @@ const topic: Topic = {
             title: 'College gender parity index by state, 2023-24',
             subtitle: "Often called the college sex ratio: women's college enrolment ratio divided by men's, by state and UT. Above 1, women are ahead.",
             punches: { office: 'MoE', unit: 'GPI', period: '2023-24' },
-            note: 'An index of 1 means the same enrolment ratio for women and men. The data covers 2019-20 to 2023-24.',
+            note: 'An index of 1 means the same enrolment ratio for women and men.',
             sources: [aishe2023_24],
             format: { decimals: 2 },
             data: { file: GPI_HE, where: { period: '2023-24', social_group: 'all categories' }, x: 'geography' },
@@ -785,6 +786,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: '% 7+', period: '2025' },
             status: ['Survey estimate'],
             note: 'Filled dots: 2025 survey. Rings: 2011 Census. In 2011, Andhra Pradesh included Telangana and Jammu and Kashmir included Ladakh.',
+            tableCopy: { note: 'The 2025 figures are survey estimates and the 2011 figures are Census counts. In 2011, Andhra Pradesh included Telangana and Jammu and Kashmir included Ladakh.' },
             sources: [plfsAnnual2025, census2011Pca],
             format: { unit: '%' },
             by: 'geography',
@@ -843,7 +845,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'States with more literate people did not always send more young people to college. Mizoram had the highest literacy, 99.8%, and a college enrolment ratio of 31.5. Telangana had 74.6% literacy and a ratio of 46.6.',
+          text: 'Mizoram had higher estimated literacy than Telangana in 2025, but a lower college enrolment ratio in 2023-24. The two measures cover different populations.',
         },
         {
           chart: {
@@ -854,6 +856,10 @@ const topic: Topic = {
             punches: { office: 'MoSPI · MoE', unit: '% 7+ · GER 18-23', period: '2025 and 2023-24' },
             status: ['Survey estimate'],
             note: 'An association, not a cause. The two measures are about one year apart: no literacy estimate by state exists for 2023-24. The lines mark India.',
+            tableCopy: {
+              subtitle: 'Share of people aged 7 and over who can read and write in 2025 and gross enrolment ratio in higher education for ages 18 to 23 in 2023-24, by state and UT.',
+              note: 'An association, not a cause. The two measures are about one year apart: no literacy estimate by state exists for 2023-24.',
+            },
             sources: [plfsAnnual2025, aishe2023_24],
             x: { key: 'literacy', label: 'Literacy, % aged 7+', color: 'slate', format: { unit: '%' }, file: LITERACY, where: { period: '2025', sex: 'person' } },
             y: { key: 'ger', label: 'College enrolment ratio, 18-23', color: 'slate', format: { decimals: 1 }, file: GER_HE_STATE, where: { period: '2023-24', sex: 'total', social_group: 'all categories' } },
@@ -874,15 +880,15 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In 2022-23 adults aged 25 and over had spent 7.5 years in school or college on average. Goa had 11.6 years. Andhra Pradesh and Rajasthan had 6.1.',
+          text: 'How much formal education did adults receive? In 2022-23, women aged 25 and over averaged 6.3 years of schooling and men 8.6. Repeated years do not count.',
         },
         {
           chart: {
             kind: 'states',
             slug: 'mean-years-of-schooling-by-state',
             checked: '2026-11-25',
-            title: 'Mean years of schooling by state, age 25 and over, 2022-23',
-            subtitle: 'Average years spent in formal education by people aged 25 and over, by state.',
+            title: 'Average years of schooling by state, 2022-23',
+            subtitle: 'Adults aged 25 and over, including those who never attended school.',
             punches: { office: 'MoSPI', unit: 'years, 25+', period: '2022-23' },
             status: ['Survey estimate'],
             sources: [cams2022_23, cams2022_23Api],
@@ -911,7 +917,7 @@ const topic: Topic = {
   // LATER: the About band's side line ("How each education figure is made, where it breaks, and what is missing.") has no field.
   about: {
     intro:
-      'Schools report their own counts. Colleges answer a survey of institutions. Literacy, schooling and household spending on school come from household surveys and the Census.',
+      'Schools report enrolment each year. Colleges and universities answer a voluntary survey. Household surveys cover spending, years of schooling and literacy. The 2011 literacy figures come from the Census.',
     publisher: [
       ['Ministry of Education', 'Publishes school data (UDISE+) and college data (AISHE).'],
       ['NSO, MoSPI', 'Publishes the PLFS literacy estimate and the NSS surveys of school spending (CMS: Education 2025) and schooling (CAMS 2022-23).'],

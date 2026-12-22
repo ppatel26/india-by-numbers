@@ -184,8 +184,8 @@ const topic: Topic = {
   slug: 'prices',
   name: 'Prices',
   hindi: 'कीमतें',
-  question: 'How fast are prices rising in India, and how does that compare with the past?',
-  standfirst: "Consumer prices rose 6.17% in the year to November 2026, above the RBI's upper limit of 6% for a second month.",
+  question: 'How fast are consumer prices rising across India?',
+  standfirst: 'Provisional figures put inflation at 6.17% in the year to November 2026. For the second month running, it exceeded the 6% upper limit set for the Reserve Bank of India (RBI).',
   figures: [
     { chart: 'cpi-inflation', series: 'base-2024', label: 'Consumer price inflation' },
     { chart: 'cpi-inflation-by-division-2026', series: 'cfpi', label: 'Consumer Food Price Index (CFPI)' },
@@ -194,8 +194,8 @@ const topic: Topic = {
   nextRelease: 'CPI for December 2026, expected 12 Jan 2027',
   parts: [
     {
-      title: 'How fast are prices rising?',
-      lede: 'Inflation was 6.17% in November 2026, above the RBI band of 2% to 6% for a second month and its highest since October 2024. A year earlier it was 0.71%.',
+      title: 'When did inflation rise above the RBI’s target band?',
+      lede: 'Inflation rose above the band of 2% to 6% in October 2026. By November it was the highest since October 2024. A year earlier, in November 2025, it was just 0.71% on the old basket.',
       blocks: [
         {
           chart: {
@@ -301,10 +301,10 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'Which states have the highest inflation?',
-      lede: 'In November 2026 inflation was highest in Puducherry, at 9.13%, and lowest in Mizoram, at 2.80%. Among large states, Karnataka was highest, at 7.84%.',
+      title: 'Where did prices rise fastest?',
+      lede: 'Among states and union territories, inflation in November 2026 ranged from 2.80% in Mizoram to 9.13% in Puducherry. Karnataka had the highest rate among states, at 7.84%.',
       blocks: [
-        { text: "Puducherry's 9.13% is the highest rate for any state or UT since the new base began in January 2026. All eight north-eastern states were below India's 6.17%. Seven states and UTs were more than 0.5 percentage points above it." },
+        { text: 'All eight north-eastern states were below the national rate of 6.17%. Seven states and UTs exceeded it by more than 0.5 percentage points.' },
         {
           chart: {
             kind: 'states',
@@ -342,15 +342,15 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'What is driving inflation?',
-      lede: 'Food and beverages, 36.75% of the basket, rose 8.51% in the year to October 2026. Personal care and miscellaneous goods rose fastest, by 10.14%.',
+      title: 'Which spending categories carry the most weight?',
+      lede: 'The breakdown by category stops a month earlier, in October 2026. Provisional figures put annual inflation at 10.14% for personal care and miscellaneous goods and services, the fastest rise, and 8.51% for food and beverages.',
       blocks: [
         {
           chart: {
             kind: 'bars',
             slug: 'cpi-inflation-by-division',
             title: 'Inflation by spending division, India, October 2026',
-            subtitle: 'Consumer prices for each COICOP 2018 division, rural and urban combined.',
+            subtitle: 'Year-on-year change in consumer prices, rural and urban combined.',
             punches: { office: 'MoSPI', unit: '% y/y', period: 'OCT 2026' },
             status: ['Provisional'],
             sources: [CPI_RELEASE_OCT],
@@ -391,7 +391,7 @@ const topic: Topic = {
             nextRelease: CPI_NEXT,
           },
         },
-        { text: 'Food and beverages carry 36.75% of the basket, and housing, water, electricity, gas and other fuels 17.66%. Recreation, sport and culture carry 1.52%.' },
+        { text: 'Household spending determines each group’s weight in the Consumer Price Index (CPI). Food and beverages account for 36.75%, housing, water and fuels for 17.66%, and recreation, sport and culture for 1.52%.' },
         {
           chart: {
             kind: 'treemap',
@@ -399,7 +399,7 @@ const topic: Topic = {
             checked: '2026-11-27',
             title: 'What the consumer price basket is made of, India, base 2024=100',
             subtitle: 'Weight of each COICOP 2018 spending division in the Consumer Price Index, rural and urban combined, % of the basket.',
-            punches: { office: 'MoSPI', unit: '% of basket', period: 'Base 2024=100' },
+            punches: { office: 'MoSPI', unit: '% of basket', period: 'OCT 2026' },
             sources: [CPI_RELEASE_OCT],
             format: { unit: '%', decimals: 2 },
             by: 'division',
@@ -438,7 +438,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'All-items inflation went up every month in 2026, from 2.74% in January to 6.09% in October.' },
+        { text: 'Overall inflation rose every month from 2.74% in January 2026 to 6.09% in October. The new basket groups housing with water and fuels. Through December 2025, the housing index covered urban areas only and fuel and light formed a separate group.' },
         {
           chart: {
             kind: 'line',
@@ -446,6 +446,7 @@ const topic: Topic = {
             title: 'Inflation by spending division, India, January to October 2026',
             subtitle: 'Consumer prices in the four largest divisions by weight, rural and urban combined.',
             note: 'The grey line in each panel is all items.',
+            tableCopy: { note: '“All items” covers the full CPI basket. The Consumer Food Price Index (CFPI) covers food only.' },
             punches: { office: 'MoSPI', unit: '% y/y', period: 'OCT 2026' },
             status: ['Provisional'],
             sources: [CPI_API, CFPI_RELEASES],
@@ -497,6 +498,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: '% y/y', period: 'DEC 2025' },
             status: ['Method break'],
             note: 'The grey line is all items. In the 2013 band, base 2010=100 rates fill gaps in the 2012=100 series.',
+            tableCopy: { note: '“All items” covers the full CPI basket. In 2013, base 2010=100 rates fill gaps in the 2012=100 series.' },
             sources: [CPI_2012_API, CPI_2010_PAPER, ...CPI_2010_LATE_RELEASES],
             format: { unit: '%' },
             series: [
@@ -550,7 +552,7 @@ const topic: Topic = {
     },
     {
       title: 'Is inflation higher in villages or in towns?',
-      lede: 'In November 2026 inflation was 6.74% in rural areas and 5.46% in urban areas. Rural inflation has been higher in every month since February 2026, and is now at its highest since August 2023.',
+      lede: 'Rural inflation exceeded urban inflation every month from February to November 2026. In November it reached 6.74%, its highest since August 2023, against 5.46% in urban areas. The two indices use different spending weights.',
       blocks: [
         {
           chart: {
@@ -561,6 +563,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: '% y/y', period: 'NOV 2026' },
             status: ['Provisional', 'Method break'],
             note: 'In the 2013 band, base 2010=100 rates fill gaps in the 2012=100 series.',
+            tableCopy: { note: 'In 2013, base 2010=100 rates fill gaps in the 2012=100 series.' },
             sources: [CPI_RELEASE, CPI_2012_API, CPI_API, CPI_2010_PAPER, ...CPI_2010_RURAL_RELEASES, ...CPI_2010_LATE_RELEASES],
             format: { unit: '%' },
             series: [
@@ -600,8 +603,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How has the RBI responded?',
-      lede: 'The RBI raised the repo rate by 0.50 percentage points to 6.00% on 4 December 2026, its largest rise since September 2022. In October it had raised the rate to 5.50%, its first rise since February 2023.',
+      title: 'When did the RBI start raising its lending rate again?',
+      lede: 'The RBI raised its repo rate to 5.50% in October 2026, the first increase since February 2023. On 4 December 2026 it raised this lending rate for banks by 0.50 percentage points to 6.00%, the largest increase since September 2022.',
       blocks: [
         {
           chart: {
@@ -611,7 +614,7 @@ const topic: Topic = {
             subtitle: 'RBI lending rate under the Liquidity Adjustment Facility.',
             punches: { office: 'RBI', unit: '% a year', period: '4 DEC 2026' },
             status: ['Method break'],
-            note: "From 3 May 2011 the repo rate is the RBI's single policy rate.",
+            note: 'The repo rate became the RBI’s sole policy rate on 3 May 2011.',
             sources: [RBI_TABLE_46, RBI_FIXED_REPO, RBI_TABLE_40, RBI_HIKE, RBI_HIKE_DEC, RBI_HOLDS],
             format: { unit: '%', decimals: 2 },
             step: true,

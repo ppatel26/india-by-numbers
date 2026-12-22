@@ -297,6 +297,7 @@ export const sexRatioAtBirthIndia: Chart = {
   sources: [SRS_COMPENDIUM, ...SRS_BIRTH_RATIO_REPORTS].map((source) => withTable(source, 'Table 16')),
   format: { decimals: 0 },
   note: 'The marked years are when SRS replaced its sample.',
+  tableCopy: { note: 'SRS replaced its sample in 2004 and 2014. Some three-year periods include both the old and new samples.' },
   y: { min: 870, max: 930, step: 10 },
   markers: [{ x: '2004', label: '2004 sample' }, { x: '2014', label: '2014 sample' }],
   series: [
@@ -320,9 +321,9 @@ const topic: Topic = {
   slug: 'health',
   name: 'Health',
   hindi: 'स्वास्थ्य',
-  question: 'How many babies die before their first birthday, and how fast has that fallen since 1971?',
+  question: 'How has health in India changed since the 1970s?',
   standfirst:
-    'In 2024, 24 of every 1,000 babies born in India died before their first birthday, down from 129 in 1971.',
+    'India’s estimated infant mortality rate fell from 129 deaths per 1,000 live births in 1971 to 24 in 2024. Over much the same period, life expectancy rose by about 21 years.',
   figures: [
     { chart: 'infant-mortality', series: 'total', x: '2024', label: 'Infant deaths per 1,000 live births' },
     { chart: 'maternal-mortality', series: 'india', x: '2022-24', label: 'Maternal deaths per 1,00,000 live births' },
@@ -332,8 +333,8 @@ const topic: Topic = {
   nextRelease: 'SRS Bulletin 2025, not announced',
   parts: [
     {
-      title: 'Are fewer babies dying?',
-      lede: 'Yes. Since 1971 the rural rate fell from 138 to 27, and the urban rate to 17.',
+      title: 'Did infant mortality fall as fast in rural and urban India?',
+      lede: 'From 2009 to 2024, the rate of deaths before age one roughly halved in both areas. Rural India started at 55 deaths per 1,000 live births and urban India at 34.',
       blocks: [
         {
           chart: {
@@ -343,6 +344,7 @@ const topic: Topic = {
             subtitle: 'Deaths before age one, India, total, rural and urban.',
             related: ['infant-mortality-by-state', 'birth-death-rates-by-state'],
             punches: { office: 'ORGI', unit: 'per 1,000', period: '2024' },
+            tableCopy: { unit: 'deaths per 1,000 live births' },
             status: ['Survey estimate'],
             sources: [withTable(SRS_COMPENDIUM, 'Table 1'), withTable(SRS_BULLETIN_2024, 'Table 1')],
             format: { decimals: 0 },
@@ -371,23 +373,23 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many women die in pregnancy and childbirth?',
-      lede: 'In 2022-24, 87 women died from pregnancy or childbirth for every {{100000 plain 0}} live births, down from 398 in 1997-98.',
+      title: 'How common are deaths from pregnancy and childbirth?',
+      lede: 'India’s estimated maternal mortality ratio fell from 398 deaths per {{100000 plain 0}} live births in 1997-98 to 87 in 2022-24.',
       blocks: [
-        { text: 'The fall has slowed: the ratio was 88 in both 2020-22 and 2021-23. The SDG target is below 70.' },
+        { text: 'Maternal deaths are rare in the sample, so the survey combines years. The last two estimates share two years of data.' },
         {
           chart: {
             kind: 'line',
             slug: 'maternal-mortality',
             title: 'Maternal mortality in India, 1997-98 to 2022-24',
-            subtitle: 'Deaths from pregnancy or childbirth, India, three-year periods (1997-98 is two years).',
+            subtitle: 'Maternal deaths per 100,000 live births in three-year periods, except 1997–98 (two years).',
             punches: { office: 'ORGI', unit: 'per 1,00,000', period: '2022-24' },
             status: ['Survey estimate'],
-            note: 'Points to 2011-13 are not evenly spaced. The line breaks where ORGI published no bulletin, for 2012-14 and 2013-15.',
+            note: 'Intervals vary through 2011-13. ORGI published no bulletin for 2012-14 or 2013-15.',
             sources: [withTable(SRS_COMPENDIUM, 'Table 13'), SRS_MMR_2022_24],
             format: { decimals: 0 },
             y: { min: 0, max: 400, step: 100 },
-            refs: [{ y: 70, label: 'SDG target: below 70' }],
+            refs: [{ y: 70, label: 'SDG target: below 70', below: true }],
             // The line breaks at the gap and the chart labels it "No data".
             // LATER: the board joins the points up to 2011-13 and names the gap "No data 2012-14, 2013-15"; the line splits where periods are not consecutive.
             // LATER: the board labels every point with its value only; a callout per point would crowd the line.
@@ -412,10 +414,9 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How long do people live?',
-      lede: 'A baby born in India in 2020-24 could expect to live 70.6 years. Women live 4.1 years longer than men.',
+      title: 'How long could a newborn expect to live?',
+      lede: 'A newborn would live 70.6 years on average if India’s 2020-24 death rates stayed the same. The Sample Registration System (SRS) put the figure at 49.7 years in 1970-75.',
       blocks: [
-        { text: 'In 1970-75, men lived slightly longer than women: 50.5 years against 49.0.' },
         {
           chart: {
             kind: 'line',
@@ -425,6 +426,7 @@ const topic: Topic = {
             punches: { office: 'ORGI', unit: 'years', period: '2020-24' },
             status: ['Survey estimate'],
             note: 'The first four points (dots) are separate five-year periods. Later points are overlapping five-year periods, placed at their middle year.',
+            tableCopy: { note: 'The four earliest periods are separate. From 1987-91, each five-year period shares four years with the previous one. Estimates from 1987-91 to 1997-01 exclude Jammu and Kashmir.' },
             sources: [withTable(SRS_LIFE_TABLES, 'Statement 1')],
             format: { decimals: 1 },
             y: { min: 40, max: 80, step: 10 },
@@ -453,7 +455,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Women outlive men in all 22 states with data. The gap runs from 0.9 years in Bihar to 7.1 years in Himachal Pradesh.' },
+        { text: 'In 2020-24, life expectancy was higher for women in all 22 states and union territories with estimates. The gap ranged from 0.9 years in Bihar to 7.1 years in Himachal Pradesh.' },
         {
           chart: {
             kind: 'dots',
@@ -463,6 +465,7 @@ const topic: Topic = {
             punches: { office: 'ORGI', unit: 'years', period: '2020-24' },
             status: ['Survey estimate'],
             note: 'Rows are sorted by the total for women and men. The other 14 states and UTs have no life table.',
+            tableCopy: { note: 'The total is life expectancy for women and men together. The other 14 states and UTs have no life table.' },
             sources: [withTable(SRS_LIFE_TABLES, 'Statement 3')],
             format: { decimals: 1 },
             by: 'geography',
@@ -492,9 +495,8 @@ const topic: Topic = {
     },
     {
       title: 'What do people die of?',
-      lede: 'Non-communicable diseases, such as heart disease and cancer, caused 60.1% of deaths in India in 2022-24.',
+      lede: 'To identify a cause of death, SRS staff interview the family. Two doctors review each account independently. A third resolves disagreements.',
       blocks: [
-        { text: 'Communicable, maternal, perinatal and nutritional conditions caused 22.6% of deaths among women and 17.7% among men. Injuries caused 12.6% of deaths among men, against 7.5% among women.' },
         {
           chart: {
             kind: 'dots',
@@ -545,17 +547,17 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Heart and blood vessel diseases caused 32.1% of all deaths in 2022-24. Doctors could not assign a cause to 9.7% of deaths.' },
+        { text: 'Heart and blood vessel diseases alone accounted for more than half of deaths from non-communicable diseases in 2022-24.' },
         {
           chart: {
             kind: 'bars',
             slug: 'top-causes-of-death',
             checked: '2026-11-25',
             title: 'Top 10 causes of death in India, 2022-24',
-            subtitle: 'Share of all deaths, all ages, women and men, India.',
+            subtitle: 'Share of deaths from each cause, all ages combined.',
             punches: { office: 'ORGI · SRS', unit: '% of deaths', period: '2022-24' },
             status: ['Survey estimate'],
-            note: 'ORGI ranks ill-defined deaths tenth because no cause could be found for them.',
+            note: 'ORGI lists deaths with no clear diagnosis last, despite their second-largest share.',
             sources: [withTable(SRS_COD_2022_24, 'Table 2.3A')],
             format: { unit: '%', decimals: 1 },
             by: 'cause',
@@ -593,8 +595,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'Are children better nourished and better protected?',
-      lede: '29.3% of children under 5 in India were stunted in 2023-24, down from 35.5% in 2019-21. These NFHS-6 results are provisional.',
+      title: 'What has changed for mothers and young children?',
+      lede: 'The National Family Health Survey measures children’s height and weight. A child can be both stunted (short for their age) and wasted (thin for their height). Results for 2023-24 are provisional.',
       blocks: [
         {
           chart: {
@@ -605,6 +607,7 @@ const topic: Topic = {
             punches: { office: 'IIPS', unit: '%', period: '2023-24' },
             status: ['Survey estimate', 'Method break', 'Provisional'],
             note: 'Solid lines cover children under 5, dashed lines children under 3. Both have a value for 2005-06.',
+            tableCopy: { note: 'Estimates cover children under 5 unless the heading says “under 3”. Both age groups have values for 2005-06.' },
             sources: [withTable(NFHS_3, 'Tables 10.2 and 10.3'), withTable(NFHS_4, 'Table 10.2'), NFHS_6],
             format: { decimals: 1, unit: '%' },
             y: { min: 0, max: 60, step: 10 },
@@ -643,6 +646,7 @@ const topic: Topic = {
             punches: { office: 'IIPS', unit: '%', period: '2023-24' },
             status: ['Survey estimate', 'Method break', 'Provisional'],
             note: 'The dashed line counts the last two births before the survey, and the solid line counts all births. 2005-06 has both.',
+            tableCopy: { note: 'Both definitions apply in 2005-06.' },
             sources: [withTable(NFHS_3, 'Tables 8.12 and 8.23'), withTable(NFHS_4, 'Table 8.27'), NFHS_6],
             format: { decimals: 1, unit: '%' },
             y: { min: 0, max: 100, step: 20 },
@@ -666,17 +670,17 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Births in a health facility rose in 28 of the 35 states and UTs surveyed. Nagaland rose most, from 45.7% to 62.2%, and Arunachal Pradesh from 79.2% to 88.7%. Chandigarh fell from 96.9% to 95.8%.' },
+        { text: 'Nagaland had the largest estimated rise in the share of births in health facilities since the 2019-21 survey. The 2023-24 survey put its share at 62.2%, against 90.6% nationally.' },
         {
           chart: {
             kind: 'slope',
             slug: 'facility-births-by-state',
             checked: '2026-11-27',
             title: 'Births in health facilities by state and UT, 2019-21 and 2023-24',
-            subtitle: 'Share of births in a health facility, among births in the five years before the survey, by state and UT, NFHS-5 and NFHS-6.',
+            subtitle: 'Percentage of births in the five years before each survey (NFHS-5 and NFHS-6).',
             punches: { office: 'IIPS', unit: '%', period: '2019-21 and 2023-24' },
             status: ['Survey estimate', 'Provisional'],
-            note: 'States and UTs are ranked by change in percentage points (pp). NFHS-6 did not survey Manipur, and its fact sheets give no NFHS-5 value for it.',
+            note: 'Change is in percentage points (pp). NFHS-6 did not survey Manipur or report its earlier figure.',
             sources: [withTable(NFHS_6, 'Indicator 35, Institutional births (%)')],
             format: { decimals: 1, unit: '%' },
             series: [
@@ -708,6 +712,7 @@ const topic: Topic = {
             punches: { office: 'IIPS', unit: '%', period: '2023-24' },
             status: ['Survey estimate', 'Method break', 'Provisional'],
             note: 'From NFHS-5 the survey counts the pentavalent vaccine as well as DPT. The break marks this change.',
+            tableCopy: { note: 'From NFHS-5 (2019-21) the survey counts the pentavalent vaccine as well as DPT. Do not compare “Card seen” with the later “Card only” estimates.' },
             sources: [withTable(NFHS_1, 'Table 9.10'), withTable(NFHS_2, 'Table 6.9'), withTable(NFHS_3, 'Tables 9.3 and 9.6'), withTable(NFHS_4, 'Tables 9.3 and 9.6'), NFHS_6],
             format: { decimals: 1, unit: '%' },
             y: { min: 0, max: 100, step: 20 },
@@ -765,7 +770,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Stunting fell in 33 of the 35 states and UTs surveyed. It rose only in Andaman and Nicobar Islands and Lakshadweep, which have small samples.' },
+        { text: 'How widespread was the fall in stunting? The 2023-24 estimate was lower than in 2019-21 in 33 of the 35 states and UTs surveyed in both rounds.' },
         {
           chart: {
             kind: 'dots',
@@ -775,6 +780,7 @@ const topic: Topic = {
             punches: { office: 'IIPS', unit: '%', period: '2023-24' },
             status: ['Survey estimate', 'Provisional'],
             note: 'Three UTs have no 2015-16 value because their boundaries changed. NFHS-6 did not survey Manipur.',
+            tableCopy: { note: 'Boundary changes prevent a comparison for three UTs in 2015-16.' },
             sources: [withTable(NFHS_4, 'Table 10.2'), withTable(NFHS_5, 'Table 10.2, Manipur'), NFHS_6],
             format: { decimals: 1, unit: '%' },
             by: 'geography',
@@ -784,7 +790,7 @@ const topic: Topic = {
             map: { series: 'nfhs6', scale: 'seq', better: 'low' },
             missing: { manipur: 'NFHS-6 did not survey Manipur' },
             series: [
-              { key: 'nfhs4', label: '2015-16', color: 's3', file: 'health/nfhs-stunting-history-by-state.csv', where: { round: 'NFHS-4' } },
+              { key: 'nfhs4', label: '2015-16', color: 'other', file: 'health/nfhs-stunting-history-by-state.csv', where: { round: 'NFHS-4' } },
               { key: 'nfhs5', label: '2019-21', color: 'slate', file: 'health/nfhs-stunting-history-by-state.csv', where: { round: 'NFHS-5' } },
               { key: 'nfhs6', label: '2023-24', color: 'ink', file: 'health/nfhs-stunting-history-by-state.csv', where: { round: 'NFHS-6' } },
             ],
@@ -808,10 +814,9 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many adults use tobacco or are overweight?',
-      lede: '36.3% of men aged 15 and over used tobacco in 2023-24, down from 38.0% in 2019-21. 30.7% of women aged 15 to 49 were overweight or obese, up from 24.0%.',
+      title: 'How common are tobacco use and excess weight?',
+      lede: 'Between the 2019-21 and 2023-24 surveys, estimated tobacco use fell among men in 24 of 35 states and UTs and among women in 20.',
       blocks: [
-        { text: 'Men\'s tobacco use fell in 24 of the 35 states and UTs surveyed. Mizoram had the highest shares: 73.6% of men and 61.0% of women used tobacco.' },
         {
           chart: {
             kind: 'dots',
@@ -822,6 +827,7 @@ const topic: Topic = {
             punches: { office: 'IIPS', unit: '%', period: '2023-24' },
             status: ['Survey estimate', 'Provisional'],
             note: 'Rings are 2019-21, dots 2023-24. NFHS-6 did not survey Manipur.',
+            tableCopy: { note: '' },
             sources: [withTable(NFHS_6, 'indicators 98 and 99'), withTable(NFHS_5, 'Table 2.36, Manipur')],
             format: { decimals: 1, unit: '%' },
             by: 'geography',
@@ -847,7 +853,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'The share of women who were overweight or obese rose in 33 of the 35 states and UTs surveyed. Puducherry had the highest share, 51.3%.' },
+        { text: 'The survey measured weight and height for a narrower age group, 15 to 49. The estimated share who were overweight or obese rose in 33 states and UTs for women and 28 for men.' },
         {
           chart: {
             kind: 'dots',
@@ -858,6 +864,7 @@ const topic: Topic = {
             punches: { office: 'IIPS', unit: '%', period: '2023-24' },
             status: ['Survey estimate', 'Provisional'],
             note: 'Rings are 2019-21, dots 2023-24. NFHS-6 did not survey Manipur.',
+            tableCopy: { note: '' },
             sources: [withTable(NFHS_6, 'indicators 76 and 77'), withTable(NFHS_5, 'Tables 10.20.1 and 10.20.2, Manipur')],
             format: { decimals: 1, unit: '%' },
             by: 'geography',
@@ -886,20 +893,19 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many people live with a disability?',
-      lede: '2.2% of people in India had a disability in 2018: 2.4% of men and 1.9% of women.',
+      title: 'How common is disability, and who receives help?',
+      lede: 'The 2018 National Sample Survey estimated that 2.2% of people in India had a disability. It counted impairments lasting at least a year that limited participation in daily life.',
       blocks: [
-        { text: 'Odisha and Kerala had the highest shares, 3.2% each. Manipur had the lowest, 0.8%.' },
         {
           chart: {
             kind: 'states',
             slug: 'disability-by-state',
             checked: '2026-11-25',
             title: 'People with a disability by state and UT, 2018',
-            subtitle: 'Share of people with any disability, rural and urban together, 34 states and UTs.',
+            subtitle: 'Share of residents with any disability, rural and urban combined.',
             punches: { office: 'MoSPI · NSS', unit: '% of persons', period: 'Jul to Dec 2018' },
             status: ['Survey estimate'],
-            note: 'Samples in small states and UTs are small: the share for Andaman and Nicobar Islands has an RSE of 16.61%.',
+            note: 'In the Andaman and Nicobar Islands, the relative standard error is 16.61%.',
             sources: [withTable(NSS_583, 'Table 1.2 and Table RSE1'), nss583Api(1)],
             format: { unit: '%', decimals: 1 },
             data: { file: DISABILITY_STATE, where: { sex: 'person', sector: 'rural+urban' }, note: 'note' },
@@ -924,17 +930,17 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Locomotor disability, which limits movement, was the most common type: 1.4% of people had one. Each other type affected 0.3% of people or fewer.' },
+        { text: 'Locomotor disability means difficulty moving. It includes conditions such as cerebral palsy and the lasting effects of polio.' },
         {
           chart: {
             kind: 'bars',
             slug: 'disability-by-type',
             checked: '2026-11-25',
             title: 'People with a disability by type in India, 2018',
-            subtitle: 'Share of people with each broad type of disability, women and men, India.',
+            subtitle: 'Percentage of women and men with each disability.',
             punches: { office: 'MoSPI · NSS', unit: '% of persons', period: 'Jul to Dec 2018' },
             status: ['Survey estimate'],
-            note: 'A person with more than one type counts under each. The types add up to more than the 2.2% with any disability.',
+            note: 'People with multiple disabilities count in each relevant category.',
             sources: [withTable(NSS_583, 'Table 4.1 and Statement 4'), nss583Api(2)],
             format: { unit: '%', decimals: 1 },
             by: 'disability_type',
@@ -969,7 +975,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: '76.4% of people with a disability got no aid or help in 2018. 21.8% got aid or help from the government, and 1.8% from another organisation.' },
+        { text: 'The survey asked people with a disability about help ranging from a pension or a loan to treatment, equipment and job training.' },
         {
           chart: {
             kind: 'bars',
@@ -1005,7 +1011,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'In Telangana, 57.1% of people with a disability got aid or help from the government. In Uttar Pradesh, 9.2% did.' },
+        { text: 'Kerala and Odisha had the same estimated share of people with a disability (3.2%). Of those people, 40.8% in Kerala and 29.1% in Odisha named the government as their main source of help.' },
         {
           chart: {
             kind: 'states',
@@ -1040,9 +1046,8 @@ const topic: Topic = {
     },
     {
       title: 'Who pays for health care?',
-      lede: "Households paid 42.7% of India's health bill from their own pockets in 2023-24, down from 64.2% in 2013-14. The government paid 43.5%.",
+      lede: 'In FY 2021-22, government spending overtook what households paid directly for care. The government share stayed higher in the next two years.',
       blocks: [
-        { text: 'The National Health Accounts say a new household survey in 2017-18 may explain part of the fall.' },
         {
           chart: {
             kind: 'line',
@@ -1052,6 +1057,20 @@ const topic: Topic = {
             punches: { office: 'MoHFW · WHO', unit: '% of spending', period: '2000 to 2023-24' },
             status: ['Method break'],
             note: 'Solid lines and dots: Indian accounts, % of total spending. Dashed lines: WHO estimates, % of current spending.',
+            tableCopy: {
+              note: 'Indian accounts include capital spending. WHO excludes it and uses the calendar year in which the Indian financial year starts.',
+              footnotes: {
+                'Provisional public expenditure share derived from Table 1.5': 'From Table 1.5',
+                'Out-of-pocket share from NSS 75th round, 2017-18; new data sources added from NHA 2022-23': 'NSS 2017-18 and new sources from 2022-23',
+                'new data sources added from NHA 2022-23': 'New sources from 2022-23',
+                'Out-of-pocket share from NSS 75th round, 2017-18': 'NSS 2017-18',
+                'Out-of-pocket share extrapolated from NSS 71st round, 2014': 'Extrapolated from NSS 2014',
+                'Derived from Tables 4.1 and 1.1': 'From Tables 4.1 and 1.1',
+                'Table 6 comparison of the two accounts': 'Table 6 comparison',
+                'Derived from direct household payments in Table 2.14 and total spending in Figure 2.5': 'Table 2.14 and Figure 2.5',
+                'Sum of central, state and local government shares in Figure 2.5': 'All levels of government, Figure 2.5',
+              },
+            },
             sources: [
               withTable(NHA_2023_24, 'Table 1'), withTable(NHA_2013_14, 'Table 6'),
               withTable(NHA_2004_05, 'Tables 1.1, 1.5 and 4.1'), withTable(NCMH, 'Figure 2.5 and Table 2.14'), WHO_GHED,
@@ -1096,7 +1115,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: "Uttar Pradesh households paid the most, 67.1% of the state's health bill. Uttarakhand households paid the least, 26.7%." },
+        { text: 'In FY 2023-24, households in Kerala and Uttar Pradesh paid about two thirds of each state’s health bill directly. That share does not tell us how many rupees each family spent.' },
         {
           chart: {
             kind: 'states',
@@ -1203,7 +1222,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Nagaland registered 26.8% of the deaths that ORGI estimates for 2024, and Arunachal Pradesh 43.7%. Across India the share was 99.4%.' },
+        { text: 'In 2024, registered deaths amounted to 99.4% of the estimated total for India, but only 50.7% in Jharkhand. The estimates use survey rates and projected population.' },
         {
           chart: {
             kind: 'dots',
@@ -1243,8 +1262,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: "How does India's life expectancy compare?",
-      lede: 'The UN estimates life expectancy at birth in India at 72.0 years in 2023, up from 58.6 in 1990. It was 78.0 years in China and 77.5 in Sri Lanka.',
+      title: 'How does life expectancy in India compare with other countries?',
+      lede: 'The United Nations (UN) estimates that life expectancy in India was lower than in Pakistan and Indonesia in 1990, but higher than in both by 2023.',
       blocks: [
         {
           chart: comparison({
@@ -1255,7 +1274,6 @@ const topic: Topic = {
             unit: 'years',
             latest: '2023',
             format: { decimals: 1 },
-            note: 'WDI takes the country values from UN World Population Prospects 2024.',
             sources: [WDI.lifeExpectancy],
             know: [
               'WDI takes these values from the UN Population Division, World Population Prospects 2024, medium variant. We checked all seven countries against the UN file. They agree to three decimals.',
@@ -1268,7 +1286,7 @@ const topic: Topic = {
           }),
         },
         {
-          text: 'The two estimates agree closely until the COVID-19 years. For 2020-24 the SRS gives 70.6 years. The UN gives 67.3 for 2021, the year of the second COVID-19 wave, and 72.0 for 2023.',
+          text: 'Why is the dip in 2021 less visible in India’s survey? The UN model estimates each year separately. The SRS combines deaths in 2021 with four other years, smoothing out sharp changes.',
         },
         {
           chart: {
@@ -1278,8 +1296,13 @@ const topic: Topic = {
             title: 'Life expectancy at birth in India, SRS and UN estimates, 1970-75 to 2023',
             subtitle: "Life expectancy at birth in years: India's own estimate from the Sample Registration System and the UN estimate, on one scale. The two lines are never joined.",
             punches: { office: 'ORGI · UN', unit: 'years', period: '2020-24 · 2023' },
+            coverage: 'SRS 1970–75 to 2020–24, UN 1970–2023',
             status: ['Survey estimate', 'Modelled estimate'],
             note: 'SRS values are five-year periods, placed at their middle year. UN values are single years from a model, drawn dashed.',
+            tableCopy: {
+              subtitle: 'Life expectancy at birth in years, India. Estimates from the Sample Registration System (SRS) and the UN.',
+              note: 'Each SRS estimate covers five years and appears under the middle year, so 2022 stands for 2020-24. UN model estimates cover single years.',
+            },
             sources: [withTable(SRS_LIFE_TABLES, 'Statement 1'), WDI.lifeExpectancy],
             format: { decimals: 1 },
             y: { min: 40, max: 80, step: 10 },

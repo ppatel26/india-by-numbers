@@ -78,6 +78,12 @@ const IMPORTS = 'licensed/sipri-arms-imports-india.csv'
 const EXPORTS_TIV = 'licensed/sipri-arms-exports-india.csv'
 const CHECKED_SIPRI = '2026-12-02'
 
+export const budgetGroups = [
+  { color: 'div-1', keys: ['revenue: pay and allowances', 'defence pensions'] },
+  { color: 's7', keys: ['capital expenditure', 'revenue: sustenance and operational preparedness'] },
+  { color: 'slate', keys: ['civil organisations'] },
+] as const
+
 const CHECKED = '2026-11-27'
 const LAKH_CRORE = { unit: '₹', multiply: 1e7, scale: 'lakh crore', decimals: 2 } as const
 const CRORE = { unit: '₹', multiply: 1e7, scale: 'crore', decimals: 0 } as const
@@ -94,9 +100,9 @@ const topic: Topic = {
   slug: 'defence',
   name: 'Defence',
   hindi: 'रक्षा',
-  question: 'How much does India spend on defence, and how much does it export?',
+  question: 'What does India’s defence budget pay for?',
   standfirst:
-    'The central government spent {{₹4507330000000 lakh-crore 2}} on defence in 2024-25, 9.69% of its spending, not counting pensions. Defence exports were {{₹384240000000 crore 0}} in 2025-26.',
+    'Defence took about one rupee in ten of central spending in 2024-25. That figure leaves out pensions, which account for more than a fifth of the Ministry of Defence budget for 2026-27.',
   figures: [
     { chart: 'defence-spending', series: 'total', x: '2024-25', label: 'Defence spending, revenue and capital' },
     { chart: 'defence-share-of-spending', series: 'share', x: '2024-25', label: 'Share of central government spending' },
@@ -105,8 +111,8 @@ const topic: Topic = {
   nextRelease: 'Defence exports for 2026-27: April 2027 (estimated)',
   parts: [
     {
-      title: 'How much does India spend on defence?',
-      lede: 'Defence spending was {{₹4507330000000 lakh-crore 2}} in 2024-25, up from {{₹119680000000 crore 0}} in 1987-88, at current prices. Its share of central government spending fell from 17.53% to 9.69%.',
+      title: 'How has defence spending changed?',
+      lede: 'The government spent more rupees on defence in 2024-25 than in 1987-88, but defence took a smaller share of its budget. The accounts end in 2024-25. The next two years are estimates.',
       blocks: [
         {
           chart: {
@@ -115,6 +121,7 @@ const topic: Topic = {
             checked: CHECKED,
             title: 'Defence spending by the central government, 1987-88 to 2026-27',
             subtitle: 'Revenue spending on defence and capital outlay on defence each financial year, ₹ lakh crore at current prices. Defence pensions are not included.',
+            tableCopy: { unit: '₹', subtitle: 'Revenue spending and capital outlay at current prices, excluding defence pensions.', note: '' },
             punches: { office: 'RBI', unit: '₹ lakh crore', period: '2026-27 BE' },
             note: '2025-26 is a revised estimate and 2026-27 a budget estimate. Current prices: no allowance for inflation.',
             sources: [T89],
@@ -168,7 +175,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In the 2026-27 budget, 26.40% of the Ministry of Defence allocation is for pay and allowances, 27.95% for capital spending and 21.84% for defence pensions.',
+          text: 'For 2026-27, the RBI reports {{₹5945850000000 lakh-crore 2}} for defence. The Ministry of Defence reports {{₹7850000000000 lakh-crore 2}} because its budget also covers pensions and civil organisations.',
         },
         {
           chart: {
@@ -190,7 +197,8 @@ const topic: Topic = {
               'revenue: sustenance and operational preparedness': 'Upkeep and operations',
               'civil organisations': 'Civil organisations',
             },
-            series: [{ key: 'share', label: 'Share of allocation', color: 's5', file: SPLIT, x: 'head', where: { period: '2026-27' } }],
+            colors: Object.fromEntries(budgetGroups.flatMap(({ color, keys }) => keys.map(key => [key, color] as const))),
+            series: [{ key: 'share', label: 'Share of allocation', color: 'ink', file: SPLIT, x: 'head', where: { period: '2026-27' } }],
             know: [
               'The Ministry of Defence allocation for 2026-27 is ₹7.85 lakh crore, the backgrounder says. It counts defence pensions and the civil organisations of the Ministry.',
               'Upkeep and operations is revenue spending on "sustenance and operational preparedness": stores, fuel, repairs and running costs.',
@@ -207,7 +215,7 @@ const topic: Topic = {
     },
     {
       title: 'How much defence equipment does India export?',
-      lede: 'Defence exports were {{₹384240000000 crore 0}} in 2025-26, up from {{₹15210000000 crore 0}} in 2016-17, at current prices. Defence public sector undertakings exported {{₹210710000000 crore 0}} of it.',
+      lede: 'Of the {{₹384240000000 crore 0}} in defence exports in 2025-26, state-owned firms sold just over half. Their share of the increase was much larger.',
       blocks: [
         {
           chart: {
@@ -216,6 +224,7 @@ const topic: Topic = {
             checked: CHECKED,
             title: 'Defence exports from India, 2016-17 to 2025-26',
             subtitle: 'Value of defence exports each financial year, ₹ crore at current prices, by public and private exporters where the Ministry of Defence gives the split.',
+            tableCopy: { unit: '₹', subtitle: 'Annual defence exports at current prices. PIB reports public and private exports separately from 2023-24.', note: '' },
             punches: { office: 'PIB', unit: '₹ crore', period: '2025-26' },
             note: 'PIB gives no split by exporter before 2023-24. Current prices: no allowance for inflation.',
             sources: [EXPORTS_2023, EXPORTS_2025, EXPORTS_2026],
@@ -246,7 +255,7 @@ const topic: Topic = {
     },
     {
       title: 'How does India\'s military spending compare with other countries?',
-      lede: 'By SIPRI\'s measure, India\'s military spending was 2.30% of GDP in 2025, down from 3.15% in 1990. The figure for the world was 2.48%, and for Pakistan 2.91%.',
+      lede: 'For international comparisons, SIPRI includes military pensions and measures spending against GDP. India’s share was below the world figure of 2.48% in 2025.',
       blocks: [
         {
           chart: comparison({
@@ -256,7 +265,7 @@ const topic: Topic = {
             office: 'SIPRI',
             licence: MILEX_LICENCE,
             title: 'Military spending as a share of GDP, India and other countries, 1990 and 2025',
-            subtitle: 'Military expenditure as a share of gross domestic product, by SIPRI\'s definition, which counts military pensions.',
+            subtitle: 'Military spending includes pensions under SIPRI’s definition.',
             unit: '% of GDP',
             latest: '2025',
             format: { unit: '%', decimals: 2 },
@@ -274,9 +283,9 @@ const topic: Topic = {
             slug: 'military-spending-share-of-gdp',
             checked: CHECKED_SIPRI,
             title: 'India\'s military spending as a share of GDP, 1960 to 2025',
-            subtitle: 'Military expenditure as a share of gross domestic product each calendar year, by SIPRI\'s definition, which counts military pensions.',
+            subtitle: 'Annual military spending including pensions, as a share of GDP.',
             punches: { office: 'SIPRI', unit: '% of GDP', period: '2025' },
-            note: 'SIPRI\'s total counts military pensions, unlike the RBI series in the first chart.',
+            note: 'The RBI’s defence spending series excludes military pensions.',
             sources: [SIPRI_MILEX],
             licence: MILEX_LICENCE,
             format: { unit: '%', decimals: 2 },
@@ -295,8 +304,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many arms does India import and export?',
-      lede: 'SIPRI measures arms transfers by volume, not by price. India\'s arms imports were highest in 2013. Its exports are small beside them, and were highest in 2020.',
+      title: 'How do arms imports compare with exports?',
+      lede: 'The ministry reports export earnings in rupees. SIPRI measures the volume of major weapons delivered. Its figures cannot tell us what buyers paid.',
       blocks: [
         {
           chart: {
@@ -307,6 +316,7 @@ const topic: Topic = {
             subtitle: 'Volume of major arms delivered to and from India each calendar year, in SIPRI trend-indicator values (TIV), million.',
             punches: { office: 'SIPRI', unit: 'TIV, million', period: '2025' },
             note: 'Both panels use the same scale. A TIV measures the volume of arms transferred, not what was paid for them. A gap in exports means SIPRI records no exports that year.',
+            tableCopy: { note: 'A TIV measures the volume of arms transferred, not what was paid for them. A dash under “Arms exports” means SIPRI records no exports that year.' },
             sources: [SIPRI_ARMS],
             licence: ARMS_LICENCE,
             format: { unit: '', multiply: 1e-6, decimals: 0, scale: 'none' },
@@ -332,16 +342,16 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How large are India\'s armed forces?',
-      lede: 'Armed forces were 0.58% of India\'s labour force in 2020, by the World Bank\'s figures, against 0.79% for the world and 1.25% for Pakistan.',
+      title: 'What share of the labour force serves in the military?',
+      lede: 'The World Bank counts some paramilitary personnel alongside regular forces. Its figures end in 2020, five years before the latest spending comparison.',
       blocks: [
         {
           chart: comparison({
             slug: 'armed-forces-comparison',
             checked: CHECKED,
             file: 'wdi-armed-forces-share-of-labour-force.csv',
-            title: 'Armed forces as a share of the labour force, India and other countries, 1990 and 2020',
-            subtitle: 'Active armed forces personnel, including paramilitary forces that could support them, as a share of the labour force.',
+            title: 'Armed forces as a share of the labour force, 1990 and 2020',
+            subtitle: 'Active personnel, including paramilitary forces available for military operations.',
             unit: '% of labour force',
             latest: '2020',
             format: { unit: '%', decimals: 2 },

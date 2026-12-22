@@ -197,7 +197,14 @@ function agePyramid(period: '1951' | '1961' | '2026'): Chart {
       ? 'Share of all people in each age group and sex, India, 1 March.'
       : historicalCensus
         ? 'People by age group and sex, India. Groups from age 35 span 10 to 15 years, so their bars are longer.'
-        : 'Share of all people in each age group and sex, India, 1 July.',
+        : 'Estimated share of the total population on 1 July.',
+    tableCopy: {
+      subtitle: projected
+        ? 'Projected population by age group and sex, India, 1 March 2026.'
+        : historicalCensus
+          ? 'Census counts by age group and sex, India, 1961.'
+          : 'Estimated population by age group and sex, India, 1 July 1951.',
+    },
     punches: { office: projected ? 'MoHFW · NCP' : historicalCensus ? 'ORGI' : 'UN', unit: 'persons', period },
     ...(projected ? { status: ['Projection'] } : {}),
     ...(historicalCensus ? { note: 'Excludes part of the North-East Frontier Agency, and people whose age was unknown.' } : {}),
@@ -243,6 +250,7 @@ const fertilityIndia: Chart = {
   punches: { office: 'ORGI · UN', unit: 'per woman', period: '1950-2026' },
   status: ['Survey estimate', 'Projection'],
   note: 'Solid lines are SRS sample estimates, 1971 to 2024. Dashed lines are UN estimates and projections.',
+  tableCopy: { note: 'UN estimates to 1970, SRS sample estimates from 1971 to 2024 and UN projections for 2025 and 2026.' },
   sources: vitalSources,
   format: { decimals: 2 },
   y: { min: 0, max: 7, step: 1 },
@@ -263,6 +271,7 @@ const vitalRatesIndia: Chart = {
   punches: { office: 'ORGI · UN', unit: 'per 1,000', period: '1950-2026' },
   status: ['Survey estimate', 'Projection'],
   note: 'Solid lines are SRS sample estimates, 1971 to 2024. Dashed lines are UN estimates and projections.',
+  tableCopy: { note: 'UN estimates to 1970, SRS sample estimates from 1971 to 2024 and UN projections for 2025 and 2026.' },
   sources: vitalSources,
   format: { decimals: 1 },
   y: { min: 0, max: 50, step: 10 },
@@ -339,6 +348,7 @@ const birthRatioIndia: Chart = {
   punches: { office: 'ORGI · UN', unit: 'per 1,000 boys', period: '1950 to 2022-24' },
   status: ['Survey estimate'],
   note: 'Each SRS value sits at the middle year of its three-year period.',
+  tableCopy: { note: 'UN estimates cover single years. Successive SRS periods overlap by two years.' },
   sources: [wpp, ...sexRatioAtBirthIndia.sources],
   format: { decimals: 0 },
   y: { min: 870, max: 970, step: 20 },
@@ -471,9 +481,9 @@ const topic: Topic = {
   slug: 'population',
   name: 'Population',
   hindi: 'जनसंख्या',
-  question: 'How many people live in India, and how fast has the number grown since 1901?',
+  question: 'How many people live in India, and how fast is the population growing?',
   standfirst:
-    'India had a projected {{1425908000 crore 1}} people on 1 March 2026. Census 2011 counted {{1210854977 crore 2}}.',
+    'The 2011 census counted {{1210854977 crore 2}} people in India. The figure for 1 March 2026, {{1425908000 crore 1}}, is a projection. The next count comes from the 2027 census.',
   figures: [
     {
       chart: 'population-projection',
@@ -488,15 +498,15 @@ const topic: Topic = {
   nextRelease: 'Census 2027 first results, not announced',
   parts: [
     {
-      title: 'How many people live in India?',
-      lede: 'India had {{1210854977 crore 1}} people at Census 2011, up from {{361088090 crore 1}} in 1951. MoHFW projects {{1425908000 crore 1}} for 1 March 2026.',
+      title: 'How has the census count changed since 1901?',
+      lede: 'Between 1901 and 2011, the census count fell only once, from 1911 to 1921. From 1951 to 2011, the population more than tripled.',
       blocks: [
         {
           chart: {
             slug: 'population-by-census',
             kind: 'line',
             title: "India's population, 1901 to 2026",
-            subtitle: 'People in India: census counts to 2011, then projections to 2026.',
+            subtitle: 'Census counts through 2011, then projections.',
             punches: { office: 'ORGI', unit: 'persons', period: '1901-2026' },
             status: ['Projection'],
             sources: [censusA02, projectionsT8],
@@ -549,7 +559,7 @@ const topic: Topic = {
       title: "How old is India's population?",
       // The board adds an SRS 2024 age split (24.0% aged 0 to 14, 9.7% aged 60+). No CSV holds it
       // (SRS Statistical Report 2024, Statement 3), so the sentence is left out until one does.
-      lede: 'In 2011, children aged 10 to 14 were the largest age group. The 2026 projection puts people aged 25 to 29 in the largest group.',
+      lede: 'Children aged 10 to 14 formed the largest age group in the 2011 census. The 2026 projection puts the same generation, now aged 25 to 29, first again.',
       blocks: [
         {
           periods: [
@@ -563,6 +573,7 @@ const topic: Topic = {
                 kind: 'pyramid',
                 title: 'Population by age and sex in India, 2011',
                 subtitle: 'Share of people with a stated age, by five-year age group and sex, India.',
+                tableCopy: { subtitle: 'Census counts of people with a stated age, by five-year age group and sex, India.' },
                 punches: { office: 'ORGI', unit: 'persons', period: '2011' },
                 sources: [censusC14],
                 format: { scale: 'crore' },
@@ -604,8 +615,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many babies are born, and how many people die?',
-      lede: 'In 2024 India had 18.3 births per 1,000 people and 6.4 deaths. The fertility rate was 1.9 children per woman, below replacement level.',
+      title: 'How have fertility, births and deaths changed?',
+      lede: 'India’s Sample Registration System estimates that fertility fell from 5.2 children per woman in 1971 to 1.9 in 2024. The rate describes how many children a woman would have if that year’s birth rates at each age stayed the same.',
       blocks: [
         {
           periods: [
@@ -664,7 +675,7 @@ const topic: Topic = {
           ],
         },
         {
-          text: 'Fertility was 5.2 children per woman in 1971. In 2024, 16 of the 22 bigger states and UTs were below 2.1.',
+          text: 'Even with fertility below replacement level, births still outnumbered deaths. In 2024, the survey estimated 18.3 births and 6.4 deaths per 1,000 people in India.',
         },
         {
           periods: [
@@ -722,9 +733,12 @@ const topic: Topic = {
           ],
         },
         {
-          text: 'In 2022-24, 918 girls were born for every 1,000 boys, up from 907 in 2018-20.',
+          text: 'Among newborns, boys still outnumbered girls. The survey estimates the ratio over three years at a time.',
         },
         { chart: birthRatioIndia },
+        {
+          text: 'The projected ratios for each state are assumptions made in 2020. Two other sources measure the ratio: a sample survey and civil registration records.',
+        },
         {
           periods: [
             { label: 'States, 2026 assumption', short: 'Projected', chart: projectedBirthRatioStates },
@@ -741,6 +755,7 @@ const topic: Topic = {
                 punches: { office: 'ORGI · SRS', unit: 'per 1,000 boys', period: '2022-24' },
                 status: ['Survey estimate'],
                 note: 'The dotted line marks 1,000: equal numbers of girls and boys.',
+                tableCopy: { note: 'A ratio of 1,000 means equal numbers of girls and boys.' },
                 sources: [srsReportT16],
                 format: { decimals: 0 },
                 sortBy: '2022-24',
@@ -785,8 +800,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'Where do people live?',
-      lede: 'Uttar Pradesh had {{199812341 crore 2}} people in 2011, more than any other state. Nagaland was the only state whose population fell between 2001 and 2011 (−0.58%).',
+      title: 'Where did the population grow, and how urban are the states?',
+      lede: 'Between the 2001 and 2011 censuses, Bihar’s population grew by 25.42% and Kerala’s by 4.91%. Nagaland was the only state where the count fell.',
       blocks: [
         {
           periods: [
@@ -800,7 +815,7 @@ const topic: Topic = {
                 slug: 'population-growth-by-state',
                 kind: 'states',
                 title: 'Population growth by state and UT, 2001 to 2011',
-                subtitle: 'Change in population from Census 2001 to Census 2011, on 2011 boundaries.',
+                subtitle: 'Percentage change between censuses, using 2011 boundaries.',
                 punches: { office: 'ORGI', unit: '% change', period: '2001-2011' },
                 note: 'In 2011, Telangana was part of Andhra Pradesh and Ladakh part of Jammu and Kashmir.',
                 sources: [censusA02States],
@@ -831,7 +846,7 @@ const topic: Topic = {
           ],
         },
         {
-          text: 'The share of people in urban areas rose from 10.84% in 1901 to 31.14% in 2011. MoHFW projects 36.01% for 2026.',
+          text: 'Bihar grew faster, but a much smaller share of its population lived in towns and cities. In the 2011 census, the urban share was 11.29% in Bihar and 47.70% in Kerala.',
         },
         {
           periods: [
@@ -844,7 +859,7 @@ const topic: Topic = {
                 slug: 'urban-share-by-state',
                 kind: 'states',
                 title: 'Urban share by state and UT, 2011',
-                subtitle: 'Share of each state’s people in urban areas, Census 2011, on today’s states.',
+                subtitle: 'Percentage living in towns and cities at the 2011 census.',
                 punches: { office: 'ORGI', unit: '% of people', period: '2011' },
                 note: 'In 2011, Telangana was part of Andhra Pradesh and Ladakh part of Jammu and Kashmir.',
                 sources: [censusA01],
@@ -875,8 +890,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How might the population change?',
-      lede: 'MoHFW projects {{1522288000 crore 1}} people in India on 1 March 2036, up from {{1425908000 crore 1}} in 2026. These are projections made in 2020, not counts.',
+      title: 'How fast could India’s population grow to 2036?',
+      lede: 'The National Commission on Population projects a smaller increase from 2026 to 2036 than from 2016 to 2026. Its 2020 projection puts the population at {{1522288000 crore 1}} on 1 March 2036.',
       blocks: [
         {
           // LATER: the board frame has a Map tab (state projections for 2026, same file); 'line' has no map view.
@@ -885,7 +900,8 @@ const topic: Topic = {
             kind: 'line',
             title: 'Population of India with projections, 1901 to 2036',
             subtitle: 'People in India: census counts to 2011, then projections for 1 March of each year to 2036.',
-            punches: { office: 'ORGI · MoHFW', unit: 'crore', period: '1901-2036' },
+            tableCopy: { unit: 'people' },
+            punches: { office: 'ORGI · MoHFW', unit: 'persons', period: '1901-2036' },
             status: ['Projection'],
             sources: [censusA02, projectionsT8],
             // The report gives thousand persons: 1,425,908 thousand prints as 142.6 crore.
@@ -935,18 +951,18 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many people born in India live abroad?',
-      lede: '{{18533845 crore 2}} people born in India lived in other countries in mid-2024, up from {{6575416 lakh 2}} in 1990, the UN estimates. {{11902243 crore 2}} were men and {{6631602 lakh 2}} women.',
+      title: 'How many migrants from India live abroad?',
+      lede: 'The UN estimates that {{18533845 crore 2}} migrants from India lived abroad in mid-2024, up from {{6575416 lakh 2}} in 1990. These totals include people who left India many years earlier.',
       blocks: [
         {
           chart: {
             kind: 'line',
             slug: 'indians-abroad',
             checked: '2026-11-25',
-            title: 'People born in India living in other countries, 1990 to 2024',
-            subtitle: 'International migrants whose country of origin is India, at mid-year, women and men.',
+            title: 'Migrants from India living abroad, 1990 to 2024',
+            subtitle: 'UN estimates for 1 July every five years to 2020, then 2024.',
             punches: { office: 'UN DESA', unit: 'persons', period: '2024' },
-            note: 'UN estimates for 1 July of 1990, 1995, 2000, 2005, 2010, 2015, 2020 and 2024 only.',
+            note: 'The UN uses citizenship where country of birth is unavailable.',
             sources: [UN_MIGRANT_STOCK],
             format: { scale: 'crore', decimals: 2 },
             y: { min: 0 },
@@ -970,7 +986,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'The United Arab Emirates had the most, {{3248545 lakh 1}}, then the United States, {{3165238 lakh 1}}, and Saudi Arabia, {{1953496 lakh 1}}.' },
+        { text: 'The UN uses different definitions for the two largest destinations. In 2024 it estimated that the United Arab Emirates had {{3248545 lakh 1}} Indian citizens and the United States had {{3165238 lakh 1}} residents born in India.' },
         {
           chart: {
             kind: 'dots',
@@ -1006,8 +1022,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: "How does India's fertility rate compare?",
-      lede: 'The UN estimates that a woman in India would have 2.0 children at the birth rates of 2023, down from 4.0 in 1990. The rate was 3.6 in Pakistan and 1.0 in China.',
+      title: 'How does India’s fertility rate compare with other countries?',
+      lede: 'For 2023, the UN estimated 2.0 children per woman in India, compared with 1.9 in India’s own survey. The UN estimates put India below Pakistan (3.6) and above China (1.0).',
       blocks: [
         {
           chart: comparison({
@@ -1018,7 +1034,6 @@ const topic: Topic = {
             unit: 'births per woman',
             latest: '2023',
             format: { decimals: 1 },
-            note: 'WDI takes the country values from UN World Population Prospects 2024.',
             sources: [WDI.fertility],
             refs: [{ value: 2.1, label: 'Replacement 2.1' }],
             know: [
@@ -1037,7 +1052,7 @@ const topic: Topic = {
   // LATER: the About band's side line ("How each population figure is made: counts, survey estimates and projections.") has no field.
   about: {
     intro:
-      'Census 2011 is a count of every person. The SRS is a sample survey. The 2026 and 2036 values are projections.',
+      'The census counts people. The Sample Registration System (SRS) estimates births and deaths from a sample. The national population projections start from the 2011 census and use trends from the SRS.',
     publisher: [
       ['ORGI', 'The Office of the Registrar General and Census Commissioner, India, Ministry of Home Affairs. Runs the Census and the Sample Registration System (SRS).'],
       ['National Commission on Population', 'Part of MoHFW. It publishes the projections.'],

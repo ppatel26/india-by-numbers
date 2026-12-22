@@ -256,8 +256,8 @@ const topic: Topic = {
   nextRelease: 'not announced',
   parts: [
     {
-      title: 'How many people die on the roads in each state?',
-      lede: 'In 2024, the police recorded {{177175 plain 0}} road deaths: 12.6 for every lakh people. Tamil Nadu had the highest rate, 23.9.',
+      title: 'Where are road death rates highest?',
+      lede: 'Uttar Pradesh recorded the most deaths in 2024. Relative to population, Tamil Nadu had the highest recorded rate.',
       blocks: [
         {
           chart: {
@@ -294,7 +294,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Tamil Nadu recorded the most road accidents in 2024, 67,526, and Uttar Pradesh the most deaths, 24,118. Kerala recorded 48,834 accidents but 3,880 deaths: 7.9 deaths for every 100 accidents, against 36.3 for India. In Mizoram the figure was 93.2, and in Punjab 78.5.',
+          text: 'Counting deaths per 100 accidents asks a different question: how severe were the crashes that police recorded? One crash can kill several people.',
         },
         {
           chart: {
@@ -332,7 +332,7 @@ const topic: Topic = {
     },
     {
       title: 'Have road deaths risen over time?',
-      lede: 'Road deaths rose from 14,500 in 1970 to {{177175 plain 0}} in 2024. Accidents rose more slowly: from {{405637 plain 0}} in 2001 to {{487707 plain 0}} in 2024, with a high of {{505770 plain 0}} in 2015.',
+      lede: 'In 2024, police recorded fewer accidents than in 2015, yet more people died.',
       blocks: [
         {
           chart: {
@@ -343,6 +343,10 @@ const topic: Topic = {
             subtitle: 'Road accidents and people killed, as recorded by the police, India. Panels have different scales.',
             punches: { office: 'MoRTH', unit: 'accidents, persons killed', period: '1970-2024' },
             note: 'Police-recorded, deaths within 30 days of the accident. MoRTH gives 1970, 1980 and 1990, then every year from 1995: the early years are dots.',
+            tableCopy: {
+              subtitle: 'Road deaths and road accidents recorded by the police in India.',
+              note: 'Deaths count if they occur within 30 days of the accident. MoRTH gives figures for 1970, 1980 and 1990, then every year from 1995.',
+            },
             sources: [rai2024],
             y: { min: 0 },
             series: [
@@ -369,7 +373,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Deaths rose faster than the population. The rate rose from 2.7 deaths per lakh people in 1970 to 12.1 in 2019. It fell to 10.4 in 2020, the year of the Covid-19 lockdown, and reached 12.6 in 2024.',
+          text: 'Population growth alone cannot explain the increase. Deaths per lakh people rose from 2.7 in 1970 to 12.6 in 2024.',
         },
         {
           chart: {
@@ -377,9 +381,9 @@ const topic: Topic = {
             slug: 'road-deaths-per-lakh-india',
             checked: CHECKED,
             title: 'Road deaths per lakh people in India, 1970 to 2024',
-            subtitle: 'People killed in road accidents recorded by the police, per lakh people, India.',
+            subtitle: 'Police counts of people who died within 30 days of a crash.',
             punches: { office: 'MoRTH', unit: 'per lakh people', period: '1970-2024' },
-            note: 'Police-recorded, deaths within 30 days of the accident. The early years are dots: MoRTH gives 1970, 1980 and 1990, then every year from 1995.',
+            note: 'Before 1995, MoRTH reports only 1970, 1980 and 1990.',
             sources: [rai2024],
             format: { decimals: 1 },
             y: { min: 0 },
@@ -403,7 +407,7 @@ const topic: Topic = {
     },
     {
       title: 'Who dies on the roads?',
-      lede: 'In 2024, 81,780 of the people killed on the roads were on two-wheelers: 46.2% of all road deaths. Pedestrians were 20.6%, or 36,526 people.',
+      lede: 'Two-wheeler users and pedestrians together accounted for two in three deaths in 2024. The police classify each death by how the person was travelling, regardless of who caused the crash.',
       blocks: [
         {
           chart: {
@@ -440,7 +444,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In 2024, the police recorded 39,470 drivers and 14,652 passengers who died without a helmet. They recorded 7,489 drivers and 6,977 passengers who died without a seat belt.',
+          text: 'The police also recorded whether those who died wore protective gear. These counts alone cannot tell us how much a helmet or seat belt reduced the risk of death.',
         },
         {
           chart: {
@@ -448,9 +452,9 @@ const topic: Topic = {
             slug: 'helmet-and-seat-belt-deaths',
             checked: CHECKED,
             title: 'Road deaths of people without a helmet or seat belt in India, 2024',
-            subtitle: 'People killed who were not wearing a helmet or a seat belt, drivers and passengers, India.',
+            subtitle: 'Drivers and passengers, as recorded by police.',
             punches: { office: 'MoRTH', unit: 'persons killed', period: '2024' },
-            note: 'These are counts, not shares. MoRTH gives no count of people who wore a helmet or seat belt.',
+            note: 'MoRTH gives no count of those who wore a helmet or seat belt.',
             sources: [rai2024],
             format: { scale: 'none', decimals: 0 },
             by: 'device',
@@ -484,9 +488,6 @@ const topic: Topic = {
       lede: 'In 2025-26, 57.6% of workers aged 15 and over travelled 1 km or more to work, and 66.4% of students aged 6 and over travelled 1 km or more to school or college.',
       blocks: [
         {
-          text: 'In towns, 52.3% of workers who travelled 1 km or more went by two-wheeler. In villages, walking (36.6%) was almost as common as the two-wheeler (37.1%).',
-        },
-        {
           chart: {
             kind: 'bars',
             slug: 'commute-mode-to-work',
@@ -518,18 +519,18 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The two-wheeler share of workers ranged from 5.7% in Nagaland to 92.7% in Puducherry. It was 59.1% in Tamil Nadu and 61.5% in Telangana, two of the states with the highest road death rates.',
+          text: 'Across India, 42.6% of these workers travelled mainly by two-wheeler. The survey counts commuters, so it cannot tell us the risk per trip.',
         },
         {
           chart: {
             kind: 'states',
             slug: 'two-wheeler-commute-by-state',
             checked: CHECKED,
-            title: 'Workers who go to work by two-wheeler, by state, 2025-26',
-            subtitle: 'Share of workers aged 15 and over who travelled 1 km or more to work with a two-wheeler as the main mode, by state and UT.',
+            title: 'Two-wheeler commutes by state and UT, 2025-26',
+            subtitle: 'Share using a two-wheeler as their main mode among workers aged 15 and over commuting at least 1 km.',
             punches: { office: 'MoSPI', unit: '% of workers', period: '2025-26' },
             status: ['Survey estimate'],
-            note: 'Rural and urban together. Values for small states and UTs, and some large ones, have wide margins of error.',
+            note: 'Some estimates have wide margins of error.',
             sources: [nhtsFactSheet, nhtsA5, nhtsB4],
             format: { unit: '%', decimals: 1 },
             data: { file: MODE, where: { purpose: 'work', sector: 'rural+urban', sex: 'person', mode: 'two-wheeler' }, x: 'geography' },
@@ -553,7 +554,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Students travelled mostly on foot, by bus or by bicycle: 37.0% walked, 29.5% went by bus and 15.8% by bicycle. In villages, 40.5% walked.',
+          text: 'Students were more likely to walk than to take a bus. The difference was clearest in villages.',
         },
         {
           chart: {
@@ -590,18 +591,18 @@ const topic: Topic = {
     },
     {
       title: 'How do households travel on overnight trips?',
-      lede: 'Among households that made an overnight trip in the last 28 travel days, 55.8% went by bus and 17.7% by inter-city rail. In towns, rail carried 22.7%.',
+      lede: 'For commutes, the National Household Travel Survey records only the main mode. For overnight travel, a family that took a bus and a train counts under both.',
       blocks: [
         {
           chart: {
             kind: 'bars',
             slug: 'overnight-trip-mode',
             checked: CHECKED,
-            title: 'How households travel on overnight trips in India, rural and urban, 2025-26',
-            subtitle: 'Share of households that made an overnight trip in the last 28 travel days, by mode, India.',
+            title: 'How Indian households travelled on overnight trips, 2025-26',
+            subtitle: 'Share using each mode among households that reported an overnight trip in a 28-day period.',
             punches: { office: 'MoSPI', unit: '% of households', period: '2025-26' },
             status: ['Survey estimate'],
-            note: 'A household can use more than one mode. Walking, bicycle, cycle rickshaw and water transport are left out: each is 0.3% or less.',
+            note: 'Trips covered at least 50 km and kept someone away for over 24 hours. Households could report several modes. Each omitted mode accounted for at most 0.3%.',
             sources: [nhtsFactSheet],
             format: { unit: '%', decimals: 1 },
             by: 'category',
@@ -624,7 +625,7 @@ const topic: Topic = {
               where: { table: 'NHTS 2025-26 fact sheet, Table 7', sector, category: modeKeys(OVERNIGHT_MODES) },
             })),
             know: [
-              'An overnight trip is a trip with at least one night away from home. The reference period is 28 travel days.',
+              'The survey counted domestic journeys completed over 28 consecutive days. Each day began at 3 am. Outward and return journeys counted separately.',
               'In fact sheet Table 6, 70.2% of households that made an overnight trip made it for socialising, communication or religious practice.',
               DTES_KNOW,
               NHTS_KNOW,
@@ -640,8 +641,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How do Indians travel for leisure, family and pilgrimage?',
-      lede: 'In 2025-26, 36.1% of households made at least one overnight trip, for reasons such as a holiday, a pilgrimage or a social visit.',
+      title: 'Why do households travel overnight, and what do they spend?',
+      lede: 'The Domestic Tourism Expenditure Survey uses a different definition of a trip. It asks about the past year or the past month, depending on the purpose, rather than the last 28 travel days.',
       blocks: [
         {
           chart: {
@@ -678,10 +679,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The share ranged from 18.7% in Meghalaya to 62.9% in Lakshadweep. It was 47.6% in Tamil Nadu and in Rajasthan, and 36.9% in Uttar Pradesh.',
-        },
-        {
-          text: 'For every 100 households, people made 16.1 overnight trips a year for pilgrimage and 10.0 for health care. Urban households made 13.5 holiday trips for every 100 households in a year, against 4.0 in villages. Social visits were counted over a month: 16.1 trips for every 100 households.',
+          text: 'The same number appears twice: 16.1 trips per 100 households. For pilgrimages that covers a year. For social visits it covers just 30 days.',
         },
         {
           chart: {
@@ -716,7 +714,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'A trip for health care cost the most: ₹32,167 on average. Urban households spent ₹41,649 on such a trip, and rural households ₹29,454. A social trip cost ₹2,543.',
+          text: 'Health care was the costliest reason to travel. The average includes treatment as well as transport and accommodation.',
         },
         {
           chart: {
@@ -749,7 +747,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Medical care was ₹23,361 of the cost of a health trip. On a holiday trip, transport was the largest item, at ₹3,685. On a shopping trip, shopping was ₹13,408.',
+          text: 'The main reason for a trip and the largest expense can differ. On holiday trips, transport cost more than any other item.',
         },
         {
           chart: {

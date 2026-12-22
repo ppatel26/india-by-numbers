@@ -256,8 +256,8 @@ const topic: Topic = {
   slug: 'religion-and-culture',
   name: 'Religion and culture',
   hindi: 'धर्म और संस्कृति',
-  question: 'What religions do people in India report, and in what numbers?',
-  standfirst: 'Census 2011 is the latest count of religion and mother tongue. Earlier censuses record how religion shares changed.',
+  question: 'Which religions and mother tongues do people in India report?',
+  standfirst: 'The 2011 Census is India’s latest count of religion and mother tongue. For pilgrimage, a national survey estimates household trips, while individual shrines count pilgrims.',
   figures: [
     { chart: 'religion-in-india', series: 'share', x: 'Hindu', label: 'Reported their religion as Hindu' },
     { chart: 'religion-in-india', series: 'share', x: 'Muslim', label: 'Reported their religion as Muslim' },
@@ -274,8 +274,8 @@ const topic: Topic = {
   nextRelease: 'Census 2027 religion and language tables, not announced',
   parts: [
     {
-      title: 'Which religions do people report?',
-      lede: 'In 2011, 79.80% of people in India reported their religion as Hindu, 14.23% as Muslim and 2.30% as Christian.',
+      title: 'How did each religion’s share of the population change from 1951 to 2011?',
+      lede: 'In 2011, 0.66% of people reported a faith the Census grouped under “Other religions and persuasions”. A separate 0.24% did not state a religion.',
       blocks: [
         {
           // LATER: the board adds a 100% strip of the eight shares and prints the number of people (column 'value') beside each bar.
@@ -283,7 +283,7 @@ const topic: Topic = {
             slug: 'religion-in-india',
             kind: 'bars',
             title: 'Religion in India, 2011',
-            subtitle: 'People by the religion they reported, India.',
+            subtitle: 'Share of the population by religion reported in the census.',
             punches: { office: 'ORGI', unit: '% of people', period: '2011' },
             // The board gives Sarna's count (from the C-01 Appendix). No CSV holds it, so the note names
             // the group without the number.
@@ -320,7 +320,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'From 1951 to 2011, the Hindu share fell from 84.98% to 79.80%. The Muslim share rose from 9.91% to 14.23%.',
+          text: 'The Census counted {{827578868 crore 2}} Hindus in 2001 and {{966257353 crore 2}} in 2011, even as their share of the population fell from 80.46% to 79.80%.',
         },
         {
           chart: {
@@ -328,6 +328,7 @@ const topic: Topic = {
             kind: 'line',
             title: 'Population share by religion in India, 1951 to 2011',
             subtitle: 'Each panel shows a trend on its own scale. Compare levels using the 2011 shares above the plots. In 1981 the Census used the household head’s religion.',
+            tableCopy: { subtitle: 'Share of people by religion at each Census. In 1951 the Census used a single “Others” category. In 1981 it used the household head’s religion.' },
             punches: { office: 'ORGI', unit: '% of people', period: '1951 to 2011' },
             status: ['Method break'],
             note: 'The Census did not count Assam in 1981 or Jammu and Kashmir in 1991. Coverage also changed in other years.',
@@ -356,8 +357,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many buildings are places of worship?',
-      lede: 'In 2011, the Census counted {{3013315 lakh 2}} buildings used only as a place of worship. That is 249 for every lakh people.',
+      title: 'How many places of worship are there per lakh people?',
+      lede: 'In 2011, the Census counted {{3013315 lakh 2}} buildings or parts of buildings used only for worship. That works out to 249 per lakh people.',
       blocks: [
         {
           chart: {
@@ -393,10 +394,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Himachal Pradesh had 556 places of worship for every lakh people and Assam had 512. Delhi had 52.',
-        },
-        {
-          text: 'From 2001 to 2011, places of worship per lakh people rose from 233 to 249 across India. Assam rose most, from 338 to 512. Tripura fell from 402 to 282.',
+          text: 'Between 2001 and 2011, Assam went from 338 places of worship per lakh people to 512. In neighbouring Tripura the rate fell from 402 to 282.',
         },
         {
           chart: {
@@ -404,9 +402,9 @@ const topic: Topic = {
             slug: 'places-of-worship-change-by-state',
             checked: CHECKED,
             title: 'Places of worship per lakh people by state and UT, 2001 and 2011',
-            subtitle: 'Census houses used only as a place of worship, per lakh people, at Census 2001 and Census 2011.',
+            subtitle: 'Both censuses counted only buildings or parts of buildings used solely for worship.',
             punches: { office: 'ORGI', unit: 'per lakh people', period: '2001 and 2011' },
-            note: 'Both censuses used the same units and the same definition. The 2001 India value adds the 35 state tables, marked Derived.',
+            note: 'We calculated India’s 2001 rate from all 35 state and UT tables.',
             sources: [h01Census2001, c01Census2001, h01, a02States],
             format: { decimals: 0 },
             series: [
@@ -438,8 +436,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many people go on pilgrimage?',
-      lede: 'In 2025-26, households made 16.1 overnight trips for pilgrimage or religion for every 100 households in a year. That is more than for health (10.0) or holidays (7.5).',
+      title: 'How often do households travel for religious reasons?',
+      lede: 'The 2025-26 domestic tourism survey estimated 16.1 overnight trips for religious reasons per 100 households in the 365 days before each interview. Household members travelling together counted as one trip.',
       blocks: [
         {
           chart: {
@@ -473,7 +471,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Pilgrims to the Vaishno Devi shrine rose from {{1395832 lakh 2}} in 1986 to {{9522225 lakh 2}} in 2023. In 2020 the yatra stopped for five months.',
+          text: 'The Vaishno Devi Shrine Board counts individual registrations, not household trips. It registered {{1395832 lakh 2}} pilgrims in 1986 and {{9522225 lakh 2}} in 2023.',
         },
         {
           chart: {
@@ -501,7 +499,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The Amarnath yatra had {{512000 lakh 2}} yatris in 2024. It was not held in 2020 or 2021.',
+          text: 'At Amarnath, the figure is for visits to the cave. Jammu and Kashmir’s Tourism Department recorded {{512000 lakh 2}} pilgrims in 2024.',
         },
         {
           chart: {
@@ -512,6 +510,7 @@ const topic: Topic = {
             subtitle: 'Yatris who visited the Amarnath holy cave, Jammu and Kashmir, each year.',
             punches: { office: 'DES J&K', unit: 'yatris', period: '1995 to 2024' },
             note: 'The yatra was not held in 2020 or 2021 (COVID-19). The gap shows those years.',
+            tableCopy: { note: 'The dashes for 2020 and 2021 mean the yatra was not held because of COVID-19.' },
             sources: [jkDigest],
             format: { multiply: 1e5, scale: 'lakh', decimals: 2 },
             series: [{ key: 'yatris', label: 'Amarnath', color: 'ink', file: 'religion-culture/amarnath-yatris-1963-2024.csv', where: { period: AMARNATH_YEARS } }],
@@ -530,7 +529,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Through the Haj Committee, {{122464 lakh 2}} pilgrims went on Haj in 2026, against 24,227 in 1990. The committee sent no pilgrims in 2020 or 2021.',
+          text: 'In 2026, {{122464 lakh 2}} pilgrims travelled through the Haj Committee of India. Pilgrims who booked with private operators are outside that count.',
         },
         {
           chart: {
@@ -566,8 +565,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'Which mother tongues do people report?',
-      lede: 'In 2011, 43.63% of people gave a mother tongue grouped under Hindi. Bengali came second (8.03%), then Marathi (6.86%).',
+      title: 'How does the Census group mother tongues?',
+      lede: 'In 2011, 43.63% of people reported Hindi or a mother tongue the Census grouped under Hindi, such as Bhojpuri. Knowing Hindi as a second language did not put someone in this group.',
       blocks: [
         {
           // LATER: the board draws languages outside the Eighth Schedule as hollow bars, prints the number of
@@ -575,11 +574,11 @@ const topic: Topic = {
           chart: {
             slug: 'mother-tongues',
             kind: 'bars',
-            title: 'Mother tongues in India, 15 largest languages, 2011',
-            subtitle: 'Share of people by mother tongue, India. These 15 cover 95.87% of people.',
+            title: 'India’s 15 most common mother tongues, 2011',
+            subtitle: 'These language groups accounted for 95.87% of the population.',
             punches: { office: 'ORGI', unit: '% of people', period: '2011' },
             // The board gives Bhojpuri's count. No CSV holds it, so the note names it without the number.
-            note: '"Hindi" includes Bhojpuri and other mother tongues the Census groups under it. * Not one of the 22 scheduled languages.',
+            note: 'Hindi includes Bhojpuri. * Outside the 22 scheduled languages.',
             sources: [c16],
             format: { unit: '%', decimals: 2 },
             by: 'language',
@@ -627,7 +626,7 @@ const topic: Topic = {
     },
     {
       title: 'How do religion and language differ between states?',
-      lede: 'In 2011, Hindus were the largest group in 27 of 34 states and UTs. Muslims, Sikhs or Christians were the largest in the other seven.',
+      lede: 'In 2011, Hindus were the largest religious group in 27 of the 34 states and union territories shown here. Christians were the largest group in four, Muslims in two and Sikhs in Punjab.',
       blocks: [
         {
           // LATER: the board opens this frame on its Table view and has a Map tab, one religion at a time; 'bars' has neither.
@@ -636,6 +635,7 @@ const topic: Topic = {
             kind: 'bars',
             title: 'Religion by state and UT, 2011',
             subtitle: 'States and UTs ranked by Hindu share. The last three groups appear in grey, in the order of the key. The table gives each share.',
+            tableCopy: { subtitle: 'Share of people in each state and UT by the religion they reported in the 2011 Census.' },
             punches: { office: 'ORGI', unit: '% of people', period: '2011' },
             sources: [c01States],
             format: { unit: '%', decimals: 2 },
@@ -673,7 +673,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Malayalam was the mother tongue of 97.03% of people in Kerala. Hindi was the largest language in 11 states and UTs.',
+          text: 'In Kerala, Hindus were the largest religious group at 54.73% of the population. One mother tongue was common to nearly everyone: 97.03% of residents reported Malayalam.',
         },
         {
           // LATER: the board has Map and Chart tabs (tiles coloured by the largest language), and rows for

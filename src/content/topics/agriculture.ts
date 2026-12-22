@@ -141,15 +141,16 @@ const holdingSeries = (measure: string, prefix: string): Series[] =>
   }))
 
 /** Places with no value of their own in NSS round 77. */
+const GROUPED = 'Grouped with other UTs'
 const MISSING: Readonly<Record<string, string>> = {
-  goa: 'No value in NSS round 77',
-  delhi: 'No value in NSS round 77',
+  goa: 'No estimate in NSS round 77',
+  delhi: 'No estimate in NSS round 77',
   ladakh: 'Counted with Jammu and Kashmir in 2019',
-  'andaman-nicobar': 'In the NSS group of UTs, with no value of its own',
-  chandigarh: 'In the NSS group of UTs, with no value of its own',
-  'dnh-dd': 'In the NSS group of UTs, with no value of its own',
-  lakshadweep: 'In the NSS group of UTs, with no value of its own',
-  puducherry: 'In the NSS group of UTs, with no value of its own',
+  'andaman-nicobar': GROUPED,
+  chandigarh: GROUPED,
+  'dnh-dd': GROUPED,
+  lakshadweep: GROUPED,
+  puducherry: GROUPED,
 }
 
 // Know lines that several charts share.
@@ -172,9 +173,9 @@ const topic: Topic = {
   slug: 'agriculture',
   name: 'Agriculture',
   hindi: 'कृषि',
-  question: 'How much food does India grow, and how do farm households earn and borrow?',
+  question: 'How much does India harvest, and how do farm households earn and borrow?',
   standfirst:
-    'In 2024-25, India grew 150.18 million tonnes of rice and 117.94 million tonnes of wheat. In 2018-19, an agricultural household earned ₹10,218 a month, more of it from wages than from crops.',
+    'India harvested more rice than wheat in 2024-25, even though wheat yielded more per hectare. In 2018-19, rural farm households earned more from wages than from crops on average.',
   figures: [
     { chart: 'rice-wheat-pulses-production', series: 'rice', label: 'Rice production' },
     { chart: 'farm-income-by-state', label: 'Income of an agricultural household, a month' },
@@ -183,8 +184,8 @@ const topic: Topic = {
   nextRelease: 'not announced',
   parts: [
     {
-      title: 'How much rice, wheat and pulses does India grow?',
-      lede: 'In 2024-25, India grew 150.18 million tonnes of rice, 117.94 million tonnes of wheat and 25.68 million tonnes of pulses. In 1950-51, it grew 20.58, 6.46 and 8.41 million tonnes.',
+      title: 'How have harvests of rice, wheat and pulses changed?',
+      lede: 'In 1950-51, India harvested less wheat than pulses. By 2024-25, it harvested more than four times as much wheat as pulses.',
       blocks: [
         {
           chart: {
@@ -213,7 +214,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Most of the gain came from higher yields, not from more land. From 1950-51 to 2024-25, the area under wheat rose from 9.75 to 32.80 million hectares, but the wheat yield rose from 663 to 3,595 kg per hectare. The yield of pulses only about doubled, from 441 to 926 kg per hectare.',
+          text: 'The size of a harvest depends on both the area sown and the yield per hectare. In 2024-25, farmers sowed 51.27 million hectares of rice and 32.80 million hectares of wheat.',
         },
         {
           chart: {
@@ -241,7 +242,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Wheat yields differ more than fourfold between states. In 2024-25, Punjab harvested 5,123 kg of wheat per hectare and Sikkim 1,160. Madhya Pradesh and Bihar nearly doubled their yields from 2005-06, to 3,163 and 3,145 kg per hectare.',
+          text: 'Wheat yields did not rise everywhere. Between 2005-06 and 2024-25, the yield nearly doubled in Bihar but fell in Sikkim.',
         },
         {
           chart: {
@@ -252,6 +253,10 @@ const topic: Topic = {
             subtitle: 'Kilograms of wheat per hectare, by state and UT. Hollow rings show 2005-06.',
             punches: { office: 'DA&FW', unit: 'kg per hectare', period: '2024-25' },
             note: `The line marks the India yield in 2024-25. ${ASG_CREDIT}`,
+            tableCopy: {
+              subtitle: 'Kilograms of wheat per hectare, by state and UT.',
+              note: `India’s yield was 3,595 kg per hectare in 2024-25. ${ASG_CREDIT}`,
+            },
             sources: [asg2425],
             format: { decimals: 0 },
             by: 'geography',
@@ -294,8 +299,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How much does a farm household earn, and from what?',
-      lede: 'In 2018-19, an agricultural household earned ₹10,218 a month on average: ₹4,063 from wages and ₹3,798 from crops.',
+      title: 'Where does farm household income come from?',
+      lede: 'In 2018-19, rural farm households earned an average of ₹10,218 a month. Besides wages and crops, the survey counted income from livestock, non-farm businesses and land leased out.',
       blocks: [
         {
           chart: {
@@ -307,6 +312,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: '₹ a month', period: '2018-19' },
             status: ['Survey estimate'],
             note: 'All panels share one scale. Non-farm business (₹641 a month on average) and rent from land leased out (₹134) are in the table. Net receipts after paid out expenses. Rural agricultural households only.',
+            tableCopy: { note: 'Net receipts after paid out expenses. Rural agricultural households only.' },
             sources: [report587, nss77Api(24)],
             format: { unit: '₹', decimals: 0 },
             by: 'land_possessed',
@@ -346,10 +352,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Households with 0.41 to 1.00 ha earned more from wages (₹3,906 a month) than from crops (₹2,683). Households with more than 10.00 ha earned ₹43,599 a month from crops.',
-        },
-        {
-          text: 'Income ranged from ₹4,895 a month in Jharkhand to ₹29,348 in Meghalaya. In Punjab it was ₹26,701.',
+          text: 'Across all land sizes, average monthly income in Meghalaya and Punjab was more than twice the national average.',
         },
         {
           chart: {
@@ -388,19 +391,18 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many farm households are in debt?',
-      lede: 'In 2019, 50.2% of agricultural households had a loan outstanding. Averaged over all agricultural households, in debt or not, the loan outstanding was ₹74,121.',
+      title: 'How common is debt among farm households?',
+      lede: 'In 2019, about half of India’s farm households owed money. In Andhra Pradesh and Telangana, more than nine in ten did.',
       blocks: [
         {
           chart: {
             kind: 'states',
             slug: 'farm-households-in-debt-by-state',
             checked: CHECKED,
-            title: 'Agricultural households in debt by state, 2019',
-            subtitle: 'Share of agricultural households with a loan outstanding, by state.',
+            title: 'Rural farm households in debt by state, 2019',
+            subtitle: 'Share with a loan outstanding at the first interview, January to August 2019.',
             punches: { office: 'MoSPI', unit: '% of households', period: '2019' },
             status: ['Survey estimate'],
-            note: 'Loans outstanding on the day of the first interview, January to August 2019. Rural agricultural households only.',
             sources: [report587],
             format: { unit: '%', decimals: 1 },
             data: { file: DEBT, where: { land_possessed: 'all sizes', measure: 'indebted agricultural households' }, x: 'geography' },
@@ -425,10 +427,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'More than 90% of agricultural households were in debt in Andhra Pradesh (93.2%) and Telangana (91.7%), against 6.0% in Nagaland.',
-        },
-        {
-          text: 'Higher farm incomes did not go with less debt. Meghalaya had the highest income, ₹29,348 a month, and 9.1% of households in debt. Punjab, at ₹26,701, had 54.4% in debt. Andhra Pradesh earned ₹10,480, close to the India figure, and had 93.2% in debt.',
+          text: 'Despite high average incomes in both states, debt was much less common in Meghalaya than in Punjab. The shares of farm households in debt were 9.1% and 54.4%, respectively.',
         },
         {
           chart: {
@@ -476,18 +475,18 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Households with more land owe more. The average loan outstanding rose from ₹26,883 for households with less than 0.01 ha to {{₹791132 plain 0}} for those with more than 10.00 ha.',
+          text: 'Across India, both the share of households in debt and the average amount owed rose with the area of land possessed. Households with more than 10 hectares owed {{₹791132 plain 0}} on average.',
         },
         {
           chart: {
             kind: 'bars',
             slug: 'farm-debt-by-land-size',
             checked: CHECKED,
-            title: 'Debt of agricultural households by land size, 2019',
-            subtitle: 'Share of agricultural households in debt, and average loan outstanding per agricultural household, by size class of land possessed, India.',
+            title: 'Farm debt by area of land possessed, 2019',
+            subtitle: 'Rural agricultural households in India at the first interview, January to August 2019.',
             punches: { office: 'MoSPI', unit: '% and ₹', period: '2019' },
             status: ['Survey estimate'],
-            note: 'Each panel has its own scale. The average loan counts every agricultural household, in debt or not.',
+            note: 'The average includes households with no debt.',
             sources: [report587],
             by: 'land_possessed',
             rowHead: 'Land possessed',
@@ -532,8 +531,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'Do farm households borrow from banks or from moneylenders?',
-      lede: 'In 2019, banks, co-operatives and other institutions gave 69.6% of the amount that agricultural households owed. Professional moneylenders gave 14.0%.',
+      title: 'Who lends to farm households?',
+      lede: 'In 2019, banks, co-operatives and other institutions held 69.6% of farm household debt. That share is based on the amount owed, not the number of borrowers.',
       blocks: [
         {
           chart: {
@@ -545,6 +544,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: '% of amount owed', period: '2019' },
             status: ['Survey estimate'],
             note: 'The first six sources are institutional, the last four non-institutional. Rural agricultural households only.',
+            tableCopy: { note: 'Banks, co-operatives and self-help groups are institutional sources. Moneylenders, relatives and friends are non-institutional. Rural agricultural households only.' },
             sources: [report587],
             format: { unit: '%', decimals: 1 },
             by: 'source',
@@ -565,7 +565,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Non-institutional sources gave 57.6% of the amount owed in Telangana and 79.7% in Manipur. In Sikkim they gave 0.7%.',
+          text: 'Moneylenders, relatives, friends and other non-institutional lenders held more than half the debt in four states: Manipur, Telangana, Jharkhand and Andhra Pradesh.',
         },
         {
           chart: {
@@ -579,6 +579,7 @@ const topic: Topic = {
             note: 'Each total adds the published sources, so a row can add to anywhere from 99.7% to 100.3%. Small states have small samples.',
             sources: [report587],
             format: { unit: '%', decimals: 1 },
+            missing: MISSING,
             by: 'geography',
             rowHead: 'State',
             highlight: 'india',
@@ -608,8 +609,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How much land do farm households have?',
-      lede: 'In July to December 2018, 34.2% of agricultural households had 0.01 to 0.40 ha of land, and 35.6% had 0.41 to 1.00 ha. Just 0.4% had more than 10.00 ha.',
+      title: 'How much land do households possess, and how much do they farm?',
+      lede: 'The income and debt survey grouped households by the land they possessed, whether they farmed it or not. In the second half of 2018, just 0.4% of farm households possessed more than 10 hectares.',
       blocks: [
         {
           chart: {
@@ -620,7 +621,6 @@ const topic: Topic = {
             subtitle: 'Share of households in each size class of land possessed, agricultural households and all rural households, India.',
             punches: { office: 'MoSPI', unit: '% of households', period: 'Jul to Dec 2018' },
             status: ['Survey estimate'],
-            note: 'Land possessed in July to December 2018, the first visit of the survey.',
             sources: [report587, nss77Api(16)],
             format: { unit: '%', decimals: 1 },
             by: 'land_possessed',
@@ -644,7 +644,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Marginal holdings, up to 1 ha, were 72.6% of operational holdings in 2018-19, against 69.8% in the 2002-03 kharif season. They covered 31.7% of the area operated, against 22.6%.',
+          text: 'An operational holding covers the land a household uses for farming, whether it owns the land or not. The survey groups these holdings by size and measures how much land each group farms.',
         },
         {
           chart: {
@@ -653,6 +653,7 @@ const topic: Topic = {
             checked: CHECKED,
             title: 'Operational holdings in rural India by size, 2002-03 to 2018-19',
             subtitle: 'Share of operational holdings and of the area they operate, by size category, India, three NSS rounds.',
+            tableCopy: { unit: '% of holdings · % of area' },
             punches: { office: 'MoSPI', unit: '% of holdings', period: '2018-19' },
             status: ['Survey estimate'],
             note: 'Each round is a separate survey. The 2002-03 round gives a kharif and a rabi value. Landless holdings are left out: 0.0% or no value.',
@@ -683,7 +684,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The Agriculture Census counts every operational holding, not a sample. It found more holdings in 2015-16 than in 2010-11, on about the same area, so the average holding shrank from 1.15 ha to 1.08 ha. In 2005-06, without Jharkhand, it was 1.23 ha.',
+          text: 'The Agriculture Census counts holdings separately from the household survey. Between the 2010-11 and 2015-16 censuses, the total area farmed fell slightly even as the number of holdings rose.',
         },
         {
           chart: {
@@ -692,6 +693,7 @@ const topic: Topic = {
             checked: CHECKED_ASG,
             title: 'Number and average size of operational holdings in India, 2005-06 to 2015-16',
             subtitle: 'Operational holdings of all sizes and their average size, Agriculture Census, India. Panels have different scales.',
+            tableCopy: { subtitle: 'Number of operational holdings of all sizes and average size in hectares, Agriculture Census, India.' },
             punches: { office: 'DA&FW', unit: 'holdings · hectares', period: '2005-06 to 2015-16' },
             status: ['Provisional'],
             note: `The 2005-06 census leaves out Jharkhand. The 2015-16 average sizes are provisional. ${ASG_CREDIT}`,
@@ -733,7 +735,7 @@ const topic: Topic = {
   ],
   about: {
     intro:
-      'Crop production, yields and the Agriculture Census come from Agricultural Statistics at a Glance 2024-25 of DA&FW, reproduced with its permission. Farm household income, debt and land come from one survey of rural India: NSS round 77, 2019. It covers agricultural households: those that received more than ₹4,000 from agricultural activities in the last 365 days and had at least one member self-employed in agriculture. Households that live only on farm labour are not agricultural households, so their income and debt are not here.',
+      'Crop production, yields and Agriculture Census figures come from Agricultural Statistics at a Glance 2024-25, reproduced with DA&FW’s permission. The 2019 rural household survey (NSS round 77) counted a household as agricultural if it received more than ₹4,000 from agriculture in the previous 365 days and had at least one member self-employed in agriculture. The income and debt estimates therefore exclude households that lived solely on farm wages.',
     publisher: [
       ['DA&FW', 'The Department of Agriculture and Farmers Welfare (DA&FW), Government of India. Its Economics, Statistics and Evaluation Division publishes Agricultural Statistics at a Glance, which also reprints the Agriculture Census. Reproduced with its permission of 16 Dec 2026.'],
       ['NSO, MoSPI', 'The National Statistics Office (NSO), MoSPI. It publishes NSS Report No. 587, Situation Assessment of Agricultural Households and Land and Livestock Holdings of Households in Rural India, 2019 (NSS round 77). Its eSankhyiki API gives part of the same data.'],

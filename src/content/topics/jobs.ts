@@ -219,6 +219,7 @@ const surveyBreaks = [
 const subsidiaryRule = 'From 2004-05, the survey counted subsidiary work if it lasted at least 30 days in the past year.'
 const surveyChange = 'PLFS replaced NSS in 2017-18 and changed its sample design in 2025. For 2022 to 2024 there are both calendar and July to June estimates.'
 const historyNote = 'Dashed lines and the 2025 dots are calendar years. Lines break at each change of survey method.'
+const historyTableNote = 'Single years (2022 to 2025) are calendar years. Other periods run July to June. Rules for subsidiary work changed in 2004-05. PLFS replaced NSS in 2017-18 and changed design in 2025.'
 
 function seriesByPeriod(
   series: Pick<Series, 'key' | 'label' | 'color'>,
@@ -366,9 +367,9 @@ const topic: Topic = {
   slug: 'jobs',
   name: 'Jobs',
   hindi: 'रोज़गार',
-  question: 'How many people are out of work, and is the rate going up or down?',
+  question: 'Who is in India’s labour force, and what share is unemployed?',
   standfirst:
-    'In November 2026, 4.7% of the labour force aged 15 and over was unemployed, down from 4.9% in October and the same as a year earlier.',
+    'In November 2026, an estimated 4.7% of India’s labour force aged 15 and over was unemployed. The rate fell from 4.9% in October and matched November 2025.',
   figures: [
     { chart: 'unemployment-rate-monthly', series: 'india', label: 'Unemployment rate, ages 15+, current weekly status' },
     {
@@ -381,8 +382,8 @@ const topic: Topic = {
   nextRelease: 'PLFS for December 2026, expected 15 Jan 2027',
   parts: [
     {
-      title: 'How many people are out of work?',
-      lede: 'Since April 2025 the monthly rate has stayed between 4.7% and 5.6%. It is higher in towns and cities than in villages. In November 2026 the urban rate fell to 6.3%, its lowest since the monthly series began.',
+      title: 'How has unemployment changed in towns and villages?',
+      lede: 'Since April 2025 the national rate has ranged from 4.7% to 5.6%. The urban rate fell to a low of 6.3% in November 2026. People without work count as unemployed only if they sought work or were available for it.',
       blocks: [
         {
           chart: {
@@ -390,6 +391,7 @@ const topic: Topic = {
             slug: 'unemployment-rate-monthly',
             title: 'Unemployment rate in India, April 2025 to November 2026',
             subtitle: 'Unemployed share of the labour force, current weekly status, rural and urban India.',
+            tableCopy: { note: 'The last column gives the share of women aged 15 and over who work or look for work.' },
             punches: { office: 'MoSPI', unit: '% 15+', period: 'NOV 2026' },
             status: ['Survey estimate'],
             sources: [plfsMonthlyOct2026, plfsMonthlyPressNov2026, plfsMonthlyPressMar2026],
@@ -444,17 +446,17 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Urban unemployment peaked at 20.8% in April to June 2020, during the first COVID-19 lockdown.',
+          text: 'Before 2025 the quarterly survey covered only towns and cities. During the first COVID-19 lockdown, in April to June 2020, the urban unemployment rate for people aged 15 and over peaked at 20.8%.',
         },
         {
           chart: {
             kind: 'line',
             slug: 'urban-unemployment-quarterly',
             title: 'Urban unemployment rate, July 2018 to September 2026',
-            subtitle: 'Unemployed share of the labour force, urban India, current weekly status.',
+            subtitle: 'Share of India’s urban labour force unemployed in the survey reference week.',
             punches: { office: 'MoSPI', unit: '% urban', period: 'JUL-SEP 2026' },
             status: ['Survey estimate', 'Method break'],
-            note: 'The lines break where the survey design changed. There is no estimate for January to March 2025.',
+            note: 'The survey changed in January 2025. No estimate covers January to March 2025.',
             sources: quarterlySources,
             format: { unit: '%', decimals: 1 },
             y: { min: 0, max: 40, step: 10 },
@@ -509,8 +511,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many people work?',
-      lede: "Women's labour force participation fell from 42.7% in 2004-05 to 23.3% in 2017-18. It then rose to 40.0% in 2025.",
+      title: 'How has women’s participation in the labour force changed?',
+      lede: 'Using activity over a year rather than a week, the National Sample Survey put women’s participation at 42.7% in 2004-05. Its successor, the Periodic Labour Force Survey (PLFS), estimated 23.3% in 2017-18 and 40.0% in 2025.',
       blocks: [
         {
           chart: {
@@ -521,6 +523,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: '% 15+', period: '2025' },
             status: ['Survey estimate', 'Method break'],
             note: historyNote,
+            tableCopy: { note: historyTableNote },
             sources: [plfsAnnual2025, plfsAnnualPress2025, plfsAnnualPress2023_24, ...nssSources],
             format: { unit: '%', decimals: 1 },
             // All people's unemployment rate sits on the women's and men's lines, so it is not drawn.
@@ -550,8 +553,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How do women and men spend their day?',
-      lede: 'In 2024, women aged 15-59 who did unpaid domestic work spent 305 minutes a day on it. Men who did such work spent 86 minutes.',
+      title: 'How much time do women and men spend on paid and unpaid work?',
+      lede: 'The Time Use Survey records one day per person. Among people aged 15 to 59 who did housework on their survey day in 2024, women averaged 305 minutes and men 86 minutes.',
       blocks: [
         {
           chart: {
@@ -563,6 +566,10 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: 'min 15-59', period: '2024' },
             status: ['Survey estimate'],
             note: 'Each dot is the average for people who did the activity on the survey day. People who did not are left out.',
+            tableCopy: {
+              subtitle: 'Average minutes per day among women and men aged 15–59 who did each activity on the survey day, India, 2019 and 2024.',
+              note: 'The survey table gives no sampling errors.',
+            },
             sources: [tus2024, tus2019],
             format: { decimals: 0, suffix: ' min' },
             by: 'activity',
@@ -589,7 +596,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In 2024, 25.0% of women aged 15-59 did paid work on the survey day, up from 21.8% in 2019. Among men, 75.0% did.',
+          text: 'Of all women aged 15 to 59, 25.0% recorded paid work on the survey day in 2024, up from 21.8% in 2019. For men the 2024 share was 75.0%. This category includes commuting and job search.',
         },
         {
           chart: {
@@ -625,7 +632,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In 2024, women in Arunachal Pradesh spent 387 minutes a day on unpaid domestic and care work, the most of any state or UT. Women in Goa spent 218 minutes. The India average was 283 minutes.',
+          text: 'The state averages include all women and girls aged six and over, even those who did no unpaid work that day. Housework and care together averaged 283 minutes a day across India in 2024, 387 in Arunachal Pradesh and 218 in Goa.',
         },
         {
           chart: {
@@ -663,8 +670,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'What kind of work do people do?',
-      lede: 'Most workers are self-employed. In 2025, 56.2% were self-employed, 23.6% had a regular wage or salary and 20.2% did casual labour.',
+      title: 'How do people earn a living, and in which industries?',
+      lede: 'In 2025, PLFS classified 56.2% of workers as self-employed, including unpaid helpers in family businesses. Another 23.6% earned a regular wage or salary and 20.2% did casual labour.',
       blocks: [
         {
           chart: {
@@ -675,6 +682,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: '% workers', period: '2025' },
             status: ['Survey estimate', 'Method break'],
             note: historyNote,
+            tableCopy: { note: historyTableNote },
             sources: historySources,
             format: { unit: '%', decimals: 1 },
             y: { min: 0, max: 70, step: 20 },
@@ -699,7 +707,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Agriculture employed 64.9% of workers in 1993-94 and 43.0% in 2025. Construction rose from 3.2% to 12.0%.',
+          text: 'Construction’s share of employment rose from 3.2% in 1993-94 to 12.0% in 2025. Agriculture’s share fell from 64.9% to 43.0% over the same period.',
         },
         {
           chart: {
@@ -709,7 +717,8 @@ const topic: Topic = {
             subtitle: 'Share of workers of all ages in each industry, usual status, India.',
             punches: { office: 'MoSPI', unit: '% workers', period: '2025' },
             status: ['Survey estimate', 'Method break'],
-            note: 'Each panel has its own scale. Compare trends by shape and levels by the 2025 shares above the plots. Dashed lines cover calendar years 2022 to 2024. The 2025 dots follow a survey redesign.',
+            note: 'Scales vary by industry. Dashes mark calendar years 2022 to 2024. The 2025 dots follow a survey redesign.',
+            tableCopy: { note: historyTableNote },
             sources: historySources,
             format: { unit: '%', decimals: 1 },
             series: broadIndustrySeries,
@@ -735,7 +744,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In 2025, agriculture employed 59.8% of women who worked.',
+          text: 'The 2011-12 and 2017-18 surveys ran from July to June. The separate figures for women workers, including the 59.8% in agriculture, cover January to December 2025 only.',
         },
         {
           chart: {
@@ -746,6 +755,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: '% workers', period: '2025' },
             status: ['Survey estimate', 'Method break'],
             note: 'The bars for women are for 2025. The 2011-12 values are from NSS, a different survey.',
+            tableCopy: { note: 'Shares cover all workers except in “Women, 2025”. The 2011-12 values are from NSS, a different survey.' },
             sources: [plfsAnnual2025, plfsAnnual2023_24, plfsAnnual2020_21, nssSources[4]!],
             format: { unit: '%', decimals: 1 },
             by: 'industry',
@@ -795,8 +805,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How hard is it for young people to find a job?',
-      lede: 'Youth unemployment has fallen since the first PLFS survey, to 9.9% in 2025. Young women in towns and cities had the highest rate, 18.9%.',
+      title: 'What share of the young labour force is unemployed?',
+      lede: 'In 2025, 9.9% of the labour force aged 15 to 29 was unemployed, below the first PLFS estimate in 2017-18. Among young women in towns and cities the rate was 18.9%.',
       blocks: [
         {
           chart: {
@@ -807,6 +817,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: '% 15-29', period: '2025' },
             status: ['Survey estimate', 'Method break'],
             note: historyNote,
+            tableCopy: { note: historyTableNote },
             sources: historySources,
             format: { unit: '%', decimals: 1 },
             y: { min: 0, max: 30, step: 10 },
@@ -837,18 +848,18 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How do jobs differ between the states?',
-      lede: "Women's labour force participation in 2025 ranged from 66.7% in Sikkim to 13.1% in Delhi.",
+      title: 'How do participation and unemployment vary by state?',
+      lede: 'Across states and union territories, the estimated share of women aged 15 and over in the labour force ranged from 13.1% in Delhi to 66.7% in Sikkim in 2025.',
       blocks: [
         {
           chart: {
             kind: 'states',
             slug: 'women-labour-force-by-state',
             title: 'Women in the labour force by state and UT, 2025',
-            subtitle: 'Women aged 15 and over who work or look for work, usual status.',
+            subtitle: 'Share of women aged 15 and over working or seeking work, by usual status over the past year.',
             punches: { office: 'MoSPI', unit: '% women', period: '2025' },
             status: ['Survey estimate'],
-            note: 'Samples are small in the smaller states and UTs. Read their values with care.',
+            note: 'Chandigarh covers urban areas only. Small samples make some estimates less precise.',
             sources: [plfsAnnual2025],
             format: { unit: '%', decimals: 1 },
             data: { file: LFPR_STATE, where: { sex: 'female', age_group: '15+' }, x: 'geography' },
@@ -872,7 +883,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In every state and UT, people aged 15 to 29 had a higher unemployment rate than all adults in 2025.',
+          text: 'In every state and UT, the estimated unemployment rate for ages 15 to 29 exceeded the rate for ages 15 and over in 2025.',
         },
         {
           chart: {
@@ -923,8 +934,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: "How does women's work in India compare?",
-      lede: "The ILO's modelled estimate puts women's labour force participation in India at 32.4% in 2024, against 49.1% for the world. India's own survey, PLFS, gives 40.3% for the same year.",
+      title: 'How does women’s participation in India compare with other countries?',
+      lede: 'For 2024, PLFS put women’s labour force participation in India at 40.3%. The International Labour Organization adjusts national surveys to common definitions and models missing data. On that basis it estimated 32.4% for India and 49.1% for the world.',
       blocks: [
         {
           chart: comparison({
@@ -936,7 +947,6 @@ const topic: Topic = {
             latest: '2024',
             format: { unit: '%', decimals: 1 },
             status: ['Modelled estimate'],
-            note: 'WDI takes the values from the ILO modelled estimates.',
             sources: [WDI.womenLabourForce],
             know: [
               'The ILO adjusts each national survey to common definitions and fills gaps with a model, so that countries can be compared. That is why the figures are modelled estimates.',

@@ -106,9 +106,9 @@ const topic: Topic = {
   slug: 'climate',
   name: 'Climate',
   hindi: 'जलवायु',
-  question: 'How much rain did the 2026 monsoon bring, and how does it compare with 125 years of records?',
+  question: 'How unusual was India’s 2026 monsoon?',
   standfirst:
-    "India's 2026 monsoon brought 759.4 mm, 12.6% below the long-period average. Only 12 monsoons since 1901 were drier.",
+    'Only 12 monsoons since 1901 were drier. July was the one month in 2026 when India got more monsoon rain than usual.',
   figures: [
     {
       chart: 'monsoon-rainfall',
@@ -124,8 +124,8 @@ const topic: Topic = {
   nextRelease: 'MNRE and CEA capacity for December 2026, estimated mid-January 2027',
   parts: [
     {
-      title: 'How much rain did the 2026 monsoon bring?',
-      lede: 'The 2026 monsoon brought 87% of the long-period average (LPA) of 868.6 mm. The LPA is the mean June to September rain for 1971 to 2020.',
+      title: 'How large was the rainfall shortfall?',
+      lede: 'India received 759.4 mm from June to September. Over the same four months in 1971 to 2020, the country averaged 868.6 mm.',
       blocks: [
         {
           chart: {
@@ -133,13 +133,14 @@ const topic: Topic = {
             slug: 'monsoon-rainfall',
             title: 'Monsoon rainfall in India, 1901 to 2026',
             subtitle: 'June to September rainfall, departure from the LPA (1971 to 2020 mean), India.',
+            tableCopy: { subtitle: 'June to September rainfall in India, in mm and as a percentage above or below the 1971 to 2020 mean.' },
             punches: { office: 'IMD', unit: '% from LPA', period: 'JUN-SEP 2026' },
             status: ['Provisional'],
             note: 'Only the 2026 value is provisional. IMD may revise it in its final monsoon report.',
             sources: [IMD_PUNE_ALL_INDIA, IMD_SEASON_2026],
             format: { decimals: 1, unit: '%' },
             y: { min: -30, max: 30, step: 10 },
-            sign: { above: 's5', below: 's1', aboveLabel: 'Wetter than the LPA', belowLabel: 'Drier than the LPA' },
+            sign: { above: 's5', below: 's1', aboveLabel: 'Wetter than average', belowLabel: 'Drier than average' },
             // LATER: "Provisional" applies to the 2026 value only; status is set per chart.
             series: [
               { key: 'india', label: 'India', color: 'ink', file: 'climate/monsoon-rainfall-all-india-1901-2026.csv', y: 'departure_pct_from_lpa', where: { geography: 'india', season: 'jun-sep' } },
@@ -165,7 +166,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'June 2026 brought 35% less rain than normal across India. In Central India, June rain was half of normal, then July was 33% above normal.' },
+        { text: 'In Central India, July’s surplus more than offset June’s shortfall. The South Peninsula got less rain than usual in all four months.' },
         {
           chart: {
             kind: 'columns',
@@ -215,9 +216,8 @@ const topic: Topic = {
     },
     {
       title: 'Which parts of India were short of rain?',
-      lede: "Two of IMD's four homogeneous regions had deficient rain in 2026: East and Northeast India, 26% below normal, and the South Peninsula, 24% below.",
+      lede: 'The India Meteorological Department (IMD) divides the four regions into 36 subdivisions. Those it classed as deficient covered 42% of India’s area.',
       blocks: [
-        { text: "17 of the 36 subdivisions had deficient rain, covering 42% of India's area. Odisha was the only one with excess rain, 29% above normal." },
         {
           chart: {
             kind: 'dots',
@@ -227,6 +227,10 @@ const topic: Topic = {
             punches: { office: 'IMD', unit: '% from normal', period: '1 JUN-30 SEP 2026' },
             status: ['Provisional'],
             note: "Subdivisions do not follow state lines. IMD rounds these values, so India's -12.6% shows here as -13%.",
+            tableCopy: {
+              subtitle: 'Rainfall above or below normal for each of IMD’s 36 meteorological subdivisions, by rainfall category.',
+              note: 'Subdivisions do not follow state boundaries. IMD rounds departures to whole percentages: −12.6% for India rounds to −13%.',
+            },
             sources: [IMD_SDWR_2026_09_30, IMD_SEASON_2026],
             format: { decimals: 0, unit: '%' },
             by: 'name',
@@ -258,8 +262,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'Which years were warmest, and how warm was 2025?',
-      lede: "2024 was India's warmest year since 1901, 0.65°C above the 1991 to 2020 mean. IMD ranked 2025 eighth, 0.28°C above.",
+      title: 'How warm was 2025 by historical standards?',
+      lede: 'IMD uses a more recent baseline for temperature than for rain. Against the 1991 to 2020 average, 2024 was India’s warmest year on record and 2025 ranked eighth.',
       blocks: [
         {
           chart: {
@@ -291,15 +295,15 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Winter 2025 (January and February) was the warmest since 1901, at 1.17°C above average. October to December was 0.10°C below average.' },
+        { text: 'The year began with the warmest winter since 1901 but ended with a cooler than usual October to December.' },
         {
           chart: {
             kind: 'columns',
             slug: 'temperature-2025-by-season',
             title: 'Temperature in India by season, 2025',
-            subtitle: 'Land surface air temperature by season, difference from the 1991 to 2020 average, India.',
+            subtitle: 'Air temperature over land in °C above or below each season’s 1991–2020 average.',
             punches: { office: 'IMD', unit: '°C vs 1991-2020', period: '2025' },
-            note: "IMD's seasons are winter (January and February), pre-monsoon (March to May), monsoon (June to September) and post-monsoon (October to December).",
+            note: 'Winter: Jan–Feb. Pre-monsoon: Mar–May. Monsoon: Jun–Sep. Post-monsoon: Oct–Dec.',
             sources: [IMD_CLIMATE_2025],
             format: { decimals: 2, unit: '°C', signed: true },
             y: { min: -0.5, max: 1.5, step: 0.5 },
@@ -324,10 +328,9 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How fast is power capacity moving away from coal?',
-      lede: "Non-fossil sources made up 55.94% of India's power capacity on 30 November 2026, up from 32.31% in March 2014. Capacity is the most power plants can make at once.",
+      title: 'How has India’s mix of power plants changed?',
+      lede: 'Since March 2014, coal and lignite capacity has grown even as its share has fallen. Capacity measures how much power plants can supply at once. Actual generation also depends on how often they run.',
       blocks: [
-        { text: 'Solar grew from 2,632 MW in March 2014 to {{180537.42 lakh 2}} MW in November 2026. Coal and lignite grew from {{145273.39 lakh 2}} to {{231437.5 lakh 2}} MW.' },
         {
           chart: {
             kind: 'area',
@@ -337,6 +340,7 @@ const topic: Topic = {
             punches: { office: 'CEA', unit: 'MW', period: '30 NOV 2026' },
             status: ['Method break'],
             note: 'Dates are uneven before 1997. The breaks mark changes in what CEA counts.',
+            tableCopy: { note: 'Dates are uneven before 1997. CEA sources or coverage changed in 1998, 2006, 2014 and 2022.' },
             sources: [CEA_GROWTH, CEA_EXECUTIVE, CEA_CAPACITY],
             format: { scale: 'none', decimals: 0, suffix: ' MW' },
             y: { min: 0, max: 600000, step: 100000 },
@@ -383,6 +387,7 @@ const topic: Topic = {
             punches: { office: 'CEA', unit: '%', period: '30 NOV 2026' },
             status: ['Method break'],
             note: 'Non-fossil is nuclear, hydro and other renewables. The other renewables line starts in March 2008.',
+            tableCopy: { note: 'Non-fossil includes nuclear, hydro and other renewables. The share of other renewables starts in March 2008.' },
             sources: [CEA_GROWTH, CEA_EXECUTIVE, CEA_CAPACITY],
             format: { decimals: 1, unit: '%' },
             y: { min: 0, max: 60, step: 10 },
@@ -417,10 +422,9 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'Which states have the most renewable power?',
-      lede: 'Gujarat has the most renewable capacity, 56,723 MW, then Rajasthan, 52,952 MW. India had {{309697.06 lakh 2}} MW on 30 November 2026.',
+      title: 'Where is renewable capacity concentrated?',
+      lede: 'The state figures include large hydro plants but exclude nuclear power. They use megawatts: 1,000 MW equals 1 GW.',
       blocks: [
-        { text: "The four states above 30,000 MW hold 56.71% of India's total. Tamil Nadu is fourth, with 31,053 MW." },
         {
           chart: {
             kind: 'states',
@@ -455,18 +459,17 @@ const topic: Topic = {
     },
     {
       title: "How do India's CO2 emissions compare?",
-      lede: 'India emitted 2.17 tonnes of carbon dioxide (CO2) per person in 2024, by EDGAR estimates. That was less than half the world average of 4.69 tonnes, and less than a quarter of the figure for China, 9.32 tonnes.',
+      lede: 'These emissions cover more than electricity generation. In 2024, India emitted less than half the world average of 4.69 tonnes of carbon dioxide per person.',
       blocks: [
         {
           chart: comparison({
             slug: 'co2-per-person-comparison',
             file: 'wdi-co2-per-person.csv',
             title: 'CO2 emissions per person, India and other countries, 1990 and 2024',
-            subtitle: 'Tonnes of carbon dioxide per person, excluding land use and forestry, seven countries and the world.',
+            subtitle: 'Tonnes per person, excluding land use and forestry.',
             unit: 't CO2 per person',
             latest: '2024',
             format: { decimals: 2, suffix: ' t' },
-            note: 'WDI takes the values from the EDGAR database of the European Commission Joint Research Centre.',
             sources: [WDI.co2],
             know: [
               'The figures count CO2 from energy, industry, farming and waste. They leave out land use, land-use change and forestry (LULUCF), because those flows are less certain.',

@@ -221,9 +221,9 @@ const topic: Topic = {
   slug: 'living-standards',
   name: 'Living standards',
   hindi: 'जीवन स्तर',
-  question: 'How much do households spend, and what do they have at home?',
+  question: 'How do living standards differ between rural and urban India?',
   standfirst:
-    'In 2023-24, households in villages spent ₹4,122 a month on each person, and households in towns ₹6,996.',
+    'In 2023-24, monthly spending averaged ₹4,122 per person in rural India and ₹6,996 in urban India. Food took a larger share of the smaller rural budget.',
   figures: [
     { chart: 'household-spending-by-state', series: 'rural', x: 'india', label: 'Rural spending per person, a month' },
     { chart: 'clean-cooking-fuel-by-state', label: 'Households that cook with clean fuel' },
@@ -232,8 +232,8 @@ const topic: Topic = {
   nextRelease: 'not announced',
   parts: [
     {
-      title: 'How much do households spend?',
-      lede: 'In 2023-24, rural spending per person ranged from ₹2,739 a month in Chhattisgarh to ₹9,377 in Sikkim. Urban spending was higher in every state and UT.',
+      title: 'How much do households spend per person?',
+      lede: 'In 2023-24, estimated spending per person was higher in towns than in villages in every state and union territory.',
       blocks: [
         {
           chart: {
@@ -272,7 +272,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'At 2011-12 prices, rural spending per person rose from ₹978 a month in 1999-00 to ₹2,079 in 2023-24. Urban spending rose from ₹1,823 to ₹3,632. The survey method changed after 2011-12, so the last two rounds are not exactly comparable with the earlier ones.',
+          text: 'Even after adjusting for inflation, spending per person rose in both rural and urban India from 2022-23 to 2023-24. These two surveys used the same method.',
         },
         {
           chart: {
@@ -280,10 +280,10 @@ const topic: Topic = {
             slug: 'household-spending-over-time',
             checked: CHECKED,
             title: 'Household spending per person in India, 1999-00 to 2023-24',
-            subtitle: 'Monthly per capita consumption expenditure, rural and urban, rupees at 2011-12 prices.',
+            subtitle: 'Monthly spending per person in rural and urban India, adjusted to 2011–12 prices.',
             punches: { office: 'MoSPI', unit: '₹ at 2011-12 prices', period: '2023-24' },
             status: ['Survey estimate', 'Method break'],
-            note: 'Lines break where the survey method changed: in 2009-10 (recall period) and in 2022-23 (HCES). Survey rounds come at uneven intervals.',
+            note: 'Surveys were irregular. The recall period changed in 2009-10 and the survey design in 2022-23.',
             sources: [hces2023_24],
             format: { unit: '₹', decimals: 0 },
             y: { min: 0 },
@@ -309,7 +309,7 @@ const topic: Topic = {
     },
     {
       title: 'What share of spending goes on food?',
-      lede: 'In 2023-24, food took 47.04% of rural spending, against 59.40% in 1999-00. In towns, food took 39.68% of spending.',
+      lede: 'Food took more than half of rural spending in each survey from 1999-00 to 2011-12. It took just under half in 2022-23 and 2023-24, when the survey used a new method.',
       blocks: [
         {
           chart: {
@@ -321,6 +321,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: '% of MPCE', period: '2023-24' },
             status: ['Survey estimate', 'Method break'],
             note: 'Lines break where the survey method changed: in 2009-10 (recall period) and in 2022-23 (HCES).',
+            tableCopy: { note: 'The survey method changed in 2009-10 (recall period) and 2022-23 (HCES).' },
             sources: [hces2023_24, hcesApi(4)],
             format: { unit: '%', decimals: 2 },
             y: { min: 0, max: 70, step: 10 },
@@ -341,7 +342,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In villages in 2023-24, beverages and processed food took 9.84% of spending, more than milk (8.44%) or cereals (4.97%). Conveyance took 7.59%, and durable goods 6.48%.',
+          text: 'In 2023-24, beverages and processed food were the largest item in rural budgets. Outside food, transport took the largest share.',
         },
         {
           chart: {
@@ -353,6 +354,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: '% of MPCE', period: '2023-24' },
             status: ['Survey estimate'],
             note: 'Rural households, values without imputation. Small groups have no label inside their tile, and the table lists every group.',
+            tableCopy: { note: 'Rural households, values without imputation.' },
             sources: [hces2023_24],
             format: { unit: '%', decimals: 2 },
             by: 'item_group',
@@ -379,7 +381,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In 2023-24, food took more than half of rural spending in eight states and UTs, among them Assam (53.22%), Bihar (52.53%) and West Bengal (51.54%). It took the smallest share, 40.32%, in both rural Kerala and rural Delhi.',
+          text: 'In 2023-24, food took more than half of rural spending in eight states and UTs, including Bihar.',
         },
         {
           chart: {
@@ -410,7 +412,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'From 2022-23 to 2023-24 the rural food share rose in 25 of the 36 states and UTs. It rose most in Puducherry, from 40.09% to 43.08%, and fell most in Tripura, from 48.96% to 46.66%. For India it rose from 46.38% to 47.04%.',
+          text: 'The gap between Bihar and Kerala narrowed. From 2022-23 to 2023-24, the estimated rural food share fell in Bihar and rose in Kerala.',
         },
         {
           chart: {
@@ -422,6 +424,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: '% of MPCE', period: '2022-23 and 2023-24' },
             status: ['Survey estimate'],
             note: 'Rural households, values without imputation. States and UTs are ranked by change in percentage points (pp). Small states and UTs have wide margins of error.',
+            tableCopy: { note: 'Rural households, values without imputation. Change is the 2023-24 share minus the 2022-23 share, in percentage points (pp). Small states and UTs have wide margins of error.' },
             sources: [hces2023_24, hces2022_23, hcesApi(4)],
             format: { unit: '%', decimals: 2 },
             series: [
@@ -445,22 +448,19 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'Is spending becoming more equal?',
-      lede: 'In 2023-24, the Gini coefficient of rural spending was 0.237, against 0.283 in 2011-12. In towns it was 0.284, against 0.363.',
+      title: 'How evenly is spending distributed?',
+      lede: 'From 2022-23 to 2023-24, spending per person became more equal within both rural and urban India. It remained more unequal in towns than in villages.',
       blocks: [
-        {
-          text: 'The Gini coefficient measures how unequal spending is, from 0, where everyone spends the same, to 1, where one person spends everything. The survey method changed after 2011-12.',
-        },
         {
           chart: {
             kind: 'line',
             slug: 'consumption-inequality',
             checked: CHECKED,
             title: 'Inequality of household spending in India, 2011-12 to 2023-24',
-            subtitle: 'Gini coefficient of monthly per capita consumption expenditure, rural and urban, India.',
+            subtitle: 'Gini coefficient of monthly spending per person in rural and urban areas.',
             punches: { office: 'MoSPI', unit: 'Gini, 0 to 1', period: '2023-24' },
             status: ['Survey estimate', 'Method break'],
-            note: 'A lower value means more equal spending. The survey method changed after 2011-12.',
+            note: 'Zero means everyone spent the same amount. Higher values mean more inequality. The survey method changed after 2011–12.',
             sources: [hces2023_24, hcesApi(9)],
             format: { decimals: 3 },
             y: { min: 0, max: 0.4, step: 0.1 },
@@ -494,8 +494,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many homes have clean cooking fuel and an improved water source?',
-      lede: 'In 2022-23, 63.4% of households cooked mainly with clean fuel, such as LPG or electricity. In towns the share was 92.9%, and in villages it was 49.3%.',
+      title: 'How common are clean cooking fuels and improved water sources?',
+      lede: 'Among households with cooking facilities in 2022-23, 92.9% in towns and 49.3% in villages cooked mainly with clean fuel.',
       blocks: [
         {
           chart: {
@@ -529,7 +529,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In 2022-23, 95.7% of households had an improved main source of drinking water. The share was lowest in Lakshadweep (43.5%), Kerala (54.4%) and Manipur (65.6%).',
+          text: 'The rural and urban figures were closer for drinking water. In 2022-23, 94.9% of rural households and 97.5% of urban households relied mainly on an improved source, such as a tap or a protected well.',
         },
         {
           chart: {
@@ -541,6 +541,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: '% households', period: '2022-23' },
             status: ['Survey estimate'],
             note: 'Filled dots: CAMS 2022-23. Rings: NSS round 76, July to December 2018. In 2018, Jammu and Kashmir included Ladakh.',
+            tableCopy: { note: 'The 2022-23 estimates are from CAMS and the 2018 estimates from NSS round 76 (July to December). In 2018, Jammu and Kashmir included Ladakh.' },
             sources: [cams2022_23, camsApi('indicator 28', 28), nss76, nss76Api],
             format: { unit: '%', decimals: 1 },
             by: 'geography',
@@ -586,8 +587,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many people use the internet?',
-      lede: 'In 2022-23, 49.3% of women aged 15 and over had used the internet in the last 3 months, against 65.5% of men.',
+      title: 'How does internet use differ between women and men?',
+      lede: 'In the 2022-23 survey, women aged 15 and over were less likely than men of the same age range to report recent internet use in every state and UT.',
       blocks: [
         {
           chart: {
@@ -621,7 +622,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Among people aged 15 to 24, 78.3% of women and 87.9% of men had used the internet in the last 3 months. Fewer had used copy and paste: 64.9% of women and 76.9% of men.',
+          text: 'Among women aged 15 to 24, 78.3% had used the internet in the past three months, but only 43.9% said they could send or receive email.',
         },
         {
           chart: {
@@ -658,8 +659,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many adults have a bank account?',
-      lede: 'In 2022-23, 94.6% of people aged 18 and over had an account with a bank, another financial institution or a mobile money provider: 92.8% of women and 96.2% of men.',
+      title: 'How many adults have a bank or mobile money account?',
+      lede: 'Among adults aged 18 and over in 2022-23, 92.8% of women and 96.2% of men had an account. These figures measure ownership, not how often people used the account.',
       blocks: [
         {
           chart: {
@@ -695,8 +696,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'What do households own and owe?',
-      lede: 'On 30 June 2018, 35.0% of rural households and 22.4% of urban households were in debt. In villages, the share was highest in Telangana (67.2%) and Andhra Pradesh (62.8%).',
+      title: 'How common is household debt, and how much do borrowers owe?',
+      lede: 'In Telangana, 67.2% of rural households owed money on 30 June 2018, more than twice the urban share of 30.2%.',
       blocks: [
         {
           chart: {
@@ -741,7 +742,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'On average, a rural household owned assets worth {{₹1592379 lakh 2}} and owed ₹59,748. An urban household owned {{₹2717081 lakh 2}} and owed {{₹120336 plain 0}}. Households in debt owed {{₹170533 plain 0}} on average in villages and {{₹536861 plain 0}} in towns.',
+          text: 'Across India, debt was less common in towns, but urban borrowers owed more. Among households in debt, the average was {{₹536861 plain 0}} in towns and {{₹170533 plain 0}} in villages.',
         },
         {
           chart: {
@@ -760,7 +761,7 @@ const topic: Topic = {
             order: HOUSEHOLDS.map(([h]) => h),
             labels: Object.fromEntries(HOUSEHOLDS),
             series: [
-              { key: 'assets', label: 'Average value', color: 's4', file: AIDIS_INDIA, where: { measure: 'average value of assets' } },
+              { key: 'assets', label: 'Average value', color: 'ink', file: AIDIS_INDIA, where: { measure: 'average value of assets' } },
               { key: 'debt', label: 'Average per household', color: 's3', file: AIDIS_INDIA, where: { measure: 'average debt' } },
               { key: 'debt-indebted', label: 'Average per household in debt', color: 's2', file: AIDIS_INDIA, where: { measure: 'average debt per indebted household' } },
             ],
@@ -785,7 +786,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In villages, households owed 66.1% of their debt to banks, co-operatives and other institutional lenders, and 33.8% to moneylenders, relatives and other non-institutional lenders. In towns, institutional lenders held 87.1% of household debt.',
+          text: 'Who lent the money? Banks, co-operatives and other institutions held 87.1% of urban household debt and 66.1% of rural household debt.',
         },
         {
           chart: {
@@ -793,10 +794,10 @@ const topic: Topic = {
             slug: 'household-debt-by-lender',
             checked: CHECKED,
             title: 'Household debt by type of lender in India, 2018',
-            subtitle: 'Share of outstanding cash debt owed to institutional and non-institutional lenders on 30 June 2018, by type of household.',
+            subtitle: 'Share of outstanding cash debt on 30 June 2018, by household type.',
             punches: { office: 'MoSPI', unit: '% of debt', period: '30 Jun 2018' },
             status: ['Survey estimate'],
-            note: 'Institutional lenders include banks, co-operatives, NBFCs and self-help groups. Non-institutional lenders include moneylenders, landlords, relatives and friends.',
+            note: 'Banks and self-help groups are institutional lenders. Moneylenders, relatives and friends are non-institutional.',
             sources: [aidis2019, aidisPress],
             format: { unit: '%', decimals: 1 },
             by: 'household',
@@ -823,7 +824,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Non-institutional loans cost more. In villages, 44.0% of the debt owed to non-institutional lenders was in the band of 20% to 25% interest a year, and 18.7% in the band of 30% to 50%. Most of the village debt owed to institutional lenders was in the bands of 6% to 10% (39.2%) and 10% to 15% (44.9%).',
+          text: 'Some loans carried no interest. In villages, that was true of 20.2% of the amount owed to non-institutional lenders but only 1.3% of the amount owed to institutions.',
         },
         {
           chart: {
@@ -864,7 +865,7 @@ const topic: Topic = {
   ],
   about: {
     intro:
-      'Every figure here comes from a household survey. This topic has no income, poverty line or housing stock data: the surveys measure spending, household amenities, and household assets and debt, not income or the houses people live in.',
+      'These household surveys measure consumption, amenities, access to services, assets and debt. Spending includes the value of food households grow for themselves. It does not measure income. The figures do not cover poverty lines or housing stock.',
     publisher: [
       ['NSO, MoSPI', 'Publishes all four surveys: the Household Consumption Expenditure Survey (HCES) 2022-23 and 2023-24, the CAMS 2022-23 survey (NSS round 79), NSS round 76 (2018) on drinking water and housing, and the All India Debt & Investment Survey (AIDIS) 2019 (NSS round 77).'],
     ],
