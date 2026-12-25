@@ -139,8 +139,8 @@ const IMF_IFS: Source = {
 
 const FBIL_ARCHIVE: Source = {
   publisher: 'RBI (FBIL)',
-  release: 'Reference Rate Archive, US dollar, working days 1 Jan to 23 Dec 2026',
-  released: '2026-12-23',
+  release: 'Reference Rate Archive, US dollar, working days 1 Jan to 24 Dec 2026',
+  released: '2026-12-24',
   url: 'https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx',
 }
 
@@ -785,7 +785,7 @@ const topic: Topic = {
       title: 'How many rupees does a US dollar cost?',
       lede: 'A US dollar cost ₹88.31 on average in 2025-26, up from ₹4.76 in 1950. At the end of March 2026 it cost ₹94.65.',
       blocks: [
-        { text: 'On 23 December 2026 a dollar cost ₹92.9061, up from ₹92.6505 on 22 December. On 16 December the rupee was at its strongest since 11 March 2026, when a dollar cost ₹91.9257. For the year, it was weakest on 20 May 2026, at ₹96.8441.' },
+        { text: 'On 24 December 2026 a dollar cost ₹92.8311, down from ₹92.9061 on 23 December. On 16 December the rupee was at its strongest since 11 March 2026, when a dollar cost ₹91.9257. For the year, it was weakest on 20 May 2026, at ₹96.8441.' },
         {
           periods: [
             {
@@ -796,7 +796,7 @@ const topic: Topic = {
                 slug: 'usd-inr-daily',
                 title: 'The rupee in 2026, day by day',
                 subtitle: 'FBIL reference rate on each working day. A higher line means a weaker rupee.',
-                punches: { office: 'FBIL', unit: '₹ per US$', period: '23 DEC 2026' },
+                punches: { office: 'FBIL', unit: '₹ per US$', period: '24 DEC 2026' },
                 sources: [FBIL_ARCHIVE, RBI_HOME],
                 format: { unit: '₹', decimals: 2 },
                 series: [
@@ -813,12 +813,12 @@ const topic: Topic = {
                   'Weekends and market holidays have no rate.',
                 ],
                 processing: [
-                  'Read the US dollar rate for each working day from 1 January to 23 December 2026 in the RBI Reference Rate Archive (source FBIL). pipeline/refresh/refresh.py reads the archive each weekday.',
-                  'Check 15 December 2026 against the "Current Rates" box on the RBI home page, and 9 to 23 December 2026 against a second read of the archive on 24 December 2026.',
+                  'Read the US dollar rate for each working day from 1 January to 24 December 2026 in the RBI Reference Rate Archive (source FBIL). pipeline/refresh/refresh.py reads the archive each weekday.',
+                  'Check 15 December 2026 against the "Current Rates" box on the RBI home page, and 10 to 24 December 2026 against a second read of the archive on 25 December 2026.',
                   "Keep the publisher's four decimals in the data. Days with no rate have no row.",
                 ],
-                checked: '2026-12-24',
-                nextRelease: '2026-12-24 (estimated)',
+                checked: '2026-12-25',
+                nextRelease: '2026-12-28 (estimated)',
               },
             },
 
@@ -832,7 +832,7 @@ const topic: Topic = {
                 subtitle: 'Monthly average of the daily reference rate. A higher line means a weaker rupee.',
                 punches: { office: 'RBI', unit: '₹ per US$', period: 'DEC 2026' },
                 status: ['Provisional'],
-                note: 'December 2026 covers 1 to 23 December and can change.',
+                note: 'December 2026 covers 1 to 24 December and can change.',
                 sources: [RBI_ARCHIVE_LONG, FBIL_RATES, FBIL_ARCHIVE],
                 format: { unit: '₹', decimals: 2 },
                 series: [{ key: 'monthly', label: 'Rupees per US dollar', color: 'ink', file: 'economy/usd-inr-monthly.csv' }],
@@ -854,8 +854,8 @@ const topic: Topic = {
                   'Take RBI rates to 9 July 2018 and FBIL rates after. Average the days of each month. Start in September 1998, the first full month.',
                   'Check the financial-year average of the daily rates, 1999-00 to 2025-26, against RBI Handbook Table 133. All are within ₹0.08.',
                 ],
-                checked: '2026-12-24',
-                nextRelease: '2026-12-24 (estimated)',
+                checked: '2026-12-25',
+                nextRelease: '2026-12-28 (estimated)',
               },
             },
             {
