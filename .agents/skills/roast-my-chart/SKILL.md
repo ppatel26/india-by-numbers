@@ -18,6 +18,8 @@ The value of this review is that it is **complete and specific**: every caveat i
 
 For India by Numbers, check the evidence from [the six editorial audits](../chart-synthesis/reference/audits.md) separately from the flashcards. After corrections, use the blind comprehension protocol on both final widths. Report missing independent readings as untested.
 
+For a time comparison, reconcile the publisher’s coverage with the plotted dates. Verify the path against an interior observation and the strongest contrary period. Could the same headline describe a one-off spike or a change in who was counted? If the marks hide the distinction, return to `editorial-direction`. Check that a line never carries the eye across a break in measurement.
+
 For India by Numbers, inspect the Table tab as well as the plot when the page is available. Check it and any affected standalone, survey or state profile tables against [the table rules](../chart-synthesis/reference/tables.md). Recheck the tables after fixes. An image alone cannot verify sorting, the number switch or accessible notes.
 
 - **Image** (screenshot, PNG, PDF, URL of a page): look at it carefully.

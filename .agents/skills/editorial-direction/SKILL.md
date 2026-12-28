@@ -21,6 +21,8 @@ Choose one direction:
 
 State what the reader needs to compare before choosing a chart. Name one lookup beyond the headline that the chart should still support. For farm debt, can a reader find Tripura and see where it sits relative to India?
 
+For change over time, draw the full path beside the endpoint comparison. Test for a reversal, a peak, a shared jump across peers and an exception to the headline. Match seasons and hold membership constant. Check absolute counts alongside ratios: a country can gain contributors and fall further behind. Record what the shorter view hides. Keep a snapshot when the question is a level or rank and the history adds no relevant qualification. Two observations establish a difference, not the route between them.
+
 For a table, use [the table rules](../chart-synthesis/reference/tables.md) to separate comparable values from shared exceptions. Pass the column choices and the reasons for gaps to synthesis. A companion table cannot rescue a lookup that fails in the saved chart.
 
 Compare the proposed form with a credible alternative for the same question. Include the convention a specialist in the subject would use. If you propose bars, including bars inside a table, compare them with a non-bar option. Keep bars when they make the comparison clearer. Never switch forms just to vary a batch.
