@@ -144,6 +144,7 @@ export function answerOf(chart: Chart): string | undefined {
 
 /** Search description: the latest figures, then what the chart shows, capped for SERP snippets. */
 export const descriptionOf = (chart: Chart): string => {
+  if (chart.seoDescription) return trimAtWord(chart.seoDescription, DESC_MAX)
   const a = answerOf(chart)
   if (!a) return trimAtWord(chart.subtitle, DESC_MAX)
   const lead = `${a.charAt(0).toUpperCase()}${a.slice(1)}`

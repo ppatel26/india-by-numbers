@@ -612,7 +612,7 @@ const topic: Topic = {
             format: { decimals: 1 },
             y: { min: 0 },
             markers: [{ x: '2017-18', label: '2017-18: women overtake men' }],
-            related: ['college-gender-parity-index'],
+            related: ['college-gender-parity-index', 'college-gender-parity-index-by-state'],
             series: [
               {
                 key: 'women',
@@ -652,6 +652,7 @@ const topic: Topic = {
             sources: [aishe2023_24],
             format: { decimals: 1 },
             by: 'geography',
+            related: ['college-gender-parity-index-by-state', 'college-gender-parity-index'],
             series: [
               {
                 key: 'women',

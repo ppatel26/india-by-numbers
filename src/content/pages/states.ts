@@ -25,6 +25,7 @@ export interface StatesPage {
   breadcrumb: string
   title: string
   seoTitle?: string
+  seoDescription?: string
   hindi: string
   intro: string
   map: {
@@ -65,6 +66,7 @@ const states: StatesPage = {
   breadcrumb: 'Home / States',
   title: 'States and union territories',
   seoTitle: `${count.states} states and ${count.uts} union territories of India`,
+  seoDescription: `India has ${count.states} states and ${count.uts} union territories since 2020. Browse all ${count.places} official profiles, state codes, maps, boundary changes and data coverage.`,
   hindi: 'राज्य और केंद्र शासित प्रदेश',
   intro:
     `India has ${count.states} states and ${count.uts} union territories.`,

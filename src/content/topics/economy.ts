@@ -866,6 +866,7 @@ const topic: Topic = {
                 slug: 'usd-inr-annual',
                 title: 'Rupees per US dollar, yearly average, 1950 to 2025-26',
                 seoTitle: 'USD to INR exchange rate, 1950 to 2025-26',
+                seoDescription: '₹88.31 per US dollar in 2025-26, up from ₹4.76 in 1950. Yearly USD to INR exchange rate table from 1950 to 2025-26 (IMF and RBI official series).',
                 subtitle: 'IMF calendar years to 1969. RBI financial years from 1970-71.',
                 punches: { office: 'RBI · IMF', unit: '₹ per US$', period: '2025-26' },
                 status: ['Method break'],

@@ -194,6 +194,8 @@ const topic: Topic = {
   slug: 'elections',
   name: 'Elections',
   seoTitle: 'Elections in India: voters, turnout and seats',
+  seoDescription:
+    'India had {{978000000 crore 2 1}} voters in 2024 with 66.10% turnout; BJP won 240 seats and Congress 99. Official ECI voter, turnout and assembly data.',
   hindi: 'चुनाव',
   // Home tile (S01) lists two questions; the first is used here.
   question: 'What share of electors vote?',

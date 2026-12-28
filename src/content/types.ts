@@ -149,6 +149,8 @@ interface ChartBase {
   title: string
   /** Optional shorter or search-friendly <title> for the chart's own page; h1 stays title. */
   seoTitle?: string
+  /** Optional search description for the chart's own page and Dataset JSON-LD; overrides descriptionOf(). */
+  seoDescription?: string
   subtitle: string
   /** Hallmark punches: office, unit, period. */
   punches: { office: string; unit: string; period: string }
@@ -430,6 +432,8 @@ export interface Topic {
   name: string
   /** Optional <title> for the topic page; default is `${name}: charts and data`. */
   seoTitle?: string
+  /** Optional search description for the topic page; default is prosePlain(standfirst). */
+  seoDescription?: string
   hindi: string
   /** One plain question for the home and topics lists. */
   question: string
