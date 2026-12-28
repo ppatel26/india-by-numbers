@@ -1,0 +1,15 @@
+geography,period,value,unit,barrier,group,status
+india,2026-03/2026-04,27.8,% of establishments in group,Cost,Non-users,Survey estimate
+india,2026-03/2026-04,17.8,% of establishments in group,Regulations,Non-users,Survey estimate
+india,2026-03/2026-04,17.1,% of establishments in group,Knowledge,Non-users,Survey estimate
+india,2026-03/2026-04,16.1,% of establishments in group,Security or privacy,Non-users,Survey estimate
+india,2026-03/2026-04,4.6,% of establishments in group,Skills,Non-users,Survey estimate
+india,2026-03/2026-04,0.5,% of establishments in group,Data,Non-users,Survey estimate
+india,2026-03/2026-04,0,% of establishments in group,Below expectations,Non-users,Survey estimate
+india,2026-03/2026-04,30.7,% of establishments in group,Security or privacy,Users,Survey estimate
+india,2026-03/2026-04,21.2,% of establishments in group,Knowledge,Users,Survey estimate
+india,2026-03/2026-04,19.4,% of establishments in group,Regulations,Users,Survey estimate
+india,2026-03/2026-04,19.3,% of establishments in group,Skills,Users,Survey estimate
+india,2026-03/2026-04,5.9,% of establishments in group,Cost,Users,Survey estimate
+india,2026-03/2026-04,0.6,% of establishments in group,Data,Users,Survey estimate
+india,2026-03/2026-04,0.1,% of establishments in group,Below expectations,Users,Survey estimate

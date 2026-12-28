@@ -1,0 +1,313 @@
+geography,period,value,unit,language
+india,2020-Q1,66832,developers,Python
+india,2020-Q2,101287,developers,Python
+india,2020-Q3,112830,developers,Python
+india,2020-Q4,116493,developers,Python
+india,2021-Q1,97219,developers,Python
+india,2021-Q2,130058,developers,Python
+india,2021-Q3,126246,developers,Python
+india,2021-Q4,128359,developers,Python
+india,2022-Q1,119776,developers,Python
+india,2022-Q2,129381,developers,Python
+india,2022-Q3,142911,developers,Python
+india,2022-Q4,191740,developers,Python
+india,2023-Q1,152036,developers,Python
+india,2023-Q2,179609,developers,Python
+india,2023-Q3,228630,developers,Python
+india,2023-Q4,225618,developers,Python
+india,2024-Q1,219179,developers,Python
+india,2024-Q2,261281,developers,Python
+india,2024-Q3,285260,developers,Python
+india,2024-Q4,285406,developers,Python
+india,2025-Q1,348305,developers,Python
+india,2025-Q2,459233,developers,Python
+india,2025-Q3,556720,developers,Python
+india,2025-Q4,556208,developers,Python
+india,2026-Q1,728887,developers,Python
+india,2026-Q2,908338,developers,Python
+US,2020-Q1,210968,developers,Python
+US,2020-Q2,232952,developers,Python
+US,2020-Q3,216563,developers,Python
+US,2020-Q4,224414,developers,Python
+US,2021-Q1,227285,developers,Python
+US,2021-Q2,231371,developers,Python
+US,2021-Q3,210999,developers,Python
+US,2021-Q4,238376,developers,Python
+US,2022-Q1,254477,developers,Python
+US,2022-Q2,264170,developers,Python
+US,2022-Q3,243484,developers,Python
+US,2022-Q4,272295,developers,Python
+US,2023-Q1,284713,developers,Python
+US,2023-Q2,306100,developers,Python
+US,2023-Q3,280529,developers,Python
+US,2023-Q4,322098,developers,Python
+US,2024-Q1,328027,developers,Python
+US,2024-Q2,343127,developers,Python
+US,2024-Q3,319655,developers,Python
+US,2024-Q4,370704,developers,Python
+US,2025-Q1,397344,developers,Python
+US,2025-Q2,451163,developers,Python
+US,2025-Q3,431455,developers,Python
+US,2025-Q4,506798,developers,Python
+US,2026-Q1,615114,developers,Python
+US,2026-Q2,746215,developers,Python
+india,2020-Q1,25683,developers,Jupyter Notebook
+india,2020-Q2,46591,developers,Jupyter Notebook
+india,2020-Q3,52833,developers,Jupyter Notebook
+india,2020-Q4,50977,developers,Jupyter Notebook
+india,2021-Q1,41829,developers,Jupyter Notebook
+india,2021-Q2,63125,developers,Jupyter Notebook
+india,2021-Q3,60587,developers,Jupyter Notebook
+india,2021-Q4,57972,developers,Jupyter Notebook
+india,2022-Q1,48795,developers,Jupyter Notebook
+india,2022-Q2,56516,developers,Jupyter Notebook
+india,2022-Q3,73028,developers,Jupyter Notebook
+india,2022-Q4,94376,developers,Jupyter Notebook
+india,2023-Q1,69725,developers,Jupyter Notebook
+india,2023-Q2,90110,developers,Jupyter Notebook
+india,2023-Q3,108588,developers,Jupyter Notebook
+india,2023-Q4,101843,developers,Jupyter Notebook
+india,2024-Q1,106578,developers,Jupyter Notebook
+india,2024-Q2,130660,developers,Jupyter Notebook
+india,2024-Q3,142834,developers,Jupyter Notebook
+india,2024-Q4,132285,developers,Jupyter Notebook
+india,2025-Q1,151131,developers,Jupyter Notebook
+india,2025-Q2,187161,developers,Jupyter Notebook
+india,2025-Q3,203871,developers,Jupyter Notebook
+india,2025-Q4,180703,developers,Jupyter Notebook
+india,2026-Q1,204667,developers,Jupyter Notebook
+india,2026-Q2,234786,developers,Jupyter Notebook
+US,2020-Q1,57870,developers,Jupyter Notebook
+US,2020-Q2,69648,developers,Jupyter Notebook
+US,2020-Q3,62351,developers,Jupyter Notebook
+US,2020-Q4,67217,developers,Jupyter Notebook
+US,2021-Q1,65294,developers,Jupyter Notebook
+US,2021-Q2,68222,developers,Jupyter Notebook
+US,2021-Q3,58829,developers,Jupyter Notebook
+US,2021-Q4,69442,developers,Jupyter Notebook
+US,2022-Q1,72613,developers,Jupyter Notebook
+US,2022-Q2,79444,developers,Jupyter Notebook
+US,2022-Q3,69403,developers,Jupyter Notebook
+US,2022-Q4,83303,developers,Jupyter Notebook
+US,2023-Q1,85079,developers,Jupyter Notebook
+US,2023-Q2,98203,developers,Jupyter Notebook
+US,2023-Q3,85640,developers,Jupyter Notebook
+US,2023-Q4,105985,developers,Jupyter Notebook
+US,2024-Q1,107911,developers,Jupyter Notebook
+US,2024-Q2,118981,developers,Jupyter Notebook
+US,2024-Q3,103058,developers,Jupyter Notebook
+US,2024-Q4,125736,developers,Jupyter Notebook
+US,2025-Q1,125954,developers,Jupyter Notebook
+US,2025-Q2,140001,developers,Jupyter Notebook
+US,2025-Q3,120484,developers,Jupyter Notebook
+US,2025-Q4,142793,developers,Jupyter Notebook
+US,2026-Q1,139693,developers,Jupyter Notebook
+US,2026-Q2,153200,developers,Jupyter Notebook
+india,2020-Q1,110247,developers,JavaScript
+india,2020-Q2,157459,developers,JavaScript
+india,2020-Q3,184385,developers,JavaScript
+india,2020-Q4,190204,developers,JavaScript
+india,2021-Q1,185333,developers,JavaScript
+india,2021-Q2,242054,developers,JavaScript
+india,2021-Q3,239904,developers,JavaScript
+india,2021-Q4,228692,developers,JavaScript
+india,2022-Q1,242349,developers,JavaScript
+india,2022-Q2,256514,developers,JavaScript
+india,2022-Q3,281915,developers,JavaScript
+india,2022-Q4,309806,developers,JavaScript
+india,2023-Q1,318218,developers,JavaScript
+india,2023-Q2,358971,developers,JavaScript
+india,2023-Q3,421160,developers,JavaScript
+india,2023-Q4,414185,developers,JavaScript
+india,2024-Q1,473110,developers,JavaScript
+india,2024-Q2,499566,developers,JavaScript
+india,2024-Q3,567268,developers,JavaScript
+india,2024-Q4,536326,developers,JavaScript
+india,2025-Q1,625897,developers,JavaScript
+india,2025-Q2,731683,developers,JavaScript
+india,2025-Q3,878064,developers,JavaScript
+india,2025-Q4,833212,developers,JavaScript
+india,2026-Q1,1032517,developers,JavaScript
+india,2026-Q2,1221906,developers,JavaScript
+US,2020-Q1,289230,developers,JavaScript
+US,2020-Q2,310162,developers,JavaScript
+US,2020-Q3,296578,developers,JavaScript
+US,2020-Q4,299556,developers,JavaScript
+US,2021-Q1,310390,developers,JavaScript
+US,2021-Q2,313787,developers,JavaScript
+US,2021-Q3,290312,developers,JavaScript
+US,2021-Q4,311423,developers,JavaScript
+US,2022-Q1,340729,developers,JavaScript
+US,2022-Q2,353970,developers,JavaScript
+US,2022-Q3,327437,developers,JavaScript
+US,2022-Q4,350929,developers,JavaScript
+US,2023-Q1,364749,developers,JavaScript
+US,2023-Q2,378181,developers,JavaScript
+US,2023-Q3,350612,developers,JavaScript
+US,2023-Q4,378906,developers,JavaScript
+US,2024-Q1,393591,developers,JavaScript
+US,2024-Q2,393246,developers,JavaScript
+US,2024-Q3,369258,developers,JavaScript
+US,2024-Q4,408358,developers,JavaScript
+US,2025-Q1,440964,developers,JavaScript
+US,2025-Q2,486746,developers,JavaScript
+US,2025-Q3,482345,developers,JavaScript
+US,2025-Q4,541307,developers,JavaScript
+US,2026-Q1,695095,developers,JavaScript
+US,2026-Q2,831629,developers,JavaScript
+india,2020-Q1,21670,developers,TypeScript
+india,2020-Q2,28079,developers,TypeScript
+india,2020-Q3,29613,developers,TypeScript
+india,2020-Q4,29650,developers,TypeScript
+india,2021-Q1,26639,developers,TypeScript
+india,2021-Q2,33683,developers,TypeScript
+india,2021-Q3,33706,developers,TypeScript
+india,2021-Q4,36387,developers,TypeScript
+india,2022-Q1,37727,developers,TypeScript
+india,2022-Q2,40861,developers,TypeScript
+india,2022-Q3,46183,developers,TypeScript
+india,2022-Q4,55240,developers,TypeScript
+india,2023-Q1,57085,developers,TypeScript
+india,2023-Q2,65982,developers,TypeScript
+india,2023-Q3,76160,developers,TypeScript
+india,2023-Q4,81725,developers,TypeScript
+india,2024-Q1,96506,developers,TypeScript
+india,2024-Q2,106305,developers,TypeScript
+india,2024-Q3,120411,developers,TypeScript
+india,2024-Q4,128399,developers,TypeScript
+india,2025-Q1,169218,developers,TypeScript
+india,2025-Q2,229371,developers,TypeScript
+india,2025-Q3,301700,developers,TypeScript
+india,2025-Q4,319659,developers,TypeScript
+india,2026-Q1,424534,developers,TypeScript
+india,2026-Q2,529046,developers,TypeScript
+US,2020-Q1,46327,developers,TypeScript
+US,2020-Q2,54787,developers,TypeScript
+US,2020-Q3,55013,developers,TypeScript
+US,2020-Q4,54840,developers,TypeScript
+US,2021-Q1,59824,developers,TypeScript
+US,2021-Q2,63439,developers,TypeScript
+US,2021-Q3,63893,developers,TypeScript
+US,2021-Q4,70123,developers,TypeScript
+US,2022-Q1,81362,developers,TypeScript
+US,2022-Q2,84948,developers,TypeScript
+US,2022-Q3,86333,developers,TypeScript
+US,2022-Q4,92029,developers,TypeScript
+US,2023-Q1,104718,developers,TypeScript
+US,2023-Q2,114289,developers,TypeScript
+US,2023-Q3,111860,developers,TypeScript
+US,2023-Q4,119053,developers,TypeScript
+US,2024-Q1,134125,developers,TypeScript
+US,2024-Q2,133347,developers,TypeScript
+US,2024-Q3,133439,developers,TypeScript
+US,2024-Q4,150378,developers,TypeScript
+US,2025-Q1,176943,developers,TypeScript
+US,2025-Q2,204627,developers,TypeScript
+US,2025-Q3,219926,developers,TypeScript
+US,2025-Q4,263655,developers,TypeScript
+US,2026-Q1,374879,developers,TypeScript
+US,2026-Q2,447003,developers,TypeScript
+india,2020-Q1,18856,developers,C++
+india,2020-Q2,25502,developers,C++
+india,2020-Q3,28863,developers,C++
+india,2020-Q4,43714,developers,C++
+india,2021-Q1,26264,developers,C++
+india,2021-Q2,32264,developers,C++
+india,2021-Q3,35078,developers,C++
+india,2021-Q4,49186,developers,C++
+india,2022-Q1,34330,developers,C++
+india,2022-Q2,41619,developers,C++
+india,2022-Q3,50262,developers,C++
+india,2022-Q4,72464,developers,C++
+india,2023-Q1,52428,developers,C++
+india,2023-Q2,57289,developers,C++
+india,2023-Q3,65249,developers,C++
+india,2023-Q4,68999,developers,C++
+india,2024-Q1,65612,developers,C++
+india,2024-Q2,68949,developers,C++
+india,2024-Q3,78147,developers,C++
+india,2024-Q4,74057,developers,C++
+india,2025-Q1,79362,developers,C++
+india,2025-Q2,90661,developers,C++
+india,2025-Q3,105191,developers,C++
+india,2025-Q4,106637,developers,C++
+india,2026-Q1,117629,developers,C++
+india,2026-Q2,140922,developers,C++
+US,2020-Q1,78242,developers,C++
+US,2020-Q2,79835,developers,C++
+US,2020-Q3,74275,developers,C++
+US,2020-Q4,76731,developers,C++
+US,2021-Q1,77681,developers,C++
+US,2021-Q2,76756,developers,C++
+US,2021-Q3,67955,developers,C++
+US,2021-Q4,77259,developers,C++
+US,2022-Q1,82925,developers,C++
+US,2022-Q2,86531,developers,C++
+US,2022-Q3,80684,developers,C++
+US,2022-Q4,90028,developers,C++
+US,2023-Q1,92164,developers,C++
+US,2023-Q2,94960,developers,C++
+US,2023-Q3,86329,developers,C++
+US,2023-Q4,98575,developers,C++
+US,2024-Q1,100151,developers,C++
+US,2024-Q2,102907,developers,C++
+US,2024-Q3,94895,developers,C++
+US,2024-Q4,107225,developers,C++
+US,2025-Q1,111725,developers,C++
+US,2025-Q2,117364,developers,C++
+US,2025-Q3,108961,developers,C++
+US,2025-Q4,124540,developers,C++
+US,2026-Q1,137479,developers,C++
+US,2026-Q2,153701,developers,C++
+india,2020-Q1,923,developers,Rust
+india,2020-Q2,1341,developers,Rust
+india,2020-Q3,1586,developers,Rust
+india,2020-Q4,5655,developers,Rust
+india,2021-Q1,1312,developers,Rust
+india,2021-Q2,1710,developers,Rust
+india,2021-Q3,2139,developers,Rust
+india,2021-Q4,5331,developers,Rust
+india,2022-Q1,2688,developers,Rust
+india,2022-Q2,2728,developers,Rust
+india,2022-Q3,3417,developers,Rust
+india,2022-Q4,9718,developers,Rust
+india,2023-Q1,4509,developers,Rust
+india,2023-Q2,4985,developers,Rust
+india,2023-Q3,5316,developers,Rust
+india,2023-Q4,10305,developers,Rust
+india,2024-Q1,6494,developers,Rust
+india,2024-Q2,7136,developers,Rust
+india,2024-Q3,7453,developers,Rust
+india,2024-Q4,8635,developers,Rust
+india,2025-Q1,8577,developers,Rust
+india,2025-Q2,10519,developers,Rust
+india,2025-Q3,11962,developers,Rust
+india,2025-Q4,15225,developers,Rust
+india,2026-Q1,19263,developers,Rust
+india,2026-Q2,25190,developers,Rust
+US,2020-Q1,9325,developers,Rust
+US,2020-Q2,10480,developers,Rust
+US,2020-Q3,10630,developers,Rust
+US,2020-Q4,11766,developers,Rust
+US,2021-Q1,11681,developers,Rust
+US,2021-Q2,12448,developers,Rust
+US,2021-Q3,13186,developers,Rust
+US,2021-Q4,16143,developers,Rust
+US,2022-Q1,17318,developers,Rust
+US,2022-Q2,18606,developers,Rust
+US,2022-Q3,19417,developers,Rust
+US,2022-Q4,23287,developers,Rust
+US,2023-Q1,24220,developers,Rust
+US,2023-Q2,26637,developers,Rust
+US,2023-Q3,26568,developers,Rust
+US,2023-Q4,30112,developers,Rust
+US,2024-Q1,30874,developers,Rust
+US,2024-Q2,30370,developers,Rust
+US,2024-Q3,30573,developers,Rust
+US,2024-Q4,34417,developers,Rust
+US,2025-Q1,35168,developers,Rust
+US,2025-Q2,37734,developers,Rust
+US,2025-Q3,39352,developers,Rust
+US,2025-Q4,46240,developers,Rust
+US,2026-Q1,64112,developers,Rust
+US,2026-Q2,80472,developers,Rust
