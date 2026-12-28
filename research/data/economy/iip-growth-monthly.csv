@@ -184,7 +184,8 @@ india,2026-06,8.8,percent,General,2022-23,124.8
 india,2026-07,7.4,percent,General,2022-23,125.6
 india,2026-08,7.8,percent,General,2022-23,123.1
 india,2026-09,6.3,percent,General,2022-23,123.8
-india,2026-10,13.2,percent,General,2022-23,126.3
+india,2026-10,14.2,percent,General,2022-23,127.4
+india,2026-11,2.8,percent,General,2022-23,117.8
 india,2024-04,9.9,percent,Electricity & Gas Supply,2022-23,114.1
 india,2024-05,13.9,percent,Electricity & Gas Supply,2022-23,124.3
 india,2024-06,9.4,percent,Electricity & Gas Supply,2022-23,120.8
@@ -216,6 +217,7 @@ india,2026-07,8.7,percent,Electricity & Gas Supply,2022-23,133.5
 india,2026-08,12.3,percent,Electricity & Gas Supply,2022-23,133.9
 india,2026-09,11.3,percent,Electricity & Gas Supply,2022-23,128.7
 india,2026-10,21.0,percent,Electricity & Gas Supply,2022-23,127.8
+india,2026-11,9.8,percent,Electricity & Gas Supply,2022-23,108.4
 india,2024-04,5.7,percent,Manufacturing,2022-23,105.8
 india,2024-05,6.0,percent,Manufacturing,2022-23,111.5
 india,2024-06,7.2,percent,Manufacturing,2022-23,111.7
@@ -246,7 +248,8 @@ india,2026-06,9.5,percent,Manufacturing,2022-23,125.3
 india,2026-07,8.2,percent,Manufacturing,2022-23,128.4
 india,2026-08,8.6,percent,Manufacturing,2022-23,126.2
 india,2026-09,7.1,percent,Manufacturing,2022-23,127.4
-india,2026-10,14.3,percent,Manufacturing,2022-23,128.6
+india,2026-10,15.5,percent,Manufacturing,2022-23,129.9
+india,2026-11,2.8,percent,Manufacturing,2022-23,120.6
 india,2024-04,12.5,percent,Mining & Quarrying,2022-23,109.6
 india,2024-05,7.6,percent,Mining & Quarrying,2022-23,108.4
 india,2024-06,4.7,percent,Mining & Quarrying,2022-23,104.6
@@ -277,4 +280,5 @@ india,2026-06,1.6,percent,Mining & Quarrying,2022-23,110.6
 india,2026-07,-0.9,percent,Mining & Quarrying,2022-23,94.4
 india,2026-08,-4.6,percent,Mining & Quarrying,2022-23,86.6
 india,2026-09,-6.2,percent,Mining & Quarrying,2022-23,90.4
-india,2026-10,-0.6,percent,Mining & Quarrying,2022-23,105.3
+india,2026-10,0.0,percent,Mining & Quarrying,2022-23,105.9
+india,2026-11,-4.7,percent,Mining & Quarrying,2022-23,101.9
