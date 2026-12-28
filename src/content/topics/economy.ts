@@ -840,7 +840,7 @@ const topic: Topic = {
                 tableCopy: { subtitle: 'Monthly average of the daily reference rate. A higher rate means a weaker rupee.' },
                 punches: { office: 'RBI', unit: '₹ per US$', period: 'DEC 2026' },
                 status: ['Provisional'],
-                note: 'December 2026 covers 1 to 24 December and can change.',
+                note: 'December 2026 covers 1 to 24 December and can change. February 2021 averages only 8 days.',
                 sources: [RBI_ARCHIVE_LONG, FBIL_RATES, FBIL_ARCHIVE],
                 format: { unit: '₹', decimals: 2 },
                 series: [{ key: 'monthly', label: 'Rupees per US dollar', color: 'ink', file: 'economy/usd-inr-monthly.csv' }],

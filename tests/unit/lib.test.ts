@@ -174,13 +174,14 @@ describe('source dates', () => {
   const booklet = { publisher: 'Central Electricity Authority (CEA)', release: 'Growth booklet', released: '2026-09-03', url: '' }
   const monthly = { publisher: 'Central Electricity Authority (CEA)', release: 'Monthly report', released: 'not stated', url: '' }
 
-  it('gives a publisher the date of its latest dated release', () => {
-    expect(sourceBrief([booklet, monthly])).toBe('Source: CEA (3 Sep 2026)')
+  it('credits the office once and selects the dated release by default', () => {
+    expect(sourceBrief([booklet, monthly])).toBe('CEA')
+    expect(latestSource({ sources: [monthly, booklet] } as never)?.released).toBe('2026-09-03')
   })
 
   it('gives no date when the newest figures come from an undated release', () => {
     const newest = { ...monthly, newest: true as const }
-    expect(sourceBrief([booklet, newest])).toBe('Source: CEA')
-    expect(latestSource({ sources: [booklet, newest] } as never)?.release).toBe('Monthly report')
+    expect(sourceBrief([booklet, newest])).toBe('CEA')
+    expect(latestSource({ sources: [booklet, newest] } as never)).toMatchObject({ release: 'Monthly report', released: 'not stated' })
   })
 })

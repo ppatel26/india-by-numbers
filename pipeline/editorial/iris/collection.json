@@ -664,32 +664,37 @@
   {
     "id": "047",
     "slug": "usd-inr-daily",
-    "sha256": "afd4b2bdcb90bfa1a3ff57386b636fe45aa38cde62b73c416bc56514e0b95a9a",
+    "sha256": "53d11bf5bdb0e15cb7ed6aa29fed2daba9ea975db8ff020aa72d15f528fc50f0",
     "verdict": "annotate",
-    "finding": "On 8 October 2026, a US dollar cost ₹96.77, about 7 paise below its 20 May high, before falling to ₹92.14 by 17 December.",
-    "evidence": "The two highest working-day rates were ₹96.8441 and ₹96.7733, a difference of 7.08 paise. The last rate was ₹92.1442.",
-    "reason": "The original labels the May high and December endpoint, but October looks almost level with May. Add the October rate and the 7-paise gap without marking every working day.",
+    "finding": "After 50 working-day readings, the dollar cost ₹1.47 less than at its May peak and ₹4.12 less than at its October peak.",
+    "evidence": "The first 20 readings saw similar declines of ₹2.56 and ₹2.63. At 50 readings, ₹96.8441 had fallen to ₹95.3706 and ₹96.7733 to ₹92.6505. The 24 December rate of ₹92.8311 was ₹4.013 below the May peak.",
+    "reason": "The matched windows show when the paths diverged. Keep the calendar axis for the full year so the reader can also find January and the latest working day.",
     "rows": [
       89,
+      109,
+      139,
       185,
-      232
+      205,
+      235,
+      237
     ]
   },
   {
     "id": "048",
     "slug": "usd-inr-monthly",
-    "sha256": "0ba6058a83d7327321ec77e05ccb3d4df4bca5416cd0ce27851c511aa87917b6",
+    "sha256": "679d968c730b8f3ada8e57897e75724573f78c51e6062e4a682d813577239c2f",
     "verdict": "annotate",
-    "finding": "The monthly average cost of a US dollar first passed ₹80 in September 2022 and ₹90 in December 2025, 39 months later.",
-    "evidence": "First months above ₹70, ₹80 and ₹90: September 2018 (₹72.22), September 2022 (₹80.23) and December 2025 (₹90.09). The gaps were 48 and 39 months.",
-    "reason": "The original leaves room to see the 2008 low and July 2026 high. Borrow just the ₹80 and ₹90 dates to show the 39-month gap, and keep the note that December 2026 ends on the 17th.",
+    "finding": "The monthly cost of a dollar exceeded its year-earlier value for 63 consecutive months to November 2026.",
+    "evidence": "The September 2021 to November 2026 run included 24 month-on-month falls. November was 1.94% below October and 5.43% above November 2025. The first and last full months averaged ₹42.5178 and ₹93.6503.",
+    "reason": "A year-on-year comparison shows persistence but loses the price of a dollar. Keep the levels for lookup and label the last full month separately from provisional December.",
     "rows": [
-      240,
-      241,
-      288,
-      289,
+      1,
+      265,
+      277,
       327,
-      328
+      338,
+      339,
+      340
     ]
   },
   {
