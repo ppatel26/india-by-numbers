@@ -65,7 +65,7 @@ const barName = (short: string) => short.split(/[ ,]/)[0]
               {p.logos.map((l) => <img src={`/logos/${l}.webp`} alt="" width={Math.round((logoSize[l as keyof typeof logoSize].width / logoSize[l as keyof typeof logoSize].height) * 56)} height="56" loading="lazy" decoding="async" />)}
             </div>
             <h3 class="display">{p.short}</h3>
-            <p class="muted full">{p.full}</p>
+            {p.full !== p.short && <p class="muted full">{p.full}</p>}
             <p class="uses"><strong>{p.n}</strong> {publishers.labels.charts(p.n)}</p>
             <p class="tags">{p.topics.map((t) => <TopicTag topic={topic(t)} />)}</p>
             <dl class="facts">

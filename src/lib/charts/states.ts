@@ -14,6 +14,7 @@ const href = (p: Place) => `/states/${p.slug}/`
 // These findings open on the map. Keep the same emphasis in the ranked view,
 // without changing the colour scale or the selected-state outline.
 const mapFocus: Record<string, readonly string[]> = {
+  'claude-use-by-state': ['maharashtra', 'karnataka', 'tamil-nadu', 'delhi'],
   'clean-cooking-fuel-by-state': ['jharkhand'],
   'women-in-panchayats-by-state': ['assam', 'uttar-pradesh'],
   'human-trafficking-by-state': ['telangana', 'maharashtra'],

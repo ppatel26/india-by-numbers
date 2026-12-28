@@ -88,7 +88,7 @@ ${title.el}${sub.el}${plot.el}${note.el}
 <line x1="${pad}" x2="${W - pad}" y1="${footY - 10}" y2="${footY - 10}" stroke="var(--rule)"/>
 ${chartCredit(view, chart, pad, W - pad, footY + 10)}
 ${src.el}
-<text x="${pad}" y="${credit}" font-size="13" fill="var(--slate)"><tspan font-weight="600" fill="var(--lac)">${SITE.name}</tspan><tspan dx="16"> /charts/${chart.slug}/ · ${chart.licence ? 'Shown with permission' : 'CC BY 4.0'}</tspan></text>
+<text x="${pad}" y="${credit}" font-size="13" fill="var(--slate)"><tspan font-weight="600" fill="var(--lac)">${SITE.name}</tspan><tspan dx="16"> /charts/${chart.slug}/ · ${chart.licence ? 'Shown with permission' : 'Graphic: CC BY 4.0'}</tspan></text>
 </svg>`.html,
   )
 }

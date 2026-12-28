@@ -155,8 +155,10 @@ export function renderDots(chart: Of<'dots'>, width: Width): Markup {
   const grid = svg`<g class="x-grid">${ticks.map(({ t, value, center }) => svg`<line x1="${x(t)}" x2="${x(t)}" y1="${m.top - 6}" y2="${H - m.bottom}" stroke="var(--grid)"/>
 <text x="${center}" y="${H - m.bottom + 16}" text-anchor="middle" font-family="${FONT.mono}" font-size="14" fill="var(--slate)"${attr('data-alt', value.alt)}>${value.text}</text>`)}</g>`
 
+  // When every row has a direct value, a solid band would hide the reference line.
+  const allLabelled = layoutRows.every(row => row.labelValues)
   const rows = layoutRows.map(({ k, top, height, labelValues }) => {
-    const highlighted = k === INDIA || chart.focus?.includes(k)
+    const highlighted = k === INDIA || (!allLabelled && chart.focus?.includes(k))
     const tip = () => [chart.labels?.[k] ?? rowName(k, false), ...series.map((s) => tipLine(chart, s, val(s, k)))].join('\n')
     const name = svg`<text class="name" x="${above ? 0 : names - 8}" y="${top + (above ? 13 : height / 2 + 4)}" text-anchor="${above ? 'start' : 'end'}" font-size="14" font-weight="${highlighted ? 600 : 400}" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3">${label(k)}</text>`
     const marks = lanes.map(([subject, group], j) => {

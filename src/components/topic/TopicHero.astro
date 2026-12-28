@@ -49,7 +49,7 @@ const parts = Array.from({ length: turns }, () => legend).flat()
         {topic.figures.map((f) => <FigureValue figure={f} />)}
       </div>
     </div>
-    <div class="die">
+    {alt !== undefined && <div class="die">
       <svg class="face" viewBox="-225 -225 450 450" aria-hidden="true" focusable="false">
         <defs>
           <path id={`legend-${topic.slug}`} d={`M ${-R} 0 A ${R} ${R} 0 1 1 ${R} 0 A ${R} ${R} 0 1 1 ${-R} 0`} />
@@ -68,8 +68,8 @@ const parts = Array.from({ length: turns }, () => legend).flat()
           </textPath>
         </text>
       </svg>
-      {alt !== undefined && <Emblem name={topic.slug} alt={alt} sizes="(max-width: 900px) 88px, 280px" eager priority />}
-    </div>
+      <Emblem name={topic.slug} alt={alt} sizes="(max-width: 900px) 88px, 280px" eager priority />
+    </div>}
   </div>
 </header>
 
@@ -78,6 +78,15 @@ const parts = Array.from({ length: turns }, () => legend).flat()
     background: var(--ground);
     color: var(--ink);
     overflow: hidden;
+  }
+  .bare .text {
+    width: 100%;
+  }
+  .bare .figures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bare .figures :global(.name) {
+    flex: 1;
   }
   .die {
     position: relative;

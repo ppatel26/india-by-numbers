@@ -108,7 +108,8 @@ ${seam ? svg`<line x1="${bx}" x2="${bx + x.bandwidth()}" y1="${y(from)}" y2="${y
   // Wrap to the width xLabels keeps for each label (8.5 px a character, 10 px apart), or it drops one.
   const chars = Math.floor((x.step() - 10) / 8.5)
   // On phones the month range alone identifies each season; the note names the seasons.
-  const wrapped = xs.map((p) => wrapTick(narrow && chart.whole ? p.label.replace(/^.+, /, '') : p.label, chars))
+  const wrapped = xs.map((p) => /^\d{4}-Q[1-4]$/.test(p.x) ? [p.x.slice(-2), p.x.slice(0, 4)]
+    : wrapTick(narrow && chart.whole ? p.label.replace(/^.+, /, '') : p.label, chars))
   const tickLines = x.step() < widest && xs.length <= 12 && wrapped.every((w) => w.length <= 3 && w.every((l) => l.length <= chars)) ? Math.max(...wrapped.map((w) => w.length)) : 1
   const step = x.step() >= widest || tickLines > 1 ? 1 : Math.max(1, Math.ceil(xs.length / Math.min(narrow ? 4 : 9, tickRoom(W - m.left - m.right, xs.at(-1)?.label ?? '2026'))))
   // Multiple events in a calendar year (two Hajs in 2006) still get separate bars,

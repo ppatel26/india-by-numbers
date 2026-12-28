@@ -34,7 +34,7 @@ const about: AboutPage = {
       heading: 'What',
       body: [
         {
-          text: `${count.charts} charts on ${count.topics} topics from ${sources.publishers.list.length} official publishers. Every figure shows its source, period and status. No account needed.`,
+          text: `${count.charts} charts on ${count.topics} topics from ${sources.publishers.list.length} publishers. The AI in India story combines government figures with surveys, company accounts and data from online platforms. Every chart names its sources.`,
         },
       ],
     },
@@ -81,7 +81,7 @@ const about: AboutPage = {
       body: [
         { text: 'Text, charts and data files: CC BY 4.0. Code: MIT.', style: 'lead' },
         {
-          text: `Credit "India by Numbers" and link to the page. Each publisher's terms still apply to its figures. None of our ${sources.publishers.list.length} publishers states an open licence.`,
+          text: `Credit "India by Numbers" and link to the page. Each publisher's terms still apply to its figures. See Sources for the terms of each release.`,
         },
       ],
     },

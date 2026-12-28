@@ -22,6 +22,7 @@ export const TOPICS = [
   'transport',
   'climate',
   'religion-and-culture',
+  'ai-in-india',
 ] as const
 export type TopicSlug = (typeof TOPICS)[number]
 
@@ -176,6 +177,8 @@ interface ChartBase {
   punches: { office: string; unit: string; period: string }
   /** Use when the row dates alone do not describe all reporting periods. */
   coverage?: string
+  /** Cross-country comparisons that do not use the state register. */
+  geography?: string
   status?: readonly Status[]
   note?: string
   sources: readonly Source[]
@@ -214,9 +217,11 @@ export type Chart =
         /** Shaded range, for example the RBI tolerance band; `since` is the x where it starts. */
         band?: { from: number; to: number; label: string; since?: string }
         /** Reference lines, with an optional start period for each line. */
-        refs?: readonly { y: number; label: string; since?: string; below?: boolean }[]
+        refs?: readonly { y: number; label: string; since?: string; below?: boolean; align?: 'start' | 'end' }[]
         /** Small multiples: one panel per group of series keys. */
         panels?: readonly Panel[]
+        /** Label each line and its last value instead of using a shared key. */
+        panelEndLabels?: boolean
         /** Draw steps: a value holds until the next one (policy rates). */
         step?: boolean
         /** Join every value, however far apart: survey rounds come at uneven intervals, with no round missing. */
@@ -452,6 +457,8 @@ export interface AboutTheData {
 export interface Topic {
   slug: TopicSlug
   name: string
+  /** Credit the inspiration for a visual story separately from the data publishers. */
+  inspiration?: { label: string; href: string }
   /** Optional <title> for the topic page; default is `${name}: charts and data`. */
   seoTitle?: string
   /** Optional search description for the topic page; default is prosePlain(standfirst). */

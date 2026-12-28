@@ -114,7 +114,7 @@ export function renderLine(chart: Of<'line'>, width: Width): Markup {
     const scaleOn = own ? [...panel.series.flatMap(s => s.points.flatMap(p => p.y ?? [])), ...(refs ?? []).map(r => r.y)] : [...values, ...extra]
     return svg`<g transform="translate(${ox},${oy})">${linePanel({ ...chart, refs }, panel, panelW, panelH, scaleOn, domain, narrow, panels.length > 1, patterns, hollow, own)}</g>`
   })
-  // Small multiples carry no end labels, so two or more series need a key above the panels.
+  // Small multiples without end labels need a key above the panels.
   // One entry per name and colour. A colour worn by several names is each panel's own series,
   // which the panel title already names, so it gets no entry.
   const named = [...new Map(all.map((s) => [`${s.label}|${s.color}`, s])).values()]
@@ -127,7 +127,7 @@ export function renderLine(chart: Of<'line'>, width: Width): Markup {
   }
   const keyRows: SeriesData[][] = []
   const itemWidth = (s: SeriesData) => legendItemWidth(s.label) + (patterns.size ? 12 : 0)
-  if (panels.length > 1 && (seen.length > 1 || patterns.size) && panels.some((p) => p.series.some((s) => s.label !== p.label))) {
+  if (!chart.panelEndLabels && panels.length > 1 && (seen.length > 1 || patterns.size) && panels.some((p) => p.series.some((s) => s.label !== p.label))) {
     let used = 0
     for (const item of seen) {
       const width = itemWidth(item)
@@ -159,7 +159,7 @@ export function renderLine(chart: Of<'line'>, width: Width): Markup {
 }
 
 function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values: number[], domain: [number, number], narrow: boolean, small: boolean, patterns: ReadonlyMap<SeriesData['color'], string>, hollow?: SeriesData['color'], own = false): Markup {
-  const endLabels = !small
+  const endLabels = !small || chart.panelEndLabels
   // A single measure can span several survey designs. Report its latest observed level
   // beside the trend, even when panels use different vertical scales.
   const latest = panel.label && panel.series.every((s) => s.label === panel.label)
@@ -197,12 +197,15 @@ function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values
   }
   const phoneRoom = Math.max(...panel.series.map((s) => Math.max(twoLines(s.label), lastLine(s))), 6) * 7.6 + 16
   const sampleW = patterns.size && endLabels ? 25 : 0
-  const m = { top, right: endLabels ? Math.min(labelRoom, narrow ? phoneRoom : Infinity, W * (narrow ? 0.4 : 0.22)) + sampleW : 12, bottom: 28, left: yRoom(values, axis, f) }
   const pts = panel.series.flatMap((s) => s.points)
+  const sorted = [...new Map(pts.map((p) => [p.x, p])).values()].sort((a, b) => a.t - b.t)
+  const quarterly = sorted.every(p => /^\d{4}-Q[1-4]$/.test(p.x))
+  const sharedQuarters = quarterly && chart.panelEndLabels && domain[1] - domain[0] >= 2
+  const quarters = quarterly && (sharedQuarters || sorted.length <= 8)
+  const m = { top, right: endLabels ? Math.min(labelRoom, narrow ? phoneRoom : Infinity, W * (narrow ? 0.4 : 0.22)) + sampleW : 12, bottom: quarters ? 40 : 28, left: yRoom(values, axis, f) }
   const x = scaleLinear().domain(domain).range([m.left, W - m.right])
   const y = yScale(values, [H - m.bottom, m.top], axis)
   const ticks = yTicks(y, axis)
-  const sorted = [...new Map(pts.map((p) => [p.x, p])).values()].sort((a, b) => a.t - b.t)
   const path = d3line<Point>().x((p) => x(p.t)).y((p) => y(p.y!))
   if (chart.step) path.curve(curveStepAfter)
   const tOf = new Map(pts.map((p) => [p.x, p.t]))
@@ -277,7 +280,7 @@ ${swatch}${names.map((n, i) => svg`<text x="${labelX}" y="${ly - 2 + i * 14}" fo
     const start = annotationStart(r.since)
     if (start >= right) return null
     return svg`<line x1="${start}" x2="${right}" y1="${y(r.y)}" y2="${y(r.y)}" stroke="var(--slate)" stroke-dasharray="2 3"/>
-${note(right - 4, y(r.y) + (r.below ? 18 : -5), r.label, 'end')}`
+${note(r.align === 'start' ? start + 4 : right - 4, y(r.y) + (r.below ? 18 : -5), r.label, r.align ?? 'end')}`
   })
   // The key names the band and the reference lines above the plot, not on top of the lines.
   const keyY = heading + (chart.spans?.length ? 24 : 0) + 6
@@ -347,15 +350,25 @@ ${note(right - 4, y(r.y) + (r.below ? 18 : -5), r.label, 'end')}`
   // Sparse survey rounds bunch at the end. In a small trend panel, give the
   // first and last observations priority over intermediate calendar ticks.
   const plotWidth = W - m.left - m.right
-  const timeLabels = latest && sorted.length > 1 && sorted.length <= 20
-    ? [sorted[0]!, sorted.at(-1)!].map((p) => ({ x: x(p.t), label: p.label }))
-    : timeTicks(sorted, x, Math.min(narrow || small ? 5 : 8, tickRoom(plotWidth, sorted.at(-1)?.label ?? '2026')), narrow ? 3 : 0)
+  // Anchor the dates to the shared domain, even where one panel starts later.
+  const intervals = Math.max(1, Math.min(Math.floor(domain[1] - domain[0]), Math.floor(plotWidth / 58)))
+  const timeLabels = sharedQuarters
+    ? Array.from({ length: intervals + 1 }, (_, i) => {
+        const t = domain[0] + (domain[1] - domain[0]) * i / intervals
+        const quarter = i === 0 || i === intervals ? Math.round(4 * t) : 4 * Math.round(t)
+        return { x: x(quarter / 4), label: `Q${quarter % 4 + 1}\n${Math.floor(quarter / 4)}` }
+      })
+    : quarters
+      ? sorted.map((p, i) => ({ x: x(p.t), label: p.x.slice(-2) + (!i || p.x.endsWith('Q1') ? `\n${p.x.slice(0, 4)}` : '') }))
+      : latest && sorted.length > 1 && sorted.length <= 20
+        ? [sorted[0]!, sorted.at(-1)!].map((p) => ({ x: x(p.t), label: p.label }))
+        : timeTicks(sorted, x, Math.min(narrow || small ? 5 : 8, tickRoom(plotWidth, sorted.at(-1)?.label ?? '2026')), narrow ? 3 : 0)
   // The last date can use the space below the end labels. Keep the first clear of the y-axis.
-  const edges = { left: m.left, right: endLabels ? W : W - m.right }
+  const edges = { left: quarters ? 0 : m.left, right: endLabels ? W : W - m.right }
   return svg`${panel.label ? svg`<text x="0" y="14" font-size="14" font-weight="600" fill="var(--ink)">${panel.label}</text>` : null}
 ${latest && level ? svg`<text x="0" y="33" font-size="14" fill="var(--ink)">${latest.p.label}: <tspan font-weight="600"${attr('data-alt', level.alt)}>${level.text}</tspan></text>` : null}
 ${key}${bandEl}${yGrid(y, ticks, m.left, W - m.right, f)}${refs}${notes.under}
-${xLabels(timeLabels, H - m.bottom, edges)}
+${xLabels(timeLabels, H - m.bottom + (quarters ? 6 : 0), edges)}
 ${noData}${lines}${notes.over}${ends}<g class="hits">${hits}</g>`
 }
 

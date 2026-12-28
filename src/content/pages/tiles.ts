@@ -71,6 +71,10 @@ const tiles: Readonly<Record<TopicSlug, Tile>> = {
     questions: ['What religions do people in India report?', 'Which languages do people speak at home?'],
     figure: { chart: 'mother-tongues', series: 'share', x: 'Hindi', label: 'Gave a mother tongue grouped under Hindi' },
   },
+  'ai-in-india': {
+    questions: ['Who builds AI on GitHub?', 'How many people use generative AI?'],
+    figure: { chart: 'generative-ai-use', series: 'q2', x: 'India', label: 'Microsoft estimate of generative AI use among working-age people' },
+  },
 }
 
 export default tiles

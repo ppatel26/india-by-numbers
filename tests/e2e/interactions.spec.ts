@@ -132,8 +132,13 @@ test('Report a problem stores the report and says so', async ({ page }) => {
 
 test('pages fit a phone screen without sideways scrolling @mobile', async ({ page, isMobile }) => {
   test.skip(!isMobile)
-  for (const path of ['/', '/prices/', '/charts/cpi-inflation-by-state/', '/states/tamil-nadu/', '/states/']) {
+  for (const path of ['/', '/prices/', '/charts/cpi-inflation-by-state/', '/states/tamil-nadu/', '/states/', '/ai-in-india/']) {
     await page.goto(path)
+    if (path === '/ai-in-india/') {
+      const frame = page.locator('#github-project-tags')
+      await frame.getByRole('tab', { name: 'Table' }).click()
+      await expect(frame.getByRole('columnheader').last()).toHaveText('US 2026 Q2')
+    }
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(over, path).toBeLessThanOrEqual(0)
   }

@@ -2,12 +2,14 @@
 /** The topic rail: parts on this page, the state comparison, and short notes. */
 import StateSelect from '../StateSelect.astro'
 import type { Topic } from '~/content/types'
-import { partId } from '~/content'
+import { chartsIn, partId } from '~/content'
+import { placesOf } from '~/lib/metadata'
 
 interface Props {
   topic: Topic
 }
 const { topic } = Astro.props
+const hasStates = topic.parts.some(part => part.blocks.flatMap(chartsIn).some(chart => placesOf(chart).length > 0))
 ---
 
 <aside class="rail" aria-label="On this page">
@@ -18,12 +20,12 @@ const { topic } = Astro.props
       <li><a href="#about-the-data">About the data</a></li>
     </ol>
   </div>
-  <div class="block">
+  {hasStates && <div class="block">
     <h2 class="label muted">Your state</h2>
     <StateSelect label="Choose a state" />
     <p class="on" data-state-on hidden></p>
     <a class="page-link" data-state-only data-state-link hidden href="/states/">All figures for <span data-state-name></span></a>
-  </div>
+  </div>}
   {topic.rail?.map((n) => (
     <div class="block note">
       <h2 class="label muted">{n.title}</h2>
@@ -118,10 +120,11 @@ const { topic } = Astro.props
   }
   @media (max-width: 720px) {
     /* Phones scroll the parts in order; the list would push the first chart down a screen. */
+    .rail:has(.contents:only-child),
     .contents {
       display: none;
     }
-    /* The state picker is the only block before Part 1: no rule over it. */
+    /* No rule over the first visible block. */
     .contents + .block {
       padding-top: 0;
       border-top: 0;

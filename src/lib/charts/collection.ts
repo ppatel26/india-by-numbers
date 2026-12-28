@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import type { Chart } from '~/content/types'
 import study from '../../../pipeline/editorial/iris/collection.json'
+import { ai } from './ai-review'
 import { categories } from './categories-review'
 import type { Decision } from './decision'
 import { renderDots } from './dots'
@@ -25,7 +26,7 @@ const licensed = [
 
 const entries = new Map([...study, ...licensed].map(item => [item.slug, item]))
 export const decisions: Record<string, Decision> = {
-  ...categories, ...groups, ...history, ...paired, ...placesReview, ...scatters, ...series, ...shares, ...surveys, ...trends,
+  ...ai, ...categories, ...groups, ...history, ...paired, ...placesReview, ...scatters, ...series, ...shares, ...surveys, ...trends,
   '133': {
     question: 'Does working electricity mean schools are connected to the internet?',
     title: 'West Bengal schools: 20% had internet, 97% had working electricity',

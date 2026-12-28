@@ -158,6 +158,10 @@ export function timeTicks(pts: readonly Point[], x: (t: number) => number, max: 
       })
   }
   if (t1 - t0 < 3) {
+    // A sparse row of month names can repeat the same month without its year.
+    if (max === 2 && pts.length > 1 && pts.every(p => /^[A-Z][a-z]{2} \d{4}$/.test(p.label))) {
+      return [pts[0]!, pts.at(-1)!].map(p => ({ x: x(p.t), label: p.label }))
+    }
     // Under three years: month ticks, a whole number of quarters apart where possible, with the
     // year on the first tick and on each January.
     const raw = Math.max(1, Math.ceil(pts.length / max))

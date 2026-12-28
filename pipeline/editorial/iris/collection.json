@@ -3044,5 +3044,361 @@
       19,
       27
     ]
+  },
+  {
+    "id": "225",
+    "slug": "github-ai-contributors",
+    "sha256": "6a7139a27b1dc6dea6c7846a4639d7e728265414295ce264c9e22afcb25eea2d",
+    "verdict": "annotate",
+    "finding": "India passed the US in developer count for machine learning, but not for language models",
+    "evidence": "Machine learning: India trailed 2,828 to 3,838 in Q4 2025, then led 5,326 to 4,766 and 8,996 to 5,851. The US led on llm in all 13 common quarters. Its lead grew from 1,589 to 4,172 in the last year.",
+    "reason": "Quarterly counts cannot locate a crossover within a quarter. Name the first quarter with a lead and keep the other tag visible on the same scale.",
+    "rows": [11, 12, 13, 24, 25, 26, 35, 39, 48, 52]
+  },
+  {
+    "id": "226",
+    "slug": "github-ai-agents",
+    "sha256": "22224c726f9e4cfc5b48c6a52673aa2abfab411138358e3a054b0b0bd7a7f980",
+    "verdict": "annotate",
+    "finding": "The US lead on AI agent projects grew to 4,209 contributors",
+    "evidence": "The US lead grew from 160 − 118 = 42 in Q1 2025 to 7,464 − 3,255 = 4,209 in Q2 2026. India nearly doubled from 1,628 in Q1 2026.",
+    "reason": "The gap briefly narrowed in Q3 2025. Contributors to tagged projects need not have deployed an agent.",
+    "rows": [1, 5, 6, 7, 11, 12]
+  },
+  {
+    "id": "227",
+    "slug": "generative-ai-use",
+    "sha256": "da76b447ef8240b81571b1fa23f9cdf7c149f4e829c7af6d1843699c448b94d6",
+    "verdict": "rethink",
+    "finding": "India was 3.1 percentage points above the median in Q2",
+    "evidence": "India: 18.5% minus 15.4% in Q2. In Q1 the difference was 17.6% minus 14.8%. Each median is the 74th of 147 estimates.",
+    "reason": "Use all economies for the benchmark. The eight examples are not a global ranking and the median is not a population share worldwide.",
+    "rows": [2, 9, 10, 11, 12, 18]
+  },
+  {
+    "id": "228",
+    "slug": "ai-research-share",
+    "sha256": "52d4d38074e9333b955e40e1b75c3c99f1c054cf594c111b1a8462f1c6eae0b8",
+    "verdict": "annotate",
+    "finding": "AI’s share of Indian research more than doubled",
+    "evidence": "1,273 of 84,954 works in 2010 (1.50%), 20,519 of 535,406 in 2025 (3.83%). The 2025 share also exceeds twice the 2011 or 2012 share.",
+    "reason": "Indian affiliation defines the denominator. This is neither India’s share of world AI research nor a count of researchers.",
+    "rows": [1, 2, 3, 11, 16]
+  },
+  {
+    "id": "229", "slug": "indiaai-project-approvals",
+    "sha256": "7b4b945351e9b79049be9ebac2cc4c2436566a8c16b229b7dec9f570bc732eb8",
+    "verdict": "annotate", "finding": "Government entities led with 78 of 190 projects. The two startup-related categories together came within two projects of that count",
+    "evidence": "78 + 46 + 30 + 27 + 5 + 4 = 190. Government share: 78 / 190 = 41.1%. Startups & MSMEs plus early-stage startups: 46 + 30 = 76.",
+    "reason": "The largest category did not have a majority. The other five categories had 112 projects.",
+    "rows": [1, 2, 3, 4, 5, 6]
+  },
+  {
+    "id": "230",
+    "slug": "github-pytorch-tensorflow",
+    "sha256": "be2a53232db455dcdf7c601ef8128c206571d019154e32bf8e5fcac1d48bd656",
+    "verdict": "rethink",
+    "finding": "India led on TensorFlow and the US on PyTorch in Q2 2026",
+    "evidence": "TensorFlow: 1,113 − 537 = 576. PyTorch: 2,183 − 1,740 = 443. The US led on PyTorch in all 26 quarters.",
+    "reason": "India trailed by one on TensorFlow in Q4 2025. Do not infer a permanent lead or contributions to the core libraries.",
+    "rows": [24, 25, 26, 50, 51, 52, 78, 104]
+  },
+  {
+    "id": "231",
+    "slug": "wikipedia-pageviews-from-india",
+    "sha256": "b0e6bf12984072c3347f778ea78c5424d38b9d8f76ec21d9c5e381a914527e33",
+    "verdict": "rethink",
+    "finding": "Four Wikipedia editions went from growth in April 2024 to ten months below the previous year",
+    "evidence": "All 40 year-on-year comparisons from May 2024 through February 2025 fell. Over those ten months Hindi lost 44.6%, Tamil 29.7%, Marathi 23.5% and English 18.8% compared with the previous year.",
+    "reason": "Only 35 of the 40 fell against two years earlier. Break the paths at the March 2025 and June 2026 bot changes. Traffic cannot establish substitution by AI.",
+    "rows": [16, 17, 26, 28, 29, 38, 75, 76, 85, 87, 88, 97, 134, 135, 144, 146, 147, 156, 193, 194, 203, 205, 206, 215]
+  },
+  {
+    "id": "232",
+    "slug": "ai-use-at-work",
+    "sha256": "03b59960c56ea8928d221b9404bb466666f1cf0ba246b29846b571c24dc17319",
+    "verdict": "rethink",
+    "finding": "US estimates exceeded India’s by about 19 to 20 points on both measures",
+    "evidence": "AI use: 42.68 − 23.36 = 19.32 percentage points. Payment: 23.051 − 3.524 = 19.527 points. Both percentages refer to all covered firms.",
+    "reason": "The surveys ran in different months. No standard errors establish that the gaps differ.",
+    "rows": [1, 2, 3, 4]
+  },
+  {
+    "id": "233",
+    "slug": "ai-policy-priorities",
+    "sha256": "cbbf125cce5253f03aa1ac9dc0d5c70ca9adc20c5f989e1ca69d64bc355960ee",
+    "verdict": "annotate",
+    "finding": "Firms differed most on graduate skills",
+    "evidence": "57.4% in India against 23.8% in the US, a gap of 33.6 points. Infrastructure led in India (71.7%) and training in the US (56.8%).",
+    "reason": "Multiple responses were possible. Stated preferences cannot predict policy effects.",
+    "rows": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  },
+  {
+    "id": "234",
+    "slug": "it-services-staff-and-revenue",
+    "sha256": "c34b58ed3ff692ab52d5bb17b8b6b16b4c420f370739003b7885fbe647c80949",
+    "verdict": "annotate",
+    "finding": "Revenue grew every year and staff fell twice",
+    "evidence": "Revenue growth stayed positive in all six years. Worldwide staff fell 4.24% in 2023–24 and 0.45% in 2025–26, while revenue rose 1.96% and 2.04%.",
+    "reason": "Nominal dollars and staff at year end measure different things. The figures cannot identify AI displacement or hiring in India.",
+    "rows": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  },
+  {
+    "id": "235",
+    "slug": "india-share-of-world-ai-research",
+    "sha256": "3e3addae3b3ff82ed5b269645f1e6bb29ff0d4084141e7a605f96eb238cbf09c",
+    "verdict": "annotate",
+    "finding": "India’s share of AI works reached 10.47% in 2025, compared with 6.42% across all fields",
+    "evidence": "Among works with a recorded country, India accounted for 20,519 of 195,917 AI works and 535,406 of 8,339,039 works overall in 2025. The gap grew from 0.45 points in 2010 to 4.05 in 2025.",
+    "reason": "Use the same country coverage for both shares. Label 2020 as a second comparison. OpenAlex can revise earlier years as it adds records.",
+    "rows": [1, 11, 16, 17, 27, 32]
+  },
+  {
+    "id": "236", "slug": "github-project-tags",
+    "sha256": "d6f689aca0ac02e7d981104f2d997b3675a1b92ae79b2b6bfc816f9a64a8ebbc",
+    "verdict": "rethink", "finding": "India went from leading on three tags to leading on ten",
+    "evidence": "Pair the 17 tags by country in each 34-row quarter. India led on 3, 7, 3, 8 and 10 respectively. The US still led on AI agents, 7,464 to 3,255.",
+    "reason": "A final ranking hides the reversals. Tags overlap and include general software projects. They cannot measure total AI employment.",
+    "rows": [1, 34, 35, 68, 69, 102, 103, 136, 137, 154, 170]
+  },
+  {
+    "id": "237", "slug": "github-rag-and-mcp",
+    "sha256": "dbcdedd58525d0c16b05c96e51cc0604947ca3ac64c604031dceca72b36bf944",
+    "verdict": "annotate", "finding": "India caught up on RAG but the US pulled further ahead on MCP",
+    "evidence": "In the last year RAG went from 570 against 680 to 3,625 against 3,073. The MCP gap grew from 680 to 4,717 contributors.",
+    "reason": "RAG changed hands three times. Leave the earlier unpublished counts blank.",
+    "rows": [6, 10, 17, 21, 22, 26, 28, 32]
+  },
+  {
+    "id": "238", "slug": "github-langchain-and-ollama",
+    "sha256": "ee6de276e697ba92e54b52d78615f3500e1b1f334e8665fe3c4ad704f403f337",
+    "verdict": "annotate", "finding": "India led for eight quarters on LangChain after trailing for four",
+    "evidence": "India went from 330 against 357 in Q2 2024 to 367 against 353 the next quarter. The US led all seven Ollama pairs.",
+    "reason": "Starting both panels when all four series exist hides the crossover. Earlier missing figures are unknown.",
+    "rows": [4, 5, 12, 17, 18, 25, 32, 41]
+  },
+  {
+    "id": "239", "slug": "github-language-and-vision",
+    "sha256": "2684ea77d5b8bb73ee0dcf3ff9cb6cbdcc36c3fddad2336af9b2c23a93d24615",
+    "verdict": "annotate", "finding": "India overtook the US on three tags in different quarters",
+    "evidence": "NLP first crossed in Q2 2025, computer vision in Q1 2026 and deep learning in Q2 2026. The last of these is only one quarter ahead.",
+    "reason": "Six lines on one axis obscure the order. A developer working on one image project can appear under several tags.",
+    "rows": [22, 26, 48, 52, 77, 78, 103, 104, 129, 130, 155, 156]
+  },
+  {
+    "id": "240", "slug": "github-coding-assistants",
+    "sha256": "fb5e5f3d282826acd17b792a86d4d8a56afc03f00129a54205b5ab407da36db1",
+    "verdict": "rethink", "finding": "India gained relative to the US on three of four comparable coding tool tags, but the absolute US lead widened on all four",
+    "evidence": "On Claude Code India rose from 621 to 1,785 and the US from 3,030 to 6,990. The gap grew from 2,409 to 5,205. Codex fell from 19.7 to 17.7 Indian contributors per 100 in the US.",
+    "reason": "Only one quarter has all ten counts. A tag can name a tool without the contributor having used it.",
+    "rows": [1, 2, 5, 6, 7, 8, 10, 11, 12, 13, 17, 18, 19, 20, 26, 27, 28, 29, 30]
+  },
+  {
+    "id": "241", "slug": "github-programming-languages",
+    "sha256": "7b7ee3f8f11286846a5ae2f2c4b85671daa462e3d25a72edcf4a64049e0d1f5c",
+    "verdict": "rethink", "finding": "India went from behind on all six languages to ahead on four",
+    "evidence": "In Q1 2020 all six ratios were below one. By Q2 2026 only C++ (140,922 to 153,701) and Rust (25,190 to 80,472) remained below one.",
+    "reason": "Separate scales hide the size difference between languages. Public projects can contain several languages and a change need not touch the named language.",
+    "rows": [1, 26, 52, 78, 104, 130, 156, 182, 208, 234, 260, 286, 312]
+  },
+  {
+    "id": "242", "slug": "github-india-us-activity",
+    "sha256": "571e2d8d08c37c4666274854663990eb0b76df9dff4ecf25d9c94b114833398a",
+    "verdict": "annotate", "finding": "GitHub uploads came close to parity before the gap widened again",
+    "evidence": "India had 98.2 pushes per 100 US pushes in Q3 2025 and 71.5 in Q2 2026, while repositories rose from 84.0 to 92.0.",
+    "reason": "The upload ratio fell even though the Indian count rose. Distinguish quarterly activity from accumulated accounts and repositories.",
+    "rows": [23, 26, 52, 75, 78, 104]
+  },
+  {
+    "id": "243", "slug": "ai-and-computer-vision-research",
+    "sha256": "ec370f63ac842913c206b6982893dfb6ca0863959f836afdaa1f2e24be57be4c",
+    "verdict": "annotate", "finding": "AI passed computer vision in 2023 and widened the gap",
+    "evidence": "AI trailed by 408 works in 2022, led 12,040 to 11,820 in 2023 and reached 20,519 against 16,714 in 2025.",
+    "reason": "OpenAlex assigns one primary subfield. Works classified under computer vision can also use AI.",
+    "rows": [13, 14, 16, 29, 30, 32, 48, 64]
+  },
+  {
+    "id": "244", "slug": "ai-research-access-and-collaboration",
+    "sha256": "a60e57996ce43ba45d92594c74a872e0a790512de9e3d7f953ef4bc6db6f72f8",
+    "verdict": "annotate", "finding": "Open access was more common than international affiliation",
+    "evidence": "Of 20,519 AI works in 2025, 8,204 were open and 3,655 listed several countries. The open share was higher in 2019 at 41.54%.",
+    "reason": "The groups overlap. A single author can have multiple affiliations. Open access refers to availability at the time of the query.",
+    "rows": [1, 10, 16, 17, 32]
+  },
+  {
+    "id": "245", "slug": "ai-research-title-searches",
+    "sha256": "864f41d2fdf08294075e203bdca42f3ece7eb8bbc5ce4886f17b7b044ad91c5e",
+    "verdict": "annotate", "finding": "Large language models rose quickly but still trailed robotics and reinforcement learning",
+    "evidence": "The title search rose from 3 in 2022 to 117, 429 and 842. Robotics reached 2,365 and reinforcement learning 1,545.",
+    "reason": "Phrases match word variants across fields. Search results overlap and do not measure the entire field.",
+    "rows": [5, 10, 12, 13, 14, 15, 20, 25]
+  },
+  {
+    "id": "246", "slug": "indian-language-model-repositories",
+    "sha256": "58865f4d5ea4c4426e12381b46372dc9c43907837015e7390c16739ab3c01aca",
+    "verdict": "annotate", "finding": "AI4Bharat’s public listings include both model and dataset repositories",
+    "evidence": "Of the repositories still public in December, 145 AI4Bharat models, 86 AI4Bharat datasets and 14 Sarvam AI model listings had creation dates through September.",
+    "reason": "These are surviving listings at two organisations, not counts of unique models or historical public inventories.",
+    "rows": [10, 11, 19, 38, 57]
+  },
+  {
+    "id": "247", "slug": "it-staff-by-company",
+    "sha256": "82bbe33f558226dd95e1231ef41aea5d91368c3226e6c509e661a5a905da2f51",
+    "verdict": "rethink", "finding": "The five companies lost 6,981 staff overall even as three grew",
+    "evidence": "TCS fell by 23,460 and Tech Mahindra by 1,108. Wipro, Infosys and HCLTech added 8,810, 5,016 and 3,761 respectively. Four firms shrank in 2023–24.",
+    "reason": "The 2021–22 expansion compresses the recent changes. Keep all six years with exact figures. Worldwide changes are not layoffs in India.",
+    "rows": [4, 6, 10, 12, 16, 18, 22, 24, 28, 30]
+  },
+  {
+    "id": "248", "slug": "computer-science-and-related-fields",
+    "sha256": "53f614605309b44744727a79795fc46ce16afba7f0a4b5d44f34314b11ab5911",
+    "verdict": "annotate", "finding": "Computer science and neuroscience both grew about ninefold from different bases",
+    "evidence": "Computer science rose from 7,744 to 72,547 works, neuroscience from 530 to 4,611 and mathematics from 1,529 to 9,600. Mathematics led relative growth through 2020.",
+    "reason": "Compare primary fields only. AI publications are part of computer science. Volume does not measure research quality.",
+    "rows": [1, 16, 17, 32, 33, 48]
+  },
+  {
+    "id": "249", "slug": "github-generative-ai-projects",
+    "sha256": "d79ac29409b4d890894618bc088231625d8f0cc3fed629599361963eaaaadde4",
+    "verdict": "annotate", "finding": "India led on all three tags in Q3 2025 and Q2 2026",
+    "evidence": "Each country led in 12 of 25 paired chatbot quarters, with one tie. Transformers ended at 645 to 460 after India trailed 295 to 320.",
+    "reason": "Only eight quarters have all six counts. Keep the longer paths and compare countries only where both have observations.",
+    "rows": [8, 11, 20, 23, 45, 48, 71, 74, 79, 81, 82, 96, 98, 99]
+  },
+  {
+    "id": "250", "slug": "github-docker-and-automation",
+    "sha256": "2a9b2c6224e21caacdd345a541eec2352cbc620b622e9222c6dec5a1551b9d33",
+    "verdict": "annotate", "finding": "The US remained ahead on Docker and automation for 26 quarters",
+    "evidence": "The Docker gap fell from 1,824 in Q1 2020 to 180 in Q2 2026. The automation gap instead grew from 348 to 785.",
+    "reason": "Both tags extend beyond AI and can overlap with it. They provide context, not an independent control group.",
+    "rows": [1, 26, 27, 52, 53, 78, 79, 104]
+  },
+  {
+    "id": "251", "slug": "claude-use-by-purpose",
+    "sha256": "7db204f2d2e20d12ede149b3b82e7c53180fbbdfbbd506bc7afb6917742d95fa",
+    "verdict": "annotate", "finding": "Work led in India at 48.63%. Personal use led in the US at 45.47% and showed the largest gap between countries",
+    "evidence": "Personal use: 45.47% in the US − 30.40% in India = 15.07 percentage points. Each country’s three shares sum to 100%.",
+    "reason": "Work and coursework ran the other way. India led by 48.63 − 42.21 = 6.42 points and 20.97 − 12.32 = 8.65 points respectively.",
+    "rows": [1, 2, 3, 4, 5, 6]
+  },
+  {
+    "id": "252", "slug": "claude-request-topics",
+    "sha256": "726aa0fee1b6f0a985525b7498ca5088e1714265b9c61cba205b14e026be45f6",
+    "verdict": "rethink", "finding": "Among 20 listed topics, the US had the larger share for hobbies and lifestyle. India had the larger share for content creation and copywriting",
+    "evidence": "Hobbies: 12.87 − 5.06 = 7.81 percentage points in favour of the US. Content: 25.75 − 18.06 = 7.69 points in favour of India.",
+    "reason": "A large country gap does not mean a topic led the sample. Content ranked first even in the US, at 18.06% versus 12.87% for hobbies.",
+    "rows": [1, 19, 21, 39]
+  },
+  {
+    "id": "253", "slug": "claude-use-by-state",
+    "sha256": "a15edb3fff80d2927f15bc7cf4995d7ffdd5875dc68e55af39b95abf465ee4f9",
+    "verdict": "rethink", "finding": "The four largest shares fell just short of half. Uttar Pradesh took the cumulative share above half",
+    "evidence": "Maharashtra 18.56% + Karnataka 11.65% + Tamil Nadu 11.49% + Delhi 8.14% = 49.84%. Add Uttar Pradesh’s 7.88% to reach 57.72%.",
+    "reason": "Using the 24 published shares as the denominator would flip the result: 49.84 / 99.56 = 50.06%. The denominator is the whole Indian sample.",
+    "rows": [5, 12, 15, 20, 22]
+  },
+  {
+    "id": "254", "slug": "claude-task-automation",
+    "sha256": "907c105ba650bf74de56e4d4a659b497883e2a87d2478a4ef338a0a7390bb522",
+    "verdict": "annotate", "finding": "Business process and operations led at 71.38%. Education and learning had the lowest rate at 42.26%",
+    "evidence": "71.38 − 42.26 = 29.12 percentage points. Three of the seven groups exceeded 50% automation.",
+    "reason": "The group with the highest rate had the smallest eligible sample share, 5.04%. Content had the largest share, 25.75%, but only 45.61% automation.",
+    "rows": [1, 2, 3, 4, 5, 6, 7]
+  },
+  {
+    "id": "255", "slug": "indiaai-five-year-plan",
+    "sha256": "97449d1815d217e6bb1c0afd5362b86d004f2da1775260879e740ba6987bdd3c",
+    "verdict": "annotate", "finding": "Compute capacity exceeded foundation models and startup financing together by ₹649.49 crore",
+    "evidence": "In ₹ crore: 1,971.37 + 1,942.50 = 3,913.87. Compute: 4,563.36 − 3,913.87 = 649.49 more.",
+    "reason": "Compute still accounted for less than half of the eight allocations: 4,563.36 / 10,371.92 = 44.0%.",
+    "rows": [1, 2, 3, 4, 5, 6, 7, 8]
+  },
+  {
+    "id": "256", "slug": "indiaai-model-support",
+    "sha256": "e96b3c4dcd73fe362071b7e92eeabd3b184aafd85eae215ddc4f5d2c10d8d446",
+    "verdict": "rethink", "finding": "Bharatgen accounted for 48.2% of listed support. Computing made up 92.75% of support across all teams",
+    "evidence": "In ₹ crore: 990.92 + 67.60 = 1,058.52 for Bharatgen. Total: 2,035.15 computing + 159.14 other = 2,194.29. Bharatgen: 1,058.52 / 2,194.29 = 48.24%.",
+    "reason": "The other 11 teams together had more, ₹1,135.77 crore. Four teams had zero listed under other support, while Zenteiq had ₹41.30 crore there.",
+    "rows": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  },
+  {
+    "id": "257", "slug": "barriers-to-ai-use",
+    "sha256": "8ce6a1be4f1ec083c793c4527c56e3f13698897e2d9c7a68be3455668eeb614b",
+    "verdict": "rethink", "finding": "For non-users asked about starting AI use, cost led at 27.8%. For users asked about expansion, privacy or security led at 30.7%",
+    "evidence": "Within non-users, cost led restrictive laws by 27.8 − 17.8 = 10.0 points. Within users, privacy or security led lack of knowledge by 30.7 − 21.2 = 9.5 points.",
+    "reason": "Neither leader dominated both lists. Cost ranked fifth for expansion at 5.9%. Privacy or security ranked fourth for starting at 16.1%.",
+    "rows": [1, 2, 4, 8, 9, 12]
+  },
+  {
+    "id": "258", "slug": "jobs-exposed-to-ai",
+    "sha256": "c5dfac45326c42a9927f94b65cab02b2701f8f03e5b633a16f0c748cab7c8c5a",
+    "verdict": "rethink", "finding": "About 71% of highly exposed jobs had high potential for AI assistance. They accounted for 15.55% of all Indian jobs",
+    "evidence": "High exposure: 15.55% + 6.38% = 21.93% of all jobs. High complementarity within this group: 15.55 / 21.93 = 70.9%.",
+    "reason": "The other 29.1% of highly exposed jobs had low complementarity. Most jobs overall, 78.07%, had low exposure.",
+    "rows": [1, 2, 3]
+  },
+  {
+    "id": "259", "slug": "ai-sales-expectations",
+    "sha256": "fbf958ea34f0e669238a26a42a1b993fa45bf7b36692c044737dc7860d6249f0",
+    "verdict": "annotate", "finding": "The difference in expected three-year sales growth per worker was one percentage point larger in services than in manufacturing",
+    "evidence": "Fast minus slow: +3.3 points in services and +2.3 in manufacturing. Sector difference: 3.3 − 2.3 = 1.0 point.",
+    "reason": "Both estimates were positive. The reported overall estimate of +3.0 points differs from the equal-weight average of +2.8.",
+    "rows": [1, 2, 3]
+  },
+  {
+    "id": "260", "slug": "data-centre-capacity",
+    "sha256": "fde3afe76c5b55ae5421d39adc2c1bb4e28e81bc505141bef89074b658e0a4c8",
+    "verdict": "annotate", "finding": "Installed capacity rose from 375 MW to about 1,575 MW, roughly 4.2 times the starting level",
+    "evidence": "1,575 − 375 ≈ 1,200 MW. 1,575 / 375 ≈ 4.2, an increase of about 320%.",
+    "reason": "No intervening observation can test steady growth. A late jump and a gradual rise both fit these endpoints. Neither path is observed.",
+    "rows": [1, 2]
+  },
+  {
+    "id": "261", "slug": "data-centre-electricity",
+    "sha256": "0a5a51af4ce93a8b192a7dd836a6d4d29919323e6304c191cfc0fd8d5920a12a",
+    "verdict": "annotate", "finding": "In 2024, US data centres used about 20 times as much electricity as India’s. China’s used about 11 times as much",
+    "evidence": "Approximate totals in TWh: US 180 / India 9 ≈ 20. China 100 / India 9 ≈ 11.1.",
+    "reason": "The US-to-China comparison was much narrower: 180 / 100 ≈ 1.8, less than double.",
+    "rows": [1, 2, 3]
+  },
+  {
+    "id": "262", "slug": "computing-equipment-trade",
+    "sha256": "9e963d4f22ba3dea211c6990f574120aed6cdbf80fc7b0ed5fbb7bbfc05d020e",
+    "verdict": "rethink", "finding": "Data transmission and switching equipment led in all four years. It reached US$37.94 exported per US$100 imported in 2025",
+    "evidence": "Annual maxima for HS 851762: 21.41, 19.61, 27.35 and 37.94. The 2024 to 2025 change was +10.59 per US$100 imported.",
+    "reason": "The leader dipped in 2023. Computer processing units went the opposite way in 2025: 4.00 − 17.27 = −13.27 per US$100 imported.",
+    "rows": [5, 12, 15, 19, 22, 26]
+  },
+  {
+    "id": "263", "slug": "processing-units-and-network-equipment",
+    "sha256": "0454b1b0ac4227d4a31f8e024f1e50aecc0a752eeddc4d84469cdaa9e8741cad",
+    "verdict": "rethink", "finding": "In 2025, processing units first exceeded network equipment in import value within the four observed years. They stayed below it in exports",
+    "evidence": "Per US$100 of network equipment from 2024 to 2025, imports rose from 94.11 to 118.09 (+23.98). Exports fell from 59.43 to 12.46 (−46.97).",
+    "reason": "The export ratio had risen in both earlier intervals. Even its 2024 peak of 59.43 was below parity at 100.",
+    "rows": [1, 2, 3, 4, 5, 6, 7, 8]
+  },
+  {
+    "id": "264", "slug": "github-tag-benchmark",
+    "sha256": "39045b479749d1f960f5648f1383aac6ff8e6ca3826da93cfc7fdb3e9ae041cd",
+    "verdict": "annotate", "finding": "Most of the gap between the tag groups opened in Q2 2026",
+    "evidence": "The median India-to-US ratios started at 71.1 and 70.8 per 100. The gap rose from 0.3 to 45.6 points. The last quarter contributed 27.8 of the 45.3 points, or 61%.",
+    "reason": "The gap narrowed in Q4 2025. These are medians across overlapping tags, not ratios of national totals or separate AI and non-AI populations.",
+    "rows": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  },
+  {
+    "id": "265", "slug": "claude-chat-history",
+    "sha256": "ede32f475ed33a4acf31dcee6e4591164fbba92f51d7782f78406bac1125d2c0",
+    "verdict": "annotate", "finding": "Personal chats passed coursework in June 2025 and stayed ahead for ten months",
+    "evidence": "Personal minus coursework moved from −2.31 percentage points in May to +3.42 in June. Work led in all 22 months, falling below half only in March 2026.",
+    "reason": "Hourly samples measure shares, not users. Stop before the April 2026 change in sampling and classification inputs.",
+    "rows": [13, 21, 22, 34, 35, 44, 56, 57, 66]
+  },
+  {
+    "id": "266", "slug": "github-long-term-benchmark",
+    "sha256": "98711800725161cbcaeb65d7afa598ede6cbb78c7944a69e45ef4f38c1edc33e",
+    "verdict": "annotate", "finding": "The eight selected tags moved ahead of the other 90 after 22 quarters behind",
+    "evidence": "In Q2 2025 the two medians were 67.9 and 80.1. In Q2 2026 they were 142.1 and 121.0. Both exceeded 100 for the first time together.",
+    "reason": "The selected group also briefly led in Q2 2020. A continuous record favours established tags, so test the pattern separately with the newer tags included.",
+    "rows": [2, 3, 22, 24, 25, 26, 28, 29, 48, 50, 51, 52]
   }
 ]

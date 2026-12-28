@@ -51,6 +51,7 @@ export const placesOf = (chart: Chart): Place[] => {
 
 /** "36 states and UTs, and India": counted from the geography column of every row the chart reads. */
 export function geographyOf(p: Placed): string {
+  if (p.chart.geography) return p.chart.geography
   const n = placesOf(p.chart).length
   if (n === 0) return 'India'
   return `${n} states and UTs${geosOf(p.chart).has(INDIA) ? ', and India' : ''}`
@@ -146,7 +147,9 @@ export function answerOf(chart: Chart): string | undefined {
   if (now.length === 0) return undefined
   const suffix = ` (${now[0]!.pt.label}).`
   const values = now.map(({ s, pt }) => (now.length === 1 ? show(chart, pt, s).text : `${s.label} ${show(chart, pt, s).text}`))
-  return `${joinBudget(values, ', ', ANSWER_MAX - suffix.length)}${suffix}`
+  const panel = chart.kind !== 'area' && chart.panels?.find(p => now.every(l => p.series.includes(l.s.key)))
+  const prefix = panel && lasts.length > now.length ? `${panel.label}: ` : ''
+  return `${prefix}${joinBudget(values, ', ', ANSWER_MAX - suffix.length - prefix.length)}${suffix}`
 }
 
 /** Search description: the latest figures, then what the chart shows, capped for SERP snippets. */
@@ -182,7 +185,7 @@ export function structuredData(p: Placed, origin: string) {
         creator: [...new Set(chart.sources.map((s) => s.publisher))].map((name) => ({ '@type': 'Organization', name })),
         isBasedOn: chart.sources.map((s) => s.url),
         dateModified: checkedOf(chart),
-        spatialCoverage: { '@type': 'Place', name: 'India' },
+        spatialCoverage: { '@type': 'Place', name: chart.geography ?? 'India' },
         includedInDataCatalog: { '@type': 'DataCatalog', name: SITE.name, url: `${origin}/` },
         distribution: [
           ...files.map((f) => ({ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${origin}/data/${f}` })),

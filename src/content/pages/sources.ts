@@ -178,8 +178,9 @@ const PUBLISHERS: readonly Publisher[] = [
     short: 'PIB',
     logos: ['pib'],
     full: 'Press Information Bureau, Government of India',
-    topics: ['economy', 'health', 'elections', 'defence'],
+    topics: ['economy', 'health', 'elections', 'defence', 'ai-in-india'],
     dataSets: [
+      { name: 'IndiaAI Mission and data centres', detail: 'Allocations, project approvals, model support and installed power', rhythm: 'Parliamentary replies', match: /IndiaAI Mission|Installed data centre/ },
       { name: 'Industrial production, quick estimate', detail: 'For MoSPI', rhythm: 'Monthly', match: /IIP/ },
       { name: 'State election turnout', detail: 'For ECI', rhythm: 'After each phase of polling', match: /poll|turnout/i },
       { name: 'NFHS-5 anaemia by state', detail: 'A Lok Sabha reply of 17 Dec 2021', rhythm: 'One release', match: /NFHS-5/ },
@@ -258,9 +259,11 @@ const PUBLISHERS: readonly Publisher[] = [
   {
     short: 'World Bank',
     logos: [],
-    full: 'World Bank, Development Data Group',
-    topics: ['economy', 'jobs', 'population', 'health', 'science-and-technology', 'defence', 'climate'],
+    full: 'World Bank',
+    topics: ['economy', 'jobs', 'population', 'health', 'science-and-technology', 'defence', 'climate', 'ai-in-india'],
     dataSets: [
+      { name: 'South Asia Economic Update', detail: 'AI use, barriers, expectations and policies at formal firms', rhythm: 'October 2026', match: /Adopting AI for Growth/ },
+      { name: 'South Asia Development Update', detail: 'Occupational exposure to AI in India, figure 2.4C', rhythm: 'October 2025', match: /Jobs, AI, and Trade/ },
       {
         name: 'World Development Indicators',
         detail: 'Comparison charts for India, six other countries and the world: GDP per person at PPP, life expectancy and fertility (from UN WPP 2024), CO2 per person (from EDGAR), women\'s labour force participation (ILO modelled estimates), research spending and researchers (from the UNESCO Institute for Statistics), and armed forces as a share of the labour force (from IISS). One more chart counts scientific and technical journal articles from India (from NSF), which no Indian office counts',
@@ -268,8 +271,8 @@ const PUBLISHERS: readonly Publisher[] = [
         match: /World Development Indicators/,
       },
     ],
-    licence: 'CC BY 4.0 for the nine series we use, as each series\' metadata states. Some WDI series from other bodies carry other terms.',
-    access: ['WDI API (api.worldbank.org/v2), no key'],
+    licence: 'CC BY 4.0 for the nine WDI series we use. Some series from other bodies carry other terms. The South Asia Economic Update uses CC BY 3.0 IGO.',
+    access: ['WDI API (api.worldbank.org/v2), no key', 'South Asia Economic Update chart workbooks'],
     note: 'We use WDI to compare countries. For India alone we use the Indian publisher, except where no Indian office publishes the figure.',
     site: 'https://data.worldbank.org',
   },
@@ -439,6 +442,55 @@ const PUBLISHERS: readonly Publisher[] = [
     note: 'The page gives no date, so we mark its figures "Snapshot" and give the time we read it.',
     site: 'https://hajcommittee.gov.in',
   },
+  {
+    short: 'GitHub', full: 'GitHub', logos: [], topics: ['ai-in-india'],
+    dataSets: [{ name: 'Innovation Graph', detail: 'Contributors by tag and language, accounts, public repositories and uploads', rhythm: 'Quarterly', match: /Innovation Graph/ }],
+    licence: 'CC0 1.0 for the data.', access: ['CSV files on GitHub'], site: 'https://github.com/github/innovationgraph',
+    note: 'Repository owners choose the tags. A developer can appear under more than one tag.',
+  },
+  {
+    short: 'Hugging Face', full: 'Hugging Face', logos: [], topics: ['ai-in-india'],
+    dataSets: [{ name: 'Hugging Face Hub', detail: 'Public repositories from AI4Bharat and Sarvam AI by creation date', rhythm: 'Continuous', match: /Hub public repositories/ }],
+    licence: 'Repository terms vary. We count public listings only.', access: ['Hub API'], site: 'https://huggingface.co/',
+    note: 'A repository can contain a variant of an existing model. Deleted and private listings are absent.',
+  },
+  {
+    short: 'Microsoft', full: 'Microsoft AI Economy Institute', logos: [], topics: ['ai-in-india'],
+    dataSets: [{ name: 'AI Diffusion Report', detail: 'Estimated generative AI use among working-age people', rhythm: 'Quarterly in 2026', match: /AI Diffusion Report/ }],
+    licence: 'MIT licence, copyright 2026 Microsoft.', access: ['CSV files on GitHub'], site: 'https://github.com/microsoft/ai-diffusion-report',
+    note: 'Microsoft models use from device activity. It does not survey households.',
+  },
+  {
+    short: 'OpenAlex', full: 'OpenAlex, OurResearch', logos: [], topics: ['ai-in-india'],
+    dataSets: [{ name: 'Works', detail: 'Publications worldwide and with an Indian affiliation, all fields and AI', rhythm: 'Continuous', match: /Works (with an Indian affiliation|worldwide)/ }],
+    licence: 'CC0 1.0 for the data.', access: ['OpenAlex API'], site: 'https://openalex.org/',
+  },
+  {
+    short: 'Wikimedia', full: 'Wikimedia Foundation', logos: [], topics: ['ai-in-india'],
+    dataSets: [{ name: 'Pageview analytics', detail: 'Wikipedia pageviews from India by language edition', rhythm: 'Monthly', match: /Wikipedia pageviews|Wikimedia Traffic/ }],
+    licence: 'CC0 1.0 for the analytics data.', access: ['Wikimedia Analytics API'], site: 'https://stats.wikimedia.org/',
+    note: 'Wikimedia changed how it detects automated traffic in 2025 and 2026.',
+  },
+  {
+    short: 'FastNus', full: 'FastNus Group Research', logos: [], topics: ['ai-in-india'],
+    dataSets: [{ name: 'Indian IT hiring and headcount', detail: 'Revenue and worldwide staff of five Indian IT companies', rhythm: 'Annual totals', match: /Indian IT hiring/ }],
+    licence: 'CC BY 4.0. We calculated annual growth from the totals.', access: ['Company and combined CSV files'], site: 'https://fastnusgroup.com/research/indian-it-hiring-headcount/',
+  },
+  {
+    short: 'Anthropic', full: 'Anthropic', logos: [], topics: ['ai-in-india'],
+    dataSets: [{ name: 'Anthropic Economic Index', detail: 'Sampled Claude conversations by purpose, topic, interaction and location', rhythm: 'Monthly', match: /Anthropic Economic Index/ }],
+    licence: 'CC BY, release-2026-10 v1.0. We selected countries, states and request groups and shortened labels.', access: ['CSV on Hugging Face'], site: 'https://www.anthropic.com/economic-index',
+  },
+  {
+    short: 'UN Comtrade', full: 'United Nations Comtrade Database', logos: [], topics: ['ai-in-india'],
+    dataSets: [{ name: 'Equipment trade', detail: 'Indian exports and imports by product', rhythm: 'Annual', match: /Indian imports and exports/ }],
+    licence: 'UN Comtrade permits free visualisations. We publish ratios calculated by India by Numbers, not the underlying customs records.', access: ['Public data API'], site: 'https://comtradeplus.un.org/',
+  },
+  {
+    short: 'IEA', full: 'International Energy Agency', logos: [], topics: ['ai-in-india'],
+    dataSets: [{ name: 'Energy and AI', detail: 'Electricity used by data centres', rhythm: 'April 2025 report', match: /Energy and AI/ }],
+    licence: 'CC BY 4.0 for the country estimates on pages 57 and 58.', access: ['Report (PDF)'], site: 'https://www.iea.org/reports/energy-and-ai',
+  },
 ]
 
 const sources: SourcesPage = {
@@ -446,7 +498,7 @@ const sources: SourcesPage = {
   title: 'Sources',
   hindi: 'स्रोत',
   description: `The ${PUBLISHERS.length} publishers behind India by Numbers: what we take from each, how often it releases, and its terms.`,
-  checked: 'Page checked 16 Dec 2026',
+  checked: 'Page checked 28 Dec 2026',
   summary: {
     finding: `Two offices, MoSPI and ORGI, supply the data for most of the ${count.charts} charts. Some charts combine two publishers, so the bars add up to more than ${count.charts}.`,
     licence:
@@ -457,8 +509,8 @@ const sources: SourcesPage = {
   chart: {
     number: '1.1',
     title: 'Charts that use each publisher',
-    subtitle: 'Number of charts in release 1, by publisher, 16 Dec 2026',
-    note: "Note: Derived from each chart's source line. Six election charts use MoSPI tables of ECI data and count under MoSPI. Source: India by Numbers, chart register, 16 Dec 2026. Checked 16 Dec 2026.",
+    subtitle: 'Number of charts by publisher, 28 Dec 2026',
+    note: "Note: Derived from each chart's source line. Six election charts use MoSPI tables of ECI data and count under MoSPI. Source: India by Numbers, chart register, 28 Dec 2026. Checked 28 Dec 2026.",
   },
   publishers: {
     eyebrow: 'Publishers, by number of charts',

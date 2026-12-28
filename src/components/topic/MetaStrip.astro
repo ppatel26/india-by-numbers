@@ -17,7 +17,9 @@ const items = [`Updated ${formatDate(latestChecked(mine.map((c) => c.chart)))}`,
 <div class="strip">
   <div class="wrap row">
     <p class="label muted">{items.join(' · ')}</p>
-    <a href="/releases/">All releases</a>
+    {topic.inspiration ? (
+      <p class="credit">Visual story inspired by <a href={topic.inspiration.href} rel="external">{topic.inspiration.label}</a></p>
+    ) : <a href="/releases/">All releases</a>}
   </div>
 </div>
 
@@ -27,10 +29,19 @@ const items = [`Updated ${formatDate(latestChecked(mine.map((c) => c.chart)))}`,
   }
   .row {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
+    gap: 6px 16px;
     padding-block: 12px;
+  }
+  .credit {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .credit a {
+    display: inline-block;
+    white-space: normal;
   }
   a {
     font-size: 14px;

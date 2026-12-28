@@ -29,6 +29,7 @@ export const SYNONYMS: Record<string, string> = {
   agriculture: 'agriculture agricultural farm farms farmer farmers farming kisan किसान krishi कृषि kheti खेती crop crops land holding holdings loan loans debt moneylender moneylenders income nss',
   climate: 'monsoon rain rainfall temperature renewable solar coal power mausam मौसम jalvayu जलवायु',
   'religion-and-culture': 'religion language mother tongue hindu muslim census dharm धर्म bhasha भाषा',
+  'ai-in-india': 'artificial intelligence generative ai github machine learning llm developers agents microsoft openalex indiaai gpu pytorch tensorflow langchain ollama mcp rag nlp coding assistants sarvam ai4bharat hugging face wikipedia wikimedia ai adoption firms it services एआई कृत्रिम बुद्धिमत्ता',
 }
 
 const VITAL = 'crude birth rate cbr crude death rate cdr janm dar जन्म दर mrityu dar मृत्यु दर'

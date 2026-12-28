@@ -171,7 +171,7 @@ export function sheet(id: string, chart: Chart, rows: Rows, width: Width, stage:
       <div class="attribution"><span>${view.sourceLabel}: <strong>${view.source}</strong></span><span>Checked ${view.checked}</span></div>
       <div class="details"><span>${period}</span><span>${unit}</span>
         ${chart.status?.map(s => svg`<span class="status">${statusMark(s)}${s}</span>`)}</div>
-      <div class="credit"><strong>${SITE.name}</strong><span>/charts/${chart.slug}/ · CC BY 4.0</span></div>
+      <div class="credit"><strong>${SITE.name}</strong><span>/charts/${chart.slug}/ · Graphic: CC BY 4.0</span></div>
     </footer></article>`.html
   return { html, review: { ...review, headline: title } }
 }

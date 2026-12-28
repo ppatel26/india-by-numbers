@@ -75,7 +75,7 @@ function kindOf(c: Chart): string {
             <div>
               <h2 class="display name">{t.name}</h2>
               <p class="deva muted" lang="hi">{t.hindi}</p>
-              <p class="label count"><span style={`background:${pigments[t.slug].hex}`}></span>{page.row.charts(chartsOf(t.slug).length)}</p>
+              <p class="label count"><span style={`background:${pigments[t.slug].hex}`}></span>{t.inspiration && 'Visual story · '}{page.row.charts(chartsOf(t.slug).length)}</p>
               <a class="go" href={`/${t.slug}/`}>{page.row.go(t.name)}</a>
             </div>
             <div>

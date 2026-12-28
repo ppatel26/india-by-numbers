@@ -38,7 +38,7 @@ const topics: TopicsPage = {
   breadcrumb: 'Home / Topics',
   title: 'Topics',
   hindi: 'विषय',
-  description: `${count.topics} topics and ${count.charts} charts of India's official statistics, with the release behind each figure.`,
+  description: `${count.topics} topics and ${count.charts} charts about India, with the source behind each figure.`,
   counts: { topics: 'Topics', charts: 'Charts', states: 'States and UTs' },
   row: {
     questionsLabel: 'Questions it answers',
@@ -226,6 +226,20 @@ const topics: TopicsPage = {
       ],
       latest: { date: 'Census 2011', label: 'Latest full count. Tables C-01 and C-16.' },
       next: { date: 'Not announced', label: 'Census 2027 asks religion and mother tongue. No results date yet.' },
+    },
+    'ai-in-india': {
+      questions: [
+        'What do people in India ask Claude to do?',
+        'Which AI projects attract more contributors in India than in the US on GitHub?',
+        'How has Wikipedia traffic from India changed?',
+        'How many firms use AI and how many pay for it?',
+        'Did staffing keep pace with sales at five Indian IT companies?',
+        'What share of research with an Indian affiliation focuses on AI?',
+        'Where does the IndiaAI budget go?',
+        'How much electricity do data centres use?',
+      ],
+      latest: { date: 'Dec 2026', label: 'Anthropic Economic Index, October sample' },
+      next: { date: 'Not announced', label: 'GitHub publishes quarterly figures.' },
     },
   },
   comingLater: {

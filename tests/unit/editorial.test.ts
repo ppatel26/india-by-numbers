@@ -64,6 +64,92 @@ describe('editorial comparisons', () => {
     expect(ticks).toContain('2025-26')
   })
 
+  it.each(['wide', 'narrow'] as const)('identifies the GitHub crossover and the opposite ranking in the other panel at %s width', width => {
+    const plot = presentation(placed('github-ai-contributors').chart).plot(width).html
+    const labels = plot.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+    const [learning, models] = labels.split('Large language models')
+    for (const panel of [learning, models]) {
+      expect(panel).toContain('Q2 2023')
+      expect(panel).toContain('Q2 2026')
+    }
+    expect(learning).toContain('India 5,326 US 4,766')
+    expect(learning).toContain('India 8,996 US 5,851')
+    expect(models).toContain('US 10,386 India 6,214')
+  })
+
+  it.each(['wide', 'narrow'] as const)('keeps the reversals and exact country counts in the GitHub overview at %s width', width => {
+    const { chart, rows } = snapshot('github-project-tags')
+    expect(rows).toHaveLength(17 * 5 * 2)
+    const view = presentation(chart)
+    const text = view.plot(width).html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+    expect(text).toContain('India ahead 3 7 3 8 10')
+    const india = width === 'wide' ? 'India' : 'IN'
+    expect(text).toContain(`RAG US ${india} US ${india} ${india} 3,625 3,073`)
+    expect(text).toContain('Docker US US US US US 4,458 4,638')
+    if (chart.kind !== 'bars') throw new Error(chart.slug)
+    expect(() => presentation({ ...chart, series: chart.series.slice(2) })).toThrow(/data changed/)
+  })
+
+  it.each(['wide', 'narrow'] as const)('compares the same two groups of GitHub tags over five quarters at %s width', width => {
+    const { chart, rows } = snapshot('github-tag-benchmark')
+    const periods = ['2025-Q2', '2025-Q3', '2025-Q4', '2026-Q1', '2026-Q2']
+    for (const group of ['17 selected tags', '311 other tags']) {
+      expect(rows.filter(r => r.series === group).map(r => r.period)).toEqual(periods)
+    }
+    const text = presentation(chart).plot(width).html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+    expect(text).toContain('17 selected tags 130.4')
+    expect(text).toContain('311 other tags 84.8')
+  })
+
+  it.each(['wide', 'narrow'] as const)('distinguishes exposure to AI from human input within exposed jobs at %s width', width => {
+    const { chart } = snapshot('jobs-exposed-to-ai')
+    const text = presentation(chart).plot(width).html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+    expect(text).toContain('78.1% 21.9% Within high exposure 70.9% 29.1%')
+    expect(text).toContain('15.55% of all jobs 6.38% of all jobs')
+    if (chart.kind !== 'bars') throw new Error(chart.slug)
+    expect(() => presentation({ ...chart, series: [] })).toThrow(/data changed/)
+  })
+
+  it.each(['wide', 'narrow'] as const)('keeps computing support separate from other costs at %s width', width => {
+    const plot = presentation(placed('indiaai-model-support').chart).plot(width).html
+    const text = plot.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+    expect(text).toContain('BharatGen 9,909.2 676.0 Sarvam 2,467.2 0.0')
+    expect(text).toContain('Total 20,351.5 1,591.4')
+    expect(plot).toContain('data-alt="2,035.15"')
+  })
+
+  it('keeps the staff recovery between the two declines visible on phones', () => {
+    const view = presentation(placed('it-staff-by-company').chart)
+    const text = view.plot('narrow').html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+    expect(text).toContain('Combined +86,631 +273,377 +83,906')
+    expect(text).toContain('Combined -67,518 +11,278 -6,981')
+    expect(text).toContain('Wipro -22,867 -708 +8,810')
+  })
+
+  it.each(['wide', 'narrow'] as const)('preserves small reversals when tag histories start in different quarters at %s width', width => {
+    const plot = presentation(placed('github-generative-ai-projects').chart).plot(width).html
+    const text = plot.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+    expect(text).toContain('2025 Q3 +17 +286 +15 2025 Q4 -22 +114 -7')
+  })
+
+  it.each(['wide', 'narrow'] as const)('compares ten matched months before the first bot filter change at %s width', width => {
+    const { chart, rows } = snapshot('wikipedia-pageviews-from-india')
+    const plot = presentation(chart).plot(width).html
+    const labels = plot.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+    expect(labels).toContain('Hindi −44.6%')
+    expect(labels).toContain('English −18.8%')
+    for (const edition of ['Hindi', 'English', 'Tamil', 'Marathi']) {
+      const months = rows.filter(r => r.series === edition)
+      expect(months).toHaveLength(59)
+      expect(months.filter(r => r.status === 'Method break' && r.note?.includes('bot')).map(r => r.period)).toEqual(['2025-03', '2026-06'])
+      const annual = months.filter(r => r.period! >= '2024-04' && r.period! <= '2025-02').map(r => {
+        const prior = months.find(p => p.period === `${Number(r.period!.slice(0, 4)) - 1}${r.period!.slice(4)}`)!
+        return Number(r.value) < Number(prior.value)
+      })
+      expect(annual).toEqual([false, ...Array(10).fill(true)])
+    }
+  })
+
   it('refuses a fixed finding if the comparison switches to a different month', () => {
     const { chart } = placed('cpi-inflation-by-state')
     if (chart.kind !== 'states') throw new Error(chart.slug)

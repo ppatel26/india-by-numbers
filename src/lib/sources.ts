@@ -72,6 +72,15 @@ const PUBLISHER_RULES: readonly (readonly [RegExp, string])[] = [
   [/Vaishno Devi Shrine Board/, 'SMVDSB'],
   [/Economics and Statistics, Jammu and Kashmir/, 'DES J&K'],
   [/Haj Committee of India/, 'HCoI'],
+  [/^GitHub$/, 'GitHub'],
+  [/^Microsoft AI Economy Institute$/, 'Microsoft'],
+  [/^OpenAlex$/, 'OpenAlex'],
+  [/^Wikimedia Foundation$/, 'Wikimedia'],
+  [/^FastNus Group Research$/, 'FastNus'],
+  [/^Hugging Face$/, 'Hugging Face'],
+  [/^Anthropic$/, 'Anthropic'],
+  [/^International Energy Agency$/, 'IEA'],
+  [/^UN Comtrade$/, 'UN Comtrade'],
 ]
 
 /** The short name of the publisher on a source line, as the Sources page lists it. */

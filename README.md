@@ -2,20 +2,21 @@
 
 **[indiabynumbers.org](https://indiabynumbers.org)**: India's official statistics, checked and charted.
 
-The site covers sixteen topics: prices, the economy, trade, jobs, living standards, agriculture, population,
-health, education, science and technology, elections, crime and justice, defence, transport, climate, and religion and culture. It has 224 charts. It also has a profile for each of India's 28
+The site covers seventeen topics: prices, the economy, trade, jobs, living standards, agriculture, population,
+health, education, science and technology, elections, crime and justice, defence, transport, climate, religion and culture, and AI in India. It has 266 charts. It also has a profile for each of India's 28
 states and 8 union territories, beside the national figure. The site follows the example of
 [UK by Numbers](https://ukbynumbers.org/) and [Our World in Data](https://ourworldindata.org/).
 
 ## How the numbers are checked
 
-- Every value comes from a release by a government office: MoSPI, RBI, the Registrar General (Census
+- The official series come from government offices: MoSPI, RBI, the Registrar General (Census
   and SRS), IIPS for the NFHS, the Ministry of Education, the Election Commission, IMD, CEA, MNRE, the patent office
   (IP India) and others. Each topic folder in [`research/data/`](research/data/) has a README with the release, its
   date, the link and the checksum of the file we read.
-- Charts that compare India with other countries take every country, India included, from one
-  international series: the World Bank's World Development Indicators, or UN DESA for migrants.
-  For India alone, the site uses the Indian publisher.
+- Cross-country charts use one publisher for every country, India included.
+- The [AI in India visual story](research/data/ai-in-india/README.md) uses parliamentary replies,
+  World Bank studies, company accounts and data from Anthropic, GitHub, Microsoft, Wikimedia,
+  Hugging Face, OpenAlex, the IEA and UN Comtrade. It identifies each source separately.
 - The site prints the publisher's own digits. Each figure carries its period. Where it applies,
   the figure also carries a status word: Provisional, Projection, Survey estimate, Modelled
   estimate or Method break.
