@@ -42,6 +42,9 @@ function measure(chart: Chart, s: SeriesData): string {
 /** Keep raw precision for sorting and downloads. Round long decimal tails only for display. */
 function cell(chart: Chart, p: Point | undefined, s?: SeriesData): Cell {
   if (!p || p.y === null) return p?.note ? { ...none, note: p.note } : none
+  if (chart.slug === 'household-investments') {
+    return { shown: formatNumber(p.y, { multiply: 1e-5, decimals: 4 }), raw: p.raw }
+  }
   // The customs tables give the unit once. Four decimals in billions preserve tenths of a million.
   if (chart.slug === 'merchandise-exports-imports' || (chart.kind === 'dots' && chart.by === 'commodity')) {
     return { shown: formatNumber(p.y, { multiply: 1e-3, decimals: 4 }), raw: p.raw, note: p.note }
@@ -312,6 +315,60 @@ function sankeyTable(chart: Of<'sankey'>): TableModel {
 /** Derived display columns do not replace the published fields in the download. */
 export function displayTable(chart: Chart): TableModel {
   const table = tableOf(chart)
+  if ((chart.kind === 'bars' && chart.slug === 'digital-payments-by-system') || (chart.kind === 'line' && chart.slug === 'card-payments')) {
+    // Pair each count with the value for the same year or card type, even on narrow screens.
+    const pairs = chart.series.flatMap((s, count) => s.key.includes('volume') ? [{
+      label: s.label, count, value: chart.series.findIndex(v => v.key === s.key.replace('volume', 'value')),
+    }] : [])
+    const annual = chart.kind === 'bars'
+    if (annual) pairs.reverse()
+    return {
+      columns: annual ? ['System and year', 'Payments', '₹ trillion'] : ['Month and card', 'Payments', 'Value'],
+      rows: table.rows.flatMap(row => pairs.map(({ label, count, value }) => {
+        const amount = row.cells[value]!
+        // Five decimal places in trillions preserve every crore reported by RBI.
+        const shown = annual && !amount.empty ? formatNumber(Number(amount.raw), { multiply: 1e-5, decimals: 5 }) : amount.shown
+        return { key: `${row.key}-${label}`, head: `${row.head} · ${label}`, cells: [row.cells[count]!, { ...amount, shown }] }
+      })),
+    }
+  }
+  if (chart.kind === 'bars' && chart.slug === 'household-debt-by-interest-rate') {
+    return {
+      columns: ['Annual rate and lender', 'Rural', 'Urban'],
+      rows: table.rows.flatMap(row => chart.panels!.map(panel => ({
+        key: `${row.key}-${panel.label}`, head: `${row.head} · ${panel.label}`,
+        cells: panel.series.map(key => row.cells[chart.series.findIndex(s => s.key === key)]!),
+      }))),
+    }
+  }
+  if (chart.kind === 'line' && chart.slug === 'payments-per-card') {
+    const cards = chart.series.flatMap((s, count) => s.key.endsWith('-count') ? [{
+      name: s.label, count, rate: chart.series.findIndex(r => r.key === s.key.slice(0, -6)),
+    }] : [])
+    return {
+      columns: ['Month and type', 'Cards', 'Payments per card'],
+      rows: table.rows.flatMap(row => cards.map(({ name, count, rate }) => ({
+        key: `${row.key}-${name}`, head: `${row.head} · ${name}`, cells: [row.cells[count]!, row.cells[rate]!],
+      }))),
+    }
+  }
+  if (chart.kind === 'line' && chart.slug === 'accounts-and-payments-by-gender') {
+    // Keep each pair on screen together. The questions started in different survey rounds.
+    const measures = chart.series.flatMap((s, women) => s.key.startsWith('women-') ? [{
+      name: s.label.replace('Women: ', ''), women,
+      men: chart.series.findIndex(m => m.key === s.key.replace('women-', 'men-')),
+    }] : [])
+    return {
+      columns: ['Year and measure', 'Women', 'Men', 'Gap'],
+      rows: table.rows.flatMap(row => measures.flatMap(({ name, women, men }) => {
+        const a = row.cells[women]!, b = row.cells[men]!
+        if (a.empty && b.empty) return []
+        const gap = Number(b.raw) - Number(a.raw)
+        const difference = a.empty || b.empty ? none : { raw: String(gap), shown: formatNumber(gap, { signed: true, decimals: 1 }) }
+        return [{ key: `${row.key}-${name}`, head: `${row.head} · ${name}`, cells: [a, b, difference] }]
+      })),
+    }
+  }
   if (chart.kind !== 'table' || chart.slug !== 'mother-tongues-by-state') return table
   const groups = Map.groupBy(select(chart.data), r => r.geography)
   const population = new Map(select({ file: 'population/population-by-state-2011.csv', where: { series: 'population', period: '2011' } }).map(r => [r.geography, Number(r.value)]))

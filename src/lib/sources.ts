@@ -59,6 +59,7 @@ const PUBLISHER_RULES: readonly (readonly [RegExp, string])[] = [
   [/MoSPI|\bNSO\b/, 'MoSPI'],
   [/Ministry of Education/, 'MoE'],
   [/\bRBI\b/, 'RBI'],
+  [/\bBIS\b/, 'BIS'],
   [/Labour Bureau/, 'Labour Bureau'],
   [/\bIMF\b/, 'IMF'],
   [/\bSIPRI\b/, 'SIPRI'],

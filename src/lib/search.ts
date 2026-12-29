@@ -18,7 +18,7 @@ export const SYNONYMS: Record<string, string> = {
   trade: 'trade exports imports current account deficit remittances forex reserves foreign exchange gold balance of payments bop vyapar व्यापार niryat निर्यात aayat आयात',
   population: 'census people births deaths fertility tfr janasankhya जनसंख्या abadi आबादी',
   jobs: 'unemployment employment work labour plfs naukri नौकरी rozgar रोज़गार',
-  'living-standards': 'living standards spending consumption mpce hces food internet bank account water drinking cooking fuel lpg gini kharch खर्च jeevan star जीवन स्तर',
+  'living-standards': 'living standards spending consumption mpce hces food internet water drinking cooking fuel lpg gini kharch खर्च jeevan star जीवन स्तर',
   health: 'infant mortality imr life expectancy nfhs stunting maternal swasthya स्वास्थ्य',
   education: 'school literacy college enrolment udise aishe shiksha शिक्षा padhai',
   'science-and-technology': 'science technology research r&d innovation invention inventions patent patents patent office ip india intellectual property researchers journal articles startup startups vigyan विज्ञान takneek prodyogiki प्रौद्योगिकी avishkar आविष्कार',
@@ -30,6 +30,7 @@ export const SYNONYMS: Record<string, string> = {
   climate: 'monsoon rain rainfall temperature renewable solar coal power mausam मौसम jalvayu जलवायु',
   'religion-and-culture': 'religion language mother tongue hindu muslim census dharm धर्म bhasha भाषा',
   'ai-in-india': 'artificial intelligence generative ai github machine learning llm developers agents microsoft openalex indiaai gpu pytorch tensorflow langchain ollama mcp rag nlp coding assistants sarvam ai4bharat hugging face wikipedia wikimedia ai adoption firms it services एआई कृत्रिम बुद्धिमत्ता',
+  'household-finance': 'digital payments upi unified payments interface cash atm withdrawals debit credit cards qr codes bank account accounts transactions household savings borrowing debt loans deposits investments mutual funds financial assets liabilities rbi bis findex bhugtan भुगतान nakad नकद bachat बचत udhar उधार karz कर्ज़ कर्ज rin ऋण nivesh निवेश',
 }
 
 const VITAL = 'crude birth rate cbr crude death rate cdr janm dar जन्म दर mrityu dar मृत्यु दर'

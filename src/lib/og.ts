@@ -100,6 +100,18 @@ export function chartImage(p: Placed): Buffer {
   const view = presentation(chart)
   // Describe only the comparison that fits on the card, not the longer plot on the page.
   switch (chart.slug) {
+    case 'average-transaction-size':
+      view.subtitle = 'Difference between average card payments at current prices.'
+      view.period = 'Jan–Nov 2026'
+      break
+    case 'payment-qr-codes-and-terminals':
+      view.subtitle = 'Changes in the number of codes reported at month end. A shop can have several codes.'
+      view.unit = 'codes'
+      view.period = 'Sep 2020–Nov 2026'
+      break
+    case 'rural-urban-accounts-by-state':
+      view.subtitle = 'Adults aged 18 and over in India and two states. A positive gap means the urban estimate was higher.'
+      break
     case 'patent-applications-by-state':
       view.subtitle = 'Eight states with the most resident applications in FY 2024–25, by applicant address.'
       break

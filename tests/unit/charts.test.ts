@@ -186,6 +186,10 @@ describe('sortable table columns', () => {
     const years = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26']
     expect(payments.columns.slice(1)).toEqual(['Payments', 'Value'].flatMap(label => years.map(year => `${label}: ${year}`)))
     expect(payments.rows[0]!.cells[5]!.shown.text).toBe('241,616,886,000')
+    const systems = displayTable(chart('digital-payments-by-system'))
+    expect(systems.rows).toHaveLength(36)
+    expect(systems.columns.slice(1)).toEqual(['Payments', '₹ trillion'])
+    expect(systems.rows.find(r => r.head === 'IMPS · 2023-24')?.cells.map(c => c.shown.text)).toEqual(['6,005,335,000', '64.95652'])
   })
   it('withholds a zero-crash severity, gap and rank without losing the valid population rate', () => {
     const severity = tableOf(chart('road-accident-severity-by-state'))

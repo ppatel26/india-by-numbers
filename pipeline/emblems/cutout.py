@@ -24,6 +24,7 @@ FILES = {
     'crime-and-justice': 'tarazu', 'living-standards': 'tiffin', 'trade': 'uru', 'transport': 'cart', 'agriculture': 'hal',
     'science-and-technology': 'aryabhata', 'defence': 'dhal',
     'ai-in-india': 'shakti',
+    'household-finance': 'gullak',
 }
 # Backdrop-coloured parts of an object (the voter's violet ink, violet reflections) turn clear too;
 # every object sits on its own pigment, which shows through in the same colour.

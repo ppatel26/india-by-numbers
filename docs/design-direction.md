@@ -74,6 +74,7 @@ Topic pigments (hero ground, home and topics tiles, topic tag; never a data colo
 | Science and technology | banafsha (sweet violet) | #CF96E2 | ink 7.7:1 |
 | Defence | khaki (dust-dyed cloth) | #BBA97E | ink 7.7:1 |
 | AI in India | ratanjot (alkanet root) | #6A4475 | white 7.8:1 |
+| Household finance | anaar (pomegranate) | #760530 | white 11.4:1 |
 
 Kattha (added 25 Nov 2026) sits at OKLCH L 0.452, C 0.086, H 60, in the gap between lac (H 27) and mehendi (H 122). Its nearest pigment is mehendi (OKLab distance 0.092).
 
@@ -109,6 +110,7 @@ Made with Paper's image models: nano-banana-2-1 for objects, nano-banana-pro for
 | Science and technology | Aryabhata, India's first satellite (1975) | Silver |
 | Defence | Dhal, the round Indian shield | Silver |
 | AI in India | Processor package after [IIT Madras’s SHAKTI](https://shakti.org.in/tapeout.html) | Silver |
+| Household finance | Gullak, a savings pot | Silver |
 
 The SHAKTI model borrows the stepped lid of the RIMO package. Its broad pins stay visible at tile size.
 The original is a general-purpose processor. The emblem represents computing, not a specific AI accelerator.

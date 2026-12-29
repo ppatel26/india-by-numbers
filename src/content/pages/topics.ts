@@ -198,7 +198,7 @@ const topics: TopicsPage = {
         'How has that spending grown since 1999-00, after inflation?',
         'What share of spending goes on food?',
         'How many households cook with clean fuel and have an improved source of drinking water?',
-        'How many people use the internet, and how many adults have a bank account?',
+        'How does internet use differ between women and men?',
       ],
       latest: { date: '30 Jan 2025', label: 'HCES 2023-24 report, MoSPI' },
       next: { date: 'Not announced', label: 'No release date published.' },
@@ -240,6 +240,19 @@ const topics: TopicsPage = {
       ],
       latest: { date: 'Dec 2026', label: 'Anthropic Economic Index, October sample' },
       next: { date: 'Not announced', label: 'GitHub publishes quarterly figures.' },
+    },
+    'household-finance': {
+      questions: [
+        'Who makes or receives digital payments in India?',
+        'How does account ownership differ between villages and towns in each state?',
+        'How have UPI, cash withdrawals and card payments changed?',
+        'Who saves money and who borrows?',
+        'Where do households invest their money?',
+        'How much do households owe, and to whom?',
+        'Who could raise money for an emergency within 30 days?',
+      ],
+      latest: { date: '7 Dec 2026', label: 'Total credit statistics, India, BIS' },
+      next: { date: '15 Mar 2027', label: 'BIS total credit statistics' },
     },
   },
   comingLater: {

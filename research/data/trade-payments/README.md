@@ -1,8 +1,7 @@
 # Trade and payments
 
-Data for the Trade topic (`src/content/topics/trade.ts`) and the Digital payments part of the
-Economy topic, both on the site since 25 Nov 2026. "Proposed charts" at the end gives the
-recommendation they were built from.
+Data for Trade and the payments sections of Household finance. "Proposed charts"
+at the end records the original recommendation, before we moved payments from Economy.
 
 All values come from the Reserve Bank of India (RBI). We read the Handbook on 25 Nov 2026
 and updated the payments data on 29 Dec 2026.
@@ -67,7 +66,7 @@ Proposed: on the site, all of these take the `Provisional` status word.
 ```sh
 pipeline/trade-payments/fetch_handbook.sh                      # Handbook tables and RBI policy page
 python3 -I pipeline/trade-payments/fetch_psi.py                # 66 PSI releases
-python3 -I pipeline/trade-payments/build_trade_payments.py     # ten CSVs; stops if a check fails
+python3 -I pipeline/trade-payments/build_trade_payments.py     # eleven CSVs; stops if a check fails
 ```
 
 Every fetch appends file, URL, sha256 and UTC time to `raw/trade-payments/_log.tsv`.
@@ -174,6 +173,15 @@ A "-" in the table gives an empty value.
   based" and "Others". The Handbook note on Table 58 says card data "pertains to Scheduled
   Commercial Banks (excluding Regional Rural Banks) and Payment Banks only".
 - Cash withdrawal at ATMs is not a payment. It is in the file for a comparison with cash.
+
+### `payment-ratios.csv` (468 rows)
+
+For each of 78 months, match provisional domestic counts and values by item and month.
+For UPI, ATM withdrawals, credit cards and debit cards, multiply value in ₹ crore by 100
+and divide by volume in lakh to get the mean rupees per transaction, rounded to paise.
+For each card type, divide monthly payments in lakh by cards outstanding in lakh at
+month end. Keep four decimal places. The denominator includes inactive cards. Neither
+ratio measures how much an individual spent. Card payments exclude withdrawals.
 
 ### `payments-annual.csv` (216 rows)
 

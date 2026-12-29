@@ -75,6 +75,10 @@ const tiles: Readonly<Record<TopicSlug, Tile>> = {
     questions: ['Who builds AI on GitHub?', 'How many people use generative AI?'],
     figure: { chart: 'generative-ai-use', series: 'q2', x: 'India', label: 'Microsoft estimate of generative AI use among working-age people' },
   },
+  'household-finance': {
+    questions: ['Who pays digitally?', 'Who saves money and who borrows?'],
+    figure: { chart: 'accounts-and-digital-payments', series: 'g20_any', label: 'Made or received a digital payment, ages 15+' },
+  },
 }
 
 export default tiles

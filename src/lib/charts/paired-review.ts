@@ -37,12 +37,13 @@ interface Comparison {
 }
 
 /** The last two columns define the difference. Earlier columns are context, not a longer baseline. */
-function changes({ columns, focus, fallsFirst, gap, bySex }: Comparison): Decision['plot'] {
-  return (chart, width) => {
+export function changes({ columns, focus, fallsFirst, gap, bySex }: Comparison): Decision['plot'] {
+  return (chart, width, social) => {
     const { keys, name, get, value } = observations(chart)
     const narrow = width === 'narrow'
     const w = WIDTH[width]
     const places = keys.has(INDIA)
+    const national = places ? INDIA : 'all'
     const groups = bySex ? ['Women', 'Men'] : ['']
     const labels = columns.map(key => get(bySex ? `women-${key}` : key).label.replace('Women, ', '').replace('-', '–'))
     // Table 4.4 prints rounded shares alongside the underlying death counts.
@@ -75,7 +76,7 @@ function changes({ columns, focus, fallsFirst, gap, bySex }: Comparison): Decisi
       const delta = pairs[0]!.delta
       const rank = delta == null ? -Infinity : fallsFirst ? -delta : delta
       return { key, pairs, rank }
-    }).sort((a, b) => Number(b.key === INDIA) - Number(a.key === INDIA) || b.rank - a.rank || name(a.key).localeCompare(name(b.key)))
+    }).sort((a, b) => Number(b.key === national) - Number(a.key === national) || b.rank - a.rank || name(a.key).localeCompare(name(b.key)))
 
     const deltas = rows.flatMap(r => r.pairs.map(p => p.delta ?? 0))
     const diverging = Math.min(...deltas) < 0 && Math.max(...deltas) > 0
@@ -87,18 +88,20 @@ function changes({ columns, focus, fallsFirst, gap, bySex }: Comparison): Decisi
     const stacked = narrow && points
     let top = stacked ? 42 : 26
     const head = svg`<g font-weight="600" text-anchor="end">
-      <text text-anchor="start" y="${top - 9}">${places ? 'State or UT' : 'Road user'}</text>
+      <text text-anchor="start" y="${top - 9}">${!places && chart.kind === 'dots' ? chart.rowHead : 'State or UT'}</text>
       ${labels.map((label, i) => svg`<text x="${at(i)}" y="${top - 9}">${label}</text>`)}
       <text x="${w - 2}" y="17">${measure}${points && !narrow ? ' (percentage points)' : ''}</text>${stacked && svg`
       <text x="${w - 2}" y="33">in points</text>`}
       <path d="M0 ${top}H${w}" stroke="var(--rule)"/></g>`
-    const marks = rows.map(({ key, pairs }) => {
+    const visible = social && (chart.slug === 'rural-urban-accounts-by-state' || chart.slug === 'emergency-money')
+      ? rows.filter(r => r.key === national || focus.includes(r.key)) : rows
+    const marks = visible.map(({ key, pairs }) => {
       const lines = wrapLines(name(key), narrow ? 14 : 31, Infinity)
       const step = bySex ? (narrow ? 36 : 28) : (narrow ? 40 : 32)
       const h = Math.max(step * pairs.length, lines.length * 17 + 10)
       const mid = top + h / 2
       top += h
-      const india = key === INDIA
+      const india = key === national
       const highlight = focus.includes(key)
       const label = lines.map((line, i) => svg`<text class="name" y="${mid + 5 + (i - (lines.length - 1) / 2) * 17}">${line}</text>`)
       return svg`<g class="row" font-weight="${india || highlight ? 600 : 400}"${attr('data-geo', places ? key : undefined)}>

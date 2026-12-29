@@ -1,0 +1,742 @@
+geography,period,group,group2,measure,value,unit,status
+india,2011,age_cat,age 25+,account_t_d,38.0260608145423,percent,estimate
+india,2011,age_cat,age 25+,fiaccount_t_d,38.0260608145423,percent,estimate
+india,2011,age_cat,age 25+,g20_any,,percent,not-available
+india,2011,age_cat,age 25+,g20_made,,percent,not-available
+india,2011,age_cat,age 25+,g20_received,,percent,not-available
+india,2011,age_cat,age 25+,merchant_pay,,percent,not-available
+india,2011,age_cat,age 25+,save_any_t_d,,percent,not-available
+india,2011,age_cat,age 25+,fin17a,12.8823908885188,percent,estimate
+india,2011,age_cat,age 25+,fin17a_17a1_d,12.8823908885188,percent,estimate
+india,2011,age_cat,age 25+,borrow_any_t_d,,percent,not-available
+india,2011,age_cat,age 25+,fin22a_22a1_22g_d,,percent,not-available
+india,2011,age_cat,age 25+,fin22a_22g,,percent,not-available
+india,2011,age_cat,age 25+,fin24aSD_ND,,percent,not-available
+india,2011,age_cat,ages 15-24,account_t_d,27.3008600228386,percent,estimate
+india,2011,age_cat,ages 15-24,fiaccount_t_d,27.3008600228386,percent,estimate
+india,2011,age_cat,ages 15-24,g20_any,,percent,not-available
+india,2011,age_cat,ages 15-24,g20_made,,percent,not-available
+india,2011,age_cat,ages 15-24,g20_received,,percent,not-available
+india,2011,age_cat,ages 15-24,merchant_pay,,percent,not-available
+india,2011,age_cat,ages 15-24,save_any_t_d,,percent,not-available
+india,2011,age_cat,ages 15-24,fin17a,7.97540001558614,percent,estimate
+india,2011,age_cat,ages 15-24,fin17a_17a1_d,7.97540001558614,percent,estimate
+india,2011,age_cat,ages 15-24,borrow_any_t_d,,percent,not-available
+india,2011,age_cat,ages 15-24,fin22a_22a1_22g_d,,percent,not-available
+india,2011,age_cat,ages 15-24,fin22a_22g,,percent,not-available
+india,2011,age_cat,ages 15-24,fin24aSD_ND,,percent,not-available
+india,2011,all,all,account_t_d,35.2318385316409,percent,estimate
+india,2011,all,all,fiaccount_t_d,35.2318385316409,percent,estimate
+india,2011,all,all,g20_any,,percent,not-available
+india,2011,all,all,g20_made,,percent,not-available
+india,2011,all,all,g20_received,,percent,not-available
+india,2011,all,all,merchant_pay,,percent,not-available
+india,2011,all,all,save_any_t_d,,percent,not-available
+india,2011,all,all,fin17a,11.6039790894829,percent,estimate
+india,2011,all,all,fin17a_17a1_d,11.6039790894829,percent,estimate
+india,2011,all,all,borrow_any_t_d,,percent,not-available
+india,2011,all,all,fin22a_22a1_22g_d,,percent,not-available
+india,2011,all,all,fin22a_22g,,percent,not-available
+india,2011,all,all,fin24aSD_ND,,percent,not-available
+india,2011,education,prim edu or less,account_t_d,30.5149222729445,percent,estimate
+india,2011,education,prim edu or less,fiaccount_t_d,30.5149222729445,percent,estimate
+india,2011,education,prim edu or less,g20_any,,percent,not-available
+india,2011,education,prim edu or less,g20_made,,percent,not-available
+india,2011,education,prim edu or less,g20_received,,percent,not-available
+india,2011,education,prim edu or less,merchant_pay,,percent,not-available
+india,2011,education,prim edu or less,save_any_t_d,,percent,not-available
+india,2011,education,prim edu or less,fin17a,9.81345308216407,percent,estimate
+india,2011,education,prim edu or less,fin17a_17a1_d,9.81345308216407,percent,estimate
+india,2011,education,prim edu or less,borrow_any_t_d,,percent,not-available
+india,2011,education,prim edu or less,fin22a_22a1_22g_d,,percent,not-available
+india,2011,education,prim edu or less,fin22a_22g,,percent,not-available
+india,2011,education,prim edu or less,fin24aSD_ND,,percent,not-available
+india,2011,education,secondary edu or more,account_t_d,59.4694408763016,percent,estimate
+india,2011,education,secondary edu or more,fiaccount_t_d,59.4694408763016,percent,estimate
+india,2011,education,secondary edu or more,g20_any,,percent,not-available
+india,2011,education,secondary edu or more,g20_made,,percent,not-available
+india,2011,education,secondary edu or more,g20_received,,percent,not-available
+india,2011,education,secondary edu or more,merchant_pay,,percent,not-available
+india,2011,education,secondary edu or more,save_any_t_d,,percent,not-available
+india,2011,education,secondary edu or more,fin17a,20.7947342131218,percent,estimate
+india,2011,education,secondary edu or more,fin17a_17a1_d,20.7947342131218,percent,estimate
+india,2011,education,secondary edu or more,borrow_any_t_d,,percent,not-available
+india,2011,education,secondary edu or more,fin22a_22a1_22g_d,,percent,not-available
+india,2011,education,secondary edu or more,fin22a_22g,,percent,not-available
+india,2011,education,secondary edu or more,fin24aSD_ND,,percent,not-available
+india,2011,gender,men,account_t_d,43.7370735535776,percent,estimate
+india,2011,gender,men,fiaccount_t_d,43.7370735535776,percent,estimate
+india,2011,gender,men,g20_any,,percent,not-available
+india,2011,gender,men,g20_made,,percent,not-available
+india,2011,gender,men,g20_received,,percent,not-available
+india,2011,gender,men,merchant_pay,,percent,not-available
+india,2011,gender,men,save_any_t_d,,percent,not-available
+india,2011,gender,men,fin17a,15.9906827730814,percent,estimate
+india,2011,gender,men,fin17a_17a1_d,15.9906827730814,percent,estimate
+india,2011,gender,men,borrow_any_t_d,,percent,not-available
+india,2011,gender,men,fin22a_22a1_22g_d,,percent,not-available
+india,2011,gender,men,fin22a_22g,,percent,not-available
+india,2011,gender,men,fin24aSD_ND,,percent,not-available
+india,2011,gender,women,account_t_d,26.4905002133377,percent,estimate
+india,2011,gender,women,fiaccount_t_d,26.4905002133377,percent,estimate
+india,2011,gender,women,g20_any,,percent,not-available
+india,2011,gender,women,g20_made,,percent,not-available
+india,2011,gender,women,g20_received,,percent,not-available
+india,2011,gender,women,merchant_pay,,percent,not-available
+india,2011,gender,women,save_any_t_d,,percent,not-available
+india,2011,gender,women,fin17a,7.09550155751816,percent,estimate
+india,2011,gender,women,fin17a_17a1_d,7.09550155751816,percent,estimate
+india,2011,gender,women,borrow_any_t_d,,percent,not-available
+india,2011,gender,women,fin22a_22a1_22g_d,,percent,not-available
+india,2011,gender,women,fin22a_22g,,percent,not-available
+india,2011,gender,women,fin24aSD_ND,,percent,not-available
+india,2011,income,poorest 40%,account_t_d,26.9714503176061,percent,estimate
+india,2011,income,poorest 40%,fiaccount_t_d,26.9714503176061,percent,estimate
+india,2011,income,poorest 40%,g20_any,,percent,not-available
+india,2011,income,poorest 40%,g20_made,,percent,not-available
+india,2011,income,poorest 40%,g20_received,,percent,not-available
+india,2011,income,poorest 40%,merchant_pay,,percent,not-available
+india,2011,income,poorest 40%,save_any_t_d,,percent,not-available
+india,2011,income,poorest 40%,fin17a,10.4111404124462,percent,estimate
+india,2011,income,poorest 40%,fin17a_17a1_d,10.4111404124462,percent,estimate
+india,2011,income,poorest 40%,borrow_any_t_d,,percent,not-available
+india,2011,income,poorest 40%,fin22a_22a1_22g_d,,percent,not-available
+india,2011,income,poorest 40%,fin22a_22g,,percent,not-available
+india,2011,income,poorest 40%,fin24aSD_ND,,percent,not-available
+india,2011,income,richest 60%,account_t_d,40.7300173924267,percent,estimate
+india,2011,income,richest 60%,fiaccount_t_d,40.7300173924267,percent,estimate
+india,2011,income,richest 60%,g20_any,,percent,not-available
+india,2011,income,richest 60%,g20_made,,percent,not-available
+india,2011,income,richest 60%,g20_received,,percent,not-available
+india,2011,income,richest 60%,merchant_pay,,percent,not-available
+india,2011,income,richest 60%,save_any_t_d,,percent,not-available
+india,2011,income,richest 60%,fin17a,12.3979418220417,percent,estimate
+india,2011,income,richest 60%,fin17a_17a1_d,12.3979418220417,percent,estimate
+india,2011,income,richest 60%,borrow_any_t_d,,percent,not-available
+india,2011,income,richest 60%,fin22a_22a1_22g_d,,percent,not-available
+india,2011,income,richest 60%,fin22a_22g,,percent,not-available
+india,2011,income,richest 60%,fin24aSD_ND,,percent,not-available
+india,2011,laborforce,in laborforce,account_t_d,44.2245170421219,percent,estimate
+india,2011,laborforce,in laborforce,fiaccount_t_d,44.2245170421219,percent,estimate
+india,2011,laborforce,in laborforce,g20_any,,percent,not-available
+india,2011,laborforce,in laborforce,g20_made,,percent,not-available
+india,2011,laborforce,in laborforce,g20_received,,percent,not-available
+india,2011,laborforce,in laborforce,merchant_pay,,percent,not-available
+india,2011,laborforce,in laborforce,save_any_t_d,,percent,not-available
+india,2011,laborforce,in laborforce,fin17a,15.9155859422712,percent,estimate
+india,2011,laborforce,in laborforce,fin17a_17a1_d,15.9155859422712,percent,estimate
+india,2011,laborforce,in laborforce,borrow_any_t_d,,percent,not-available
+india,2011,laborforce,in laborforce,fin22a_22a1_22g_d,,percent,not-available
+india,2011,laborforce,in laborforce,fin22a_22g,,percent,not-available
+india,2011,laborforce,in laborforce,fin24aSD_ND,,percent,not-available
+india,2011,laborforce,out of laborforce,account_t_d,26.1833386161456,percent,estimate
+india,2011,laborforce,out of laborforce,fiaccount_t_d,26.1833386161456,percent,estimate
+india,2011,laborforce,out of laborforce,g20_any,,percent,not-available
+india,2011,laborforce,out of laborforce,g20_made,,percent,not-available
+india,2011,laborforce,out of laborforce,g20_received,,percent,not-available
+india,2011,laborforce,out of laborforce,merchant_pay,,percent,not-available
+india,2011,laborforce,out of laborforce,save_any_t_d,,percent,not-available
+india,2011,laborforce,out of laborforce,fin17a,7.26470874395473,percent,estimate
+india,2011,laborforce,out of laborforce,fin17a_17a1_d,7.26470874395473,percent,estimate
+india,2011,laborforce,out of laborforce,borrow_any_t_d,,percent,not-available
+india,2011,laborforce,out of laborforce,fin22a_22a1_22g_d,,percent,not-available
+india,2011,laborforce,out of laborforce,fin22a_22g,,percent,not-available
+india,2011,laborforce,out of laborforce,fin24aSD_ND,,percent,not-available
+india,2014,age_cat,age 25+,account_t_d,56.811978903214,percent,estimate
+india,2014,age_cat,age 25+,fiaccount_t_d,56.326494938747,percent,estimate
+india,2014,age_cat,age 25+,g20_any,23.5262663042341,percent,estimate
+india,2014,age_cat,age 25+,g20_made,17.2790076218326,percent,estimate
+india,2014,age_cat,age 25+,g20_received,11.4238165395218,percent,estimate
+india,2014,age_cat,age 25+,merchant_pay,,percent,not-available
+india,2014,age_cat,age 25+,save_any_t_d,41.5160244025479,percent,estimate
+india,2014,age_cat,age 25+,fin17a,15.9884487772795,percent,estimate
+india,2014,age_cat,age 25+,fin17a_17a1_d,15.9884487772795,percent,estimate
+india,2014,age_cat,age 25+,borrow_any_t_d,50.8454360419683,percent,estimate
+india,2014,age_cat,age 25+,fin22a_22a1_22g_d,,percent,not-available
+india,2014,age_cat,age 25+,fin22a_22g,,percent,not-available
+india,2014,age_cat,age 25+,fin24aSD_ND,,percent,not-available
+india,2014,age_cat,ages 15-24,account_t_d,43.2338984456575,percent,estimate
+india,2014,age_cat,ages 15-24,fiaccount_t_d,43.1099952879065,percent,estimate
+india,2014,age_cat,ages 15-24,g20_any,18.7709759170819,percent,estimate
+india,2014,age_cat,ages 15-24,g20_made,11.5239623980895,percent,estimate
+india,2014,age_cat,ages 15-24,g20_received,11.6219966743108,percent,estimate
+india,2014,age_cat,ages 15-24,merchant_pay,,percent,not-available
+india,2014,age_cat,ages 15-24,save_any_t_d,29.5302973345189,percent,estimate
+india,2014,age_cat,ages 15-24,fin17a,9.96462875772288,percent,estimate
+india,2014,age_cat,ages 15-24,fin17a_17a1_d,9.96462875772288,percent,estimate
+india,2014,age_cat,ages 15-24,borrow_any_t_d,39.5364648476435,percent,estimate
+india,2014,age_cat,ages 15-24,fin22a_22a1_22g_d,,percent,not-available
+india,2014,age_cat,ages 15-24,fin22a_22g,,percent,not-available
+india,2014,age_cat,ages 15-24,fin24aSD_ND,,percent,not-available
+india,2014,all,all,account_t_d,53.1415500480136,percent,estimate
+india,2014,all,all,fiaccount_t_d,52.7538086643632,percent,estimate
+india,2014,all,all,g20_any,22.2408154552412,percent,estimate
+india,2014,all,all,g20_made,15.7233028874087,percent,estimate
+india,2014,all,all,g20_received,11.4773886248789,percent,estimate
+india,2014,all,all,merchant_pay,,percent,not-available
+india,2014,all,all,save_any_t_d,38.2760407672641,percent,estimate
+india,2014,all,all,fin17a,14.3600887975734,percent,estimate
+india,2014,all,all,fin17a_17a1_d,14.3600887975734,percent,estimate
+india,2014,all,all,borrow_any_t_d,47.7883931614204,percent,estimate
+india,2014,all,all,fin22a_22a1_22g_d,9.11633111638162,percent,estimate
+india,2014,all,all,fin22a_22g,9.11633111638162,percent,estimate
+india,2014,all,all,fin24aSD_ND,,percent,not-available
+india,2014,education,prim edu or less,account_t_d,43.3534072698003,percent,estimate
+india,2014,education,prim edu or less,fiaccount_t_d,42.8783489226168,percent,estimate
+india,2014,education,prim edu or less,g20_any,13.9250932630989,percent,estimate
+india,2014,education,prim edu or less,g20_made,7.0888277482327,percent,estimate
+india,2014,education,prim edu or less,g20_received,8.52553060012525,percent,estimate
+india,2014,education,prim edu or less,merchant_pay,,percent,not-available
+india,2014,education,prim edu or less,save_any_t_d,32.3433897939048,percent,estimate
+india,2014,education,prim edu or less,fin17a,10.6188177689843,percent,estimate
+india,2014,education,prim edu or less,fin17a_17a1_d,10.6188177689843,percent,estimate
+india,2014,education,prim edu or less,borrow_any_t_d,50.3570538512294,percent,estimate
+india,2014,education,prim edu or less,fin22a_22a1_22g_d,,percent,not-available
+india,2014,education,prim edu or less,fin22a_22g,,percent,not-available
+india,2014,education,prim edu or less,fin24aSD_ND,,percent,not-available
+india,2014,education,secondary edu or more,account_t_d,64.2348079195009,percent,estimate
+india,2014,education,secondary edu or more,fiaccount_t_d,63.9460480183901,percent,estimate
+india,2014,education,secondary edu or more,g20_any,31.6377486996493,percent,estimate
+india,2014,education,secondary edu or more,g20_made,25.4778632092627,percent,estimate
+india,2014,education,secondary edu or more,g20_received,14.7687786009706,percent,estimate
+india,2014,education,secondary edu or more,merchant_pay,,percent,not-available
+india,2014,education,secondary edu or more,save_any_t_d,44.975514989761,percent,estimate
+india,2014,education,secondary edu or more,fin17a,18.6236572685881,percent,estimate
+india,2014,education,secondary edu or more,fin17a_17a1_d,18.6236572685881,percent,estimate
+india,2014,education,secondary edu or more,borrow_any_t_d,44.8303602355901,percent,estimate
+india,2014,education,secondary edu or more,fin22a_22a1_22g_d,,percent,not-available
+india,2014,education,secondary edu or more,fin22a_22g,,percent,not-available
+india,2014,education,secondary edu or more,fin24aSD_ND,,percent,not-available
+india,2014,gender,men,account_t_d,62.7633660713873,percent,estimate
+india,2014,gender,men,fiaccount_t_d,62.4722314573556,percent,estimate
+india,2014,gender,men,g20_any,29.9830683501659,percent,estimate
+india,2014,gender,men,g20_made,23.2772385859828,percent,estimate
+india,2014,gender,men,g20_received,14.773016098144,percent,estimate
+india,2014,gender,men,merchant_pay,,percent,not-available
+india,2014,gender,men,save_any_t_d,42.0263063282168,percent,estimate
+india,2014,gender,men,fin17a,18.4274348981841,percent,estimate
+india,2014,gender,men,fin17a_17a1_d,18.4274348981841,percent,estimate
+india,2014,gender,men,borrow_any_t_d,51.7158013539976,percent,estimate
+india,2014,gender,men,fin22a_22a1_22g_d,,percent,not-available
+india,2014,gender,men,fin22a_22g,,percent,not-available
+india,2014,gender,men,fin24aSD_ND,,percent,not-available
+india,2014,gender,women,account_t_d,43.1326096683799,percent,estimate
+india,2014,gender,women,fiaccount_t_d,42.6443746362296,percent,estimate
+india,2014,gender,women,g20_any,14.187060588062,percent,estimate
+india,2014,gender,women,g20_made,7.86544197477547,percent,estimate
+india,2014,gender,women,g20_received,8.04916480379732,percent,estimate
+india,2014,gender,women,merchant_pay,,percent,not-available
+india,2014,gender,women,save_any_t_d,34.3748869397347,percent,estimate
+india,2014,gender,women,fin17a,10.1290970050206,percent,estimate
+india,2014,gender,women,fin17a_17a1_d,10.1290970050206,percent,estimate
+india,2014,gender,women,borrow_any_t_d,43.7029695417525,percent,estimate
+india,2014,gender,women,fin22a_22a1_22g_d,,percent,not-available
+india,2014,gender,women,fin22a_22g,,percent,not-available
+india,2014,gender,women,fin24aSD_ND,,percent,not-available
+india,2014,income,poorest 40%,account_t_d,43.6106768976089,percent,estimate
+india,2014,income,poorest 40%,fiaccount_t_d,43.4801675329483,percent,estimate
+india,2014,income,poorest 40%,g20_any,11.9940125265588,percent,estimate
+india,2014,income,poorest 40%,g20_made,6.65435940126868,percent,estimate
+india,2014,income,poorest 40%,g20_received,7.19502107162372,percent,estimate
+india,2014,income,poorest 40%,merchant_pay,,percent,not-available
+india,2014,income,poorest 40%,save_any_t_d,24.444899661606,percent,estimate
+india,2014,income,poorest 40%,fin17a,7.23355787172402,percent,estimate
+india,2014,income,poorest 40%,fin17a_17a1_d,7.23355787172402,percent,estimate
+india,2014,income,poorest 40%,borrow_any_t_d,46.4779793481564,percent,estimate
+india,2014,income,poorest 40%,fin22a_22a1_22g_d,,percent,not-available
+india,2014,income,poorest 40%,fin22a_22g,,percent,not-available
+india,2014,income,poorest 40%,fin24aSD_ND,,percent,not-available
+india,2014,income,richest 60%,account_t_d,59.4840292483675,percent,estimate
+india,2014,income,richest 60%,fiaccount_t_d,58.9251085084962,percent,estimate
+india,2014,income,richest 60%,g20_any,29.0597221198979,percent,estimate
+india,2014,income,richest 60%,g20_made,21.7583832543722,percent,estimate
+india,2014,income,richest 60%,g20_received,14.3271618519664,percent,estimate
+india,2014,income,richest 60%,merchant_pay,,percent,not-available
+india,2014,income,richest 60%,save_any_t_d,47.4802053170851,percent,estimate
+india,2014,income,richest 60%,fin17a,19.1025581867457,percent,estimate
+india,2014,income,richest 60%,fin17a_17a1_d,19.1025581867457,percent,estimate
+india,2014,income,richest 60%,borrow_any_t_d,48.6604299856783,percent,estimate
+india,2014,income,richest 60%,fin22a_22a1_22g_d,,percent,not-available
+india,2014,income,richest 60%,fin22a_22g,,percent,not-available
+india,2014,income,richest 60%,fin24aSD_ND,,percent,not-available
+india,2014,laborforce,in laborforce,account_t_d,64.8236711559339,percent,estimate
+india,2014,laborforce,in laborforce,fiaccount_t_d,64.2127232004159,percent,estimate
+india,2014,laborforce,in laborforce,g20_any,29.9990106471182,percent,estimate
+india,2014,laborforce,in laborforce,g20_made,22.1805966152506,percent,estimate
+india,2014,laborforce,in laborforce,g20_received,15.2029500121159,percent,estimate
+india,2014,laborforce,in laborforce,merchant_pay,,percent,not-available
+india,2014,laborforce,in laborforce,save_any_t_d,44.3272128418371,percent,estimate
+india,2014,laborforce,in laborforce,fin17a,19.5508057315703,percent,estimate
+india,2014,laborforce,in laborforce,fin17a_17a1_d,19.5508057315703,percent,estimate
+india,2014,laborforce,in laborforce,borrow_any_t_d,55.2031059004284,percent,estimate
+india,2014,laborforce,in laborforce,fin22a_22a1_22g_d,,percent,not-available
+india,2014,laborforce,in laborforce,fin22a_22g,,percent,not-available
+india,2014,laborforce,in laborforce,fin24aSD_ND,,percent,not-available
+india,2014,laborforce,out of laborforce,account_t_d,41.2107034559086,percent,estimate
+india,2014,laborforce,out of laborforce,fiaccount_t_d,41.0509209628312,percent,estimate
+india,2014,laborforce,out of laborforce,g20_any,14.3174395707764,percent,estimate
+india,2014,laborforce,out of laborforce,g20_made,9.12852612081518,percent,estimate
+india,2014,laborforce,out of laborforce,g20_received,7.67250584974144,percent,estimate
+india,2014,laborforce,out of laborforce,merchant_pay,,percent,not-available
+india,2014,laborforce,out of laborforce,save_any_t_d,32.0960324402478,percent,estimate
+india,2014,laborforce,out of laborforce,fin17a,9.05885566786625,percent,estimate
+india,2014,laborforce,out of laborforce,fin17a_17a1_d,9.05885566786625,percent,estimate
+india,2014,laborforce,out of laborforce,borrow_any_t_d,40.2158128571763,percent,estimate
+india,2014,laborforce,out of laborforce,fin22a_22a1_22g_d,,percent,not-available
+india,2014,laborforce,out of laborforce,fin22a_22g,,percent,not-available
+india,2014,laborforce,out of laborforce,fin24aSD_ND,,percent,not-available
+india,2017,age_cat,age 25+,account_t_d,83.0843120310959,percent,estimate
+india,2017,age_cat,age 25+,fiaccount_t_d,83.0358636939262,percent,estimate
+india,2017,age_cat,age 25+,g20_any,31.590121836927,percent,estimate
+india,2017,age_cat,age 25+,g20_made,22.0826489845869,percent,estimate
+india,2017,age_cat,age 25+,g20_received,18.0485097185196,percent,estimate
+india,2017,age_cat,age 25+,merchant_pay,,percent,not-available
+india,2017,age_cat,age 25+,save_any_t_d,36.670608971128,percent,estimate
+india,2017,age_cat,age 25+,fin17a,22.170331744669,percent,estimate
+india,2017,age_cat,age 25+,fin17a_17a1_d,22.170331744669,percent,estimate
+india,2017,age_cat,age 25+,borrow_any_t_d,45.2854312559395,percent,estimate
+india,2017,age_cat,age 25+,fin22a_22a1_22g_d,,percent,not-available
+india,2017,age_cat,age 25+,fin22a_22g,,percent,not-available
+india,2017,age_cat,age 25+,fin24aSD_ND,,percent,not-available
+india,2017,age_cat,ages 15-24,account_t_d,71.4001548367143,percent,estimate
+india,2017,age_cat,ages 15-24,fiaccount_t_d,71.4001548367143,percent,estimate
+india,2017,age_cat,ages 15-24,g20_any,21.0401584624568,percent,estimate
+india,2017,age_cat,ages 15-24,g20_made,14.3972353547835,percent,estimate
+india,2017,age_cat,ages 15-24,g20_received,12.2613366199041,percent,estimate
+india,2017,age_cat,ages 15-24,merchant_pay,,percent,not-available
+india,2017,age_cat,ages 15-24,save_any_t_d,25.3325463931336,percent,estimate
+india,2017,age_cat,ages 15-24,fin17a,12.8259673414989,percent,estimate
+india,2017,age_cat,ages 15-24,fin17a_17a1_d,12.8259673414989,percent,estimate
+india,2017,age_cat,ages 15-24,borrow_any_t_d,34.7465071712063,percent,estimate
+india,2017,age_cat,ages 15-24,fin22a_22a1_22g_d,,percent,not-available
+india,2017,age_cat,ages 15-24,fin22a_22g,,percent,not-available
+india,2017,age_cat,ages 15-24,fin24aSD_ND,,percent,not-available
+india,2017,all,all,account_t_d,79.8753284971461,percent,estimate
+india,2017,all,all,fiaccount_t_d,79.8401862045321,percent,estimate
+india,2017,all,all,g20_any,28.6926378173926,percent,estimate
+india,2017,all,all,g20_made,19.9718963321412,percent,estimate
+india,2017,all,all,g20_received,16.4590974166632,percent,estimate
+india,2017,all,all,merchant_pay,,percent,not-available
+india,2017,all,all,save_any_t_d,33.5566782430159,percent,estimate
+india,2017,all,all,fin17a,19.6039582351258,percent,estimate
+india,2017,all,all,fin17a_17a1_d,19.6039582351258,percent,estimate
+india,2017,all,all,borrow_any_t_d,42.3909791109685,percent,estimate
+india,2017,all,all,fin22a_22a1_22g_d,8.14600412294811,percent,estimate
+india,2017,all,all,fin22a_22g,8.14600412294811,percent,estimate
+india,2017,all,all,fin24aSD_ND,,percent,not-available
+india,2017,education,prim edu or less,account_t_d,75.3695415930049,percent,estimate
+india,2017,education,prim edu or less,fiaccount_t_d,75.302736074944,percent,estimate
+india,2017,education,prim edu or less,g20_any,21.2956610533536,percent,estimate
+india,2017,education,prim edu or less,g20_made,11.1954492882346,percent,estimate
+india,2017,education,prim edu or less,g20_received,13.6516140375576,percent,estimate
+india,2017,education,prim edu or less,merchant_pay,,percent,not-available
+india,2017,education,prim edu or less,save_any_t_d,27.5246062707855,percent,estimate
+india,2017,education,prim edu or less,fin17a,15.0707083921126,percent,estimate
+india,2017,education,prim edu or less,fin17a_17a1_d,15.0707083921126,percent,estimate
+india,2017,education,prim edu or less,borrow_any_t_d,42.3333730961934,percent,estimate
+india,2017,education,prim edu or less,fin22a_22a1_22g_d,,percent,not-available
+india,2017,education,prim edu or less,fin22a_22g,,percent,not-available
+india,2017,education,prim edu or less,fin24aSD_ND,,percent,not-available
+india,2017,education,secondary edu or more,account_t_d,84.9415841843192,percent,estimate
+india,2017,education,secondary edu or more,fiaccount_t_d,84.9415841843192,percent,estimate
+india,2017,education,secondary edu or more,g20_any,37.0501839776763,percent,estimate
+india,2017,education,secondary edu or more,g20_made,29.9125798575017,percent,estimate
+india,2017,education,secondary edu or more,g20_received,19.6062924103804,percent,estimate
+india,2017,education,secondary edu or more,merchant_pay,,percent,not-available
+india,2017,education,secondary edu or more,save_any_t_d,40.3353164994086,percent,estimate
+india,2017,education,secondary edu or more,fin17a,24.614023016046,percent,estimate
+india,2017,education,secondary edu or more,fin17a_17a1_d,24.614023016046,percent,estimate
+india,2017,education,secondary edu or more,borrow_any_t_d,42.2114783847,percent,estimate
+india,2017,education,secondary edu or more,fin22a_22a1_22g_d,,percent,not-available
+india,2017,education,secondary edu or more,fin22a_22g,,percent,not-available
+india,2017,education,secondary edu or more,fin24aSD_ND,,percent,not-available
+india,2017,gender,men,account_t_d,83.0089957378931,percent,estimate
+india,2017,gender,men,fiaccount_t_d,82.9398192650491,percent,estimate
+india,2017,gender,men,g20_any,34.7458039504588,percent,estimate
+india,2017,gender,men,g20_made,26.2248479399276,percent,estimate
+india,2017,gender,men,g20_received,19.3249574184893,percent,estimate
+india,2017,gender,men,merchant_pay,,percent,not-available
+india,2017,gender,men,save_any_t_d,37.2693558988225,percent,estimate
+india,2017,gender,men,fin17a,22.424144318324,percent,estimate
+india,2017,gender,men,fin17a_17a1_d,22.424144318324,percent,estimate
+india,2017,gender,men,borrow_any_t_d,45.7499470020717,percent,estimate
+india,2017,gender,men,fin22a_22a1_22g_d,,percent,not-available
+india,2017,gender,men,fin22a_22g,,percent,not-available
+india,2017,gender,men,fin24aSD_ND,,percent,not-available
+india,2017,gender,women,account_t_d,76.6396327822793,percent,estimate
+india,2017,gender,women,fiaccount_t_d,76.6396327822793,percent,estimate
+india,2017,gender,women,g20_any,22.4423878025025,percent,estimate
+india,2017,gender,women,g20_made,13.5153560653575,percent,estimate
+india,2017,gender,women,g20_received,13.49992842554,percent,estimate
+india,2017,gender,women,merchant_pay,,percent,not-available
+india,2017,gender,women,save_any_t_d,29.7231202233994,percent,estimate
+india,2017,gender,women,fin17a,16.6919502510373,percent,estimate
+india,2017,gender,women,fin17a_17a1_d,16.6919502510373,percent,estimate
+india,2017,gender,women,borrow_any_t_d,38.922647224834,percent,estimate
+india,2017,gender,women,fin22a_22a1_22g_d,,percent,not-available
+india,2017,gender,women,fin22a_22g,,percent,not-available
+india,2017,gender,women,fin24aSD_ND,,percent,not-available
+india,2017,income,poorest 40%,account_t_d,77.0829503240223,percent,estimate
+india,2017,income,poorest 40%,fiaccount_t_d,77.0829503240223,percent,estimate
+india,2017,income,poorest 40%,g20_any,19.7864954031549,percent,estimate
+india,2017,income,poorest 40%,g20_made,10.5560138431415,percent,estimate
+india,2017,income,poorest 40%,g20_received,12.0737334367511,percent,estimate
+india,2017,income,poorest 40%,merchant_pay,,percent,not-available
+india,2017,income,poorest 40%,save_any_t_d,22.6837358126852,percent,estimate
+india,2017,income,poorest 40%,fin17a,11.791181318747,percent,estimate
+india,2017,income,poorest 40%,fin17a_17a1_d,11.791181318747,percent,estimate
+india,2017,income,poorest 40%,borrow_any_t_d,41.877334197394,percent,estimate
+india,2017,income,poorest 40%,fin22a_22a1_22g_d,,percent,not-available
+india,2017,income,poorest 40%,fin22a_22g,,percent,not-available
+india,2017,income,poorest 40%,fin24aSD_ND,,percent,not-available
+india,2017,income,richest 60%,account_t_d,81.735424055538,percent,estimate
+india,2017,income,richest 60%,fiaccount_t_d,81.676872318232,percent,estimate
+india,2017,income,richest 60%,g20_any,34.6253141670996,percent,estimate
+india,2017,income,richest 60%,g20_made,26.2441274234392,percent,estimate
+india,2017,income,richest 60%,g20_received,19.3803335656483,percent,estimate
+india,2017,income,richest 60%,merchant_pay,,percent,not-available
+india,2017,income,richest 60%,save_any_t_d,40.7995052053412,percent,estimate
+india,2017,income,richest 60%,fin17a,24.808307624738,percent,estimate
+india,2017,income,richest 60%,fin17a_17a1_d,24.808307624738,percent,estimate
+india,2017,income,richest 60%,borrow_any_t_d,42.7331349949839,percent,estimate
+india,2017,income,richest 60%,fin22a_22a1_22g_d,,percent,not-available
+india,2017,income,richest 60%,fin22a_22g,,percent,not-available
+india,2017,income,richest 60%,fin24aSD_ND,,percent,not-available
+india,2017,laborforce,in laborforce,account_t_d,84.6037422907217,percent,estimate
+india,2017,laborforce,in laborforce,fiaccount_t_d,84.5341998761464,percent,estimate
+india,2017,laborforce,in laborforce,g20_any,34.8193137516863,percent,estimate
+india,2017,laborforce,in laborforce,g20_made,24.3221618502535,percent,estimate
+india,2017,laborforce,in laborforce,g20_received,21.5587398148827,percent,estimate
+india,2017,laborforce,in laborforce,merchant_pay,,percent,not-available
+india,2017,laborforce,in laborforce,save_any_t_d,40.9881353908937,percent,estimate
+india,2017,laborforce,in laborforce,fin17a,23.8517271133253,percent,estimate
+india,2017,laborforce,in laborforce,fin17a_17a1_d,23.8517271133253,percent,estimate
+india,2017,laborforce,in laborforce,borrow_any_t_d,51.4089236214504,percent,estimate
+india,2017,laborforce,in laborforce,fin22a_22a1_22g_d,,percent,not-available
+india,2017,laborforce,in laborforce,fin22a_22g,,percent,not-available
+india,2017,laborforce,in laborforce,fin24aSD_ND,,percent,not-available
+india,2017,laborforce,out of laborforce,account_t_d,75.0449008224834,percent,estimate
+india,2017,laborforce,out of laborforce,fiaccount_t_d,75.0449008224834,percent,estimate
+india,2017,laborforce,out of laborforce,g20_any,22.4337809832231,percent,estimate
+india,2017,laborforce,out of laborforce,g20_made,15.5277753503078,percent,estimate
+india,2017,laborforce,out of laborforce,g20_received,11.2494320094791,percent,estimate
+india,2017,laborforce,out of laborforce,merchant_pay,,percent,not-available
+india,2017,laborforce,out of laborforce,save_any_t_d,25.964889994925,percent,estimate
+india,2017,laborforce,out of laborforce,fin17a,15.2645452225201,percent,estimate
+india,2017,laborforce,out of laborforce,fin17a_17a1_d,15.2645452225201,percent,estimate
+india,2017,laborforce,out of laborforce,borrow_any_t_d,33.1784755878654,percent,estimate
+india,2017,laborforce,out of laborforce,fin22a_22a1_22g_d,,percent,not-available
+india,2017,laborforce,out of laborforce,fin22a_22g,,percent,not-available
+india,2017,laborforce,out of laborforce,fin24aSD_ND,,percent,not-available
+india,2021,age_cat,age 25+,account_t_d,81.3048883600903,percent,estimate
+india,2021,age_cat,age 25+,fiaccount_t_d,81.2331719521526,percent,estimate
+india,2021,age_cat,age 25+,g20_any,36.9145923677701,percent,estimate
+india,2021,age_cat,age 25+,g20_made,23.96152308631,percent,estimate
+india,2021,age_cat,age 25+,g20_received,22.1227067443184,percent,estimate
+india,2021,age_cat,age 25+,merchant_pay,10.990176479179,percent,estimate
+india,2021,age_cat,age 25+,save_any_t_d,24.458601705401,percent,estimate
+india,2021,age_cat,age 25+,fin17a,12.6096013482078,percent,estimate
+india,2021,age_cat,age 25+,fin17a_17a1_d,14.0358832889664,percent,estimate
+india,2021,age_cat,age 25+,borrow_any_t_d,47.8506947452004,percent,estimate
+india,2021,age_cat,age 25+,fin22a_22a1_22g_d,13.8154588306856,percent,estimate
+india,2021,age_cat,age 25+,fin22a_22g,12.878007443948,percent,estimate
+india,2021,age_cat,age 25+,fin24aSD_ND,29.0242257687874,percent,estimate
+india,2021,age_cat,ages 15-24,account_t_d,67.501931427549,percent,estimate
+india,2021,age_cat,ages 15-24,fiaccount_t_d,66.86223276196,percent,estimate
+india,2021,age_cat,ages 15-24,g20_any,29.6658720396827,percent,estimate
+india,2021,age_cat,ages 15-24,g20_made,25.117955874345,percent,estimate
+india,2021,age_cat,ages 15-24,g20_received,12.1702385251121,percent,estimate
+india,2021,age_cat,ages 15-24,merchant_pay,14.3329041606621,percent,estimate
+india,2021,age_cat,ages 15-24,save_any_t_d,21.1285143468704,percent,estimate
+india,2021,age_cat,ages 15-24,fin17a,13.1276174247908,percent,estimate
+india,2021,age_cat,ages 15-24,fin17a_17a1_d,14.2239614259542,percent,estimate
+india,2021,age_cat,ages 15-24,borrow_any_t_d,36.6766231112382,percent,estimate
+india,2021,age_cat,ages 15-24,fin22a_22a1_22g_d,10.1556897434954,percent,estimate
+india,2021,age_cat,ages 15-24,fin22a_22g,8.86630414062595,percent,estimate
+india,2021,age_cat,ages 15-24,fin24aSD_ND,37.2680589326946,percent,estimate
+india,2021,all,all,account_t_d,77.5291370626274,percent,estimate
+india,2021,all,all,fiaccount_t_d,77.3020510656412,percent,estimate
+india,2021,all,all,g20_any,34.9317299044962,percent,estimate
+india,2021,all,all,g20_made,24.2778612898697,percent,estimate
+india,2021,all,all,g20_received,19.4002433638065,percent,estimate
+india,2021,all,all,merchant_pay,11.9045681158485,percent,estimate
+india,2021,all,all,save_any_t_d,23.5476677855107,percent,estimate
+india,2021,all,all,fin17a,12.7513028606318,percent,estimate
+india,2021,all,all,fin17a_17a1_d,14.0873314151343,percent,estimate
+india,2021,all,all,borrow_any_t_d,44.7940659607977,percent,estimate
+india,2021,all,all,fin22a_22a1_22g_d,12.8143416101576,percent,estimate
+india,2021,all,all,fin22a_22g,11.7806198315268,percent,estimate
+india,2021,all,all,fin24aSD_ND,31.2792979186764,percent,estimate
+india,2021,education,prim edu or less,account_t_d,75.9045265264345,percent,estimate
+india,2021,education,prim edu or less,fiaccount_t_d,75.8421723063346,percent,estimate
+india,2021,education,prim edu or less,g20_any,28.5923216366555,percent,estimate
+india,2021,education,prim edu or less,g20_made,15.6774164667986,percent,estimate
+india,2021,education,prim edu or less,g20_received,17.9643587775667,percent,estimate
+india,2021,education,prim edu or less,merchant_pay,4.29751852476995,percent,estimate
+india,2021,education,prim edu or less,save_any_t_d,18.9482395600865,percent,estimate
+india,2021,education,prim edu or less,fin17a,9.06641918494071,percent,estimate
+india,2021,education,prim edu or less,fin17a_17a1_d,9.63579287405529,percent,estimate
+india,2021,education,prim edu or less,borrow_any_t_d,45.526137548886503,percent,estimate
+india,2021,education,prim edu or less,fin22a_22a1_22g_d,10.4327329495116,percent,estimate
+india,2021,education,prim edu or less,fin22a_22g,9.99248894809403,percent,estimate
+india,2021,education,prim edu or less,fin24aSD_ND,23.2147505139943,percent,estimate
+india,2021,education,secondary edu or more,account_t_d,81.3043630861527,percent,estimate
+india,2021,education,secondary edu or more,fiaccount_t_d,80.7368536894901,percent,estimate
+india,2021,education,secondary edu or more,g20_any,48.0905149047365,percent,estimate
+india,2021,education,secondary edu or more,g20_made,42.0009757762521,percent,estimate
+india,2021,education,secondary edu or more,g20_received,22.5043904087986,percent,estimate
+india,2021,education,secondary edu or more,merchant_pay,27.6359150626852,percent,estimate
+india,2021,education,secondary edu or more,save_any_t_d,33.148720365233,percent,estimate
+india,2021,education,secondary edu or more,fin17a,20.3875147754623,percent,estimate
+india,2021,education,secondary edu or more,fin17a_17a1_d,23.3100527762401,percent,estimate
+india,2021,education,secondary edu or more,borrow_any_t_d,43.6020370343164,percent,estimate
+india,2021,education,secondary edu or more,fin22a_22a1_22g_d,17.7719026878475,percent,estimate
+india,2021,education,secondary edu or more,fin22a_22g,15.5100467956607,percent,estimate
+india,2021,education,secondary edu or more,fin24aSD_ND,47.9953858172935,percent,estimate
+india,2021,gender,men,account_t_d,77.5072324191018,percent,estimate
+india,2021,gender,men,fiaccount_t_d,77.1491388193684,percent,estimate
+india,2021,gender,men,g20_any,41.4176314125976,percent,estimate
+india,2021,gender,men,g20_made,32.8609719453142,percent,estimate
+india,2021,gender,men,g20_received,21.1874955407085,percent,estimate
+india,2021,gender,men,merchant_pay,17.7112057092545,percent,estimate
+india,2021,gender,men,save_any_t_d,24.9487040200703,percent,estimate
+india,2021,gender,men,fin17a,13.4821084835659,percent,estimate
+india,2021,gender,men,fin17a_17a1_d,15.347922123657,percent,estimate
+india,2021,gender,men,borrow_any_t_d,44.0127670244041,percent,estimate
+india,2021,gender,men,fin22a_22a1_22g_d,14.9980714829838,percent,estimate
+india,2021,gender,men,fin22a_22g,13.2683814205337,percent,estimate
+india,2021,gender,men,fin24aSD_ND,38.2137214258681,percent,estimate
+india,2021,gender,women,account_t_d,77.552612718915,percent,estimate
+india,2021,gender,women,fiaccount_t_d,77.4659302600904,percent,estimate
+india,2021,gender,women,g20_any,27.9806560674867,percent,estimate
+india,2021,gender,women,g20_made,15.0791653425607,percent,estimate
+india,2021,gender,women,g20_received,17.4848085038284,percent,estimate
+india,2021,gender,women,merchant_pay,5.68147536519461,percent,estimate
+india,2021,gender,women,save_any_t_d,22.0461484820514,percent,estimate
+india,2021,gender,women,fin17a,11.9680834671256,percent,estimate
+india,2021,gender,women,fin17a_17a1_d,12.7363304660382,percent,estimate
+india,2021,gender,women,borrow_any_t_d,45.6314000752404,percent,estimate
+india,2021,gender,women,fin22a_22a1_22g_d,10.4739934616176,percent,estimate
+india,2021,gender,women,fin22a_22g,10.186155184764,percent,estimate
+india,2021,gender,women,fin24aSD_ND,23.8475338446496,percent,estimate
+india,2021,income,poorest 40%,account_t_d,78.252760418728,percent,estimate
+india,2021,income,poorest 40%,fiaccount_t_d,78.1480303234454,percent,estimate
+india,2021,income,poorest 40%,g20_any,26.0011136479608,percent,estimate
+india,2021,income,poorest 40%,g20_made,11.7206010898778,percent,estimate
+india,2021,income,poorest 40%,g20_received,17.9548646931137,percent,estimate
+india,2021,income,poorest 40%,merchant_pay,4.17981969396505,percent,estimate
+india,2021,income,poorest 40%,save_any_t_d,15.2308681473726,percent,estimate
+india,2021,income,poorest 40%,fin17a,7.22036420048262,percent,estimate
+india,2021,income,poorest 40%,fin17a_17a1_d,7.86399038531274,percent,estimate
+india,2021,income,poorest 40%,borrow_any_t_d,43.0224368113101,percent,estimate
+india,2021,income,poorest 40%,fin22a_22a1_22g_d,11.03300185092,percent,estimate
+india,2021,income,poorest 40%,fin22a_22g,10.675819456861,percent,estimate
+india,2021,income,poorest 40%,fin24aSD_ND,14.2255236018349,percent,estimate
+india,2021,income,richest 60%,account_t_d,77.0477039623167,percent,estimate
+india,2021,income,richest 60%,fiaccount_t_d,76.7392134879848,percent,estimate
+india,2021,income,richest 60%,g20_any,40.8733488915301,percent,estimate
+india,2021,income,richest 60%,g20_made,32.6323189763475,percent,estimate
+india,2021,income,richest 60%,g20_received,20.3618667396802,percent,estimate
+india,2021,income,richest 60%,merchant_pay,17.0439124315259,percent,estimate
+india,2021,income,richest 60%,save_any_t_d,29.0809090783672,percent,estimate
+india,2021,income,richest 60%,fin17a,16.4310858918659,percent,estimate
+india,2021,income,richest 60%,fin17a_17a1_d,18.2277759447618,percent,estimate
+india,2021,income,richest 60%,borrow_any_t_d,45.9727467024402,percent,estimate
+india,2021,income,richest 60%,fin22a_22a1_22g_d,13.9994829074448,percent,estimate
+india,2021,income,richest 60%,fin22a_22g,12.5156534164927,percent,estimate
+india,2021,income,richest 60%,fin24aSD_ND,42.6253267223868,percent,estimate
+india,2021,laborforce,in laborforce,account_t_d,81.8734690351865,percent,estimate
+india,2021,laborforce,in laborforce,fiaccount_t_d,81.5386719009689,percent,estimate
+india,2021,laborforce,in laborforce,g20_any,42.8171693569334,percent,estimate
+india,2021,laborforce,in laborforce,g20_made,32.9347896715665,percent,estimate
+india,2021,laborforce,in laborforce,g20_received,23.2117954700471,percent,estimate
+india,2021,laborforce,in laborforce,merchant_pay,17.1163227227014,percent,estimate
+india,2021,laborforce,in laborforce,save_any_t_d,29.9883262585337,percent,estimate
+india,2021,laborforce,in laborforce,fin17a,14.6311655652401,percent,estimate
+india,2021,laborforce,in laborforce,fin17a_17a1_d,16.6235515975199,percent,estimate
+india,2021,laborforce,in laborforce,borrow_any_t_d,50.7833035021078,percent,estimate
+india,2021,laborforce,in laborforce,fin22a_22a1_22g_d,17.4814122807144,percent,estimate
+india,2021,laborforce,in laborforce,fin22a_22g,16.3383839816814,percent,estimate
+india,2021,laborforce,in laborforce,fin24aSD_ND,37.0815298918823,percent,estimate
+india,2021,laborforce,out of laborforce,account_t_d,74.0863351820393,percent,estimate
+india,2021,laborforce,out of laborforce,fiaccount_t_d,73.9446082478878,percent,estimate
+india,2021,laborforce,out of laborforce,g20_any,28.6826665392668,percent,estimate
+india,2021,laborforce,out of laborforce,g20_made,17.417407369479,percent,estimate
+india,2021,laborforce,out of laborforce,g20_received,16.3796595681361,percent,estimate
+india,2021,laborforce,out of laborforce,merchant_pay,7.77435001212767,percent,estimate
+india,2021,laborforce,out of laborforce,save_any_t_d,18.4435663394862,percent,estimate
+india,2021,laborforce,out of laborforce,fin17a,11.2615468070998,percent,estimate
+india,2021,laborforce,out of laborforce,fin17a_17a1_d,12.0774243296132,percent,estimate
+india,2021,laborforce,out of laborforce,borrow_any_t_d,40.0477071648411,percent,estimate
+india,2021,laborforce,out of laborforce,fin22a_22a1_22g_d,9.11577534429156,percent,estimate
+india,2021,laborforce,out of laborforce,fin22a_22g,8.16867693983616,percent,estimate
+india,2021,laborforce,out of laborforce,fin24aSD_ND,26.6811375397875,percent,estimate
+india,2024,age_cat,age 25+,account_t_d,91.1674455308,percent,estimate
+india,2024,age_cat,age 25+,fiaccount_t_d,90.9734022046845,percent,estimate
+india,2024,age_cat,age 25+,g20_any,50.3203132288927,percent,estimate
+india,2024,age_cat,age 25+,g20_made,27.788736243444,percent,estimate
+india,2024,age_cat,age 25+,g20_received,39.1570538145786,percent,estimate
+india,2024,age_cat,age 25+,merchant_pay,16.6508107968155,percent,estimate
+india,2024,age_cat,age 25+,save_any_t_d,38.4174210241645,percent,estimate
+india,2024,age_cat,age 25+,fin17a,23.9673628705331,percent,estimate
+india,2024,age_cat,age 25+,fin17a_17a1_d,26.3454119152691,percent,estimate
+india,2024,age_cat,age 25+,borrow_any_t_d,66.3232302277023,percent,estimate
+india,2024,age_cat,age 25+,fin22a_22a1_22g_d,17.0987143690001,percent,estimate
+india,2024,age_cat,age 25+,fin22a_22g,16.6374194796674,percent,estimate
+india,2024,age_cat,age 25+,fin24aSD_ND,28.7441916967191,percent,estimate
+india,2024,age_cat,ages 15-24,account_t_d,83.3298881784499,percent,estimate
+india,2024,age_cat,ages 15-24,fiaccount_t_d,82.4941757942871,percent,estimate
+india,2024,age_cat,ages 15-24,g20_any,43.5079790532928,percent,estimate
+india,2024,age_cat,ages 15-24,g20_made,33.4172902130112,percent,estimate
+india,2024,age_cat,ages 15-24,g20_received,28.2910278633444,percent,estimate
+india,2024,age_cat,ages 15-24,merchant_pay,22.6857988685728,percent,estimate
+india,2024,age_cat,ages 15-24,save_any_t_d,39.2563478293259,percent,estimate
+india,2024,age_cat,ages 15-24,fin17a,23.5345045930099,percent,estimate
+india,2024,age_cat,ages 15-24,fin17a_17a1_d,28.6890957177929,percent,estimate
+india,2024,age_cat,ages 15-24,borrow_any_t_d,55.3951273450466,percent,estimate
+india,2024,age_cat,ages 15-24,fin22a_22a1_22g_d,9.74043974262851,percent,estimate
+india,2024,age_cat,ages 15-24,fin22a_22g,8.79831479993992,percent,estimate
+india,2024,age_cat,ages 15-24,fin24aSD_ND,33.7326665885353,percent,estimate
+india,2024,all,all,account_t_d,89.0248224502547,percent,estimate
+india,2024,all,all,fiaccount_t_d,88.6553603205458,percent,estimate
+india,2024,all,all,g20_any,48.4579645683561,percent,estimate
+india,2024,all,all,g20_made,29.327464332199,percent,estimate
+india,2024,all,all,g20_received,36.1865112143465,percent,estimate
+india,2024,all,all,merchant_pay,18.3006494075002,percent,estimate
+india,2024,all,all,save_any_t_d,38.6467659405482,percent,estimate
+india,2024,all,all,fin17a,23.8490285356975,percent,estimate
+india,2024,all,all,fin17a_17a1_d,26.9861256967487,percent,estimate
+india,2024,all,all,borrow_any_t_d,63.3357171020815,percent,estimate
+india,2024,all,all,fin22a_22a1_22g_d,15.0871170895586,percent,estimate
+india,2024,all,all,fin22a_22g,14.4943733924118,percent,estimate
+india,2024,all,all,fin24aSD_ND,30.1079356490005,percent,estimate
+india,2024,education,prim edu or less,account_t_d,87.0775161460382,percent,estimate
+india,2024,education,prim edu or less,fiaccount_t_d,86.7183038046105,percent,estimate
+india,2024,education,prim edu or less,g20_any,40.7234829914176,percent,estimate
+india,2024,education,prim edu or less,g20_made,17.2253785132668,percent,estimate
+india,2024,education,prim edu or less,g20_received,33.0453245543072,percent,estimate
+india,2024,education,prim edu or less,merchant_pay,7.74996581737771,percent,estimate
+india,2024,education,prim edu or less,save_any_t_d,30.7622781624101,percent,estimate
+india,2024,education,prim edu or less,fin17a,17.104082024539,percent,estimate
+india,2024,education,prim edu or less,fin17a_17a1_d,18.9742109495864,percent,estimate
+india,2024,education,prim edu or less,borrow_any_t_d,63.1480983105741,percent,estimate
+india,2024,education,prim edu or less,fin22a_22a1_22g_d,13.8766780192252,percent,estimate
+india,2024,education,prim edu or less,fin22a_22g,13.6652930979928,percent,estimate
+india,2024,education,prim edu or less,fin24aSD_ND,23.1216294124733,percent,estimate
+india,2024,education,secondary edu or more,account_t_d,93.1356957731427,percent,estimate
+india,2024,education,secondary edu or more,fiaccount_t_d,92.7445957628811,percent,estimate
+india,2024,education,secondary edu or more,g20_any,64.7858909516679,percent,estimate
+india,2024,education,secondary edu or more,g20_made,54.8756493489204,percent,estimate
+india,2024,education,secondary edu or more,g20_received,42.8177332337108,percent,estimate
+india,2024,education,secondary edu or more,merchant_pay,40.573736910454,percent,estimate
+india,2024,education,secondary edu or more,save_any_t_d,55.2913638662074,percent,estimate
+india,2024,education,secondary edu or more,fin17a,38.087990642989,percent,estimate
+india,2024,education,secondary edu or more,fin17a_17a1_d,43.8997291334795,percent,estimate
+india,2024,education,secondary edu or more,borrow_any_t_d,63.7317909417287,percent,estimate
+india,2024,education,secondary edu or more,fin22a_22a1_22g_d,17.642422165314,percent,estimate
+india,2024,education,secondary edu or more,fin22a_22g,16.244608605783,percent,estimate
+india,2024,education,secondary edu or more,fin24aSD_ND,44.8564217351799,percent,estimate
+india,2024,gender,men,account_t_d,88.8052472379392,percent,estimate
+india,2024,gender,men,fiaccount_t_d,88.2323059032665,percent,estimate
+india,2024,gender,men,g20_any,54.1495895994195,percent,estimate
+india,2024,gender,men,g20_made,37.8914022242536,percent,estimate
+india,2024,gender,men,g20_received,39.9332381260321,percent,estimate
+india,2024,gender,men,merchant_pay,25.3681855789872,percent,estimate
+india,2024,gender,men,save_any_t_d,41.7246075361983,percent,estimate
+india,2024,gender,men,fin17a,26.3804042639407,percent,estimate
+india,2024,gender,men,fin17a_17a1_d,31.0912527471952,percent,estimate
+india,2024,gender,men,borrow_any_t_d,67.4181043984113,percent,estimate
+india,2024,gender,men,fin22a_22a1_22g_d,18.1226950259023,percent,estimate
+india,2024,gender,men,fin22a_22g,17.0604337358012,percent,estimate
+india,2024,gender,men,fin24aSD_ND,37.4485852664607,percent,estimate
+india,2024,gender,women,account_t_d,89.2482328079147,percent,estimate
+india,2024,gender,women,fiaccount_t_d,89.0858038923739,percent,estimate
+india,2024,gender,women,g20_any,42.6669284561872,percent,estimate
+india,2024,gender,women,g20_made,20.6139469580593,percent,estimate
+india,2024,gender,women,g20_received,32.3743432079182,percent,estimate
+india,2024,gender,women,merchant_pay,11.1096702109148,percent,estimate
+india,2024,gender,women,save_any_t_d,35.5151661372114,percent,estimate
+india,2024,gender,women,fin17a,21.2734392838199,percent,estimate
+india,2024,gender,women,fin17a_17a1_d,22.8092976617973,percent,estimate
+india,2024,gender,women,borrow_any_t_d,59.1820259984199,percent,estimate
+india,2024,gender,women,fin22a_22a1_22g_d,11.9985191312027,percent,estimate
+india,2024,gender,women,fin22a_22g,11.8834937168412,percent,estimate
+india,2024,gender,women,fin24aSD_ND,22.6390727514128,percent,estimate
+india,2024,income,poorest 40%,account_t_d,86.3166812876253,percent,estimate
+india,2024,income,poorest 40%,fiaccount_t_d,86.2597842025627,percent,estimate
+india,2024,income,poorest 40%,g20_any,36.4176961790248,percent,estimate
+india,2024,income,poorest 40%,g20_made,16.1367550979302,percent,estimate
+india,2024,income,poorest 40%,g20_received,29.8360635429262,percent,estimate
+india,2024,income,poorest 40%,merchant_pay,6.14164469230262,percent,estimate
+india,2024,income,poorest 40%,save_any_t_d,24.3811844923996,percent,estimate
+india,2024,income,poorest 40%,fin17a,13.0276859625214,percent,estimate
+india,2024,income,poorest 40%,fin17a_17a1_d,14.8950433151327,percent,estimate
+india,2024,income,poorest 40%,borrow_any_t_d,64.9704853183992,percent,estimate
+india,2024,income,poorest 40%,fin22a_22a1_22g_d,9.96050734616398,percent,estimate
+india,2024,income,poorest 40%,fin22a_22g,9.7389721540078,percent,estimate
+india,2024,income,poorest 40%,fin24aSD_ND,18.7029897980611,percent,estimate
+india,2024,income,richest 60%,account_t_d,90.8311710525466,percent,estimate
+india,2024,income,richest 60%,fiaccount_t_d,90.2532259089855,percent,estimate
+india,2024,income,richest 60%,g20_any,56.4889055977267,percent,estimate
+india,2024,income,richest 60%,g20_made,38.1257572415044,percent,estimate
+india,2024,income,richest 60%,g20_received,40.4223030679957,percent,estimate
+india,2024,income,richest 60%,merchant_pay,26.4107883750098,percent,estimate
+india,2024,income,richest 60%,save_any_t_d,48.1620059381283,percent,estimate
+india,2024,income,richest 60%,fin17a,31.0669377428378,percent,estimate
+india,2024,income,richest 60%,fin17a_17a1_d,35.0509600050987,percent,estimate
+india,2024,income,richest 60%,borrow_any_t_d,62.245315566384,percent,estimate
+india,2024,income,richest 60%,fin22a_22a1_22g_d,18.5066007089005,percent,estimate
+india,2024,income,richest 60%,fin22a_22g,17.6662584103952,percent,estimate
+india,2024,income,richest 60%,fin24aSD_ND,37.7151122176905,percent,estimate
+india,2024,laborforce,in laborforce,account_t_d,91.3671330713554,percent,estimate
+india,2024,laborforce,in laborforce,fiaccount_t_d,90.8835335847564,percent,estimate
+india,2024,laborforce,in laborforce,g20_any,54.9047700625394,percent,estimate
+india,2024,laborforce,in laborforce,g20_made,35.6437488150419,percent,estimate
+india,2024,laborforce,in laborforce,g20_received,41.8499868428901,percent,estimate
+india,2024,laborforce,in laborforce,merchant_pay,22.0077619790168,percent,estimate
+india,2024,laborforce,in laborforce,save_any_t_d,43.853410538415,percent,estimate
+india,2024,laborforce,in laborforce,fin17a,27.0979990501095,percent,estimate
+india,2024,laborforce,in laborforce,fin17a_17a1_d,31.1805643931061,percent,estimate
+india,2024,laborforce,in laborforce,borrow_any_t_d,72.3198594291277,percent,estimate
+india,2024,laborforce,in laborforce,fin22a_22a1_22g_d,19.9434029247658,percent,estimate
+india,2024,laborforce,in laborforce,fin22a_22g,19.0242953197349,percent,estimate
+india,2024,laborforce,in laborforce,fin24aSD_ND,34.001515372248,percent,estimate
+india,2024,laborforce,out of laborforce,account_t_d,85.547725037407,percent,estimate
+india,2024,laborforce,out of laborforce,fiaccount_t_d,85.3476967585191,percent,estimate
+india,2024,laborforce,out of laborforce,g20_any,38.8878543946582,percent,estimate
+india,2024,laborforce,out of laborforce,g20_made,19.9511091057595,percent,estimate
+india,2024,laborforce,out of laborforce,g20_received,27.7792332562758,percent,estimate
+india,2024,laborforce,out of laborforce,merchant_pay,12.797540035312,percent,estimate
+india,2024,laborforce,out of laborforce,save_any_t_d,30.917641418049,percent,estimate
+india,2024,laborforce,out of laborforce,fin17a,19.0260187827163,percent,estimate
+india,2024,laborforce,out of laborforce,fin17a_17a1_d,20.7595937380632,percent,estimate
+india,2024,laborforce,out of laborforce,borrow_any_t_d,49.99899832507,percent,estimate
+india,2024,laborforce,out of laborforce,fin22a_22a1_22g_d,7.87809077104549,percent,estimate
+india,2024,laborforce,out of laborforce,fin22a_22g,7.76982555831849,percent,estimate
+india,2024,laborforce,out of laborforce,fin24aSD_ND,24.3280207818348,percent,estimate
+india,2024,urbanicity,rural,account_t_d,89.8835556257129,percent,estimate
+india,2024,urbanicity,rural,fiaccount_t_d,89.8835556257129,percent,estimate
+india,2024,urbanicity,rural,g20_any,48.2022720118694,percent,estimate
+india,2024,urbanicity,rural,g20_made,25.8424533897578,percent,estimate
+india,2024,urbanicity,rural,g20_received,38.2781441046232,percent,estimate
+india,2024,urbanicity,rural,merchant_pay,14.7467615801408,percent,estimate
+india,2024,urbanicity,rural,save_any_t_d,36.3349383434891,percent,estimate
+india,2024,urbanicity,rural,fin17a,22.5352434879231,percent,estimate
+india,2024,urbanicity,rural,fin17a_17a1_d,25.2801380666707,percent,estimate
+india,2024,urbanicity,rural,borrow_any_t_d,65.8131387593286,percent,estimate
+india,2024,urbanicity,rural,fin22a_22a1_22g_d,15.724279930918,percent,estimate
+india,2024,urbanicity,rural,fin22a_22g,15.1970191324717,percent,estimate
+india,2024,urbanicity,rural,fin24aSD_ND,29.0366877693265,percent,estimate
+india,2024,urbanicity,urban,account_t_d,87.1506503568205,percent,estimate
+india,2024,urbanicity,urban,fiaccount_t_d,85.97484274883,percent,estimate
+india,2024,urbanicity,urban,g20_any,49.0160096836045,percent,estimate
+india,2024,urbanicity,urban,g20_made,36.9334477043339,percent,estimate
+india,2024,urbanicity,urban,g20_received,31.6215542466901,percent,estimate
+india,2024,urbanicity,urban,merchant_pay,26.0569555332976,percent,estimate
+india,2024,urbanicity,urban,save_any_t_d,43.6922945064232,percent,estimate
+india,2024,urbanicity,urban,fin17a,26.7163444187666,percent,estimate
+india,2024,urbanicity,urban,fin17a_17a1_d,30.7094177499875,percent,estimate
+india,2024,urbanicity,urban,borrow_any_t_d,57.9287820186614,percent,estimate
+india,2024,urbanicity,urban,fin22a_22a1_22g_d,13.6965188800369,percent,estimate
+india,2024,urbanicity,urban,fin22a_22g,12.9608597525226,percent,estimate
+india,2024,urbanicity,urban,fin24aSD_ND,32.4459178518706,percent,estimate

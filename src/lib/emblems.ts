@@ -30,6 +30,7 @@ export const EMBLEM_ALT: Partial<Record<EmblemName, string>> & Record<'home' | '
   defence: 'A silver dhal, the round Indian shield, with four bosses',
   'science-and-technology': 'A silver model of Aryabhata, India\'s first satellite, with solar panels on its many faces',
   'ai-in-india': 'A silver processor package, after IIT Madras’s SHAKTI chips',
+  'household-finance': 'A silver gullak, a savings pot with a coin in the slot',
 }
 
 /** The object's alt text, or undefined when the object is not made yet. */

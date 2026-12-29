@@ -23,6 +23,7 @@ export const TOPICS = [
   'climate',
   'religion-and-culture',
   'ai-in-india',
+  'household-finance',
 ] as const
 export type TopicSlug = (typeof TOPICS)[number]
 

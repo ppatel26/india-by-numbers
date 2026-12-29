@@ -130,11 +130,20 @@ const stateProfile: StateProfile = {
         { label: 'Food share of rural spending', chart: 'food-share-by-state' },
         { label: 'Households with clean cooking fuel', chart: 'clean-cooking-fuel-by-state' },
         { label: 'Women who used the internet, age 15+', chart: 'internet-use-women-and-men', series: 'female' },
-        { label: 'Women with a bank account, age 18+', chart: 'bank-accounts-women-and-men', series: 'female' },
+      ],
+      footnote: 'HCES 2023-24 measures spending at current prices and excludes the value of free items. Small samples make estimates less precise in small states and UTs.',
+    },
+    {
+      topic: 'household-finance',
+      heading: 'Household finance',
+      measures: [
+        { label: 'Women with a bank or mobile money account, age 18+', chart: 'bank-accounts-women-and-men', series: 'female' },
+        { label: 'Men with a bank or mobile money account, age 18+', chart: 'bank-accounts-women-and-men', series: 'male' },
         { label: 'Rural households in debt', chart: 'household-debt-by-state', series: 'rural' },
+        { label: 'Urban households in debt', chart: 'household-debt-by-state', series: 'urban' },
       ],
       footnote:
-        'HCES 2023-24 measures spending at current prices and excludes the value of free items. AIDIS 2019 measures debt on 30 June 2018, when Jammu and Kashmir included Ladakh. Small samples make estimates less precise in small states and UTs.',
+        'Accounts include joint accounts. The debt survey covers all households on 30 June 2018, when Jammu and Kashmir included Ladakh. Small samples limit precision.',
     },
     {
       topic: 'agriculture',

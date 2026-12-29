@@ -75,6 +75,7 @@ export const pigments: Record<TopicSlug, { name: string; hex: string; text: 'lig
   'science-and-technology': { name: 'banafsha', hex: '#CF96E2', text: 'dark' },
   defence: { name: 'khaki', hex: '#BBA97E', text: 'dark' },
   'ai-in-india': { name: 'ratanjot', hex: '#6A4475', text: 'light' },
+  'household-finance': { name: 'anaar', hex: '#760530', text: 'light' },
 }
 
 export const seq = ['seq-1', 'seq-2', 'seq-3', 'seq-4', 'seq-5', 'seq-6'] as const satisfies readonly Token[]

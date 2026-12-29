@@ -6,12 +6,13 @@ Run fetch_handbook.sh and fetch_psi.py first. Then, from the repository root:
 
 Reads the HTML tables of the RBI Handbook of Statistics on the Indian Economy 2025-26 (released
 31 Jul 2026) and the 66 monthly releases of the RBI Payment System Indicators (June 2021 to
-November 2026). Writes ten CSVs to research/data/trade-payments/. Every value keeps the digits RBI
+November 2026). Writes eleven CSVs to research/data/trade-payments/. Every source value keeps the digits RBI
 prints; the script removes only the Indian digit-group commas. "-" and empty cells stay empty.
 
 The script stops with an error if a checked value (CHECKS) or a cross-table check differs.
 """
 import argparse, collections, csv, html, os, re, sys
+from decimal import Decimal
 
 FY_RE = re.compile(r"^\d{4}-\d{2}$")
 NUM_RE = re.compile(r"^-?\d+(\.\d+)?$")
@@ -540,6 +541,25 @@ def payments(raw):
     return out(monthly), out(annual), out(stock), (m_diff, a_diff, s_diff), flows, infra
 
 
+def payment_ratios(monthly, stock):
+    """Divide matched domestic flows and end-month stocks before rounding."""
+    amounts = {(r['period'], r['item']): Decimal(r['value']) for r in monthly if r['measure'] == 'value'}
+    cards = {(r['period'], r['item']): Decimal(r['value']) for r in stock if r['item'] in ('credit-cards', 'debit-cards')}
+    result = []
+    for r in monthly:
+        key = r['period'], r['item']
+        if r['measure'] != 'volume' or (key not in cards and r['item'] not in ('upi', 'cash-withdrawal-at-atms')):
+            continue
+        n = Decimal(r['value'])
+        base = dict(period=r['period'], item=r['item'], status=r['status'])
+        result.append(dict(**base, measure='mean', value=f'{100 * amounts[key] / n:.2f}', unit='₹ per transaction'))
+        if key in cards:
+            result.append(dict(**base, measure='frequency', value=f'{n / cards[key]:.4f}', unit='payments per card'))
+    if len(result) != 6 * len({r['period'] for r in monthly}):
+        fail('missing monthly payment ratios')
+    return result
+
+
 def check_t58(raw, annual):
     """Handbook Table 58 (2021-22 to 2025-26): volume in whole lakh, value in whole ₹ crore."""
     path = os.path.join(raw, "handbook/table-58.html")
@@ -652,6 +672,7 @@ def main():
                                          ["period", "item", "measure", "value", "unit", "rbi_label", "release", "status", "note"])
     built["payment-infrastructure-monthly.csv"] = write(a.out, "payment-infrastructure-monthly.csv", stock,
                                                         ["period", "item", "value", "unit", "rbi_label", "release", "status", "note"])
+    write(a.out, 'payment-ratios.csv', payment_ratios(monthly, stock), ['period', 'item', 'measure', 'value', 'unit', 'status'])
 
     for name, where, want, src in CHECKS:
         hits = [r for r in built[name] if all(r[k] == v for k, v in where.items())]

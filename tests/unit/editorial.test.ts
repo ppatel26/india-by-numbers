@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { csvParse } from 'd3-dsv'
 import { charts, placed } from '~/content'
 import { presentation } from '~/lib/charts/editorial'
-import { tableOf } from '~/lib/charts/table'
+import { displayTable, tableOf } from '~/lib/charts/table'
 import * as data from '~/lib/data'
 import { chartSvg } from '~/lib/render'
 import { resolveVars } from '~/lib/tokens'
@@ -76,6 +76,38 @@ describe('editorial comparisons', () => {
     expect(learning).toContain('India 5,326 US 4,766')
     expect(learning).toContain('India 8,996 US 5,851')
     expect(models).toContain('US 10,386 India 6,214')
+  })
+
+  it.each(['wide', 'narrow'] as const)('compares payments to the same month a year earlier and keeps counts available at %s width', width => {
+    const { chart } = snapshot('upi-and-atm-withdrawals')
+    const view = presentation(chart)
+    expect(view.alternative).toBe('Monthly counts')
+    const plot = view.plot(width).html
+    expect(plot).toContain('+20.8%')
+    expect(plot).toContain('-6.6%')
+    if (chart.kind !== 'line') throw new Error(chart.slug)
+    expect(() => presentation({ ...chart, series: chart.series.slice(1) })).toThrow(/data changed/)
+  })
+
+  it('distinguishes net sales from purchases and preserves RBI crore values for download', () => {
+    const { chart, rows } = snapshot('household-investments')
+    const equity = tableOf(chart).rows.find(row => row.key === 'equity')!
+    expect(equity.cells.slice(-2).map(cell => cell.shown.text)).toEqual(['0.4035', '-0.7989'])
+    expect(rows.find(r => r.entity === 'Equity' && r.period === '2025-26')).toMatchObject({ value: '-79889.5', unit: 'Rs crore' })
+    const labels = presentation(chart).plot('narrow').html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+    expect(labels).toContain('43.20')
+    expect(labels).toContain('₹17 ₹20 ₹46 ₹37')
+  })
+
+  it('subtracts unrounded survey rates and keeps the reversal in account ownership', () => {
+    const { chart } = snapshot('accounts-and-payments-by-gender')
+    const labels = presentation(chart).plot('narrow').html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+    expect(labels).toContain('2014 42.6% 62.5% +19.8')
+    expect(labels).toContain('2024 89.1% 88.2% -0.9')
+    expect(labels).toContain('2024 11.1% 25.4% +14.3')
+    const table = displayTable(chart)
+    expect(table.rows).toHaveLength(11)
+    expect(table.rows.find(row => row.head === '2014 · Account')?.cells.map(c => c.shown.text)).toEqual(['42.6%', '62.5%', '+19.8'])
   })
 
   it.each(['wide', 'narrow'] as const)('keeps the reversals and exact country counts in the GitHub overview at %s width', width => {

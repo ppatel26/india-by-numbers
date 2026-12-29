@@ -1,0 +1,178 @@
+geography,period,sector,value,unit,status
+india,2011-Q4,households,37.6,percent of GDP,published
+india,2011-Q4,non-financial-companies,76.7,percent of GDP,published
+india,2011-Q4,gap,39.1,percentage points,derived
+india,2012-Q1,households,37.3,percent of GDP,published
+india,2012-Q1,non-financial-companies,76.9,percent of GDP,published
+india,2012-Q1,gap,39.6,percentage points,derived
+india,2012-Q2,households,35.6,percent of GDP,published
+india,2012-Q2,non-financial-companies,75.8,percent of GDP,published
+india,2012-Q2,gap,40.2,percentage points,derived
+india,2012-Q3,households,36.3,percent of GDP,published
+india,2012-Q3,non-financial-companies,76.6,percent of GDP,published
+india,2012-Q3,gap,40.3,percentage points,derived
+india,2012-Q4,households,37.1,percent of GDP,published
+india,2012-Q4,non-financial-companies,77.7,percent of GDP,published
+india,2012-Q4,gap,40.6,percentage points,derived
+india,2013-Q1,households,36.5,percent of GDP,published
+india,2013-Q1,non-financial-companies,75,percent of GDP,published
+india,2013-Q1,gap,38.5,percentage points,derived
+india,2013-Q2,households,36.4,percent of GDP,published
+india,2013-Q2,non-financial-companies,72.9,percent of GDP,published
+india,2013-Q2,gap,36.5,percentage points,derived
+india,2013-Q3,households,36.2,percent of GDP,published
+india,2013-Q3,non-financial-companies,70.6,percent of GDP,published
+india,2013-Q3,gap,34.4,percentage points,derived
+india,2013-Q4,households,36.3,percent of GDP,published
+india,2013-Q4,non-financial-companies,68.5,percent of GDP,published
+india,2013-Q4,gap,32.2,percentage points,derived
+india,2014-Q1,households,35.9,percent of GDP,published
+india,2014-Q1,non-financial-companies,69,percent of GDP,published
+india,2014-Q1,gap,33.1,percentage points,derived
+india,2014-Q2,households,34.8,percent of GDP,published
+india,2014-Q2,non-financial-companies,69,percent of GDP,published
+india,2014-Q2,gap,34.2,percentage points,derived
+india,2014-Q3,households,35.1,percent of GDP,published
+india,2014-Q3,non-financial-companies,70,percent of GDP,published
+india,2014-Q3,gap,34.9,percentage points,derived
+india,2014-Q4,households,35.7,percent of GDP,published
+india,2014-Q4,non-financial-companies,71.5,percent of GDP,published
+india,2014-Q4,gap,35.8,percentage points,derived
+india,2015-Q1,households,35.2,percent of GDP,published
+india,2015-Q1,non-financial-companies,70.3,percent of GDP,published
+india,2015-Q1,gap,35.1,percentage points,derived
+india,2015-Q2,households,34.3,percent of GDP,published
+india,2015-Q2,non-financial-companies,68.6,percent of GDP,published
+india,2015-Q2,gap,34.3,percentage points,derived
+india,2015-Q3,households,35.1,percent of GDP,published
+india,2015-Q3,non-financial-companies,68.5,percent of GDP,published
+india,2015-Q3,gap,33.4,percentage points,derived
+india,2015-Q4,households,35.6,percent of GDP,published
+india,2015-Q4,non-financial-companies,68.1,percent of GDP,published
+india,2015-Q4,gap,32.5,percentage points,derived
+india,2016-Q1,households,34.5,percent of GDP,published
+india,2016-Q1,non-financial-companies,64.8,percent of GDP,published
+india,2016-Q1,gap,30.3,percentage points,derived
+india,2016-Q2,households,35.2,percent of GDP,published
+india,2016-Q2,non-financial-companies,63,percent of GDP,published
+india,2016-Q2,gap,27.8,percentage points,derived
+india,2016-Q3,households,33.1,percent of GDP,published
+india,2016-Q3,non-financial-companies,59.1,percent of GDP,published
+india,2016-Q3,gap,26.0,percentage points,derived
+india,2016-Q4,households,35.2,percent of GDP,published
+india,2016-Q4,non-financial-companies,58.7,percent of GDP,published
+india,2016-Q4,gap,23.5,percentage points,derived
+india,2017-Q1,households,33.2,percent of GDP,published
+india,2017-Q1,non-financial-companies,60,percent of GDP,published
+india,2017-Q1,gap,26.8,percentage points,derived
+india,2017-Q2,households,34.6,percent of GDP,published
+india,2017-Q2,non-financial-companies,64.1,percent of GDP,published
+india,2017-Q2,gap,29.5,percentage points,derived
+india,2017-Q3,households,34.3,percent of GDP,published
+india,2017-Q3,non-financial-companies,66.7,percent of GDP,published
+india,2017-Q3,gap,32.4,percentage points,derived
+india,2017-Q4,households,36.5,percent of GDP,published
+india,2017-Q4,non-financial-companies,71,percent of GDP,published
+india,2017-Q4,gap,34.5,percentage points,derived
+india,2018-Q1,households,35.2,percent of GDP,published
+india,2018-Q1,non-financial-companies,67.6,percent of GDP,published
+india,2018-Q1,gap,32.4,percentage points,derived
+india,2018-Q2,households,35.7,percent of GDP,published
+india,2018-Q2,non-financial-companies,65.6,percent of GDP,published
+india,2018-Q2,gap,29.9,percentage points,derived
+india,2018-Q3,households,35.8,percent of GDP,published
+india,2018-Q3,non-financial-companies,63.5,percent of GDP,published
+india,2018-Q3,gap,27.7,percentage points,derived
+india,2018-Q4,households,36.9,percent of GDP,published
+india,2018-Q4,non-financial-companies,62.3,percent of GDP,published
+india,2018-Q4,gap,25.4,percentage points,derived
+india,2019-Q1,households,36.3,percent of GDP,published
+india,2019-Q1,non-financial-companies,59.5,percent of GDP,published
+india,2019-Q1,gap,23.2,percentage points,derived
+india,2019-Q2,households,36.4,percent of GDP,published
+india,2019-Q2,non-financial-companies,57.1,percent of GDP,published
+india,2019-Q2,gap,20.7,percentage points,derived
+india,2019-Q3,households,37.3,percent of GDP,published
+india,2019-Q3,non-financial-companies,55.4,percent of GDP,published
+india,2019-Q3,gap,18.1,percentage points,derived
+india,2019-Q4,households,39.1,percent of GDP,published
+india,2019-Q4,non-financial-companies,54.7,percent of GDP,published
+india,2019-Q4,gap,15.6,percentage points,derived
+india,2020-Q1,households,38.1,percent of GDP,published
+india,2020-Q1,non-financial-companies,53.4,percent of GDP,published
+india,2020-Q1,gap,15.3,percentage points,derived
+india,2020-Q2,households,40.7,percent of GDP,published
+india,2020-Q2,non-financial-companies,56.6,percent of GDP,published
+india,2020-Q2,gap,15.9,percentage points,derived
+india,2020-Q3,households,42.5,percent of GDP,published
+india,2020-Q3,non-financial-companies,58,percent of GDP,published
+india,2020-Q3,gap,15.5,percentage points,derived
+india,2020-Q4,households,44.3,percent of GDP,published
+india,2020-Q4,non-financial-companies,58.9,percent of GDP,published
+india,2020-Q4,gap,14.6,percentage points,derived
+india,2021-Q1,households,42.7,percent of GDP,published
+india,2021-Q1,non-financial-companies,57.5,percent of GDP,published
+india,2021-Q1,gap,14.8,percentage points,derived
+india,2021-Q2,households,40.7,percent of GDP,published
+india,2021-Q2,non-financial-companies,55,percent of GDP,published
+india,2021-Q2,gap,14.3,percentage points,derived
+india,2021-Q3,households,39.8,percent of GDP,published
+india,2021-Q3,non-financial-companies,53.8,percent of GDP,published
+india,2021-Q3,gap,14.0,percentage points,derived
+india,2021-Q4,households,41.5,percent of GDP,published
+india,2021-Q4,non-financial-companies,55,percent of GDP,published
+india,2021-Q4,gap,13.5,percentage points,derived
+india,2022-Q1,households,41.4,percent of GDP,published
+india,2022-Q1,non-financial-companies,54,percent of GDP,published
+india,2022-Q1,gap,12.6,percentage points,derived
+india,2022-Q2,households,40.9,percent of GDP,published
+india,2022-Q2,non-financial-companies,52.2,percent of GDP,published
+india,2022-Q2,gap,11.3,percentage points,derived
+india,2022-Q3,households,41.8,percent of GDP,published
+india,2022-Q3,non-financial-companies,52,percent of GDP,published
+india,2022-Q3,gap,10.2,percentage points,derived
+india,2022-Q4,households,41.6,percent of GDP,published
+india,2022-Q4,non-financial-companies,50.9,percent of GDP,published
+india,2022-Q4,gap,9.3,percentage points,derived
+india,2023-Q1,households,42.4,percent of GDP,published
+india,2023-Q1,non-financial-companies,50.8,percent of GDP,published
+india,2023-Q1,gap,8.4,percentage points,derived
+india,2023-Q2,households,41.9,percent of GDP,published
+india,2023-Q2,non-financial-companies,49.7,percent of GDP,published
+india,2023-Q2,gap,7.8,percentage points,derived
+india,2023-Q3,households,43.3,percent of GDP,published
+india,2023-Q3,non-financial-companies,50.1,percent of GDP,published
+india,2023-Q3,gap,6.8,percentage points,derived
+india,2023-Q4,households,43.8,percent of GDP,published
+india,2023-Q4,non-financial-companies,50,percent of GDP,published
+india,2023-Q4,gap,6.2,percentage points,derived
+india,2024-Q1,households,44.1,percent of GDP,published
+india,2024-Q1,non-financial-companies,50.3,percent of GDP,published
+india,2024-Q1,gap,6.2,percentage points,derived
+india,2024-Q2,households,44.2,percent of GDP,published
+india,2024-Q2,non-financial-companies,50.4,percent of GDP,published
+india,2024-Q2,gap,6.2,percentage points,derived
+india,2024-Q3,households,43.9,percent of GDP,published
+india,2024-Q3,non-financial-companies,50.1,percent of GDP,published
+india,2024-Q3,gap,6.2,percentage points,derived
+india,2024-Q4,households,44.5,percent of GDP,published
+india,2024-Q4,non-financial-companies,50.8,percent of GDP,published
+india,2024-Q4,gap,6.3,percentage points,derived
+india,2025-Q1,households,44.9,percent of GDP,published
+india,2025-Q1,non-financial-companies,51.2,percent of GDP,published
+india,2025-Q1,gap,6.3,percentage points,derived
+india,2025-Q2,households,45.5,percent of GDP,published
+india,2025-Q2,non-financial-companies,51.9,percent of GDP,published
+india,2025-Q2,gap,6.4,percentage points,derived
+india,2025-Q3,households,45.5,percent of GDP,published
+india,2025-Q3,non-financial-companies,52,percent of GDP,published
+india,2025-Q3,gap,6.5,percentage points,derived
+india,2025-Q4,households,47.8,percent of GDP,published
+india,2025-Q4,non-financial-companies,54.5,percent of GDP,published
+india,2025-Q4,gap,6.7,percentage points,derived
+india,2026-Q1,households,49.2,percent of GDP,published
+india,2026-Q1,non-financial-companies,56.1,percent of GDP,published
+india,2026-Q1,gap,6.9,percentage points,derived
+india,2026-Q2,households,49.2,percent of GDP,published
+india,2026-Q2,non-financial-companies,56.1,percent of GDP,published
+india,2026-Q2,gap,6.9,percentage points,derived

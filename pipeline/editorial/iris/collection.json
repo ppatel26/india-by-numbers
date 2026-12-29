@@ -3508,5 +3508,133 @@
     "evidence": "In Q2 2025 the two medians were 67.9 and 80.1. In Q2 2026 they were 142.1 and 121.0. Both exceeded 100 for the first time together.",
     "reason": "The selected group also briefly led in Q2 2020. A continuous record favours established tags, so test the pattern separately with the newer tags included.",
     "rows": [2, 3, 22, 24, 25, 26, 28, 29, 48, 50, 51, 52]
+  },
+  {
+    "id": "267", "slug": "upi-and-atm-withdrawals",
+    "sha256": "d3abb8f3a575e91e7731c877e8e7df47ef5dc8e9f4b05708c5667f718c019558",
+    "verdict": "rethink", "finding": "For all 45 months from Mar 2023 through Nov 2026, domestic UPI counts rose year on year and ATM withdrawal counts fell. In Nov 2026 the changes were +20.8% and −6.6%.",
+    "evidence": "March 2023 was the first of 45 consecutive year-on-year falls in ATM withdrawals. In November 2026 withdrawals fell 6.6% and UPI rose 20.8%. ATM counts rose month on month in 19 of the 45 months.",
+    "reason": "The draft compresses the withdrawal path against UPI. A withdrawal may fund many purchases, and UPI also includes personal transfers.",
+    "rows": [21, 22, 33, 34, 66, 78, 100, 112, 144, 156]
+  },
+  {
+    "id": "268", "slug": "average-transaction-size",
+    "sha256": "72e35db1458bf62b9e06ff735a6784fbfb7897794e088db562587f54c0d07feb",
+    "verdict": "annotate", "finding": "The mean debit card transaction exceeded credit in 10 of the first 11 months of 2026, after 0 of 67 months from Jun 2020 through Dec 2025. November’s ₹665.70 lead was the largest in the file.",
+    "evidence": "Debit less credit was negative in all 67 months through December 2025, then positive in ten of eleven months. January: ₹38.79. March: −₹55.47. November: ₹665.70.",
+    "reason": "The March reversal is invisible at the scale needed for all four means. The mix of transactions affects the mean.",
+    "rows": [67, 68, 70, 78, 145, 146, 148, 156, 234, 312]
+  },
+  {
+    "id": "269", "slug": "payments-per-card",
+    "sha256": "bc27ff5cb10dfee7112afdfa73fd762c33f3663e6a934f08b3989d0c99e5fe2f",
+    "verdict": "annotate", "finding": "Credit accounted for 11.0% of outstanding credit and debit cards but an estimated 86.5% of their payments in Nov 2026. Credit first passed half of payments in Jan 2023 and stayed above half for 47 months.",
+    "evidence": "In November 2026 debit cards outnumbered credit cards 10,400.46 to 1,282.23 lakh. The rates were 5.0484 and 0.0974 per credit and debit card, a ratio of 51.8. The unrounded counts give 6,473.23 of 7,486.32 lakh payments on credit cards.",
+    "reason": "The draft lacks direct labels. Multiplying by rounded payment rates only approximates transaction counts. Cards are not people.",
+    "rows": [31, 32, 78, 109, 110, 156, 187, 188, 234, 265, 266, 312]
+  },
+  {
+    "id": "270", "slug": "payment-qr-codes-and-terminals",
+    "sha256": "7129de01d389cdbecec13a0921635fa15c4cb15f6514af8441b246a81d887b83",
+    "verdict": "annotate", "finding": "Three of 74 monthly changes accounted for 42.4% of the reported rise in static UPI QR codes: April 2024, September 2026 and October 2026. The count rose in every observed interval.",
+    "evidence": "The three largest net increases totalled 4,118.89 lakh. The reported stock rose from 604.07 to 10,324.44 lakh, so the three increases accounted for 42.37% of the total change.",
+    "reason": "The draft shows the steps but not their sizes. The source measures codes, not merchants, and cannot explain the jumps.",
+    "rows": [160, 202, 203, 231, 232, 233, 234]
+  },
+  {
+    "id": "271", "slug": "rural-urban-accounts-by-state",
+    "sha256": "d3cf1d89aba00d28b8a99bfe7a82c6ce304dca2b3c58cf07708e70a2e7b85bef",
+    "verdict": "rethink", "finding": "The national rural estimate exceeded urban by 0.2 percentage points. Nagaland’s urban estimate led by 10.9 points. Across 36 places, rural was higher in 20, urban in 15 and one tied. Four urban leads exceeded five points, while the largest rural lead was 3.1 points.",
+    "evidence": "Urban minus rural: 94.4% − 94.6% nationally and 95.0% − 84.1% in Nagaland. Rural led in 20 places, urban in 15 and Bihar tied.",
+    "reason": "The map shows one estimate per place and hides the other. Small samples and missing errors preclude a confident ranking of the population gaps.",
+    "rows": [1, 6, 20, 24, 25, 26, 29, 38, 43, 57, 61, 62, 63, 66]
+  },
+  {
+    "id": "272", "slug": "accounts-and-digital-payments",
+    "sha256": "bc281ff108dcc962a5c281ae600510f6b380669ea994fe657b35c8b28bf64959",
+    "verdict": "annotate", "finding": "The gap between financial institution account ownership and making or receiving a digital payment in the past year narrowed from 51.1 points in 2017 to 40.2 in 2024. It was still above 30.5 in 2014.",
+    "evidence": "Subtract digital payment participation from account ownership in the four matched rounds: 30.5, 51.1, 42.4 and 40.2 percentage points. The 2021 account estimate was 77.3%, below 2017.",
+    "reason": "Both estimates use all adults. The difference does not measure inactive accounts. There is no digital payment estimate for 2011.",
+    "rows": [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  },
+  {
+    "id": "273", "slug": "digital-payments-made-and-received",
+    "sha256": "43ad9e37f6aba64cb7fb66784b77eea4096d4375ce8cf574b71eb7fc7b3a94e7",
+    "verdict": "annotate", "finding": "In 2024, more people reported receiving a digital payment (36.2%) than making one (29.3%) in the past year. Making payments led in all three earlier surveys.",
+    "evidence": "Received minus made went from −4.2 to −3.5 to −4.9 to +6.9 points. Merchant payments rose from 11.9% to 18.3%.",
+    "reason": "The lines cross between interviews. The surveys do not identify when, and people can appear in several measures.",
+    "rows": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  },
+  {
+    "id": "274", "slug": "digital-merchant-payments-by-group",
+    "sha256": "2c19f3482510aecb222f2b19779571c73236cccc0af2a62da3db2647103da087",
+    "verdict": "annotate", "finding": "The education gap in past-year digital merchant payments was 32.8 pp, versus 6.0 pp for financial institution accounts. The merchant gap was the largest of the six paired comparisons in 2024.",
+    "evidence": "Secondary or more minus primary or less: 40.574 − 7.750 for merchant payments and 92.745 − 86.718 for accounts. No other merchant gap exceeded 21 points.",
+    "reason": "The draft omits precise values. Age gives a counterexample: the younger group used merchants more despite lower account ownership. Subgroup errors are unavailable.",
+    "rows": [1, 2, 4, 5, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  },
+  {
+    "id": "275", "slug": "saving-money-in-india",
+    "sha256": "92a6adc3ca44cb7b315f655ba459b114b595dd33ccaeab51e57804a604a9fe25",
+    "verdict": "annotate", "finding": "In 2024 the share saving by any method was near its 2014 level (38.6% vs 38.3%), while the share saving at a financial institution rose from 14.4% to 23.8%.",
+    "evidence": "From 2014 to 2024, saving by any method rose 0.37 points compared with 9.49 points at institutions. Both measures dipped in 2021.",
+    "reason": "Starting at the trough hides the earlier fall. The 2011 survey has no estimate for saving by any method. These are shares of people, not amounts.",
+    "rows": [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  },
+  {
+    "id": "276", "slug": "borrowing-money-in-india",
+    "sha256": "3545a2aaae2e013be94aa075ab496e4ff6e9a849a001cfc2436d9974f07ce220",
+    "verdict": "annotate", "finding": "From 2021 to 2024, the past-year borrowing rate from any source rose 18.5 pp, while borrowing from an institution or using a credit card rose 2.7 pp. The gap reached 48.8 pp, the widest in four surveys.",
+    "evidence": "Any borrowing rose 18.54 points from 2021 to 2024. Borrowing at institutions or using a credit card rose 2.71. The gap first narrowed from 38.7 to 33.0 points, then reached 48.8.",
+    "reason": "The card definition includes balances repaid in full. The difference does not identify informal loans or measure debt outstanding.",
+    "rows": [1, 2, 3, 4, 5, 6, 7, 8]
+  },
+  {
+    "id": "277", "slug": "saving-and-borrowing-by-group",
+    "sha256": "39354b6602885dc46c09fc1f7ddf6f7db07ba653d5605e53bc4f5c9f1474a14a",
+    "verdict": "annotate", "finding": "Borrowing was more common than saving in all 12 subgroups in 2024. The gap was 40.6 points for the poorest 40% and 14.1 for the richest 60%. Saving differed much more by income than borrowing did.",
+    "evidence": "Borrowing exceeded saving in 12 of 12 subgroups. Subtract saving from borrowing: 40.6 points for the poorest 40%, 14.1 for the richest 60% and 8.4 for those with secondary schooling or more.",
+    "reason": "Rates overlap. A ranking by distance would separate the two education or income groups. The national margin cannot establish subgroup significance.",
+    "rows": [3, 5, 8, 9, 16, 18, 21, 22]
+  },
+  {
+    "id": "278", "slug": "emergency-money",
+    "sha256": "7a9ba2e55355fe2786b1b42bfe251ae4ff8aa03bd0db828b9dcd30229c802ea8",
+    "verdict": "rethink", "finding": "Only the poorest 40% had a higher estimate in 2024 among ten comparable subgroups. The gap with the richest 60% narrowed from 28.4 to 19.0 points. The national estimate moved from 31.3% to 30.1%.",
+    "evidence": "Richest minus poorest: 42.625 − 14.226 in 2021 and 37.715 − 18.703 in 2024. Only the poorest group had a higher estimate among ten matched groups. The national estimate fell 1.17 points.",
+    "reason": "The matched dots nearly coincide in several rows. The rural and urban rows have no 2021 observation. The survey does not measure savings alone.",
+    "rows": [3, 8, 9, 14, 19, 20, 23, 24]
+  },
+  {
+    "id": "279", "slug": "household-financial-saving",
+    "sha256": "075dc9a5c169a6674678ad6c80b44b792ffd441cb253b36155b420594a0427da",
+    "verdict": "annotate", "finding": "Households added 12.5% of GDP to financial assets in 2025–26, the most of four years, but net financial saving fell from 7.1% to 6.3% as additions to liabilities increased more.",
+    "evidence": "As shares of GDP: 12.0 − 4.9 = 7.1 in 2024–25 and 12.5 − 6.2 = 6.3 in 2025–26. Net saving still exceeded 5.3 and 5.8 in the first two years.",
+    "reason": "Flows exclude physical assets. The latest year is preliminary. The new GDP base limits comparisons to four years.",
+    "rows": [3, 4, 7, 8, 9, 10, 11, 12]
+  },
+  {
+    "id": "280", "slug": "household-investments",
+    "sha256": "546eb76f411e2bb44c6bd9c7b726b4156833566ddb0b72589c24761e7c6f18da",
+    "verdict": "rethink", "finding": "Bank deposits and currency together added ₹503,593 crore more in 2025–26 than in 2024–25. That exceeded the ₹489,399 crore rise in all nine instruments because the other seven fell by ₹14,194 crore combined.",
+    "evidence": "In ₹ crore, bank deposits rose 300,044.2 and currency rose 203,548.8. The nine flows together rose 489,399.2. Equity swung from 40,352.7 to −79,889.5.",
+    "reason": "Four dots per asset conceal near ties and the negative flows. Net sales are not investment losses. The latest year is preliminary.",
+    "rows": [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+  },
+  {
+    "id": "281", "slug": "household-and-company-debt",
+    "sha256": "b71fe114883df04c67e6f11bbd20469cd5fca555d749115eb80f76cc5aa494f4",
+    "verdict": "annotate", "finding": "The company minus household debt gap narrowed from 39.1 GDP points in 2011 Q4 to 6.2 in 2023 Q4. Both ratios then rose overall through 2026 Q2, to 56.1% and 49.2%, leaving a 6.9-point gap.",
+    "evidence": "Company less household debt: 76.7 − 37.6 = 39.1 points of GDP at the start. The gap held at 6.2 from 2023 Q4 through 2024 Q3, then ended at 56.1 − 49.2 = 6.9.",
+    "reason": "The gap did not close continuously. Both ratios fell in 2024 Q3. Quarterly estimates rely in part on bank lending and GDP affects both ratios.",
+    "rows": [1, 49, 50, 51, 52, 59, 60, 108, 109, 110, 111, 118]
+  },
+  {
+    "id": "282", "slug": "accounts-and-payments-by-gender",
+    "sha256": "4f81308d6059e015b2339f5c883b704332fdc73b7d9e6357842bbd976f313238",
+    "verdict": "rethink", "finding": "From 2021 to 2024, the estimated male lead in making or receiving a digital payment narrowed from 13.4 to 11.5 percentage points. For paying a merchant digitally, it widened from 12.0 to 14.3 points. Account ownership estimates were within one point of each other in both surveys.",
+    "evidence": "Men minus women in points: accounts +17.2 in 2011, +19.8 in 2014, +6.3 in 2017, −0.3 in 2021 and −0.9 in 2024. From 2021 to 2024 any digital payment went from +13.4 to +11.5 and merchant payments from +12.0 to +14.3. Merchant payment rates rose in both groups.",
+    "reason": "Six lines obscure the close account estimates. No subgroup errors are available to assess the small differences. Each round samples different people.",
+    "rows": [1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22]
   }
 ]

@@ -2,8 +2,9 @@
 
 **[indiabynumbers.org](https://indiabynumbers.org)**: India's official statistics, checked and charted.
 
-The site covers seventeen topics: prices, the economy, trade, jobs, living standards, agriculture, population,
-health, education, science and technology, elections, crime and justice, defence, transport, climate, religion and culture, and AI in India. It has 266 charts. It also has a profile for each of India's 28
+The site covers eighteen topics: prices, the economy, trade, jobs, living standards, agriculture, population,
+health, education, science and technology, elections, crime and justice, defence, transport, climate, religion and culture,
+AI in India and household finance. It has 282 charts. It also has a profile for each of India's 28
 states and 8 union territories, beside the national figure. The site follows the example of
 [UK by Numbers](https://ukbynumbers.org/) and [Our World in Data](https://ourworldindata.org/).
 
@@ -14,6 +15,8 @@ states and 8 union territories, beside the national figure. The site follows the
   (IP India) and others. Each topic folder in [`research/data/`](research/data/) has a README with the release, its
   date, the link and the checksum of the file we read.
 - Cross-country charts use one publisher for every country, India included.
+- Household finance compares [survey responses](research/data/findex/README.md) with
+  [payment counts](research/data/trade-payments/README.md) and [saving and debt](research/data/savings/README.md).
 - The [AI in India visual story](research/data/ai-in-india/README.md) uses parliamentary replies,
   World Bank studies, company accounts and data from Anthropic, GitHub, Microsoft, Wikimedia,
   Hugging Face, OpenAlex, the IEA and UN Comtrade. It identifies each source separately.

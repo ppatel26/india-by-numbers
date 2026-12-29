@@ -204,31 +204,6 @@ const ASUSE_API: Source = {
   url: 'https://api.mospi.gov.in/api/asuse/getAsuseRecords?Format=JSON&indicator_code=27&sector_code=3&gender_code=4&broad_activity_category_code=4&establishment_type_code=3',
 }
 
-// The monthly releases start in June 2021 (Id 1).
-// Each month comes from the latest release that prints it; the board row names the latest.
-// RBI gives no release date on these pages.
-const RBI_PSI: Source = {
-  publisher: 'RBI',
-  release: 'Payment System Indicators, November 2026 (latest of 66 monthly releases from June 2021)',
-  released: 'not stated',
-  url: 'https://www.rbi.org.in/Scripts/PSIUserView.aspx?Id=66',
-}
-
-const PSI_MONTHLY = 'trade-payments/payments-monthly.csv'
-const PSI_ANNUAL = 'trade-payments/payments-annual.csv'
-/** The systems the by-system chart compares, in its row order. */
-const SYSTEMS = ['upi', 'neft', 'imps', 'rtgs', 'credit-cards', 'debit-cards']
-const PAYMENT_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26']
-/** Payment counts: RBI publishes lakh transactions; the site reads them in crore. */
-const LAKH_COUNT = { multiply: 1e5, scale: 'crore', decimals: 2 } as const
-/** Convert RBI's ₹ crore to rupees before formatting in either number system. */
-const CRORE_VALUE = { unit: '₹', multiply: 1e7, scale: 'lakh crore', decimals: 2 } as const
-const PSI_PROCESSING = [
-  'Read Parts I and II of each monthly RBI Payment System Indicators release, June 2021 to November 2026, from the HTML tables on rbi.org.in.',
-  'Each release prints the last financial year, the same month a year earlier, the month before and the release month. Take each month and year from the latest release that prints it.',
-  'Compare the first and the latest print of each month. RBI revised some rows. Internet-payment values changed the most, and card values by up to 3.01%. UPI, NEFT, RTGS and IMPS do not change.',
-] as const
-
 const ASI_INDIA = 'economy/asi-factory-sector-india.csv'
 const ASUSE_ROUNDS = 'economy/asuse-india-rounds.csv'
 /** The three ASUSE rounds that ran October to September. */
@@ -930,130 +905,6 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'Which systems handle the most payments and move the most money?',
-      lede: 'Of the six systems compared in FY 2025-26, the Unified Payments Interface (UPI) handled the most payments. Real Time Gross Settlement (RTGS), used for large transfers, moved the most money.',
-      blocks: [
-        {
-          chart: {
-            kind: 'bars',
-            slug: 'digital-payments-by-system',
-            checked: '2026-12-29',
-            title: 'Digital payments by system, India, 2020-21 to 2025-26',
-            subtitle: 'Domestic payment counts and values at current prices, April to March.',
-            punches: { office: 'RBI', unit: 'crore · ₹ lakh crore', period: '2025-26' },
-            status: ['Provisional'],
-            note: 'Each panel has its own scale.',
-            tableCopy: { unit: 'payments · ₹', note: '' },
-            sources: [RBI_PSI],
-            by: 'item',
-            rowHead: 'Payment system',
-            order: SYSTEMS,
-            labels: {
-              upi: 'UPI',
-              neft: 'NEFT',
-              imps: 'IMPS',
-              rtgs: 'RTGS',
-              'credit-cards': 'Credit cards',
-              'debit-cards': 'Debit cards',
-            },
-            series: ['volume', 'value'].flatMap(measure => PAYMENT_YEARS.map(period => ({
-              key: `${measure}-${period}`, label: period, color: period === '2025-26' ? 'ink' as const : 'other' as const,
-              hidden: period !== '2020-21' && period !== '2025-26', file: PSI_ANNUAL, where: { item: SYSTEMS, measure, period },
-              format: measure === 'volume' ? LAKH_COUNT : CRORE_VALUE,
-            }))),
-            panels: [
-              { label: 'Number of payments', tableLabel: 'Payments', series: PAYMENT_YEARS.map(year => `volume-${year}`), own: true },
-              { label: 'Value of payments', tableLabel: 'Value', series: PAYMENT_YEARS.map(year => `value-${year}`), own: true },
-            ],
-            know: [
-              'UPI and IMPS are instant transfers between bank accounts. NEFT settles transfers in batches through the day. RTGS settles each transfer at once, one by one, and carries large sums.',
-              'Card payments cover cards issued by scheduled commercial banks (without regional rural banks) and payments banks.',
-              'The financial year runs April to March. RBI marks every Payment System Indicators release as provisional.',
-              'RBI counts only domestic financial transactions.',
-            ],
-            processing: [
-              ...PSI_PROCESSING,
-              'Check UPI volume and RTGS value for 2025-26 against the November 2026 release.',
-              'Show the number in crore and the value in ₹ lakh crore. RBI publishes lakh transactions and ₹ crore.',
-            ],
-            nextRelease: 'not announced',
-          },
-        },
-        {
-          chart: {
-            kind: 'line',
-            slug: 'upi-transactions',
-            editorial: { form: 'payments', reason: 'Index both series to the same month and keep rupee amounts for context.' },
-            checked: '2026-12-29',
-            title: 'UPI payments in India, June 2020 to November 2026',
-            subtitle: 'Number and value of Unified Payments Interface (UPI) transactions each month, all India. Value at current prices.',
-            tableCopy: { unit: 'payments · ₹', subtitle: 'Monthly domestic UPI payments at current prices, June 2020 to November 2026.' },
-            punches: { office: 'RBI', unit: 'crore · ₹ lakh crore', period: 'NOV 2026' },
-            status: ['Provisional'],
-            note: 'Value is not adjusted for inflation.',
-            sources: [RBI_PSI],
-            series: [
-              { key: 'volume', label: 'UPI', color: 'ink', file: PSI_MONTHLY, where: { item: 'upi', measure: 'volume' }, format: LAKH_COUNT },
-              { key: 'value', label: 'UPI', color: 'ink', file: PSI_MONTHLY, where: { item: 'upi', measure: 'value' }, format: CRORE_VALUE },
-            ],
-            panels: [
-              { label: 'Number of payments, crore', tableLabel: 'Payments', series: ['volume'], own: true },
-              { label: 'Value of payments, ₹ lakh crore', tableLabel: 'Total value', series: ['value'], own: true },
-            ],
-            know: [
-              'UPI lets a person pay from a bank account by phone, to a mobile number, a UPI ID or a QR code.',
-              'The number is the count of transactions in the month. The value is their rupee amount, at current prices.',
-              'RBI counts only domestic financial transactions. It marks every Payment System Indicators release as provisional.',
-              'The RBI archive of these releases starts with June 2021. Each release also prints the same month a year earlier, so the series starts in June 2020.',
-            ],
-            processing: [
-              ...PSI_PROCESSING,
-              'Check both November totals against the November 2026 release. Compare each month with November 2020, six years before the latest reading.',
-              'Show the number in crore and the value in ₹ lakh crore. RBI publishes lakh transactions and ₹ crore.',
-            ],
-            nextRelease: 'not announced',
-          },
-        },
-        { text: 'Credit cards accounted for more payments and more money in November 2026. The average debit card payment was larger, though: ₹4,065 against ₹3,399 for credit cards. Debit led on average size in ten of the first eleven months of 2026.' },
-        {
-          chart: {
-            kind: 'line',
-            slug: 'card-payments',
-            checked: '2026-12-29',
-            title: 'Credit and debit card payments in India, June 2020 to November 2026',
-            subtitle: 'Number and value of credit and debit card payments each month, all India. Value at current prices.',
-            tableCopy: { unit: 'payments · ₹' },
-            punches: { office: 'RBI', unit: 'crore · ₹ lakh crore', period: 'NOV 2026' },
-            status: ['Provisional'],
-            note: 'Cash withdrawals at ATMs are not payments and are not included.',
-            sources: [RBI_PSI],
-            series: [
-              { key: 'credit-volume', label: 'Credit cards', color: 's1', file: PSI_MONTHLY, where: { item: 'credit-cards', measure: 'volume' }, format: LAKH_COUNT },
-              { key: 'debit-volume', label: 'Debit cards', color: 's2', file: PSI_MONTHLY, where: { item: 'debit-cards', measure: 'volume' }, format: LAKH_COUNT },
-              { key: 'credit-value', label: 'Credit cards', color: 's1', file: PSI_MONTHLY, where: { item: 'credit-cards', measure: 'value' }, format: CRORE_VALUE },
-              { key: 'debit-value', label: 'Debit cards', color: 's2', file: PSI_MONTHLY, where: { item: 'debit-cards', measure: 'value' }, format: CRORE_VALUE },
-            ],
-            panels: [
-              { label: 'Number of payments, crore', tableLabel: 'Payments', series: ['credit-volume', 'debit-volume'], own: true },
-              { label: 'Value of payments, ₹ lakh crore', tableLabel: 'Value', series: ['credit-value', 'debit-value'], own: true },
-            ],
-            know: [
-              'Each line adds payments at a point of sale (PoS) terminal and other card payments. RBI prints the two parts separately for each card type.',
-              'The data cover cards issued by scheduled commercial banks (without regional rural banks) and payments banks.',
-              'RBI says card data from November 2019 may not compare with earlier months. This series starts in June 2020, after that change.',
-              'RBI revised some card values in later releases, by up to 3.01%. The chart uses the latest print.',
-            ],
-            processing: [
-              ...PSI_PROCESSING,
-              'Check credit and debit card volumes against the November 2026 release.',
-              'Show the number in crore and the value in ₹ lakh crore. RBI publishes lakh transactions and ₹ crore.',
-            ],
-            nextRelease: 'not announced',
-          },
-        },
-      ],
-    },
-    {
       title: 'How does India’s output per person compare with other countries?',
       lede: 'At equal purchasing power, India’s GDP per person rose from 2,140 international dollars in 1990 to 10,039 in 2025. China’s was 25,067 in 2025 and the world average was 21,914. These figures compare output, not the income households receive.',
       blocks: [
@@ -1083,7 +934,7 @@ const topic: Topic = {
   about: {
     publisher: [
       ['NSO, MoSPI', "MoSPI's National Statistics Office. Publishes the national and state accounts, the Index of Industrial Production (IIP), the Annual Survey of Industries (ASI) and the Annual Survey of Unincorporated Sector Enterprises (ASUSE)."],
-      ['RBI', 'Publishes exchange rate tables and the monthly Payment System Indicators.'],
+      ['RBI', 'Publishes exchange rates and central government accounts.'],
       ['FBIL', 'Financial Benchmarks India. Sets the daily reference rate.'],
       WDI_ABOUT,
     ],
@@ -1093,13 +944,11 @@ const topic: Topic = {
       ['State accounts', 'As states report.'],
       ['ASI and ASUSE', 'Yearly.'],
       ['RBI Handbook', 'Yearly.'],
-      ['RBI Payment System Indicators', 'Monthly. No release date stated.'],
       ['FBIL rate', 'Each working day.'],
     ],
     revisions: [
       ['GDP', 'MoSPI revised 2022-23 to 2025-26 on 31 August 2026. This page uses the new rates, not the older RBI Handbook rates. 2025-26 is a Provisional Estimate.'],
       ['IIP', 'MoSPI revises each quick estimate the next month.'],
-      ['Payments', 'RBI marks all payment data as provisional and revises some earlier months, so we use the latest print.'],
     ],
     breaks: [
       'GDP moved to base 2022-23 on 27 February 2026.',
@@ -1114,18 +963,17 @@ const topic: Topic = {
       ['Jammu and Kashmir', 'Excludes Ladakh from 2019-20.'],
       ['ASI', 'Registered factories.'],
       ['ASUSE', 'Small unincorporated firms outside farming and construction.'],
-      ['Payments', 'All India only. Counts domestic transactions.'],
     ],
     missing: [
       'MoSPI has no 2024-25 income per person for four states and UTs, and no GSDP growth for six.',
       'MoSPI has no IIP rate for April 2021, and no ASI estimate for Lakshadweep.',
-      'Monthly payment data start in June 2020. The RBI archive starts with the June 2021 release, which also prints June 2020.',
       'The RBI allows accurate reproduction without modification, with acknowledgement.',
       'MoSPI states no reuse licence.',
     ],
   },
-  sources: [GDP_PRESS_NOTE, ESANKHYIKI, IIP_RELEASE, ASI_SUMMARY, ASUSE_REPORT, RBI_HANDBOOK, RBI_TABLE_133_2002, IMF_IFS, FBIL_ARCHIVE, RBI_HOME, RBI_PSI, WDI.gdp],
+  sources: [GDP_PRESS_NOTE, ESANKHYIKI, IIP_RELEASE, ASI_SUMMARY, ASUSE_REPORT, RBI_HANDBOOK, RBI_TABLE_133_2002, IMF_IFS, FBIL_ARCHIVE, RBI_HOME, WDI.gdp],
   related: [
+    { label: 'Household finance: UPI and card payments', href: '/household-finance/#part-3' },
     { label: 'Prices: Consumer price inflation since 2012', href: '/charts/cpi-inflation/' },
     { label: 'Prices: RBI repo rate since 2001', href: '/charts/repo-rate/' },
     { label: 'Jobs: Unemployment rate by state', href: '/charts/unemployment-by-state/' },
