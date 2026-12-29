@@ -47,6 +47,7 @@ const holes = (segs: readonly Point[][]): [Point, Point][] => segs.slice(1).map(
 
 interface Panel {
   label?: string
+  note?: string
   series: SeriesData[]
 }
 
@@ -86,7 +87,7 @@ const sample = (s: SeriesData, x: number, y: number, pattern?: string) =>
 export function renderLine(chart: Of<'line'>, width: Width): Markup {
   const all = drawn(chart).map((s) => (chart.extendTo ? extend(s, chart.extendTo) : s))
   const panels: Panel[] = chart.panels
-    ? chart.panels.map((p) => ({ label: panelHeading(p.label), series: all.filter((s) => p.series.includes(s.key)) }))
+    ? chart.panels.map((p) => ({ label: panelHeading(p.label), note: p.note, series: all.filter((s) => p.series.includes(s.key)) }))
     : [{ series: all }]
   const narrow = width === 'narrow' || width === 'half'
   const times = all.flatMap((s) => s.points.map((p) => p.t))
@@ -95,7 +96,7 @@ export function renderLine(chart: Of<'line'>, width: Width): Markup {
   const perRow = narrow ? 1 : Math.min(4, panels.length)
   const W = WIDTH[width]
   const panelW = (W - (perRow - 1) * 24) / perRow
-  const panelH = panels.length > 1 ? (narrow ? 200 : 240) : narrow ? 280 : 380
+  const panelH = panels.length > 1 ? (narrow && chart.slug !== 'religion-change' ? 200 : 240) : narrow ? 280 : 380
   const rows = Math.ceil(panels.length / perRow)
   // The shared scale covers every series except those in panels with their own scale.
   const ownKeys = new Set((chart.panels ?? []).filter((p) => p.own).flatMap((p) => p.series))
@@ -186,7 +187,7 @@ function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values
   // The key names the band; each reference line is labelled at its own right end.
   const keyed = !!chart.band
   const ruled = (chart.breaks ?? []).length + (chart.markers ?? []).length > 0
-  const heading = latest ? 52 : panel.label ? 34 : 16
+  const heading = latest || panel.note ? 52 : panel.label ? 34 : 16
   const top = heading + (keyed ? 24 : 0) + (ruled ? 24 : 0) + (chart.spans?.length ? 24 : 0)
   // On a phone the names wrap to two lines: the column takes only the width the longest of those
   // lines or the longest value needs, and the plot keeps the rest.
@@ -202,7 +203,8 @@ function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values
   const quarterly = sorted.every(p => /^\d{4}-Q[1-4]$/.test(p.x))
   const sharedQuarters = quarterly && chart.panelEndLabels && domain[1] - domain[0] >= 2
   const quarters = quarterly && (sharedQuarters || sorted.length <= 8)
-  const m = { top, right: endLabels ? Math.min(labelRoom, narrow ? phoneRoom : Infinity, W * (narrow ? 0.4 : 0.22)) + sampleW : 12, bottom: quarters ? 40 : 28, left: yRoom(values, axis, f) }
+  const census = chart.slug === 'religion-change'
+  const m = { top, right: endLabels ? Math.min(labelRoom, narrow ? phoneRoom : Infinity, W * (narrow ? 0.4 : 0.22)) + sampleW : census ? 18 : 12, bottom: census ? 46 : quarters ? 40 : 28, left: yRoom(values, axis, f) }
   const x = scaleLinear().domain(domain).range([m.left, W - m.right])
   const y = yScale(values, [H - m.bottom, m.top], axis)
   const ticks = yTicks(y, axis)
@@ -231,7 +233,10 @@ function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values
           && Math.max(v.text.length, v.alt?.length ?? 0) + 5 <= perLine ? `${last.label.slice(0, 3)}: ` : ''
         const value = long ? month + v.text : full
         const alt = v.alt && (long ? month + v.alt : `${v.alt} ${when(last.label)}`)
-        return [{ s, p: last, v, value, alt, names: wrapLines(s.label, perLine, sampleW ? 3 : 2), y: y(last.y!) }]
+        const name = chart.slug === 'defence-share-of-spending' && last.row.status === 'budget estimate' ? (long ? `${last.label} BE` : 'Budget estimate')
+          : long && chart.slug === 'journal-articles' ? last.label
+          : long && chart.slug === 'population-by-census' ? `${s.label} ${last.label}` : s.label
+        return [{ s, p: last, v, value, alt, names: wrapLines(name, perLine, sampleW ? 3 : 2), y: y(last.y!) }]
       })
     : []
   const nameRows = Math.max(1, ...endItems.map((e) => e.names.length))
@@ -243,7 +248,8 @@ function linePanel(chart: Of<'line'>, panel: Panel, W: number, H: number, values
     const moved = Math.abs(ly + 3 - y(p.y!)) > 9
     const labelX = x(p.t) + 8 + sampleW
     const swatch = sampleW ? sample(s, x(p.t) + 8, ly - 6, patterns.get(s.color)) : null
-    return svg`${moved ? svg`<path d="M${x(p.t) + 3} ${y(p.y!)}L${x(p.t) + 6} ${ly + 3}" stroke="var(--slate)" fill="none"/>` : null}<circle cx="${x(p.t)}" cy="${y(p.y!)}" r="3" fill="${colorVar(s.color)}"/>
+    const provisional = chart.provisionalPeriod && p.row.period === chart.provisionalPeriod
+    return svg`${moved ? svg`<path d="M${x(p.t) + 3} ${y(p.y!)}L${x(p.t) + 6} ${ly + 3}" stroke="var(--slate)" fill="none"/>` : null}${provisional ? null : svg`<circle cx="${x(p.t)}" cy="${y(p.y!)}" r="3" fill="${colorVar(s.color)}"/>`}
 ${swatch}${names.map((n, i) => svg`<text x="${labelX}" y="${ly - 2 + i * 14}" font-size="14" font-weight="600" fill="var(--ink)">${n}</text>`)}
 <text x="${labelX}" y="${ly - 2 + names.length * 14}" font-size="14" fill="var(--ink)"${attr('data-alt', alt)}>${value}</text>`
   })
@@ -296,11 +302,19 @@ ${note(r.align === 'start' ? start + 4 : right - 4, y(r.y) + (r.below ? 18 : -5)
   const segs = panel.series.map((s) => segments(s.points, !chart.step && !chart.joined))
   const lines = panel.series.map((s, i) => segs[i]!.map((seg) => {
     const ring = s.color === hollow
-    const dot = (p: Point) => ring
-      ? svg`<circle cx="${x(p.t)}" cy="${y(p.y!)}" r="2.5" fill="var(--paper)" stroke="${colorVar(s.color)}" stroke-width="1.5"/>`
+    const last = seg.at(-1)!
+    const provisional = chart.provisionalPeriod && last.row.period === chart.provisionalPeriod
+    const dot = (p: Point) => ring || provisional && p === last
+      ? svg`<circle cx="${x(p.t)}" cy="${y(p.y!)}" r="${provisional && p === last ? 4 : 2.5}" fill="var(--paper)" stroke="${colorVar(s.color)}" stroke-width="1.5"/>`
       : svg`<circle cx="${x(p.t)}" cy="${y(p.y!)}" r="2.5" fill="${colorVar(s.color)}"/>`
     if (seg.length === 1) return dot(seg[0]!)
-    return svg`<path d="${path(seg) ?? ''}" fill="none" stroke="${colorVar(s.color)}" stroke-width="${s.color === 'ink' || patterns.has(s.color) ? 2 : 1.75}" stroke-linejoin="round"${attr('stroke-dasharray', s.dash ? '5 4' : patterns.get(s.color))}/>${ring && !s.dash ? [dot(seg[0]!), dot(seg.at(-1)!)] : null}`
+    // The accounts and estimates form one series (and one tooltip). Start
+    // dashes at the last actual so neither estimated interval reads as final.
+    const estimate = chart.slug === 'defence-share-of-spending' ? seg.findIndex(p => p.row.status === 'revised estimate') : -1
+    if (estimate > 0) return svg`<g fill="none" stroke="${colorVar(s.color)}" stroke-width="2" stroke-linejoin="round">
+      <path d="${path(seg.slice(0, estimate))}"/><path d="${path(seg.slice(estimate - 1))}" stroke-dasharray="4 3"/></g>`
+    if (census) return svg`<path d="${path(seg)}" fill="none" stroke="${colorVar(s.color)}" stroke-width="2"/>${seg.map(dot)}`
+    return svg`<path d="${path(seg) ?? ''}" fill="none" stroke="${colorVar(s.color)}" stroke-width="${s.color === 'ink' || patterns.has(s.color) ? 2 : 1.75}" stroke-linejoin="round"${attr('stroke-dasharray', s.dash ? '5 4' : patterns.get(s.color))}/>${ring && !s.dash ? [dot(seg[0]!), dot(last)] : provisional ? dot(last) : null}`
   }))
 
   // "No data" inside each hole wide enough to label, at the height of the line it interrupts.
@@ -338,6 +352,7 @@ ${note(r.align === 'start' ? start + 4 : right - 4, y(r.y) + (r.below ? 18 : -5)
     const x0 = prev ? (x(prev.t) + x(p.t)) / 2 : x(p.t) - 4
     const x1 = next ? (x(next.t) + x(p.t)) / 2 : x(p.t) + 4
     const lines = () => groups.flatMap(({ group, prefix }) => {
+      if (p.y === null && chart.slug === 'amarnath-yatris') return ['Yatra not held (COVID-19)']
       const available = group.flatMap((s) => {
         const point = s.points.find((q) => q.x === p.x && q.y !== null)
         return point ? [prefix + tipLine(chart, s, point)] : []
@@ -360,15 +375,19 @@ ${note(r.align === 'start' ? start + 4 : right - 4, y(r.y) + (r.below ? 18 : -5)
       })
     : quarters
       ? sorted.map((p, i) => ({ x: x(p.t), label: p.x.slice(-2) + (!i || p.x.endsWith('Q1') ? `\n${p.x.slice(0, 4)}` : '') }))
-      : latest && sorted.length > 1 && sorted.length <= 20
+      : latest && sorted.length > 1 && (sorted.length <= 20 || domain[1] - domain[0] < 3)
         ? [sorted[0]!, sorted.at(-1)!].map((p) => ({ x: x(p.t), label: p.label }))
         : timeTicks(sorted, x, Math.min(narrow || small ? 5 : 8, tickRoom(plotWidth, sorted.at(-1)?.label ?? '2026')), narrow ? 3 : 0)
   // The last date can use the space below the end labels. Keep the first clear of the y-axis.
   const edges = { left: quarters ? 0 : m.left, right: endLabels ? W : W - m.right }
+  // Stagger the census dates so every dot can be matched to its coverage note.
+  const dates = census ? sorted.map((p) => svg`<text x="${x(p.t)}" y="${H - m.bottom + 21 + ((p.t - domain[0]) / 10 % 2) * 16}" text-anchor="middle" font-size="14" fill="var(--slate)">${p.label}</text>`)
+    : xLabels(timeLabels, H - m.bottom + (quarters ? 6 : 0), edges)
   return svg`${panel.label ? svg`<text x="0" y="14" font-size="14" font-weight="600" fill="var(--ink)">${panel.label}</text>` : null}
-${latest && level ? svg`<text x="0" y="33" font-size="14" fill="var(--ink)">${latest.p.label}: <tspan font-weight="600"${attr('data-alt', level.alt)}>${level.text}</tspan></text>` : null}
+${latest && level ? svg`<text x="0" y="33" font-size="14" fill="var(--ink)">${latest.p.label}: <tspan font-weight="600"${attr('data-alt', level.alt)}>${level.text}</tspan></text>`
+  : panel.note ? svg`<text x="0" y="33" font-size="14" fill="var(--ink)">${panel.note}</text>` : null}
 ${key}${bandEl}${yGrid(y, ticks, m.left, W - m.right, f)}${refs}${notes.under}
-${xLabels(timeLabels, H - m.bottom + (quarters ? 6 : 0), edges)}
+${dates}
 ${noData}${lines}${notes.over}${ends}<g class="hits">${hits}</g>`
 }
 

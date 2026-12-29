@@ -12,7 +12,7 @@ test('line panels highlight one month and share the benchmark once @mobile', asy
   else await october.hover()
   await expect(tip.locator('strong')).toHaveText('Oct 2026')
   await expect(tip).toContainText('Food and beverages: 8.51%')
-  await expect(tip).toContainText('Clothing and footwear: 4.96%')
+  await expect(tip).toContainText('Clothing and footwear: 4.97%')
   expect((await tip.innerText()).match(/All items: 6.09%/g)).toHaveLength(1)
   expect(await highlighted()).toEqual(Array(4).fill('2026-10'))
   if (hasTouch) await october.tap()

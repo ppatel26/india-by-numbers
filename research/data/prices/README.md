@@ -2,7 +2,7 @@
 
 Data from MoSPI (NSO), the Reserve Bank of India (RBI) and the Labour Bureau. The first collection was on 17 Nov 2026. See each source table for the read date. The CSV notes and derived flags identify calculated values.
 
-The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in`. It serves the same numbers as the eSankhyiki portal and the official MoSPI MCP server (`mcp.mospi.gov.in/mcp`). The November 2026 national, rural, urban and state values match the MoSPI CPI press release of 14 Dec 2026. The division and CFPI files still end in October 2026 and match the release of 12 Nov 2026.
+The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in`. It serves the same numbers as the eSankhyiki portal and the official MoSPI MCP server (`mcp.mospi.gov.in/mcp`). The November 2026 national, rural, urban, state, division and CFPI values match the MoSPI CPI press release of 14 Dec 2026.
 
 ## Questions this topic answers
 
@@ -62,23 +62,23 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in`. It serves the
 - September 2026 rows: the same CSV also holds September 2026 (status `final`, 110 rows: combined and urban for India and all 36 states and UTs, rural for India and 35). They back the "Sep 2026" column and the change in percentage points on the Table tab. Parsed on 17 Nov 2026 from the same raw file, `prices/api/cpi24_general_allstates.all.json`, by `pipeline/prices/add_sep2026_states.py` (run with `python3 -I`). India, combined: 5.54% in September 2026.
 - January to August 2026 rows: added on 18 Nov 2026 for the chart page timeline (status `final`, 880 rows: 110 per month, same sectors and coverage as September). Parsed from the same raw file, `prices/api/cpi24_general_allstates.all.json`, by `pipeline/prices/extend_jan_aug2026_states.py` (run with `python3 -I`). The script first checked that all 220 September and October rows in the raw file match the CSV exactly. The rows before were left unchanged; the CSV now has 1,100 data rows. India, combined: 2.74% in January 2026 and 4.83% in August 2026.
 
-### P3. What is driving inflation: the 12 divisions, October 2026
+### P3. What is driving inflation: the 12 divisions, November 2026
 
 - Type: horizontal bar, sorted by inflation. Show the weight of each division as a label or as bar thickness.
-- Unit: % change on October 2025; weight in % of the basket.
-- Geography: India. Period: October 2026 (provisional). Rural, urban and combined.
+- Unit: % change on November 2025; weight in % of the basket.
+- Geography: India. Period: November 2026 (provisional). Rural, urban and combined.
 - CSV: `cpi-inflation-by-division-latest.csv`
-- Sentence: "Food and drink, which makes up 36.75% of the basket, rose by 8.51% in the year to October 2026. Personal care and miscellaneous goods rose by 10.14%, and restaurants and hotels by 10.06%. Health rose by only 2.05%."
-- Source: MoSPI, CPI (base 2024=100), division indices, October 2026; weights from Annexure I of the CPI press release of 12 Nov 2026.
-- Notes: the divisions follow COICOP 2018. Division code 13 is "Personal care, social protection and miscellaneous goods and services"; there is no division 12 in the press release. The press release names gold and silver jewellery among the fastest-rising items (silver jewellery: 52.39%).
+- Sentence: "Restaurants and accommodation had the highest inflation in November 2026, at 10.73%. Food and beverages rose by 8.64% and health by 2.47%."
+- Source: MoSPI, CPI (base 2024=100), division indices, November 2026; weights from Annexure I of the CPI press release of 14 Dec 2026.
+- Notes: the divisions follow COICOP 2018. Division code 13 is "Personal care, social protection and miscellaneous goods and services"; there is no division 12 in the press release. `weight_combined` gives the fixed 2024 combined basket weight on all three sectors' rows. `status` refers to the index and inflation rate, not the weight.
 
 ### P4. Inflation by division, month by month in 2026
 
-- Type: small multiples, one line per division, January to October 2026.
+- Type: small multiples, one line per division, January to November 2026.
 - Unit: % change on the same month a year earlier.
-- Geography: India. Period: January to October 2026. Rural, urban and combined.
+- Geography: India. Period: January to November 2026. Rural, urban and combined.
 - CSV: `cpi-inflation-by-division-2026.csv`
-- Sentence: "Headline inflation rose in every month of 2026, from 2.74% in January to 6.09% in October."
+- Sentence: "Headline inflation rose every month from 2.74% in January 2026 to 6.17% in November."
 - Source: MoSPI, CPI (base 2024=100), `getCPIData`, one request per month and sector.
 
 ### P5. Food, fuel, housing and clothing inflation, 2012 to 2025
@@ -123,19 +123,19 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in`. It serves the
 
 - Type: a line on chart P4 (2026 divisions), and the second headline figure.
 - Unit: % change on the same month a year earlier.
-- Geography: India. Period: January to October 2026, monthly. Rural, urban and combined.
+- Geography: India. Period: January to November 2026, monthly. Rural, urban and combined.
 - CSV: `cfpi-inflation-2026.csv` (columns geography, period, value, unit, sector, base, status).
-- Sentence: "Food inflation, on the Consumer Food Price Index, was 8.94% in October 2026, up from 2.13% in January."
-- Source: MoSPI, Press Releases of Consumer Price Index on base 2024=100, January to October 2026, table "National Level Indices" (page 1). The eSankhyiki API serves no CFPI series, so the values come from the releases. Each month's final value is the one in the next month's release; October 2026 is provisional (release of 12 Nov 2026). The May 2026 release was read on PIB (Release ID 2272112, posted 12 Jun 2026, 4:00 pm).
-- Notes: the CFPI is not the same as the "Food and beverages" division (8.51% in October 2026). It covers food items only, with its own weights. March 2026 rural moved from 3.96% (provisional) to 3.95% (final); the CSV holds the final value.
-- Rebuild: `pipeline/prices/cfpi_2026.py` (run with `python3 -I`), from the raw files in `raw/prices/cfpi/cfpi-*`. Raw downloads are not kept in the repository; the URL and sha256 in "CFPI raw files" identify each file. The script checks each value against the release text. Built on 18 Nov 2026.
+- Sentence: "Food inflation, on the Consumer Food Price Index, was 9.04% in November 2026, up from 2.13% in January."
+- Source: MoSPI, Press Releases of Consumer Price Index on base 2024=100, January to November 2026, table "National Level Indices" (page 1). Each month's final value is the one in the next month's release; November 2026 is provisional (release of 14 Dec 2026). The May 2026 release was read on PIB (Release ID 2272112, posted 12 Jun 2026, 4:00 pm).
+- Notes: the CFPI covers food only. Its rates match API group 01.1 (Food), not division 01 (Food and beverages, 8.64% in November 2026). March 2026 rural moved from 3.96% (provisional) to 3.95% (final); the CSV holds the final value.
+- Rebuild: `pipeline/prices/cfpi_2026.py` (run with `python3 -I`), from the raw files in `raw/prices/cfpi/cfpi-*`. Raw downloads are not kept in the repository; the URL and sha256 in "CFPI raw files" identify each file. The script checks each value against the release text. Built on 29 Dec 2026.
 
 ## Headline figures
 
 | Figure | Value | Period | Source |
 | --- | --- | --- | --- |
 | Consumer price inflation (CPI Combined) | 6.17% | November 2026, provisional | MoSPI CPI press release, 14 Dec 2026 |
-| Food inflation (Consumer Food Price Index) | 8.94% | October 2026, provisional | MoSPI CPI press release, 12 Nov 2026 |
+| Food inflation (Consumer Food Price Index) | 9.04% | November 2026, provisional | MoSPI CPI press release, 14 Dec 2026 |
 | Rural / urban inflation | 6.74% / 5.46% | November 2026, provisional | MoSPI CPI press release, 14 Dec 2026 |
 | Highest and lowest state inflation | Puducherry 9.13%; Mizoram 2.80% | November 2026, provisional | MoSPI eSankhyiki, CPI base 2024; press release, 14 Dec 2026 |
 | RBI policy repo rate | 6.00% (raised by 0.50 points) | from 4 Dec 2026 | RBI MPC resolution, 4 Dec 2026; RBI home page, 6 Dec 2026 |
@@ -157,7 +157,8 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in`. It serves the
 | RBI | Monetary Policy Framework overview (inflation target retained on 25 Mar 2026 for 1 Apr 2026 to 31 Mar 2031) | Live page | 2016 to 2031 | https://www.rbi.org.in/scripts/fs_overview.aspx?fn=2752 | 17 Nov 2026 | Not stated | `prices/rbi/fs_overview_2752.html` |
 | RBI | Handbook of Statistics on Indian Economy 2025-26, Table 236: Consumer Price Index (Average of Months) - Annual Variation | 31 Jul 2026 | 1993-94 to 2025-26 | https://rbidocs.rbi.org.in/rdocs/Publications/DOCs/236T_HBIE310720260380CC1834364289AF00337B7FFD8336.XLSX | 17 Nov 2026 | Not stated | `prices/rbi/236T_*.XLSX` |
 | RBI | Home page, "Current Rates" box | Live | 17 Nov 2026 | https://www.rbi.org.in/ | 17 Nov 2026 | Not stated | `economy/rbi/rbi_home.html` |
-| MoSPI, NSO | Press Releases of Consumer Price Index on base 2024=100, January to October 2026 (CFPI rows, page 1) | 12 Feb, 12 Mar, 13 Apr, 12 May, 12 Jun, 13 Jul, 12 Aug, 14 Sep, 12 Oct and 12 Nov 2026, 4:00 pm (embargo line of each release) | Jan to Oct 2026 | See "CFPI raw files" | 18 Nov 2026 | Not stated | `prices/cfpi/cfpi-*` |
+| MoSPI, NSO | eSankhyiki API, CPI base 2024=100, all-India divisions | 14 Dec 2026 | Jan to Nov 2026 | https://api.mospi.gov.in/api/cpi/getCPIData | 29 Dec 2026 | Not stated | `prices/api/cpi24_groups_2026_*` |
+| MoSPI, NSO | Press Releases of Consumer Price Index on base 2024=100, January to November 2026 (CFPI rows, page 1) | 12 Feb, 12 Mar, 13 Apr, 12 May, 12 Jun, 13 Jul, 12 Aug, 14 Sep, 12 Oct, 12 Nov and 14 Dec 2026, 4:00 pm (embargo line of each release) | Jan to Nov 2026 | See "CFPI raw files" | 29 Dec 2026 | Not stated | `prices/cfpi/cfpi-*` |
 
 Handbook tables 163 and 243 (monthly CPI indices and variation) were also downloaded as a cross-check. They are not used in a chart.
 
@@ -246,9 +247,12 @@ Paths are relative to `raw/`. Raw downloads are not kept in the repository; the 
 | `prices/api/cpi24_general_allstates.p7.json` | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025,2026&division_code=0&limit=100&page=7 | `5ccbde0e9e867b9ef4f7c50772c5ba8f8512fd9f0afa8968b3977f93e7bb19ca` |
 | `prices/api/cpi24_general_allstates.p8.json` | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025,2026&division_code=0&limit=100&page=8 | `c417ca4a2782ae2b5cf3e436c44ad8587151a72858a43f7885bf8cd7e2515a18` |
 | `prices/api/cpi24_general_allstates.p9.json` | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025,2026&division_code=0&limit=100&page=9 | `fc19871dd526609780e2675813f4f982f07365b778243c8e62f9655052ecd6bc` |
-| `prices/api/cpi24_groups_2026_m10_s1.json` | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&state_code=1&sector_code=1&limit=100&page=1 | `777b5147cc08f81e1e73363972f9545e58a98fcd97b5d6a31a711aa43b0ab999` |
-| `prices/api/cpi24_groups_2026_m10_s2.json` | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&state_code=1&sector_code=2&limit=100&page=1 | `a41a71596371971fed5abcbbb806159ecc2035a28912a3e0285a2ff04a5143ab` |
-| `prices/api/cpi24_groups_2026_m10_s3.json` | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&state_code=1&sector_code=3&limit=100&page=1 | `50d5e31c38e4e07268eb22789ad7972dc0566fe1fdc30ca81d2cb14b9cd711c5` |
+| `prices/api/cpi24_groups_2026_m10_s1.json` | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&state_code=1&sector_code=1&limit=100&page=1 | `9ef3e809706b295a7e458b1a45b2532ea9ff5e74314104207685b1479af44665` |
+| `prices/api/cpi24_groups_2026_m10_s2.json` | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&state_code=1&sector_code=2&limit=100&page=1 | `0e1b109892a3d75ea99ef6d55152dea3a39c7e869866186100c7cf6528e7a6fe` |
+| `prices/api/cpi24_groups_2026_m10_s3.json` | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&state_code=1&sector_code=3&limit=100&page=1 | `c3a0906630c06e6af30d9da088449a6c21bb2c2ddd11bb115b44ee61e2fa9049` |
+| `prices/api/cpi24_groups_2026_m11_s1.json` | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=11&state_code=1&sector_code=1&limit=100&page=1 | `99753840cec90445a8416b90cc7362ebed61690430754a7b0cd506e86b145137` |
+| `prices/api/cpi24_groups_2026_m11_s2.json` | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=11&state_code=1&sector_code=2&limit=100&page=1 | `6f32294a8e8a2c4b01249a8aa01fa692ac5f10310720d68f21c6757bf77ff326` |
+| `prices/api/cpi24_groups_2026_m11_s3.json` | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=11&state_code=1&sector_code=3&limit=100&page=1 | `5c4afac45e6783b90dadfde51f9fce18ccb5279a685f2b22e675cc999e7e061c` |
 | `prices/api/cpi24_groups_2026_m1_s1.json` | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=1&state_code=1&sector_code=1&limit=100&page=1 | `d79981896d9f8c9d2da07617db55b2cddb855b30b624f2d8511c5b61a36778a0` |
 | `prices/api/cpi24_groups_2026_m1_s2.json` | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=1&state_code=1&sector_code=2&limit=100&page=1 | `53ff516640caa708f1c17129bf688666ca867375f56975d6a3612206200e4add` |
 | `prices/api/cpi24_groups_2026_m1_s3.json` | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=1&state_code=1&sector_code=3&limit=100&page=1 | `357160ad2cbfab5c6697f65ca0b435d79e118b13b48c23db4be627b74181df74` |
@@ -308,7 +312,7 @@ Paths are relative to `raw/`. Raw downloads are not kept in the repository; the 
 
 ## CFPI raw files
 
-Saved on 18 Nov 2026 under `raw/prices/cfpi/` with `pipeline/common/fetch_batch.py` and `pipeline/prices/cfpi_sources.tsv`. Raw downloads are not kept in the repository; the URL and sha256 below identify each file. Text extracted with `pdftotext -layout` (`pipeline/prices/extract_text.sh`).
+Read on 18 Nov and 29 Dec 2026. Use `pipeline/common/fetch_batch.py` and `pipeline/prices/cfpi_sources.tsv` to save releases under `raw/prices/cfpi/`. PIB returned HTTP 403 to the batch request on 29 Dec. For May, save the PIB page linked below as `cfpi-may-pib/body` instead of the error response. Raw downloads are not kept in the repository; the URL and sha256 below identify each file. Text extracted with `pdftotext -layout` (`pipeline/prices/extract_text.sh`).
 
 | Release | Released | URL | sha256 |
 | --- | --- | --- | --- |
@@ -322,6 +326,8 @@ Saved on 18 Nov 2026 under `raw/prices/cfpi/` with `pipeline/common/fetch_batch.
 | August 2026 | 14 Sep 2026 | https://www.mospi.gov.in/uploads/latestReleases/latest_release_1789381904344_6c792dcf-8a9f-4fca-93d3-99d833bdb358_Press_Release_of_CPI_for_August_2026.pdf | `efed906339562651b94218b35079f4fc3a04f6aa43c0d6901bde8985478fda57` |
 | September 2026 | 12 Oct 2026 | https://www.mospi.gov.in/uploads/latestReleases/latest_release_1791800601071_643518af-5320-4e52-b78c-75c92b83885b_Press_Release_for_the_month_of_September,_2026.pdf | `a6087e10a1bdb64ebdc9dc32f80605d2905d147602d41cce5879871b5ccefa37` |
 | October 2026 | 12 Nov 2026 | https://www.mospi.gov.in/uploads/latestReleases/latest_release_1794478693814_7c90e80f-9e64-4aa4-b44a-1dc727b0fed9_Press_Release_of_CPI_for_October_2026_.pdf | `ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d` |
+| November 2026 | 14 Dec 2026 | https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf | `43160b0a93b971d1081cf0d2196ed70103896c106e85e28bf2a869c09ad5cbaa` |
+| May 2026 (PIB page read 29 Dec) | 12 Jun 2026 | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2272112 | `2ab4b886a757b3f56ce66063cc256b00a8193a6b058ae867c4c8dd32c2f77d27` |
 
 ## Publisher check on 18 Nov 2026
 
@@ -347,12 +353,18 @@ The Monetary Policy Committee met from 2 to 4 Dec 2026 and raised the policy rep
 
 ## Publisher check on 15 Dec 2026
 
-MoSPI released the November 2026 CPI on 14 Dec 2026. The data refresh of 15 Dec 2026 read it from the eSankhyiki API: 6.17% combined, 6.74% rural and 5.46% urban, all provisional. The press release gives the same rates, and the same final October rates (6.09%, 6.63% and 5.42%). Annexure III gives the same rural, urban and combined rates as `cpi-inflation-by-state.csv` for all 36 states and UTs. The division and CFPI files are not updated by the refresh and still end in October 2026. The release gives a CFPI of 9.04% for November.
+MoSPI released the November 2026 CPI on 14 Dec 2026. The data refresh of 15 Dec 2026 read it from the eSankhyiki API: 6.17% combined, 6.74% rural and 5.46% urban, all provisional. The press release gives the same rates, and the same final October rates (6.09%, 6.63% and 5.42%). Annexure III gives the same rural, urban and combined rates as `cpi-inflation-by-state.csv` for all 36 states and UTs. That refresh did not cover the division or CFPI files.
 
 | Release or file checked | Release date | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
 | Press Release of CPI on base 2024=100 for November 2026 | 14 Dec 2026, 4:00 pm | https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf | 15 Dec 2026 | `43160b0a93b971d1081cf0d2196ed70103896c106e85e28bf2a869c09ad5cbaa` |
 | eSankhyiki CPI base 2024, page 1, refresh run | 14 Dec 2026 | https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&division_code=0&limit=100&page=1 | 15 Dec 2026 | `092ad56ff68559ad65675ec4a7233505d227cc037a2009642077f68ab773fd4f` |
+
+## Division and CFPI check on 29 Dec 2026
+
+All 39 November rates and indices in the API extracts match Annexure I of the 14 Dec release. The 12 division weights sum to 100%. January to September were unchanged. The final October extracts revised 20 rates and 21 indices across 24 of 39 rows. Combined clothing and footwear rose from 4.96% provisional to 4.97% final, and restaurants and accommodation from 10.06% to 10.07%.
+
+Page 1 confirms final October CFPI rates of 9.09% rural, 8.68% urban and 8.94% combined, unchanged from the provisional figures. November rates were 9.20%, 8.75% and 9.04% respectively, all provisional. All 33 CFPI rates match the API's Food group (01.1).
 
 ## Repo rate history source files
 

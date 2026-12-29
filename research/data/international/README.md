@@ -64,9 +64,11 @@ Division (2024). International Migrant Stock 2024." Document code: POP/DB/MIG/St
 
 - **Panel.** India, Bangladesh, Pakistan, Nepal, Sri Lanka, China and Indonesia, plus the WDI world
   value: the default panel of rule R6. No country was added. The same panel is in every chart.
-- **One period per chart.** Each chart shows two years for every country: 1990 and the latest year
-  in which every country has a value that is not a projection. GDP: 2025. Life expectancy and
-  fertility: 2023. CO2: 2024. Women's labour force participation: 2024.
+- **Matched periods.** Six comparisons show annual levels for all eight series from the same
+  11 Nov 2026 update. Fertility covers 1960–2023, CO2 1970–2024, GDP 1990–2025, life expectancy
+  1990–2023, women's labour force participation 1990–2024 and armed forces 1990–2020. Each
+  retains a separate comparison of 1990 with the final year. Subtract or divide unrounded
+  observations from the same year. The world value is the WDI aggregate, not the panel mean.
 - **WPP projections.** WDI life expectancy and fertility equal WPP 2024, medium variant, for all
   seven countries from 1990 to 2024, to the three decimals WDI prints (490 values; the script
   checks them). WPP 2024 gives estimates to 2023 and projections from 2024 (see
@@ -144,25 +146,34 @@ the WDI API prints. Years with no value are left out.
 
 - `GB.XPD.RSDV.GD.ZS`, % of GDP, 1996 to 2023. No Bangladesh values. India runs 1996 to 2020: 0.75699
   in 2000 and 0.64558 in 2020. 2020: China 2.35712, World 2.45606936077903.
-- The years with a value differ by country. 2000 and 2020 are the latest pair with values for India,
-  China, Indonesia, Sri Lanka and the world; Bangladesh, Nepal and Pakistan have no 2020 value. The
-  chart shows those five rows and says so (rule R6 keeps one period for every row shown).
-- DST's R&D Statistics 2025-26 (held back, see `../science-technology/README.md`) revises India's
-  series from 2021-22 with a new survey. WDI does not carry it.
+- From 1996 to 2020 the chart has 25 observations each for India, China and the world, 13 for
+  Sri Lanka and nine for Indonesia. Only consecutive years connect. Bangladesh, Nepal and Pakistan
+  lack 2020 values. Both research charts keep the original 2000 and 2020 comparison separately.
+- Rechecked on 28 Dec. The 16 Dec 2026 WDI update incorporates India's new survey
+  ([2021: 0.82556%, 2022: 0.81699%](https://api.worldbank.org/v2/country/IND/indicator/GB.XPD.RSDV.GD.ZS?date=2021:2022&format=json)).
+  Report those values separately. Do not splice releases or infer growth across this break.
+  The December response for the panel (SHA-256 `ee99f8bf107536db40186a265dfbcaeb42253bc3fdc8eea1062112250f3ee004`)
+  and a [world-only query](https://api.worldbank.org/v2/country/WLD/indicator/GB.XPD.RSDV.GD.ZS?date=2004:2017&format=json)
+  both returned world shares over 12 million percent for 2005–2016. Keep the November comparison.
 
 ### `wdi-researchers-per-million.csv` (76 rows)
 
 - `SP.POP.SCIE.RD.P6`, researchers per million people, 1996 to 2023. No Bangladesh values. India has
   8 years: 110.62568 in 2000 and 259.26325 in 2020. 2020: China 1600.30633, World 1651.58516904719.
-- Same two years and five rows as R&D spending.
+- The same five rows give 60 observations in 1996–2020: India eight, China 25, Indonesia eight,
+  Sri Lanka 13 and the world six. Compare full-time equivalents, not headcounts. The six matched
+  India and world dates are 2000, 2005, 2010, 2015, 2018 and 2020. The December revision to world
+  estimates does not change the direction of either the gap or the ratio in the last interval.
 
 ### `wdi-journal-articles.csv` (224 rows)
 
 - `IP.JRN.ARTC.SC`, articles (fractional count), 1996 to 2023, all eight rows. India: 18904.78 in
   1996 and 228174.31 in 2023.
 - WDI: values before 2003 come from earlier editions of Science and Engineering Indicators "and may
-  not be strictly comparable with 2003-2022 data". The chart shows India alone: no Indian office
-  publishes a count (rule R6).
+  not be strictly comparable with 2003-2022 data". Mark them `earlier NSF editions` and split the
+  line. Fractional credits use authors’ institutional addresses and include selected conference
+  proceedings. All 28 India values matched the 16 Dec update. The chart shows India alone: no
+  Indian office publishes a count (rule R6).
 
 ### `wdi-armed-forces-share-of-labour-force.csv` (248 rows)
 

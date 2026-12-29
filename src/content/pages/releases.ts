@@ -55,7 +55,7 @@ const releases: ReleasesPage = {
   hindi: 'रिलीज़ और सुधार',
   description: 'New publisher releases, the releases due next, and our corrections, for India by Numbers.',
   feed: 'Feed (RSS)',
-  checked: 'Page checked 18 Dec 2026',
+  checked: 'Page checked 28 Dec 2026',
   dueNext: {
     eyebrow: 'Upcoming',
     heading: 'Due next',
@@ -63,11 +63,11 @@ const releases: ReleasesPage = {
     heads: { date: 'Date', release: 'Release', charts: 'Charts it will update' },
     rows: [
       {
-        date: '28 Dec 2026',
+        date: '7 Jan 2027',
         certainty: 'Announced',
-        release: 'MoSPI · IIP for November 2026',
-        detail: 'This release also makes October 2026 (13.2%) final.',
-        charts: 'Industrial production growth · Industrial production by sector',
+        release: 'MoSPI · First advance estimates of GDP for 2026-27',
+        detail: 'First estimate for the full financial year.',
+        charts: 'Annual real GDP growth · Output by sector',
         topics: ['economy'],
       },
       {
@@ -87,6 +87,14 @@ const releases: ReleasesPage = {
         charts: 'Unemployment rate, month by month',
         topics: ['jobs'],
       },
+      {
+        date: '28 Jan 2027',
+        certainty: 'Announced',
+        release: 'MoSPI · IIP for December 2026',
+        detail: 'This release will also give the final rate for November 2026.',
+        charts: 'Industrial production growth · Industrial production by sector',
+        topics: ['economy'],
+      },
     ],
   },
   changeLog: {
@@ -102,6 +110,14 @@ const releases: ReleasesPage = {
     count: (n, from, to) => `${n} releases, ${from} to ${to}`,
     heads: { released: 'Released', release: 'Publisher and release', kind: 'Kind', charts: 'Charts updated' },
     rows: [
+      {
+        released: '28 Dec 2026',
+        release: 'MoSPI · IIP for November 2026, quick estimate',
+        detail: 'Output grew 2.8% year on year. The NSO revised October growth from 13.2% to 14.2%.',
+        kind: 'New period',
+        charts: 'Industrial production growth · Industrial production by sector',
+        topics: ['economy'],
+      },
       {
         released: '15 Dec 2026',
         release: 'MoSPI · PLFS Monthly Bulletin, November 2026',

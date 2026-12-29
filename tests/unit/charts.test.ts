@@ -5,7 +5,7 @@ import { renderPlot, viewsOf } from '~/lib/charts'
 import { depths, flowsOf, imbalances, layoutFlows } from '~/lib/charts/flows'
 import { squarify, type Rect } from '~/lib/charts/treemap'
 import { stack } from '~/lib/charts/slope'
-import { sortOf, tableOf } from '~/lib/charts/table'
+import { displayTable, sortOf, tableOf } from '~/lib/charts/table'
 import { chartNotes } from '~/lib/table-notes'
 
 const area = (r: Rect) => r.w * r.h
@@ -156,14 +156,45 @@ describe('proportional bars', () => {
 describe('sortable table columns', () => {
   const chart = (slug: string) => charts.find((c) => c.chart.slug === slug)!.chart
   const firsts = (slug: string) => sortOf(chart(slug), tableOf(chart(slug))).map((s) => s?.first)
+  it('combines language counts before rounding and leaves unsplit census areas unranked', () => {
+    const languages = chart('mother-tongues-by-state')
+    const table = displayTable(languages)
+    const keys = sortOf(languages, table)[1]!.keys
+    const share = (key: string) => keys[table.rows.findIndex(r => r.key === key)]
+    // The three rounded shares in Arunachal Pradesh add to 53.22%.
+    expect(share('arunachal-pradesh')).toBe('53.21')
+    expect(share('nagaland')).toBe('32.99')
+    expect(share('uttar-pradesh')).toBe('99.75')
+    expect(keys.filter(k => k === '')).toHaveLength(2)
+    expect(table.rows.map(r => r.cells.slice(1).map(c => c.raw))).toEqual(tableOf(languages).rows.map(r => r.cells.map(c => c.raw)))
+  })
+  it('distinguishes cancelled trips from missing data without dropping the 2020 Haj quota', () => {
+    for (const slug of ['haj-pilgrims', 'amarnath-yatris']) {
+      const table = displayTable(chart(slug))
+      const cancelled = table.rows.filter(r => ['2020', '2021'].includes(r.key))
+      expect(cancelled.map(r => r.cells[0]?.empty)).toEqual(['Not applicable', 'Not applicable'])
+      expect(chartNotes(slug, table).notes.join(' ')).toContain('COVID-19')
+      if (slug === 'haj-pilgrims') expect(cancelled.find(r => r.key === '2020')!.cells[1]?.raw).toBe('125025')
+    }
+  })
   it('keeps published zeroes numeric and gives each measure a distinct heading', () => {
     const patents = tableOf(chart('patent-applications-by-field'))
     const zero = patents.rows.find(r => r.head === 'Micro-biology')!.cells[1]!
     expect(zero).toMatchObject({ raw: '0', shown: { text: '0' } })
     expect(zero.empty).toBeUndefined()
     const payments = tableOf(chart('digital-payments-by-system'))
-    expect(payments.columns.slice(1)).toEqual(['Payments: 2020-21', 'Payments: 2025-26', 'Value: 2020-21', 'Value: 2025-26'])
-    expect(payments.rows[0]!.cells[1]!.shown.text).toBe('241,616,886,000')
+    const years = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26']
+    expect(payments.columns.slice(1)).toEqual(['Payments', 'Value'].flatMap(label => years.map(year => `${label}: ${year}`)))
+    expect(payments.rows[0]!.cells[5]!.shown.text).toBe('241,616,886,000')
+  })
+  it('withholds a zero-crash severity, gap and rank without losing the valid population rate', () => {
+    const severity = tableOf(chart('road-accident-severity-by-state'))
+    const islands = severity.rows.find(r => r.key === 'lakshadweep')!
+    expect(islands.missingReason).toContain('No recorded crashes')
+    expect(islands.cells.map(c => c.raw)).toEqual(['', '', ''])
+    expect(severity.rows.find(r => r.key === 'bihar')?.cells[0]?.raw).toBe('80.5')
+    const population = tableOf(chart('road-deaths-per-lakh-by-state'))
+    expect(population.rows.find(r => r.key === 'lakshadweep')?.cells[0]?.raw).toBe('0.0')
   })
   it('keeps the population counts and election years sortable instead of printing a note for each state', () => {
     const growth = chart('population-growth-by-state-2026')

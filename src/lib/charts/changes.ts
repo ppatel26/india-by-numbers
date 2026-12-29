@@ -2,8 +2,8 @@ import { scaleLinear } from 'd3-scale'
 import type { Chart } from '~/content/types'
 import { points, type Point } from '~/lib/data'
 import { attr, embed, svg, type Markup } from '~/lib/markup'
-import { fillVar } from '~/lib/tokens'
-import { WIDTH, frame } from './axes'
+import { colorVar, fillVar } from '~/lib/tokens'
+import { WIDTH, frame, hit, spread, xLabels, yGrid } from './axes'
 import { renderLine, wrapLines } from './line'
 import { drawn, seriesOf } from './model'
 
@@ -75,36 +75,83 @@ function differences(width: Width, rows: Change[], labels: [string, string, stri
   return { height, el: svg`<g font-size="${narrow ? 14 : 16}" fill="var(--ink)">${unit}${header}${body}</g>` }
 }
 
-export function exportsGain(chart: Chart) {
-  check(chart, chart.kind === 'dots', 'the two export series')
-  const series = seriesOf(chart)
-  const start = series.find(s => s.key === '2020-21')
-  const end = series.find(s => s.key === '2025-26')
-  const latest = chart.series.find(s => s.key === '2025-26')
-  check(chart, series.length === 2 && start?.points.length === 10 && end?.points.length === 10 && latest, 'the ten export groups for both years')
-  // The chart pick lists the leading groups by name. A revision can move another group into the top ten.
-  const top = points({ ...latest, where: { flow: 'exports', period: end.key } }, 'category')
+/** Hold the latest top ten fixed over all six financial years, including the petroleum peak. */
+export function commodityHistory(chart: Chart) {
+  check(chart, chart.kind === 'dots', 'the commodity groups')
+  const imports = chart.slug === 'top-imports'
+  const flow = imports ? 'imports' : 'exports'
+  const series = seriesOf(chart).reverse()
+  const latest = chart.series[0]
+  check(chart, latest && series.length === 6 && series.every((s, i) => s.key === `${2020 + i}-${21 + i}` && s.points.length === 10), 'six years of ten groups')
+  const top = points({ ...latest, where: { flow, period: latest.key } }, 'category')
     .filter(p => p.x !== 'Total' && p.x !== 'Other Commodities')
     .sort((a, b) => b.y! - a.y!).slice(0, 10)
-  const rows = end.points.map(p => {
-    check(chart, top.some(q => q.x === p.x), `the ten largest export groups: ${p.x} is no longer among them`)
-    const name = chart.labels?.[p.x] ?? p.x
-    const a = level(chart, start.points.find(q => q.x === p.x), name, start.key, 'US$ million')
-    const b = level(chart, p, name, end.key, 'US$ million')
-    return { name, a: a / 1000, b: b / 1000, delta: (b - a) / 1000 }
-  }).sort((a, b) => b.delta - a.delta)
+  const rows = top.map(({ x }) => {
+    const name = chart.labels?.[x] ?? x
+    const values = series.map(s => level(chart, s.points.find(p => p.x === x), name, s.key, 'US$ million') / 1000)
+    const last = values[5]!
+    return { name, values, last, gain: last - values[0]!, change: last - values[4]! }
+  })
   const [first, second, third] = rows
-  check(chart, first?.name === 'Engineering goods' && second?.name === 'Electronic goods' && third &&
-    Math.round(first.delta) > Math.round(second.delta) && Math.round(second.delta) > 0 && second.delta > third.delta,
-    'the leading export gains: expected engineering ahead of electronics')
-  const title = `Engineering exports added US$${Math.round(first.delta)} billion, ahead of electronics at US$${Math.round(second.delta)} billion`
+  check(chart, first && second && third, 'the three leading groups')
+  if (!imports) {
+    check(chart, first.name === 'Engineering goods' && second.name === 'Petroleum products' && third.name === 'Electronic goods' &&
+      first.gain > third.gain && rows.every(r => r === first || r === third || r.gain < third.gain) &&
+      rows.every(r => r === third || r.last - r.values[1]! < third.last - third.values[1]!), 'the leading export gains')
+    check(chart, third.change > 0 && third.change < -second.change && third.change > -second.change * .95,
+      'the offsetting changes in electronics and petroleum exports')
+  }
+  const title = imports ? chart.title : 'The rise in electronics exports nearly offset the fall in petroleum exports'
+  const names: Record<string, string> = {
+    'Crude oil and petroleum products': 'Petroleum', 'Petroleum products': 'Petroleum',
+    'Electronic goods': 'Electronics', 'Engineering goods': 'Engineering',
+  }
   return {
     title,
-    subtitle: 'Change since 2020–21 for India’s ten largest goods export groups in 2025–26, US$ billion.',
-    note: 'The ranking excludes “Other Commodities”. Gains use unrounded customs values.',
-    plot(width: Width) {
-      const summary = differences(width, rows, ['Goods', '2020–21', '2025–26', 'Gain'], [first.name, second.name])
-      return frame(width, summary.height, title, summary.el)
+    subtitle: `India’s ten largest goods ${flow} in 2025–26, US$ billion.`,
+    note: 'The ranking excludes “Other Commodities”. Changes use unrounded customs values.',
+    plot(width: Width, social = false) {
+      const narrow = width === 'narrow'
+      const w = WIDTH[width], left = 36, right = w - (narrow ? 107 : 162), bottom = narrow ? 232 : 286
+      const x = scaleLinear([0, 5], [left, right])
+      const y = scaleLinear([0, 220], [bottom, 12])
+      const years = series.map(s => s.key.replace('-', '–'))
+      const leaders = rows.slice(0, 3).map(r => {
+        const name = names[r.name] ?? r.name
+        const oil = name === 'Petroleum'
+        return { ...r, name, y: y(r.last), oil, stroke: colorVar(oil ? 's8' : name === 'Electronics' ? 's3' : 'ink') }
+      })
+      const paths = leaders.map(({ values, stroke, oil }) => svg`<polyline fill="none" stroke="${stroke}" stroke-width="2.7"
+        ${attr('stroke-dasharray', oil ? '7 4' : undefined)} points="${values.map((v, i) => svg`${x(i)},${y(v)} `)}"/>
+        ${values.map((v, i) => svg`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${i === 5 ? 'var(--paper)' : stroke}" stroke="${stroke}" stroke-width="2"/>`)}`)
+      const labels = spread(leaders, 42, 22, bottom - 18).map(r => svg`<g transform="translate(${right + 18} ${r.ly})">
+        <path d="M-13 ${r.y - r.ly}L-4 0" stroke="${r.stroke}" stroke-width="1.5"/>
+        <text font-weight="600" y="-2">${r.name}</text>
+        <text y="15">${r.change < 0 ? '−' : '+'}${Math.abs(r.change).toFixed(2)} in 1 yr</text></g>`)
+      const step = x(1) - left
+      const hits = years.map((year, i) => hit(x(i) - (i ? step / 2 : 5), 0, i === 0 || i === 5 ? step / 2 + 5 : step, bottom, () =>
+        [year + ' · US$ billion', ...leaders.map(r => `${r.name}: ${r.values[i]!.toFixed(2)}`)].join('\n'), year))
+      const ticks = years.flatMap((label, i) => !narrow || [0, 2, 5].includes(i) ? [{ x: x(i), label }] : [])
+      const trends = svg`${yGrid(y, [0, 50, 100, 150, 200], left, right)}${xLabels(ticks, bottom + 6)}
+        <g fill="var(--ink)" font-size="${narrow ? 14 : 16}">${paths}${labels}</g>`
+      if (social) return frame(width, bottom + 32, title, trends)
+      // The same financial years run left to right below the lines. No second set of scales.
+      const col = (i: number) => w - 2 - (6 - i) * (narrow ? 52 : 94)
+      let h = bottom + 56
+      const header = svg`<g transform="translate(0 ${h})" font-weight="600">${!narrow && svg`<text>Top ten in 2025–26</text>`}
+        ${[...years, narrow ? '5 yrs' : '5-year gain'].map((label, i) => svg`<text x="${col(i)}" text-anchor="end">${narrow ? label.slice(-5) : label}</text>`)}</g>`
+      h += 9
+      const ledger = rows.map(({ name, values, gain }, i) => {
+        const mid = h + (narrow ? 36 : 19)
+        h += narrow ? 44 : 28
+        return svg`<g transform="translate(0 ${mid})">
+          <path d="M0 ${narrow ? -36 : -19}H${w}" stroke="var(--grid)"/>
+          <text y="${narrow ? -18 : 0}" font-weight="${narrow || i < 3 ? 600 : 400}">${name}</text>
+          ${values.map((v, j) => svg`<text x="${col(j)}" text-anchor="end" font-weight="${j === 5 ? 600 : 400}">${v.toFixed(1)}</text>`)}
+          <text x="${col(6)}" text-anchor="end">${gain > 0 ? '+' : ''}${gain.toFixed(1)}</text></g>`
+      })
+      return frame(width, h, title, svg`${trends}
+        <g fill="var(--ink)" font-size="${narrow ? 14 : 16}">${header}${ledger}</g><g class="hits">${hits}</g>`)
     },
   }
 }
@@ -125,6 +172,10 @@ export function jobs(chart: Chart) {
   }).sort((a, b) => b.delta - a.delta)
   const farm = rows.find(r => r.name === 'Agriculture')
   check(chart, farm && Math.round(farm.a) > Math.round(farm.b), 'the fall in agriculture’s employment share')
+  const farmRounds = series.find(s => s.key === 'agriculture-jul-jun')?.points
+  const low = level(chart, farmRounds?.find(p => p.row.period === '2018-19'), farm.name, '2018-19', 'per cent of workers')
+  const high = level(chart, farmRounds?.find(p => p.row.period === '2020-21'), farm.name, '2020-21', 'per cent of workers')
+  check(chart, high > low, 'the rebound in agriculture’s share between 2018–19 and 2020–21')
   check(chart, rows[0]?.name === 'Construction' && rows[0].delta > 0 && rows[0].delta.toFixed(1) !== rows[1]!.delta.toFixed(1),
     'whether construction alone gained the most employment share')
   const title = `Agriculture’s share of workers fell from ${Math.round(farm.a)}% to ${Math.round(farm.b)}%`
@@ -132,10 +183,11 @@ export function jobs(chart: Chart) {
   return {
     title,
     subtitle: 'Workers of all ages in India by industry and usual status, July 1993–June 1994 to calendar 2025.',
-    note: 'Subsidiary work rules changed in 2004–05. PLFS began in 2017–18 and changed in 2025.',
+    note: 'From 2004–05, secondary work required at least 30 days a year. PLFS replaced NSS in 2017–18 and changed its sample design in 2025. Earlier surveys used different industry codes.',
     plot(width: Width) {
       const summary = differences(width, rows, ['Industry', '1993–94', '2025', 'Change (points)'], ['Agriculture', 'Construction'])
-      const lines = wrapLines(guide, width === 'narrow' ? 44 : 112, Infinity)
+      const rebound = `Agriculture rose from ${low.toFixed(1)}% in 2018–19 to ${high.toFixed(1)}% in 2020–21.`
+      const lines = [rebound, guide].flatMap(line => wrapLines(line, width === 'narrow' ? 44 : 112, Infinity))
       const heading = summary.height + 32
       const top = heading + lines.length * 20 + 22
       const history = embed(renderLine(chart, width).html, 0, top, WIDTH[width])

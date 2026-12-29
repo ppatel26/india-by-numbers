@@ -81,14 +81,16 @@ export function farmDebt(chart: Chart) {
       const r = focus ? 5 : 3.7
       const size = focus ? 16 : 14
       const anchor = dx < 0 ? 'end' : dx > 0 ? 'start' : 'middle'
-      const w = p.place.name.length * size / 2
+      const values = focus ? `${fmt(p.x.y!, sx.format)} · ${fmt(p.y.y!, sy.format)}` : ''
+      const w = Math.max(p.place.name.length * size / 2, values.length * 7)
       const l = cx + dx - (dx < 0 ? w : dx > 0 ? 0 : w / 2)
       return {
         ...p, cx, cy, r, fill: focus ? 'var(--year3)' : 'var(--other-line)',
-        box: { l, r: l + w, t: cy + dy - size / 2, b: cy + dy + size / 2 },
+        box: { l, r: l + w, t: cy + dy - size / 2, b: cy + dy + size / 2 + (focus ? 17 : 0) },
         dot: { l: cx - r, r: cx + r, t: cy - r, b: cy + r },
         leader: Math.abs(dy) > 7 ? svg`<path d="M${cx} ${cy}l${dx} ${dy - Math.sign(dy) * 7}" stroke="var(--other-line)" pointer-events="none"/>` : undefined,
-        label: svg`<text class="pt-label" x="${cx + dx}" y="${cy + dy + 4}" text-anchor="${anchor}" fill="var(--${focus ? 'year3' : 'slate'})" font-size="${size}" font-weight="${focus ? 600 : 400}">${p.place.name}</text>`,
+        label: svg`<text class="pt-label" x="${cx + dx}" y="${cy + dy + 4}" text-anchor="${anchor}" fill="var(--${focus ? 'year3' : 'slate'})" font-size="${size}" font-weight="${focus ? 600 : 400}">${p.place.name}</text>
+          ${focus && svg`<text x="${cx + dx}" y="${cy + dy + 21}" text-anchor="${anchor}" fill="var(--year3)">${values}</text>`}`,
       }
     })
     // Refuse a refresh that crowds the hand-placed names, rather than silently dropping one.
@@ -121,12 +123,12 @@ export function farmDebt(chart: Chart) {
   }
   const tableCopy = {
     subtitle: 'Income is for 2018–19 and debt for 2019.',
-    note: 'State averages cannot tell us why a household borrowed.',
+    note: 'Income deducts only expenses households paid. State averages cannot tell us why a household borrowed.',
   }
   return {
     title, plot, tableCopy,
-    subtitle: 'Each dot represents a state or territory. Rural farm income is per household in 2018–19. Debt is from the first interview, January–August 2019.',
-    note: `The lines mark India. ${tableCopy.note}`,
+    subtitle: 'Each dot shows rural farm households in one state or territory. Income in 2018–19 deducts only paid expenses. Debt is from the first interview, January–August 2019.',
+    note: 'The lines mark India. Counting unpaid family labour and other imputed costs widens the income gap. State averages cannot tell us why a household borrowed.',
   }
 }
 
@@ -165,6 +167,8 @@ export function monsoon(chart: Chart) {
   const below = Math.round(-central.values[0]!.y)
   const above = Math.round(central.values[1]!.y)
   if (below <= 0 || above <= 0) throw new Error(`${chart.slug}: review Central India’s dry June to wet July comparison`)
+  const [june, july] = central.values.map(({ row }) => Number(row.rainfall_mm) - Number(row.normal_mm))
+  if (!(june! < 0 && july! > 0)) throw new Error(`${chart.slug}: check Central India’s rainfall and normal in mm`)
   const title = `Central India went from ${below}% below normal in June to ${above}% above in July`
   const plot = (width: Width): Markup => {
     const compact = width === 'narrow'
@@ -193,7 +197,7 @@ export function monsoon(chart: Chart) {
   }
   return {
     title, plot,
-    subtitle: 'Monsoon rainfall in 2026, percentage difference from the long-term average.',
-    note: 'Season compares June–September totals.',
+    subtitle: 'Rainfall in 2026 as a percentage above or below IMD’s 1971–2020 normal for each month or the full season.',
+    note: `In Central India, June fell ${(-june!).toFixed(1)} mm short and July exceeded normal by ${july!.toFixed(1)} mm. The season compares June–September totals, not the average of the monthly percentages.`,
   }
 }

@@ -9,12 +9,15 @@ export function releasedText(s: Source): string {
 
 /** Credit the issuing office on the plot. The directory groups some offices under a ministry. */
 function officeOf(publisher: string): string[] {
+  // IP India's reuse policy requires this publisher line verbatim, even on plots.
+  if (publisher.endsWith('(ipindia.gov.in)')) return [publisher]
   if (/\bNSO\b/.test(publisher)) return ['NSO']
   if (/\bNSSO\b/.test(publisher)) return ['NSSO']
   if (/\bCSO\b/.test(publisher)) return ['CSO']
   if (publisher.includes('National Commission on Population')) return ['NCP']
   if (publisher.includes('United Nations Population Division')) return ['UN DESA']
   if (publisher.startsWith('IIPS')) return ['IIPS']
+  if (publisher === 'ECI via PIB') return ['ECI']
   if (publisher === 'MoHFW and NHSRC') return ['MoHFW', 'NHSRC']
   if (publisher === 'MoHFW') return ['MoHFW']
   if (publisher === 'RBI (FBIL)') return ['RBI', 'FBIL']
@@ -27,7 +30,8 @@ export const newer = (a: Source, b: Source): boolean =>
   a.newest || b.newest ? !!a.newest && !b.newest : a.released !== 'not stated' && (b.released === 'not stated' || a.released > b.released)
 
 export function sourceBrief(sources: readonly Source[]): string {
-  return [...new Set(sources.flatMap(s => officeOf(s.publisher)))].join(' · ')
+  return [...new Set(sources.flatMap(s => s.publisher === 'RBI' && s.release.includes('(source: DGCI&S)')
+    ? ['RBI', 'DGCI&S'] : officeOf(s.publisher)))].join(' · ')
 }
 
 /** Unique sources, in first-seen order. */
@@ -67,7 +71,7 @@ const PUBLISHER_RULES: readonly (readonly [RegExp, string])[] = [
   [/Ministry of Law and Justice/, 'MoLJ'],
   [/Agriculture and Farmers Welfare/, 'DA&FW'],
   [/\bMoRTH\b/, 'MoRTH'],
-  [/\bCGPDTM\b/, 'IP India'],
+  [/\bCGPDTM\b|ipindia\.gov\.in/, 'IP India'],
   [/Panchayati Raj/, 'MoPR'],
   [/Vaishno Devi Shrine Board/, 'SMVDSB'],
   [/Economics and Statistics, Jammu and Kashmir/, 'DES J&K'],

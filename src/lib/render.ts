@@ -8,10 +8,10 @@ import { join } from 'node:path'
 import { Resvg } from '@resvg/resvg-js'
 import type { Chart, Status } from '~/content/types'
 import { presentation } from './charts/editorial'
-import { FONT, WIDTH } from './charts/axes'
+import { WIDTH } from './charts/axes'
 import { embed, svg, type Markup } from './markup'
 import { SITE } from './site'
-import { statusMark } from './status'
+import { statusLabel, statusMark } from './status'
 import { resolveVars } from './tokens'
 
 const FONT_DIR = join(process.cwd(), 'assets/fonts')
@@ -53,13 +53,19 @@ export function chartCredit(view: ReturnType<typeof presentation>, chart: Chart,
   const period = table ? view.fullPeriod : view.period
   const unit = table ? view.tableUnit : view.unit
   const statuses = chart.status ?? []
-  let x = right - statuses.reduce((w, s) => w + 18 + statusWidth[s] + 16, 0) + 16
-  return svg`<text x="${left}" y="${y}" font-size="15" fill="var(--slate)">${view.sourceLabel}: <tspan fill="var(--ink)" font-weight="600">${view.source}</tspan></text>
-<text x="${right}" y="${y}" text-anchor="end" font-size="14" fill="var(--slate)">Checked ${view.checked}</text>
+  // A mandatory long credit can occupy the entire source line, especially with co-publishers.
+  const fullCredit = view.source.length > 90
+  const width = (s: Status) => {
+    const qualifier = s === 'Provisional' && chart.provisionalPeriod ? 70 : (statusLabel(chart, s).length - s.length) * 7
+    return 18 + statusWidth[s] + qualifier + 16
+  }
+  let x = right - (fullCredit ? 158 : 0) - statuses.reduce((w, s) => w + width(s), 0) + 16
+  return svg`<text x="${left}" y="${y}" font-size="${fullCredit ? 14 : 15}" fill="var(--slate)">${view.sourceLabel}: <tspan fill="var(--ink)" font-weight="600">${view.source}</tspan></text>
+<text x="${right}" y="${fullCredit ? y + 20 : y}" text-anchor="end" font-size="14" fill="var(--slate)">Checked ${view.checked}</text>
 <text x="${left}" y="${y + 20}" font-size="14" fill="var(--slate)">${period}<tspan dx="16"> ${unit}</tspan></text>
 ${statuses.map(s => {
-    const mark = svg`<g transform="translate(${x} ${y + 8})" color="var(--slate)">${statusMark(s)}<text x="18" y="12" font-size="14" fill="var(--slate)">${s}</text></g>`
-    x += 18 + statusWidth[s] + 16
+    const mark = svg`<g transform="translate(${x} ${y + 8})" color="var(--slate)">${statusMark(s)}<text x="18" y="12" font-size="14" fill="var(--slate)">${statusLabel(chart, s)}</text></g>`
+    x += width(s)
     return mark
   })}`
 }
@@ -81,8 +87,9 @@ export function chartSvg(chart: Chart): string {
   const src = textBlock(source, pad, footY + 40, WIDTH.wide, 13, svg` fill="var(--slate)"`, 19, Infinity)
   const credit = footY + (src.height ? 40 + src.height : 30) + 22
   const H = credit + pad - 10
+  // A standalone SVG cannot load the site fonts. Arial is closer to Hanken's widths than system-ui.
   return resolveVars(
-    svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${FONT.ui}">
+    svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="'Hanken Grotesk', Arial, sans-serif">
 <rect width="${W}" height="${H}" fill="var(--paper)"/>
 ${title.el}${sub.el}${plot.el}${note.el}
 <line x1="${pad}" x2="${W - pad}" y1="${footY - 10}" y2="${footY - 10}" stroke="var(--rule)"/>

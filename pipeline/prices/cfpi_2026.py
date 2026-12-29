@@ -2,7 +2,7 @@
 
 Values are transcribed from each release's key statistics table (rural, urban, combined), and
 checked here against the text extracted with `pdftotext -layout` (or the PIB page for May).
-Each month's final value comes from the next month's release; October 2026 is provisional.
+Each month's final value comes from the next month's release; November 2026 is provisional.
 Raw layout: one folder per release, <raw>/cfpi-<mon>-XXXXXXXX/ with `body`, made by
 pipeline/common/fetch_batch.py, and <raw>/cfpi-<mon>-XXXXXXXX.txt made by pipeline/prices/extract_text.sh.
 Run: python3 -I pipeline/prices/cfpi_2026.py --raw raw/prices/cfpi --out research/data/prices
@@ -32,7 +32,8 @@ VALUES = {
     '2026-07': ('aug', '5.79', '5.05', '5.52', 'final'),
     '2026-08': ('sep', '6.17', '5.64', '5.97', 'final'),
     '2026-09': ('oct', '8.06', '7.18', '7.74', 'final'),
-    '2026-10': ('oct', '9.09', '8.68', '8.94', 'provisional'),
+    '2026-10': ('nov', '9.09', '8.68', '8.94', 'final'),
+    '2026-11': ('nov', '9.20', '8.75', '9.04', 'provisional'),
 }
 
 
@@ -54,7 +55,7 @@ for period, (key, r, u, c, status) in VALUES.items():
         rows.append({'geography': 'india', 'period': period, 'value': v, 'unit': 'percent', 'sector': sector, 'base': '2024=100', 'status': status})
 
 with open(out, 'w', newline='') as f:
-    w = csv.DictWriter(f, fieldnames=['geography', 'period', 'value', 'unit', 'sector', 'base', 'status'], lineterminator='\n')
+    w = csv.DictWriter(f, fieldnames=['geography', 'period', 'value', 'unit', 'sector', 'base', 'status'])
     w.writeheader()
     w.writerows(rows)
 print(len(rows), 'rows')

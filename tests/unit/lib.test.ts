@@ -155,6 +155,10 @@ describe('axis ticks', () => {
     const grid = String(yGrid(scaleLinear().domain([0, 1.6e9]).range([100, 0]), [0, 4e8, 8e8, 1.2e9, 1.6e9], 0, 100, { scale: 'crore' }))
     expect(ticksOf(grid)).toEqual({ text: ['0', '0.4', '0.8', '1.2', '1.6 billion'], alt: ['40', '80', '120', '160 crore'] })
   })
+  it('keeps half-trillion payment ticks distinct when switching to lakh crore', () => {
+    const grid = String(yGrid(scaleLinear().domain([0, 150000]).range([100, 0]), [0, 50000, 100000, 150000], 0, 100, { unit: '₹', multiply: 1e7, scale: 'lakh crore' }))
+    expect(ticksOf(grid)).toEqual({ text: ['0', '0.5', '1.0', '₹1.5 trillion'], alt: ['0.5', '1.0', '₹1.5 lakh crore'] })
+  })
 })
 
 describe('prose counts', () => {

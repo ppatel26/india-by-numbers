@@ -1,5 +1,6 @@
 import type { Chart, Series, Source, Topic } from '../types'
-import { UN_MIGRANT_STOCK, WDI, WDI_ABOUT, comparison } from '../international'
+import { UN_MIGRANT_STOCK, WDI, WDI_ABOUT } from '../international'
+import { annualComparison } from '~/lib/charts/chronology'
 import { CRS_2024, sexRatioAtBirthIndia } from './health'
 
 // UN DESA International Migrant Stock 2024. research/data/international/README.md.
@@ -233,7 +234,7 @@ const vitalSources = [wpp, srsCompendium, srsReport2018, { ...srsReport, release
 
 function vitalSeries(metric: string, label: string, color: Series['color']): Series[] {
   return [
-    { basis: 'wpp_estimate', label: `${label} (UN estimate)`, dash: true },
+    { basis: 'wpp_estimate', label: `${label} (UN estimate)`, dash: false },
     { basis: 'srs', label: `${label} (SRS)`, dash: false },
     { basis: 'wpp_projection', label: `${label} (UN projection)`, dash: true },
   ].map(({ basis, label, dash }) => ({
@@ -247,10 +248,10 @@ const fertilityIndia: Chart = {
   slug: 'fertility-rate-india',
   kind: 'line',
   title: 'Total fertility rate in India, 1950 to 2026',
-  subtitle: 'Children a woman would have at the year’s rates, India. 2.1 is replacement level.',
+  subtitle: 'Children a woman would have at the year’s rates in India. Replacement level is about 2.1.',
   punches: { office: 'ORGI · UN', unit: 'per woman', period: '1950-2026' },
   status: ['Survey estimate', 'Projection'],
-  note: 'Solid lines are SRS sample estimates, 1971 to 2024. Dashed lines are UN estimates and projections.',
+  note: 'UN estimates to 1970, SRS survey estimates from 1971 to 2024 and UN projections for 2025 and 2026.',
   tableCopy: { note: 'UN estimates to 1970, SRS sample estimates from 1971 to 2024 and UN projections for 2025 and 2026.' },
   sources: vitalSources,
   format: { decimals: 2 },
@@ -271,7 +272,7 @@ const vitalRatesIndia: Chart = {
   subtitle: 'Live births and deaths per 1,000 people per year, India.',
   punches: { office: 'ORGI · UN', unit: 'per 1,000', period: '1950-2026' },
   status: ['Survey estimate', 'Projection'],
-  note: 'Solid lines are SRS sample estimates, 1971 to 2024. Dashed lines are UN estimates and projections.',
+  note: 'UN estimates to 1970, SRS survey estimates from 1971 to 2024 and UN projections for 2025 and 2026.',
   tableCopy: { note: 'UN estimates to 1970, SRS sample estimates from 1971 to 2024 and UN projections for 2025 and 2026.' },
   sources: vitalSources,
   format: { decimals: 1 },
@@ -301,7 +302,7 @@ const projectedFertilityStates: Chart = {
   format: { decimals: 2 },
   pin: ['india'],
   axis: { min: 1, max: 3.5 },
-  refs: [{ value: 2.1, label: 'Replacement level 2.1' }],
+  refs: [{ value: 2.1, label: 'About 2.1 for replacement' }],
   // An assumption, not a measurement: an ink ring, as projections are dashed on line charts.
   hollow: ['fertility_rate'],
   series: [projectedRate('fertility_rate', 'MoHFW assumption', 'ink')],
@@ -335,7 +336,7 @@ const projectedBirthRatioStates: Chart = {
   format: { decimals: 0 },
   pin: ['india'],
   axis: { min: 840, max: 1000 },
-  refs: [{ value: 1000, label: '' }],
+  refs: [{ value: 1000, label: 'Equal counts: 1,000' }],
   // An assumption, not a measurement: an ink ring, as projections are dashed on line charts.
   hollow: ['sex_ratio_at_birth'],
   series: [projectedRate('sex_ratio_at_birth', 'MoHFW assumption', 'ink')],
@@ -445,7 +446,7 @@ const projectedUrbanStates: Chart = {
   punches: { office: 'MoHFW · NCP', unit: '% of people', period: '2026' },
   status: ['Projection'],
   sources: [projectionsTable('10'), projectionsTable('9'), projectionsTable('8')],
-  format: { unit: '%', decimals: 1 },
+  format: { unit: '%', decimals: 2 },
   data: { file: URBAN_PROJECTION, where: { period: '2026' } },
   open: 'map',
   scale: 'seq',
@@ -500,7 +501,7 @@ const topic: Topic = {
   parts: [
     {
       title: 'How has the census count changed since 1901?',
-      lede: 'Between 1901 and 2011, the census count fell only once, from 1911 to 1921. From 1951 to 2011, the population more than tripled.',
+      lede: 'India’s population more than tripled between the 1951 and 2011 censuses.',
       blocks: [
         {
           chart: {
@@ -508,7 +509,8 @@ const topic: Topic = {
             editorial: { form: 'reference', reason: 'Distinguish observed counts from projections along the full timeline.' },
             kind: 'line',
             title: "India's population, 1901 to 2026",
-            subtitle: 'Census counts through 2011, then projections.',
+            subtitle: 'Census counts through 2011, then projections made in 2020.',
+            note: 'The census totals include interpolated figures for Assam in 1981 and Jammu and Kashmir in 1991.',
             punches: { office: 'ORGI', unit: 'persons', period: '1901-2026' },
             status: ['Projection'],
             sources: [censusA02, projectionsT8],
@@ -555,6 +557,8 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
+        { text: 'Only one census decade saw a decline. India had 0.31% fewer people in 1921 than in 1911.' },
+        { chart: growthIndia },
       ],
     },
     {
@@ -623,7 +627,6 @@ const topic: Topic = {
         {
           periods: [
             { label: 'India, 1950 to 2026', short: 'India', chart: fertilityIndia },
-            { label: 'States, 2026-30 assumption', short: 'Projected', chart: projectedFertilityStates },
             {
               label: 'States, 2019 and 2024',
               short: 'States',
@@ -639,7 +642,7 @@ const topic: Topic = {
                 sources: [srsReportT15],
                 format: { decimals: 1 },
                 sortBy: '2024',
-                refs: [{ value: 2.1, label: 'Replacement level: 2.1' }],
+                refs: [{ value: 2.1, label: 'About 2.1 for replacement' }],
                 series: [
                   {
                     key: '2019',
@@ -663,7 +666,7 @@ const topic: Topic = {
                   'The Sample Registration System (SRS) is a sample survey run by ORGI. Its rates are estimates, not counts.',
                   'The SRS gives a fertility rate only for the 22 bigger states and UTs. The other 14 have no estimate.',
                   'Rates are rounded to one decimal in the report, so small changes may not show.',
-                  'A rate of 2.1 is the replacement level: the rate at which each generation replaces itself.',
+                  'At about 2.1 children per woman, each generation replaces itself.',
                   'The SRS 2024 sample frame is Census 2011.',
                 ],
                 processing: [
@@ -674,6 +677,7 @@ const topic: Topic = {
                 nextRelease: 'not announced',
               },
             },
+            { label: 'States, 2026-30 assumption', short: 'Projected', chart: projectedFertilityStates },
           ],
         },
         {
@@ -682,7 +686,6 @@ const topic: Topic = {
         {
           periods: [
             { label: 'India, 1950 to 2026', short: 'India', chart: vitalRatesIndia },
-            { label: 'States, 2026-30 projection', short: 'Projected', chart: projectedVitalRatesStates },
             {
               label: 'States, 2024',
               short: 'States',
@@ -721,8 +724,8 @@ const topic: Topic = {
                 know: [
                   'The SRS gives birth and death rates for all 36 states and UTs.',
                   'Values for small states and UTs rest on small samples. The Manipur estimate rests on 130 sample units.',
-                  'The bulletin gives 95% confidence limits for each rate in Tables 2 and 3.',
-                  'The natural growth rate is the birth rate minus the death rate. The SRS publishes it in the same table.',
+                  'Tables 2 and 3 give 95% confidence limits for the larger states and UTs.',
+                  'The SRS publishes natural increase separately. Subtracting rounded death rates from rounded birth rates can give a slightly different result.',
                 ],
                 processing: [
                   'Read Table 1 of the SRS Bulletin 2024 (PDF): birth, death, natural growth and infant mortality rates by state, total, rural and urban.',
@@ -732,6 +735,7 @@ const topic: Topic = {
                 nextRelease: 'not announced',
               },
             },
+            { label: 'States, 2026-30 projection', short: 'Projected', chart: projectedVitalRatesStates },
           ],
         },
         {
@@ -739,11 +743,10 @@ const topic: Topic = {
         },
         { chart: birthRatioIndia },
         {
-          text: 'The projected ratios for each state are assumptions made in 2020. Two other sources measure the ratio: a sample survey and civil registration records.',
+          text: 'The survey estimates births, while civil records count only registered births. The projections use assumptions made in 2020.',
         },
         {
           periods: [
-            { label: 'States, 2026 assumption', short: 'Projected', chart: projectedBirthRatioStates },
             {
               label: 'States, 2018-20 and 2022-24',
               short: 'SRS',
@@ -797,6 +800,7 @@ const topic: Topic = {
               },
             },
             { label: 'States, registered births 2024', short: 'CRS', chart: registeredBirthRatioStates },
+            { label: 'States, 2026 assumption', short: 'Projected', chart: projectedBirthRatioStates },
           ],
         },
       ],
@@ -807,8 +811,6 @@ const topic: Topic = {
       blocks: [
         {
           periods: [
-            { label: 'India, 1901 to 2026', short: 'India', chart: growthIndia },
-            { label: 'States, 2011 to 2026', short: 'Projection', chart: projectedGrowthStates },
             {
               label: 'States, 2001 to 2011',
               short: 'Census',
@@ -817,9 +819,10 @@ const topic: Topic = {
                 slug: 'population-growth-by-state',
                 kind: 'states',
                 title: 'Population growth by state and UT, 2001 to 2011',
-                subtitle: 'Percentage change between censuses, using 2011 boundaries.',
+                subtitle: 'Percentage change between censuses. DD combines Dadra and Nagar Haveli with Daman and Diu.',
                 punches: { office: 'ORGI', unit: '% change', period: '2001-2011' },
                 note: 'In 2011, Telangana was part of Andhra Pradesh and Ladakh part of Jammu and Kashmir.',
+                missing: { telangana: 'Included in Andhra Pradesh', ladakh: 'Included in Jammu and Kashmir' },
                 sources: [censusA02States],
                 format: { unit: '%', decimals: 2 },
                 data: {
@@ -829,6 +832,7 @@ const topic: Topic = {
                 },
                 open: 'map',
                 scale: 'seq',
+                bins: [0, 10, 20, 30, 40],
                 short: 'Population growth',
                 know: [
                   'Growth is the change in people counted between Census 2001 and Census 2011, as ORGI publishes it.',
@@ -845,6 +849,7 @@ const topic: Topic = {
                 nextRelease: 'not announced',
               },
             },
+            { label: 'States, 2011 to 2026', short: 'Projection', chart: projectedGrowthStates },
           ],
         },
         {
@@ -853,7 +858,6 @@ const topic: Topic = {
         {
           periods: [
             { label: 'India, 1901 to 2026', short: 'India', chart: urbanIndia },
-            { label: 'States, 2026 projection', short: 'Projection', chart: projectedUrbanStates },
             {
               label: 'States, 2011 census',
               short: 'Census',
@@ -861,11 +865,12 @@ const topic: Topic = {
                 slug: 'urban-share-by-state',
                 kind: 'states',
                 title: 'Urban share by state and UT, 2011',
-                subtitle: 'Percentage living in towns and cities at the 2011 census.',
+                subtitle: 'Share living in towns and cities. DNH & DD combines Dadra and Nagar Haveli with Daman and Diu.',
                 punches: { office: 'ORGI', unit: '% of people', period: '2011' },
                 note: 'In 2011, Telangana was part of Andhra Pradesh and Ladakh part of Jammu and Kashmir.',
+                missing: { telangana: 'Included in Andhra Pradesh', ladakh: 'Included in Jammu and Kashmir' },
                 sources: [censusA01],
-                format: { unit: '%', decimals: 1 },
+                format: { unit: '%', decimals: 2 },
                 data: {
                   file: 'population/urban-share-by-state-2011.csv',
                   where: { series: 'urban_share_pct' },
@@ -887,6 +892,7 @@ const topic: Topic = {
                 nextRelease: 'not announced',
               },
             },
+            { label: 'States, 2026 projection', short: 'Projection', chart: projectedUrbanStates },
           ],
         },
       ],
@@ -954,7 +960,7 @@ const topic: Topic = {
     },
     {
       title: 'How many migrants from India live abroad?',
-      lede: 'The UN estimates that {{18533845 crore 2}} migrants from India lived abroad in mid-2024, up from {{6575416 lakh 2}} in 1990. These totals include people who left India many years earlier.',
+      lede: 'The UN counts migrants living abroad at mid-year, including people who left India many years earlier.',
       blocks: [
         {
           chart: {
@@ -994,10 +1000,10 @@ const topic: Topic = {
             kind: 'dots',
             slug: 'indians-abroad-by-country',
             checked: '2026-11-25',
-            title: 'People born in India living abroad, ten largest countries, 1990 and 2024',
+            title: 'Migrants from India in the ten largest destinations, 1990 to 2024',
             subtitle: 'International migrants whose country of origin is India, by country of residence, at mid-year.',
             punches: { office: 'UN DESA', unit: 'persons', period: '2024' },
-            note: 'In the United Arab Emirates, Saudi Arabia, Kuwait, Oman and Qatar, UN DESA counts Indian citizens. In the other five countries it counts people born in India.',
+            note: 'The five Gulf countries use citizenship and the others use birthplace. UN DESA adds refugees in Saudi Arabia, Pakistan, the UK and Australia.',
             sources: [UN_MIGRANT_STOCK],
             by: 'destination',
             rowHead: 'Country',
@@ -1005,18 +1011,22 @@ const topic: Topic = {
             labels: { 'United States of America': 'United States' },
             series: [
               { key: '2024', label: '2024', color: 'ink', file: DESTINATIONS, where: { destination: TOP_DESTINATIONS, sex: 'total', period: '2024' } },
+              ...['2020', '2015', '2010', '2005', '2000', '1995'].map(period => ({
+                key: period, label: period, color: 'slate' as const, hidden: true, file: DESTINATIONS,
+                where: { destination: TOP_DESTINATIONS, sex: 'total', period },
+              })),
               { key: '1990', label: '1990', color: 'slate', file: DESTINATIONS, where: { destination: TOP_DESTINATIONS, sex: 'total', period: '1990' } },
             ],
             know: [
               'The ten countries are the ten with the most people from India in 2024. UN DESA gives 124 countries in all.',
               'UN DESA marks what each country estimate rests on. For the five Gulf countries here it is data on foreign citizens, so the count is of Indian citizens, wherever they were born.',
               'The 2024 figure for Pakistan, 15,97,134, is the same as the 2020 figure. UN DESA carried many 2020 estimates forward.',
-              'The figures are for 1 July 1990 and 1 July 2024.',
+              'The estimates are for 1 July every five years from 1990 to 2020, then 2024.',
             ],
             processing: [
               'Read the rows of Table 1 in the UN DESA destination and origin file where the origin is India (location code 356) and the destination is a country.',
               'Check that the 124 countries add up to the India total, for every year and sex.',
-              'Pick the ten largest in 2024. Show counts of a lakh or more in lakh, and smaller counts in full.',
+              'Pick the ten largest in 2024. Group them by citizenship or birthplace and show all eight estimates on the same scale.',
             ],
             nextRelease: 'not announced',
           },
@@ -1028,25 +1038,25 @@ const topic: Topic = {
       lede: 'For 2023, the UN estimated 2.0 children per woman in India, compared with 1.9 in India’s own survey. The UN estimates put India below Pakistan (3.6) and above China (1.0).',
       blocks: [
         {
-          chart: comparison({
+          chart: annualComparison({
             slug: 'fertility-rate-comparison',
             file: 'wdi-fertility-rate.csv',
-            title: 'Fertility rate, India and other countries, 1990 and 2023',
+            title: 'Fertility rates in India and other countries',
             subtitle: "Children a woman would have at each year's birth rates, seven countries and the world. UN estimates, through the World Bank.",
             unit: 'births per woman',
             latest: '2023',
-            format: { decimals: 1 },
+            format: { decimals: 3 },
             sources: [WDI.fertility],
             refs: [{ value: 2.1, label: 'Replacement 2.1' }],
             know: [
               'The total fertility rate is the number of children a woman would have if she lived through the birth rates of one year, at each age.',
-              'WDI takes these values from the UN Population Division, World Population Prospects 2024, medium variant. We checked all seven countries against the UN file. They agree to three decimals.',
+              'WDI takes these values from the UN Population Division, World Population Prospects 2024, medium variant. We checked all seven countries from 1990 onwards against the UN file. They agree to three decimals.',
               'WPP 2024 gives estimates up to 2023 and projections from 2024. WDI also prints 2024, a projection, so the chart stops at 2023.',
               "SRS, India's own source, gives 1.9 for 2023, close to the UN estimate of 1.975.",
               'The world value is the World Bank average of the countries in WDI. It differs from the UN world figure.',
             ],
-            processing: ['Check every country value against the WPP 2024 Demographic Indicators file, medium variant.', 'Show each value to one decimal place. Rank the rows by the 2023 value.'],
-          }),
+            processing: ['Subtract the World Bank world average from India’s unrounded rate. Show the difference to three decimals around the crossing.', 'Rank the rows by the 2023 value.'],
+          }, 1960),
         },
       ],
     },

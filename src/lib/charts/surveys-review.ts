@@ -249,11 +249,11 @@ export const surveys: Record<string, Decision> = {
   },
   '100': {
     question: 'How did Telangana’s share of farm debt owed to non-institutional lenders compare with India’s?',
-    decision: 'Compare a large state with India rather than ranking small samples. Mirrored bars show both estimates without forcing rounded totals to equal 100%.',
+    decision: 'Keep India in the ordered comparison. Mirrored bars show both estimates without forcing rounded totals to equal 100%. Andhra Pradesh’s 50.1% and 49.6% do not establish a majority.',
     lookup: 'In Kerala, non-institutional lenders accounted for about 9% of the amount owed.',
     title: 'Non-institutional lenders held 58% of farm debt in Telangana and 31% across India',
     subtitle: 'Share of the amount rural farm households owed, including interest, at their first interview in January–August 2019.',
-    note: 'Non-institutional lenders include moneylenders, relatives and friends. The ten lender shares were rounded before adding. Some state samples are small. Jammu and Kashmir includes Ladakh.',
+    note: 'Non-institutional lenders include moneylenders, relatives and friends. The shares were rounded before adding, so Andhra Pradesh’s 50.1% is about half. Some state samples are small. Jammu and Kashmir includes Ladakh.',
     plot: loans,
   },
   '102': {
@@ -265,6 +265,13 @@ export const surveys: Record<string, Decision> = {
     note: 'A holding covers land a household farms, whether owned or not. Landless holdings are excluded. The 2002–03 survey reports each season separately.',
     unit: '% of holdings · % of area',
     plot: holdings,
+  },
+  '134': {
+    question: 'How does annual spending per pupil compare across school types in India?',
+    decision: 'Show all levels first. Keep all four series on one scale so ₹28,693 and ₹2,863 can be compared with the ₹12,616 overall average.',
+    lookup: 'In classes 11 and 12 the estimates were ₹40,601 at recognised unaided private schools and ₹7,293 at government schools.',
+    title: 'Estimated spending per pupil was about ten times as high at recognised unaided private schools as at government schools',
+    focus: ['all levels'],
   },
   '202': {
     question: 'How often did rural and urban households make overnight trips for health care?',

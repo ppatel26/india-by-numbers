@@ -55,6 +55,7 @@ function pool(t: Topic): Set<string> {
 
 /** Values the prose computes from chart data (a difference or a share), checked by hand. */
 const DERIVED: Record<string, readonly string[]> = {
+  economy: ['4065', '3399'], // November 2026 debit and credit means: 100 × ₹ crore / lakh payments
   health: ['0.9', '7.1'], // life expectancy gap between women and men, chart 3.2
   climate: ['56.71'], // share of the four largest states in India's renewable capacity, chart 5.1
 }

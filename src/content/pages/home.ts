@@ -69,9 +69,16 @@ const home: Home = {
       {
         topic: 'economy',
         chart: 'usd-inr-daily',
-        measure: 'Rupees per US dollar, 24 December 2026',
-        compare: 'Down from ₹92.91 on 23 December · FBIL reference rate',
-        released: 'Released 24 Dec 2026',
+        measure: 'Rupees per US dollar, 29 December 2026',
+        compare: 'Up from ₹93.37 on 28 December · FBIL reference rate',
+        released: 'Released 29 Dec 2026',
+      },
+      {
+        topic: 'economy',
+        chart: 'iip-growth',
+        measure: 'Industrial production growth, November 2026',
+        compare: 'Down from 14.2% in October 2026 · quick estimate, base 2022-23',
+        released: 'Released 28 Dec 2026',
       },
       {
         topic: 'jobs',
@@ -93,13 +100,6 @@ const home: Home = {
         measure: 'RBI policy repo rate, from 4 December 2026',
         compare: 'Up 0.50 percentage points from 5.50%',
         released: 'Announced 4 Dec 2026',
-      },
-      {
-        topic: 'economy',
-        chart: 'iip-growth',
-        measure: 'Industrial production growth, October 2026',
-        compare: 'Up from 6.3% in September 2026 · quick estimate, base 2022-23',
-        released: 'Released 30 Nov 2026',
       },
       {
         topic: 'economy',

@@ -1,4 +1,4 @@
-import type { Breakpoint, Format, Source, Topic } from '../types'
+import type { Breakpoint, Format, Series, Source, Topic } from '../types'
 
 // Data: research/data/trade-payments (README: "Proposed charts", "Gaps and cautions"). This topic
 // uses the seven trade CSVs. The three payments CSVs belong to the Economy topic.
@@ -90,7 +90,15 @@ const TOP_IMPORTS = [
   'Iron & Steel',
 ]
 
-/** The 12 countries with the most exports plus imports in 2025-26 (Table 119), largest first. */
+// Hold membership fixed. Only the two end years belong in the original dot view.
+const commodities = (flow: 'imports' | 'exports', commodity: string[]): Series[] =>
+  fyRange(2020, 2025).reverse().map(period => ({
+    key: period, label: period, color: period === '2025-26' ? 'ink' : 'slate',
+    hidden: period !== '2025-26' && period !== '2020-21',
+    file: COMMODITY, x: 'commodity', where: { flow, period, commodity }, note: 'status',
+  }))
+
+/** The 12 largest of the 38 named partners by exports plus imports in 2025-26 (Table 119). */
 const TOP_PARTNERS = [
   'People’s Republic of China',
   'U S A',
@@ -147,7 +155,9 @@ const topic: Topic = {
             subtitle: 'Current account balance divided by GDP at current market prices, India, each financial year. Below zero is a deficit.',
             punches: { office: 'RBI', unit: '% of GDP', period: '2025-26' },
             status: ['Provisional', 'Method break'],
+            provisionalPeriod: '2025-26',
             note: 'RBI heads the column "CAD / GDP", but the sign shows the balance: a negative value is a deficit, a positive value a surplus.',
+            tableCopy: { note: 'The GDP base changed from 1999–2000 to 2004–05, 2011–12 and 2022–23 at the start of each new base year.' },
             sources: [T241],
             format: { unit: '%', decimals: 2 },
             sign: { above: 's5', below: 's1', aboveLabel: 'Surplus', belowLabel: 'Deficit' },
@@ -292,13 +302,14 @@ const topic: Topic = {
     },
     {
       title: 'Which goods does India export and import?',
-      lede: 'In FY 2025-26, customs recorded goods exports of US$441.7 billion and imports of US$775.0 billion. That puts the goods deficit at US$333.2 billion on a customs basis, compared with US$337.3 billion in the balance of payments.',
+      lede: 'In FY 2025-26, the goods deficit was US$333.2 billion in customs data and US$337.3 billion in the balance of payments. The two measures count different items.',
       blocks: [
         {
           chart: {
             kind: 'line',
             slug: 'merchandise-exports-imports',
             checked: CHECKED,
+            provisionalPeriod: '2025-26',
             title: 'Goods exports and imports, 1987-88 to 2025-26',
             subtitle: 'Merchandise exports and imports by customs data, US$ billion a year, India.',
             punches: { office: 'RBI · DGCI&S', unit: 'US$ billion', period: '2025-26' },
@@ -332,32 +343,31 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Electronics exports rose from US$11.1 billion in FY 2020-21 to US$48.0 billion in FY 2025-26, still less than half the US$122.4 billion in engineering exports.',
+          text: 'Engineering goods accounted for the biggest rise in exports from FY 2020-21 to FY 2025-26. Start one year later and electronics led instead.',
         },
         {
           chart: {
             kind: 'dots',
             slug: 'top-exports',
-            editorial: { form: 'exportsGain', reason: 'Order the leading exports by dollar gain and show both years.' },
-            checked: CHECKED,
+            editorial: { form: 'commodityHistory', reason: 'Compare the largest three groups through the petroleum peak. Keep all ten groups and their five-year gains.', alternative: '2020–21 vs 2025–26' },
+            checked: '2026-12-28',
+            provisionalPeriod: '2025-26',
             title: 'Largest goods exports by commodity group, 2025-26',
-            subtitle: 'The ten largest of 31 RBI commodity groups, US$ billion, with 2020-21 for comparison.',
+            subtitle: 'The ten largest of 30 named export groups in 2025–26, compared with 2020–21, US$ billion.',
             punches: { office: 'RBI · DGCI&S', unit: 'US$ billion', period: '2025-26' },
             status: ['Provisional'],
             note: 'Customs data. RBI commodity groups, not a full product classification.',
             tableCopy: {
-              subtitle: 'India’s ten largest goods export groups in 2025-26, with 2020-21 for comparison, US$ billion.',
-              note: 'Customs data. Changes in the headline use unrounded values.',
+              subtitle: 'India’s ten largest export groups in 2025–26, US$ billion per financial year.',
+              note: 'Customs values. The ranking excludes “Other Commodities”.',
             },
             sources: [T113],
             format: USD,
             by: 'commodity',
             rowHead: 'Commodity group',
             axis: { min: 0, max: 175000 },
-            series: [
-              { key: '2025-26', label: '2025-26', color: 'ink', file: COMMODITY, x: 'commodity', where: { flow: 'exports', period: '2025-26', commodity: TOP_EXPORTS }, note: 'status' },
-              { key: '2020-21', label: '2020-21', color: 'slate', file: COMMODITY, x: 'commodity', where: { flow: 'exports', period: '2020-21', commodity: TOP_EXPORTS } },
-            ],
+            order: TOP_EXPORTS,
+            series: commodities('exports', TOP_EXPORTS),
             hollow: ['2020-21'],
             labels: {
               'Engineering Goods': 'Engineering goods',
@@ -377,7 +387,7 @@ const topic: Topic = {
               TRADE_STATUS_KNOW,
             ],
             processing: [
-              'Read exports by commodity group from Handbook Table 113, in US$ million, for 2020-21 and 2025-26.',
+              'Read exports by commodity group from Handbook Table 113, in US$ million, for every year from 2020-21 to 2025-26. Calculate changes before rounding.',
               'Check Engineering Goods in 2025-26 (US$ 1,22,433.8 million) against the table.',
               'Rank the 30 named groups by 2025-26 value and keep the ten largest. Leave out "Other Commodities" and the total.',
               'Divide by 1,000 to show US$ billion.',
@@ -386,13 +396,15 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Electronics imports were worth US$116.2 billion in FY 2025-26, more than twice the value of electronics exports. Only crude oil and petroleum products ranked higher (US$173.9 billion). Gold came third at US$72.0 billion.',
+          text: 'India imported more than twice as much electronics by value as it exported in FY 2025-26. The import figures for petroleum include crude oil.',
         },
         {
           chart: {
             kind: 'dots',
             slug: 'top-imports',
-            checked: CHECKED,
+            checked: '2026-12-28',
+            provisionalPeriod: '2025-26',
+            tableCopy: { subtitle: 'India’s ten largest import groups in 2025–26, US$ billion per financial year.' },
             title: 'India’s ten largest goods imports by commodity group, 2025-26',
             subtitle: 'Customs values in US$ billion, compared with 2020-21.',
             punches: { office: 'RBI · DGCI&S', unit: 'US$ billion', period: '2025-26' },
@@ -403,10 +415,8 @@ const topic: Topic = {
             by: 'commodity',
             rowHead: 'Commodity group',
             axis: { min: 0, max: 250000 },
-            series: [
-              { key: '2025-26', label: '2025-26', color: 'ink', file: COMMODITY, x: 'commodity', where: { flow: 'imports', period: '2025-26', commodity: TOP_IMPORTS }, note: 'status' },
-              { key: '2020-21', label: '2020-21', color: 'slate', file: COMMODITY, x: 'commodity', where: { flow: 'imports', period: '2020-21', commodity: TOP_IMPORTS } },
-            ],
+            order: TOP_IMPORTS,
+            series: commodities('imports', TOP_IMPORTS),
             hollow: ['2020-21'],
             labels: {
               'Petroleum, Crude & products': 'Crude oil and petroleum products',
@@ -427,7 +437,7 @@ const topic: Topic = {
               'RBI marks 2025-26 as provisional. The next Handbook will revise it.',
             ],
             processing: [
-              'Read imports by commodity group from Handbook Table 115, in US$ million, for 2020-21 and 2025-26.',
+              'Read imports by commodity group from Handbook Table 115, in US$ million, for every year from 2020-21 to 2025-26. Calculate changes before rounding.',
               'Check gold in 2025-26 (US$ 71,977.3 million) and total imports in 2024-25 (US$ 7,21,200.2 million) against the table.',
               'Rank the 30 named groups by 2025-26 value and keep the ten largest. Leave out "Other Commodities" and the total.',
               'Divide by 1,000 to show US$ billion.',
@@ -448,14 +458,15 @@ const topic: Topic = {
             editorial: { form: 'reference', reason: 'Sorting by balance would separate the two largest trading partners.' },
             checked: CHECKED,
             title: 'India’s goods trade with its leading partners, 2025-26',
-            subtitle: 'Top 12 of the 40 countries the RBI lists, by combined exports and imports in US$ billion.',
+            subtitle: 'Top 12 of the 38 partners RBI lists, by total trade in US$ billion.',
             punches: { office: 'RBI · DGCI&S', unit: 'US$ billion', period: '2025-26' },
             status: ['Provisional'],
+            note: 'We add the DGCI&S customs figures before rounding.',
             sources: [T119],
-            format: USD,
+            // The subtitle supplies the unit for both the chart and the table.
+            format: { multiply: USD.multiply, decimals: 2 },
             by: 'partner',
-            rowHead: 'Country',
-            axis: { min: 0, max: 200000 },
+            rowHead: 'Partner',
             series: [
               { key: 'exports', label: 'Exports from India', color: 's5', file: PARTNER, x: 'partner', where: { level: 'country', period: '2025-26', flow: 'exports', partner: TOP_PARTNERS }, note: 'status' },
               { key: 'imports', label: 'Imports into India', color: 's1', file: PARTNER, x: 'partner', where: { level: 'country', period: '2025-26', flow: 'imports', partner: TOP_PARTNERS }, note: 'status' },
@@ -467,16 +478,16 @@ const topic: Topic = {
               'U A E': 'United Arab Emirates',
             },
             know: [
-              'RBI names 40 countries under its country groups ("Of which:"). It does not list every country, so the countries do not add up to the total.',
+              'RBI names 38 trading partners in Table 119. They account for only part of the goods trade that DGCI&S records at customs.',
               'India buys more from China than it sells there. In 2025-26 it sold more to the United States than it bought.',
               'Table 119 gives 2025-26 totals of US$4,41,745.9 million for exports and US$7,76,013.6 million for imports, a little above Table 111.',
               'RBI marks 2025-26 as provisional and 2021-22 to 2024-25 as revised. The next Handbook will revise them.',
             ],
             processing: [
-              'Read exports and imports by country from Handbook Table 119, in US$ million, for 2025-26.',
+              'Read exports and imports for each of the 38 named partners in Handbook Table 119, in US$ million, for 2025-26.',
               'Check exports to the USA (US$ 87,316.0 million) and imports from China (US$ 1,31,633.4 million) against the table.',
-              'Add exports and imports for each country, and keep the 12 largest.',
-              'Divide by 1,000 to show US$ billion.',
+              'Add exports and imports for each partner and keep the 12 largest totals, highest first.',
+              'Divide by 1,000 to show US$ billion and round to two decimal places.',
             ],
             nextRelease: 'not announced',
           },

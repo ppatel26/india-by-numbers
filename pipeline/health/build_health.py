@@ -236,6 +236,9 @@ for s in states:
         for rnd, per, v in (("NFHS-6", "2023-24", t6), ("NFHS-5", "2019-21", t5)):
             val, note = clean(v)
             rows.append([slug(s), per, rnd, c, LABEL[c], val, "percent", "NFHS-6 India and State/UT Fact Sheets (May 2026)", note])
+# NFHS-6 omitted Manipur. Transcribed from the total facility column on printed page 320 of FR375.
+rows.append(["manipur", "2019-21", "NFHS-5", "institutional-births", LABEL["institutional-births"],
+             "79.9", "percent", "NFHS-5 India report, Table 8.31", ""])
 # anaemia NFHS-5 from PIB 1782638 annexure
 ph = (RAW / "pib-1782638.html").read_text(encoding="utf-8", errors="replace")
 seg = ph[ph.find("<u>Annexure-I</u>"):]

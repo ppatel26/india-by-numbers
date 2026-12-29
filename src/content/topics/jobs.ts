@@ -1,5 +1,6 @@
 import type { Color, Series, Source, Topic } from '../types'
-import { WDI, WDI_ABOUT, comparison } from '../international'
+import { WDI, WDI_ABOUT } from '../international'
+import { annualComparison } from '~/lib/charts/chronology'
 
 // Sources: research/data/jobs/README.md.
 
@@ -213,7 +214,7 @@ const historyPeriods = [
 const surveyBreaks = [
   { x: '2004-07-01', label: '30-day rule' },
   { x: '2017-07-01', label: 'PLFS starts' },
-  { x: '2025', label: 'Jan-Dec' },
+  { x: '2025', label: 'New' },
 ]
 
 const subsidiaryRule = 'From 2004-05, the survey counted subsidiary work if it lasted at least 30 days in the past year.'
@@ -446,7 +447,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Before 2025 the quarterly survey covered only towns and cities. During the first COVID-19 lockdown, in April to June 2020, the urban unemployment rate for people aged 15 and over peaked at 20.8%.',
+          text: 'The quarterly survey covered only towns and cities before 2025. Both age groups recorded their highest urban unemployment rates during the first COVID-19 lockdown.',
         },
         {
           chart: {
@@ -456,7 +457,7 @@ const topic: Topic = {
             subtitle: 'Share of India’s urban labour force unemployed in the survey reference week.',
             punches: { office: 'MoSPI', unit: '% urban', period: 'JUL-SEP 2026' },
             status: ['Survey estimate', 'Method break'],
-            note: 'The survey changed in January 2025. No estimate covers January to March 2025.',
+            note: 'Ages 15+ include ages 15–29. PLFS changed its sample design in January 2025. There is no estimate for January–March 2025.',
             sources: quarterlySources,
             format: { unit: '%', decimals: 1 },
             y: { min: 0, max: 40, step: 10 },
@@ -512,7 +513,7 @@ const topic: Topic = {
     },
     {
       title: 'How has women’s participation in the labour force changed?',
-      lede: 'Using activity over a year rather than a week, the National Sample Survey put women’s participation at 42.7% in 2004-05. Its successor, the Periodic Labour Force Survey (PLFS), estimated 23.3% in 2017-18 and 40.0% in 2025.',
+      lede: 'The Periodic Labour Force Survey (PLFS) measures participation over a year as well as a week. Its annual estimate for women rose from 23.3% in 2017-18 to 41.7% in 2023-24. The 2025 estimate of 40.0% uses a new sample design.',
       blocks: [
         {
           chart: {
@@ -597,15 +598,17 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Of all women aged 15 to 59, 25.0% recorded paid work on the survey day in 2024, up from 21.8% in 2019. For men the 2024 share was 75.0%. This category includes commuting and job search.',
+          text: 'The next comparison counts everyone aged 15 to 59, including those who did none of the activity. Unpaid care saw a larger rise in participation than either housework or employment for both women and men.',
         },
         {
           chart: {
             kind: 'dots',
             slug: 'time-use-participation',
             checked: '2026-11-25',
+            coverage: '2019, 2024',
             title: 'Women and men who did paid and unpaid work in a day, 2019 and 2024',
             subtitle: 'Share of people who did each activity on the survey day, ages 15-59, rural and urban India.',
+            note: 'A person can report several activities in a day. Paid work includes commuting and job search. This is not a labour force participation rate.',
             punches: { office: 'MoSPI', unit: '% 15-59', period: '2024' },
             status: ['Survey estimate'],
             sources: [tus2024, tus2019],
@@ -633,7 +636,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The state averages include all women and girls aged six and over, even those who did no unpaid work that day. Housework and care together averaged 283 minutes a day across India in 2024, 387 in Arunachal Pradesh and 218 in Goa.',
+          text: 'The state averages cover women and girls aged six and over. In 2024, the national average was 236 minutes of housework and 47 minutes of unpaid care per day, including those who did neither.',
         },
         {
           chart: {
@@ -708,7 +711,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Construction’s share of employment rose from 3.2% in 1993-94 to 12.0% in 2025. Agriculture’s share fell from 64.9% to 43.0% over the same period.',
+          text: 'Construction gained the most employment share between 1993-94 and 2025. Agriculture’s share fell overall but rose between 2018-19 and 2020-21.',
         },
         {
           chart: {
@@ -746,7 +749,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The 2011-12 and 2017-18 surveys ran from July to June. The separate figures for women workers, including the 59.8% in agriculture, cover January to December 2025 only.',
+          text: 'The share of women workers in agriculture was higher than the share of all workers in that industry in 2025. In construction the comparison went the other way.',
         },
         {
           chart: {
@@ -808,7 +811,7 @@ const topic: Topic = {
     },
     {
       title: 'What share of the young labour force is unemployed?',
-      lede: 'In 2025, 9.9% of the labour force aged 15 to 29 was unemployed, below the first PLFS estimate in 2017-18. Among young women in towns and cities the rate was 18.9%.',
+      lede: 'In 2025, the annual unemployment rate among young women was 10.3 percentage points higher in towns than in villages. For young men the gap was 3.6 points. These rates use activity over the past year, not the past week as in the quarterly survey.',
       blocks: [
         {
           chart: {
@@ -885,7 +888,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In every state and UT, the estimated unemployment rate for ages 15 to 29 exceeded the rate for ages 15 and over in 2025.',
+          text: 'Unemployment rates count only people in the labour force. The all-India estimate was 9.9% for ages 15 to 29 and 3.1% for ages 15 and over in 2025.',
         },
         {
           chart: {
@@ -895,7 +898,7 @@ const topic: Topic = {
             subtitle: 'Unemployed share of the labour force, usual status, by state and UT.',
             punches: { office: 'MoSPI', unit: '%', period: '2025' },
             status: ['Survey estimate'],
-            note: 'Rates for the smaller states and UTs are less reliable.',
+            note: 'Ages 15+ include ages 15–29. Small samples limit precision in Lakshadweep, Ladakh, Chandigarh, the Andaman and Nicobar Islands and DNH & DD. Chandigarh covers urban areas only.',
             sources: [plfsAnnual2025],
             format: { unit: '%', decimals: 1 },
             by: 'geography',
@@ -940,12 +943,12 @@ const topic: Topic = {
       lede: 'For 2024, PLFS put women’s labour force participation in India at 40.3%. The International Labour Organization adjusts national surveys to common definitions and models missing data. On that basis it estimated 32.4% for India and 49.1% for the world.',
       blocks: [
         {
-          chart: comparison({
+          chart: annualComparison({
             slug: 'women-labour-force-comparison',
             file: 'wdi-women-labour-force-participation.csv',
-            title: "Women's labour force participation, India and other countries, 1990 and 2024",
-            subtitle: 'Share of women aged 15 and over who work or look for work, seven countries and the world. ILO modelled estimates, through the World Bank.',
-            unit: '% 15+',
+            title: 'Women’s labour force participation in India and other countries',
+            subtitle: 'Share of women aged 15 and over working or looking for work, seven countries and the world. ILO modelled estimates.',
+            unit: '% of women aged 15+',
             latest: '2024',
             format: { unit: '%', decimals: 1 },
             status: ['Modelled estimate'],
@@ -956,7 +959,7 @@ const topic: Topic = {
               'For India alone, use the PLFS figures. WDI says to take care when comparing ILO estimates with national figures.',
               'The ILO series runs to 2027 in ILOSTAT, so its latest years are projections. WDI prints 2025. The chart stops at 2024.',
             ],
-            processing: ['Check the India values for 2020 to 2025 against ILOSTAT.', 'Show each value to one decimal place. Rank the rows by the 2024 value.'],
+            processing: ['Check the India values for 2020 to 2025 against ILOSTAT.', 'Find India’s highest annual rate from 1990 to 2024. Order the rows by the 2024 rate.'],
           }),
         },
       ],

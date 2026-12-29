@@ -59,7 +59,7 @@ export function renderColumns(chart: Of<'columns'>, width: Width, inPanel = fals
   })}</g>` : null
   const keyH = signKey ? 24 : keyRows ? 8 + keyRows * KEY_ROW : 0
   // Adjacent callouts can share a column top. Keep their rows below the event key.
-  const capRoom = chart.markers?.length ? (chart.callouts?.length ?? 0) * 18 : 0
+  const capRoom = chart.markers?.length || chart.breaks?.length ? (chart.callouts?.length ?? 0) * 18 : 0
   const H = (narrow ? 260 : 340) + keyH + capRoom
   // A stack diverges at zero: positive parts rise from it and negative parts hang below it, so
   // parts of mixed sign (a trade deficit beside a services surplus) never overlap.

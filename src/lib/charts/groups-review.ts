@@ -1,15 +1,20 @@
+import { fmt } from '~/lib/format'
+import { embed, svg } from '~/lib/markup'
+import { fillVar } from '~/lib/tokens'
+import { frame, WIDTH, tipAttr } from './axes'
+import { renderBars } from './bars'
+import { countryLines, researchHistory } from './chronology'
 import type { Decision } from './decision'
 import { renderDots } from './dots'
+import { drawn } from './model'
 
 export const groups: Record<string, Decision> = {
-  '107': {
-    question: 'How large was the national gap in life expectancy at birth?',
-    decision: 'Compare the national estimates of 72.8 and 68.7 years. All 22 local estimates point the same way, but the smallest gaps have no published margins here.',
-    lookup: 'Kerala had higher life expectancy than Himachal Pradesh for both women and men.',
-    title: 'In India, women’s life expectancy was about four years longer than men’s',
-    subtitle: 'Life expectancy at birth in years, India and the 22 states and UTs with life tables, 2020–24.',
-    note: '',
-    focus: ['india'],
+  '112': {
+    question: 'How much did Nagaland close the gap with India in births at health facilities?',
+    decision: 'Rank by change and keep both shares on the same scale. Nagaland had the largest gain but still the lowest share. Exclude Manipur from changes, not from the earlier survey.',
+    lookup: 'Chandigarh’s share fell by 1.1 percentage points.',
+    title: 'Births in health facilities rose from 45.7% to 62.2% in Nagaland',
+    subtitle: 'India rose from 88.6% to 90.6%. Each survey covers births in the previous five years.',
   },
   '116': {
     question: 'How did tobacco use among women in Mizoram compare with India?',
@@ -20,32 +25,68 @@ export const groups: Record<string, Decision> = {
     note: 'The 2023–24 survey excluded Manipur. Small differences may reflect sampling error. State margins are not shown.',
     focus: ['mizoram', 'india'],
   },
+  '119': {
+    question: 'What share of the population had each type of disability?',
+    decision: 'Keep three bars per type on the same scale. The categories overlap, so cannot be stacked. Restore the asterisk on Other from NSS Statement 4.',
+    lookup: 'Movement disability affected 1.4% of all people, compared with 0.3% for hearing disability.',
+    note: 'People with multiple disabilities count in each relevant category. * Some women reported “Other”, but their share rounded to 0.0%.',
+    plot(chart, width) {
+      if (chart.kind !== 'bars') throw new Error(chart.slug)
+      return renderBars({ ...chart, labels: { ...chart.labels, other: 'Other*' },
+        series: chart.series.map(s => s.key === 'all' ? { ...s, label: 'All people' } : s) }, width)
+    },
+  },
   '120': {
-    question: 'What share of people with a disability received no help?',
-    decision: 'Mark the combined row. The stacks show how the three answers divide each group, while separate dots would make the whole harder to see.',
-    lookup: 'More than three quarters of both women and men received no aid or help.',
-    title: 'In India, 76.4% of people with a disability received no aid or help',
-    subtitle: 'Main source of help by sex, July to December 2018.',
+    question: 'What share of people with disabilities received no aid from government or other organisations?',
+    decision: 'Keep the three-part stacks and print each share above its bar. The 1.8% segment cannot hold a label, and separate bars would lose the whole.',
+    lookup: '77.8% of women and 75.4% of men received no such aid.',
+    title: 'In India, 76.4% of people with disabilities received no aid from government or other organisations',
+    subtitle: 'The survey asked 106,894 people with disabilities about their main source of aid.',
     note: 'People who received help from several sources named the most important one. Rounding can affect totals.',
-    focus: ['person'],
+    plot(chart, width) {
+      if (chart.kind !== 'bars' || !chart.order) throw new Error(chart.slug)
+      const w = WIDTH[width]
+      const series = drawn(chart)
+      const labels = ['Government', 'Other organisations', 'No aid']
+      const end = width === 'narrow' ? [149, 287, w - 2] : [320, 606, w - 2]
+      const rows = chart.order.map((key, i) => {
+        const name = key === 'person' ? 'All' : chart.labels![key]!
+        const values = series.map(s => s.points.find(p => p.x === key)!.y!)
+        const tip = () => [name, ...values.map((v, j) => `${labels[j]}: ${fmt(v, chart.format)}`)].join('\n')
+        let x = 0
+        return svg`<g class="row" transform="translate(0 ${28 + i * 56})" font-weight="${i ? 400 : 600}"${tipAttr(tip)}>
+          <text y="17">${name}</text>
+          ${values.map((v, j) => {
+            const start = x
+            x += v * (w - 2) / 100
+            const fill = fillVar(series[j]!.color)
+            return svg`<rect x="${end[j]! - (v < 10 ? 45 : 54)}" y="8" width="9" height="9" fill="${fill}"/>
+              <text x="${end[j]}" y="17" text-anchor="end">${fmt(v, chart.format)}</text>
+              <rect x="${start}" y="25" width="${x - start}" height="16" fill="${fill}"/>`
+          })}</g>`
+      })
+      return frame(width, 28 + rows.length * 56, chart.title, svg`<g font-size="${width === 'narrow' ? 14 : 16}" fill="var(--ink)">
+        ${labels.map((label, i) => svg`<text x="${end[i]}" y="17" font-weight="600" text-anchor="end">${label}</text>`)}
+        <path d="M0 24H${w}" stroke="var(--rule)"/>${rows}</g>`)
+    },
   },
   '126': {
     question: 'How did Nagaland’s registrations compare with estimates of births and deaths?',
-    decision: 'Mark Nagaland and explain the cap. A bar for the gap would treat the capped birth figure as an exact value.',
+    decision: 'Label India and Nagaland directly. Nagaland registered 61,219 births against 30,031 estimated (203.9% before the cap); Statement 27 gives 57,670 registrations over a year late. A gap bar would treat the cap as exact.',
     lookup: 'Arunachal Pradesh registered 43.7% of estimated deaths, more than Nagaland but less than half.',
     title: 'Nagaland registered 26.8% of estimated deaths but more births than estimated',
     subtitle: 'Registered births and deaths as a share of each estimated total, 2024.',
-    note: 'For states and UTs, 100% means registrations exceeded the estimate. India’s figure has no cap. Registrations use place of occurrence, estimates use residence.',
-    focus: ['nagaland'],
+    note: 'ORGI caps states and UTs at 100%, not India. Registrations use place of occurrence, estimates use residence. In Nagaland, 94.2% of birth registrations came more than a year after birth (CRS Statement 27), so this is not coverage of babies born in 2024.',
+    focus: ['india', 'nagaland'],
   },
   '127': {
-    question: 'How did life expectancy in Bangladesh compare with India in each year?',
-    decision: 'Mark both countries and subtract the unrounded estimates. Bars showing only gains would hide which country was ahead in each year.',
-    lookup: 'Nepal was below India in both years.',
-    title: 'Life expectancy in Bangladesh was 2.8 years below India’s in 1990 and 2.7 above in 2023',
-    subtitle: 'Life expectancy at birth in years, 1990 and 2023.',
-    note: 'The UN models annual estimates for each country. The World Bank calculates the world average.',
-    focus: ['Bangladesh', 'india'],
+    question: 'How did India’s life expectancy change around 2021 compared with other countries?',
+    decision: 'Draw all eight annual series on common axes. Put India in heavier ink on top, mark its 2021 dip and separate close labels without moving the endpoints.',
+    lookup: 'India ended above Indonesia (71.1 years) and Nepal (70.4), but below the world average of 73.3 in 2023.',
+    title: 'India’s life expectancy rose to 72 years after a dip in 2021',
+    subtitle: 'Life expectancy at birth, in years. UN country estimates and World Bank global average.',
+    alternative: '1990 vs 2023',
+    plot: countryLines,
   },
   '139': {
     question: 'How did college enrolment ratios in Tamil Nadu and Bihar compare for each sex?',
@@ -57,27 +98,42 @@ export const groups: Record<string, Decision> = {
     focus: ['tamil-nadu', 'bihar'],
   },
   '142': {
-    question: 'How far apart were literacy rates in Kerala and Bihar?',
-    decision: 'Compare two large states within one survey. The gap also appears in the census, but a change calculation would mix methods.',
-    lookup: 'Telangana has a 2025 estimate but no separate 2011 Census rate.',
-    title: 'The 2025 survey put literacy at 96% in Kerala and 73% in Bihar',
-    subtitle: 'Share of people aged 7 and over who could read and write, 2025 survey and 2011 Census.',
-    note: 'The survey and census used different methods. In 2011 Andhra Pradesh included Telangana and Jammu and Kashmir included Ladakh.',
-    focus: ['kerala', 'bihar'],
+    question: 'How far apart were the 2025 literacy estimates for Kerala and Bihar?',
+    decision: 'Compare 95.6% with 73.1% within the survey, a gap of 22.5 percentage points. Keep the Census rings but remove the connecting lines: the methods and some boundaries differ.',
+    lookup: 'Telangana: 74.6% in the 2025 survey and no separate 2011 Census rate.',
+    title: 'The 2025 survey put literacy at 95.6% in Kerala and 73.1% in Bihar',
+    subtitle: 'Share of people aged 7 and over who could read and write.',
+    note: 'The survey and Census used different methods. In 2011 Andhra Pradesh included Telangana and Jammu and Kashmir included Ladakh.',
+    focus: ['kerala', 'bihar', 'telangana', 'ladakh'],
+    plot(chart, width, social) {
+      if (chart.kind !== 'dots') throw new Error(chart.slug)
+      const order = social ? ['india', 'kerala', 'bihar'] : undefined
+      return renderDots(social ? { ...chart, order, focus: order } : chart, width)
+    },
+  },
+  '153': {
+    question: 'When did China overtake India in the share of GDP spent on research?',
+    decision: 'Keep India in ink over China in teal and the dashed world average. Show the small signed gaps around the crossing. Indonesia and Sri Lanka keep each survey observation without lines over missing years.',
+    lookup: 'India’s share reached 0.86% in 2008. Indonesia spent 0.28% in 2020.',
+    title: 'China overtook India in R&D spending as a share of GDP in 1999',
+    subtitle: 'Domestic research and development spending, as a percentage of each economy’s GDP.',
+    note: 'Bangladesh, Nepal and Pakistan lack 2020 figures. Gaps mark missing years.',
+    alternative: '2000 vs 2020',
+    plot: researchHistory,
   },
   '154': {
-    question: 'How did India’s researchers per million people compare with the world rate?',
-    decision: 'Use the world benchmark rather than a ranking affected by differences in national surveys. India’s rate rose from 111 to 259 per million.',
-    lookup: 'China was above India but below the world rate in both years.',
-    title: 'Researchers per million people in India rose from 10% to 16% of the world average',
-    subtitle: 'Estimated researchers per million people in 2000 and 2020, based on mid-year populations.',
-    note: 'Survey methods and coverage differ by country. Bangladesh, Nepal and Pakistan lack a value for one of the two years.',
-    focus: ['india', 'World'],
+    question: 'Did India close the gap in researchers per million people?',
+    decision: 'Keep all five series on one scale, with black dots for India and grey squares for the world. Separate observations preserve irregular survey intervals. Compare both the shortfall and the ratio for all six matched years.',
+    lookup: 'India reached 16.4% of the world rate in 2018, then slipped to 15.7% in 2020. China remained below the world average in 2020.',
+    title: 'India more than doubled its researchers per million from 2000 to 2020, yet the gap with the world grew',
+    subtitle: 'Full-time equivalents per million people. Each dot marks a survey year.',
+    alternative: '2000 vs 2020',
+    plot: researchHistory,
   },
   '163': {
     question: 'Where did one party win more than half the elected seats?',
     decision: 'Reserve orange for the BJP, even where it fell short. Label the other parties in grey so a repeated colour does not link unrelated parties across assemblies.',
-    lookup: 'In Bihar the BJP finished just ahead of JD(U), well short of a majority.',
+    lookup: 'In Bihar the BJP finished just ahead of JD(U), well short of a majority. Its 208 of 294 in West Bengal were 70.7%. TVK won 108 of 234 in Tamil Nadu (46.2%).',
     title: 'The BJP won majorities in Delhi, Assam and West Bengal',
     subtitle: 'Share of elected assembly seats won by each party in seven elections, 2025 and 2026.',
     focus: ['BJP'],
@@ -91,6 +147,20 @@ export const groups: Record<string, Decision> = {
     subtitle: 'Human rights cases registered against state police personnel in India, 2024.',
     note: 'NCRB counts cases, not deaths or convictions. It gives no state breakdown for this category.',
     focus: ['deaths-in-custody', 'encounter-killing'],
+  },
+  '196': {
+    question: 'How many drivers and passengers died without each safety device?',
+    decision: 'Give each count a baseline and label. The passenger count nearly matches the driver count for seat belts, a split that did not fit inside the shorter stack on phones.',
+    lookup: 'No seat belt: 7,489 drivers and 6,977 passengers, 14,466 in all.',
+    plot(chart, width) {
+      if (chart.kind !== 'bars' || !chart.order) throw new Error(chart.slug)
+      const series = drawn(chart)
+      const labels = Object.fromEntries(chart.order.map(k => {
+        const total = series.reduce((sum, s) => sum + s.points.find(p => p.x === k)!.y!, 0)
+        return [k, `${chart.labels![k]}: ${fmt(total, chart.format)} total`]
+      }))
+      return renderBars({ ...chart, labels, stacked: false }, width)
+    },
   },
   '197': {
     question: 'How common was walking to work in rural and urban India?',
@@ -109,6 +179,15 @@ export const groups: Record<string, Decision> = {
     note: 'The urban gap between bus use and walking is smaller than either estimate’s standard error. The main mode covered the longest distance. Water and air are omitted.',
     focus: ['walk', 'bus'],
   },
+  '200': {
+    question: 'Which modes covered the longest distance on overnight trips?',
+    decision: 'Keep household shares side by side rather than stacking overlapping groups. Table 7 counts one primary mode per trip. Rural walking sets the omitted maximum at 0.4%.',
+    lookup: 'Inter-city rail was a main mode for 14.0% of rural and 22.7% of urban households making overnight trips.',
+    title: 'Buses led overnight travel in both rural and urban India',
+    subtitle: 'Main modes used by households that completed a domestic overnight trip in the previous 28 travel days.',
+    note: 'The National Household Travel Survey counts only the mode covering the longest distance on each trip. Households can count under several modes across trips. Trips covered at least 50 km and lasted over 24 hours. Each omitted mode accounted for at most 0.4%.',
+    focus: ['bus'],
+  },
   '203': {
     question: 'How much more did an overnight health trip cost for urban households?',
     decision: 'Compare health trips within the 365-day group. Round the gap because the published spending errors cover all four purposes together.',
@@ -120,33 +199,54 @@ export const groups: Record<string, Decision> = {
   },
   '207': {
     question: 'Did every rainfall shortfall count as deficient?',
-    decision: 'Mark the deepest shortfall classed as normal and the mildest classed as deficient. Grouping dots by category would lose the named subdivisions.',
-    lookup: 'Odisha was the only subdivision with excess rain.',
+    decision: 'Keep the 30 September Special Daily Weather Report intact. Highlight Telangana (−18%) and Tamil Nadu, Puducherry & Karaikal (−20%) around the threshold. The Pune monthly archive disagrees for Odisha.',
+    lookup: 'Odisha was the only subdivision with excess rain (+29%). India was 13% below normal.',
     title: '28 of 36 subdivisions got less rain than usual, but IMD classed only 17 as deficient',
     subtitle: 'Monsoon rainfall as a percentage above or below normal, June to September 2026.',
-    note: 'IMD classifies rainfall 20–59% below normal as deficient and 20–59% above as excess. Subdivisions differ from states. India’s 12.6% shortfall rounds to 13%.',
+    note: 'IMD’s Special Daily Weather Report of 30 September 2026 rounds India’s shortfall from 12.6% to 13%. Deficient means 20–59% below normal. Subdivisions differ from states.',
     focus: ['Telangana', 'Tamil Nadu, Puducherry & Karaikal'],
     plot(chart, width) {
       if (chart.kind !== 'dots') throw new Error(chart.slug)
-      return renderDots(width === 'wide' ? chart : { ...chart, refs: [] }, width)
+      const series = drawn(chart)
+      const deficient = series.find(s => s.key === 'deficient')!.points.length
+      const normal = series.find(s => s.key === 'normal')!.points.filter(p => p.y! < 0).length
+      const refs = [{ value: -20, label: '−20% threshold' }, ...chart.refs!]
+      const dots = embed(renderDots({ ...chart, refs }, width).html, 0, 30, WIDTH[width])
+      return frame(width, 30 + dots.height, chart.title, svg`<text y="16" font-size="${width === 'wide' ? 16 : 14}" font-weight="600" fill="var(--ink)">Below normal: ${deficient} deficient + ${normal} in normal range</text>${dots.el}`)
     },
+  },
+  '217': {
+    question: 'Where did the number of places of worship per lakh people change most?',
+    decision: 'Keep the paired dots and signed differences for all 33 paired areas. India’s 2001 numerator includes Manipur but its denominator omits three subdivisions. Keep Manipur’s 2011 dot without inventing a 2001 rate.',
+    lookup: 'Himachal Pradesh gained 120.03 places of worship per lakh people. Manipur has only a 2011 rate.',
+    title: 'Places of worship per lakh people rose most in Assam and fell most in Tripura',
+    subtitle: 'Change is the 2011 rate minus the 2001 rate for places used only for worship. The rate fell in 12 of 33 areas with both years, but only Tripura’s count fell.',
   },
   '218': {
     question: 'How common were religious trips compared with holidays in rural and urban India?',
     decision: 'Mark the two purposes on one scale. A dot for the difference alone would hide how much more common holidays were in urban areas.',
     lookup: 'Health trips outnumbered holidays in rural areas but not in urban areas.',
-    title: 'Rural households made nearly four times as many trips for religion as for holidays',
-    subtitle: 'Overnight trips in the past 365 days per 100 households in India, by main purpose, 2025–26.',
-    note: 'The survey covers all faiths and includes households that made no trips.',
+    title: 'In rural India, estimated overnight trips for religion outnumbered holidays nearly four to one',
+    subtitle: 'Trips per 100 households in the 365 days before interview, by main purpose, 2025–26.',
     focus: ['pilgrimage-religious', 'holidaying-leisure-recreation'],
+  },
+  '222': {
+    question: 'Which Census language groups account for the most people by reported mother tongue?',
+    decision: 'Keep all 15 ranked bars. The Hindi group includes Bhojpuri and other responses, so the group share is not the share who answered Hindi.',
+    lookup: 'Bengali ranks second at 8.03%, ahead of Marathi at 6.86%.',
   },
   '223': {
     question: 'How close were the Hindu and Christian shares of Manipur’s population?',
-    decision: 'Round both census shares to show two similarly large communities without making a tenth of a percentage point the story.',
-    lookup: 'In Arunachal Pradesh the Christian share was slightly larger than the Hindu share.',
+    decision: 'Keep all eight groups in key order with Manipur’s 41.39% and 41.29% labelled. Name both groups above the narrower Arunachal Pradesh stack so the comparison survives without colour.',
+    lookup: 'In Arunachal Pradesh the Christian share (30.26%) was slightly larger than the Hindu share (29.04%).',
     title: 'Hindus and Christians each made up about 41% of Manipur’s population',
-    subtitle: 'Share of each state or territory’s population by reported religion, 2011 Census.',
-    note: 'The last three groups appear in grey in key order. In 2011 Andhra Pradesh included Telangana and Jammu and Kashmir included Ladakh.',
+    subtitle: 'Population shares by reported religion, 2011 Census, ranked by Hindu share.',
     focus: ['manipur'],
+    plot(chart, width) {
+      if (chart.kind !== 'bars') throw new Error(chart.slug)
+      return renderBars(width === 'wide' ? chart : { ...chart, labels: {
+        ...chart.labels, 'arunachal-pradesh': 'Arunachal Pradesh · Hindu 29.04% · Christian 30.26%',
+      } }, width)
+    },
   },
 }

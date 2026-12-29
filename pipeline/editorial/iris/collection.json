@@ -318,12 +318,17 @@
   {
     "id": "024",
     "slug": "indians-abroad-by-country",
-    "sha256": "cade409b79dfeb8fa05866083741d9530ffee1452446a870a66a2bd3ae3a46e2",
-    "verdict": "annotate",
-    "finding": "In 2024, the UAE counted 32.49 lakh Indian citizens and the US counted 31.65 lakh people born in India, similar totals by different measures.",
-    "evidence": "The UAE count was 32,48,545 and the US count was 31,65,238. The difference was 83,307, but citizenship and birthplace are not equivalent.",
-    "reason": "Both paired plots show the close 2024 counts, and the new labels give exact comparisons in lakh. Both titles need a caveat: the UAE, Saudi Arabia, Kuwait, Oman and Qatar count Indian citizens, while the other five use birthplace.",
+    "sha256": "3f9e215884b8075bd42699975375536387c0fbbe218740b150d0c07cfada850e",
+    "verdict": "rethink",
+    "finding": "Pakistan led through 2005. The UAE led at each observation from 2010 to 2024.",
+    "evidence": "Of 124 destinations in the blind study, the UAE counted 3,248,545 Indian citizens in 2024 and the US counted 3,165,238 residents born in India. The US figure was 444,698 in 1990.",
+    "reason": "Keep all ten destinations and eight observations in the comparison. Separate the two definitions so the 83,307 difference does not look like a like-for-like lead.",
     "rows": [
+      41,
+      46,
+      31,
+      36,
+      79,
       6,
       9
     ]
@@ -331,18 +336,18 @@
   {
     "id": "025",
     "slug": "fertility-rate-comparison",
-    "sha256": "42e90afdacc330e947637fce4e68fedf47885129a3fe289f21ab7878e5744427",
-    "verdict": "annotate",
-    "finding": "Fertility rates in India, Nepal and Sri Lanka ranged from 2.54 to 5.21 births per woman in 1990. All three were near 1.98 in 2023.",
-    "evidence": "Nepal, India and Sri Lanka went from 5.211, 4.045 and 2.541 to 1.984, 1.975 and 1.974. The gap narrowed from 2.670 to 0.010 births per woman.",
-    "reason": "The original’s 2.1 line puts the rates in context, but the three dots near 2 are almost indistinguishable. Highlight the three rows together and label how far apart they started.",
+    "sha256": "83d9f7b1eb38fdbe84c2fa3b14c3d9d717683326126016ebdf6574a98e955251",
+    "verdict": "rethink",
+    "finding": "India’s fertility rate first fell below the world average in 2011 and stayed below through 2023.",
+    "evidence": "India minus world was +0.030 births per woman in 2010, −0.016 in 2011 and −0.221 in 2023. India was above in 51 years and below in 13. The UN projects 2024, so the comparison ends in 2023.",
+    "reason": "The signed differences reveal the crossing but hide the levels and all six other countries. Keep the small differences beside the full trajectories.",
     "rows": [
-      12,
-      9,
-      13,
-      4,
+      105,
+      112,
+      97,
+      104,
       1,
-      5
+      8
     ]
   },
   {
@@ -396,46 +401,50 @@
   {
     "id": "029",
     "slug": "cpi-inflation-by-division",
-    "sha256": "a246f5c34e85b8b5132859b3d6b47b9014b13616eecdb786ae90068748b7db40",
-    "verdict": "keep",
-    "finding": "India’s annual inflation in October 2026 was 10.14% for personal care and miscellaneous items and 10.06% for restaurants and accommodation.",
-    "evidence": "The two fastest rises were 0.08 percentage points apart. Food and beverages ranked third at 8.51%.",
-    "reason": "Both charts rank the divisions and label the near tie at the top. The original’s 6.09% all-items line shows which divisions outpaced overall inflation, a more useful comparison than the 10% line.",
+    "sha256": "031cc98de741aa1372468b9c42ace9351e2241b6598f4e9778fe8a839436e347",
+    "verdict": "rethink",
+    "finding": "Year-on-year inflation rose in 10 of 12 groups. Personal care fell from first to third and restaurants took the lead.",
+    "evidence": "Restaurant and accommodation inflation rose from 10.07% to 10.73%. Personal care fell from 10.14% to 6.87%, below food and beverages at 8.64%.",
+    "reason": "Keep both months in November order. Pair open and solid dots with the 6.17% benchmark and each division’s basket weight.",
     "rows": [
-      12,
       11,
-      1
+      12,
+      13,
+      23,
+      24
     ]
   },
   {
     "id": "030",
     "slug": "cpi-weights-by-division",
-    "sha256": "54a263d24d830200da0886f8143dc4905f3be80bad6ef0c11b9858bab7585348",
+    "sha256": "7c8c2082a0acdcf8d7a2e7699a85f3bd9f4f96a5586065168be1055c7e792d98",
     "verdict": "rethink",
-    "finding": "Food and beverages (36.75%) and housing, water and fuels (17.66%) account for 54.41% of India’s 2024-base CPI basket.",
-    "evidence": "The two largest weights add to 54.41% of the published 100%. The other ten add to 45.59%.",
-    "reason": "The treemap makes food stand out, but leaves no room for the 1.52% recreation weight. Ranked bars label every share, and the strip shows that the two largest divisions together outweigh the other ten.",
+    "finding": "Food and beverages weigh 36.75%, just 0.04 percentage point less than the nine smallest groups combined.",
+    "evidence": "The three largest weights sum to 36.75 + 17.66 + 8.80 = 63.21%. The other nine total 36.79%.",
+    "reason": "Keep all twelve shares and a combined comparison for the two largest groups. The published 100% total is the denominator, not another category.",
     "rows": [
       1,
       4,
+      7,
       13
     ]
   },
   {
     "id": "031",
     "slug": "cpi-inflation-by-division-2026",
-    "sha256": "38a3a4a4e2f0bd9967da15b1231a3f18df67a44a5fd59ced78d5a75b155266cb",
+    "sha256": "8713fbbc5c8bee59f2603464c433a8389ccac0d759cbfb989db562f447b511f7",
     "verdict": "annotate",
-    "finding": "India’s food and beverage inflation overtook overall inflation in February 2026 and reached 8.51% in October, against 6.09% overall.",
-    "evidence": "Food and beverages vs all items: 2.11% vs 2.74% in January, 3.35% vs 3.21% in February. The provisional October gap was 2.42 percentage points.",
-    "reason": "The original keeps the separate food price index, but the three lines nearly merge in February. Label the full food and beverages division at 3.35% against 3.21% overall, as in the wider panels.",
+    "finding": "The food-only inflation rate minus overall inflation rose in all ten monthly comparisons, from −0.61 to +2.87 percentage points.",
+    "evidence": "Food-only inflation moved from 2.13% to 9.04%, compared with 2.74% to 6.17% overall. The broader food and beverages division rose from 2.11% to 8.64%.",
+    "reason": "Keep both food definitions, all four large divisions and the full basket in the aligned panels. A difference alone loses the original rates.",
     "rows": [
       1,
-      51,
-      2,
-      52,
-      10,
-      60
+      11,
+      12,
+      22,
+      44,
+      56,
+      66
     ]
   },
   {
@@ -518,13 +527,18 @@
   {
     "id": "037",
     "slug": "gva-sector-shares",
-    "sha256": "f3ba4ff3ac1da3a6d301a15c3fd7bb2b9681d1a87bc35cfcfd2fc21741911ffb",
+    "sha256": "e7e72c0d7d521a9b1620412ccca52b330a596ec32faed0375cf09b99cd960d37",
     "verdict": "rethink",
-    "finding": "Services made up 54.03% of India’s gross value added in 2025–26, almost matching the primary sector’s 54.04% share in 1950–51.",
-    "evidence": "The reported shares at current prices differ by 0.01 percentage point. The base year changed in 2022–23.",
-    "reason": "The stacked areas show how the sectors add to 100%, but readers must compare the top band with the bottom one. Lines on the same scale make the two 54% shares and the changes in rank easier to see.",
+    "finding": "Services led for 28 consecutive fiscal years before first passing half of current-price GVA in 2012–13.",
+    "evidence": "Services led in 1984–85 at 37.57%. Their share rose from 48.97% to 50.03% in 2012–13. The later 54.03% estimate uses a different base.",
+    "reason": "Mark the first majority on a shared scale and retain the level of every sector. Separate the new base in 2022–23.",
     "rows": [
-      1,
+      35,
+      111,
+      187,
+      214,
+      215,
+      222,
       228
     ]
   },
@@ -563,42 +577,63 @@
   {
     "id": "040",
     "slug": "iip-growth",
-    "sha256": "27022bc4d7cfed8deff4dddb7159a7d7e253f2f235ed511f98767ba33931994c",
-    "verdict": "keep",
-    "finding": "India’s industrial output rose an estimated 13.2% year on year in October 2026, after a 0.9% fall in October 2025.",
-    "evidence": "The October growth rate rose 14.1 percentage points, from −0.9% to a provisional 13.2%. Both use the 2022–23 base.",
-    "reason": "The line shows how much deeper the April 2020 fall was than other declines and marks both base changes. The heatmap aligns the two Octobers, but gives −57.3% and −10.5% the same shade.",
+    "sha256": "5b068d0e43dd869da8d6cd49fd25c731710c7970f9e2bcbcbc4c4ea577a4641c",
+    "verdict": "annotate",
+    "finding": "Even after India’s 27.6% industrial rebound in May 2021, output was about 15% below May 2019.",
+    "evidence": "On the same base, 0.666 × 1.276 = 0.850. March recovered sooner: 0.813 × 1.242 = 1.010. The latest annual rate fell from a revised 14.2% in October to a provisional 2.8% in November 2026.",
+    "reason": "The two-year calculation explains the rebound but would drop the current slowdown. Keep annual growth rates on the line and the recovery calculation in the explanation. Mark both base changes and the missing April 2021 rate.",
     "rows": [
-      234,
-      246
+      168,
+      170,
+      180,
+      181,
+      246,
+      247
     ]
   },
   {
     "id": "041",
     "slug": "iip-growth-by-sector",
-    "sha256": "c816ec3cd4057de64431fab1236f63f358ef519d1f6e5b765d926b7b83396ce9",
+    "sha256": "11f07e37cc0ef04f04f5eb105a70982ca3eb86089f5d56b97612cc6351a1e015",
     "verdict": "rethink",
-    "finding": "India’s mining and quarrying output fell an estimated 0.6% year on year in October 2026, after a 6.2% fall in September.",
-    "evidence": "October’s quick estimate of −0.6% was 5.6 percentage points above September’s final −6.2%. Both rates were below zero.",
-    "reason": "The original bars lead with the overall index, but the −6.2% label crowds the mining row. Paired dots separate the two rates and show the 5.6-point improvement while both remain below zero.",
+    "finding": "Mining grew fastest from July to September 2025 and slowest in all 12 months to November 2026.",
+    "evidence": "Rank four sectors within each of 32 months. In September 2025 mining grew 15.7%, ahead of the next sector at 6.2%. November 2026 estimates: mining −4.7%, manufacturing +2.8%, electricity and gas +9.8%, water +5.1%. Exclude the weighted aggregate. Mining was flat in October.",
+    "reason": "The peer range identifies the reversal but hides which industry set each bound. Keep the four series separate on one scale, with mining in a distinct colour.",
     "rows": [
-      8,
-      4
+      48,
+      49,
+      50,
+      53,
+      63,
+      64,
+      82,
+      96,
+      114,
+      128,
+      146,
+      160
     ]
   },
   {
     "id": "042",
     "slug": "factory-jobs-and-gva",
-    "sha256": "26f5d25a7cfca51f40e715e1a7c47c514e5956fe916d17245f8aaf018a8f81f3",
+    "sha256": "44a77abccc1edb9b262526d5db0dd165080cf47ade3750f0538b5bd3fe6d39df",
     "verdict": "rethink",
-    "finding": "By 2024–25, value added at current prices in India’s registered factories reached 4.41 times its 2008–09 level, against 1.85 times for jobs.",
-    "evidence": "Divide 2024–25 by 2008–09 before rounding: ₹26.94 versus ₹6.11 lakh crore and 2.10 versus 1.13 crore people. Value added includes price changes.",
-    "reason": "The separate panels preserve levels, but the jobs panel says crore while its axis says million. A common starting point makes the 4.41 versus 1.85 comparison direct, with final totals in Indian units.",
+    "finding": "India’s registered factories engaged an average of 73.27 people in 2014–15 and 96.08 in 2024–25. The average rose in nine of ten years.",
+    "evidence": "Divide 13,881,386 by 189,468 and 20,996,913 by 218,543. In 2020–21 the average fell from 83.70 to 80.29. Over the full series nominal value added reached 4.41 times its 2008–09 level and employment reached 1.85 times its starting level.",
+    "reason": "Registration thresholds changed the mix of factories. The average cannot tell us whether the same factories hired more people. Compare nominal value added and employment from a common base, show both totals and flag the coverage change.",
     "rows": [
+      1,
+      7,
+      12,
+      13,
+      17,
       18,
       34,
-      1,
-      17
+      41,
+      46,
+      47,
+      51
     ]
   },
   {
@@ -664,34 +699,35 @@
   {
     "id": "047",
     "slug": "usd-inr-daily",
-    "sha256": "53d11bf5bdb0e15cb7ed6aa29fed2daba9ea975db8ff020aa72d15f528fc50f0",
+    "sha256": "056ce4169c0f071b19274b39ecfde1b56e06671b02ea33c3660c1591e61c8003",
     "verdict": "annotate",
-    "finding": "After 50 working-day readings, the dollar cost ₹1.47 less than at its May peak and ₹4.12 less than at its October peak.",
-    "evidence": "The first 20 readings saw similar declines of ₹2.56 and ₹2.63. At 50 readings, ₹96.8441 had fallen to ₹95.3706 and ₹96.7733 to ₹92.6505. The 24 December rate of ₹92.8311 was ₹4.013 below the May peak.",
-    "reason": "The matched windows show when the paths diverged. Keep the calendar axis for the full year so the reader can also find January and the latest working day.",
+    "finding": "May had the highest reference rate, but July had half the days at or above ₹96 per dollar and the longest run.",
+    "evidence": "July had ten of the 20 quotes at or above ₹96. May’s ₹96.8441 exceeded October’s ₹96.7733. On 29 December the rate was ₹93.6424, down ₹3.2017 from May.",
+    "reason": "Keep all 239 dated observations and label the October return towards the high. Counting days above one threshold hides the size of the falls.",
     "rows": [
+      1,
       89,
-      109,
-      139,
+      126,
+      133,
+      135,
       185,
-      205,
-      235,
-      237
+      239
     ]
   },
   {
     "id": "048",
     "slug": "usd-inr-monthly",
-    "sha256": "679d968c730b8f3ada8e57897e75724573f78c51e6062e4a682d813577239c2f",
+    "sha256": "ee559a83714c883654acdf63566caf9a08b5720561384624fd66d55d6bea5f5a",
     "verdict": "annotate",
-    "finding": "The monthly cost of a dollar exceeded its year-earlier value for 63 consecutive months to November 2026.",
-    "evidence": "The September 2021 to November 2026 run included 24 month-on-month falls. November was 1.94% below October and 5.43% above November 2025. The first and last full months averaged ₹42.5178 and ₹93.6503.",
-    "reason": "A year-on-year comparison shows persistence but loses the price of a dollar. Keep the levels for lookup and label the last full month separately from provisional December.",
+    "finding": "The monthly rate exceeded its year-earlier level for 63 consecutive months through November 2026, the longest run in the file. Partial December would make 64.",
+    "evidence": "The run began in September 2021. There were 24 monthly falls within it. The November average was ₹93.6503 against ₹42.5178 at the start. December covers only 20 quotes.",
+    "reason": "Keep the levels for lookup. Separate the latest full month from December and identify the change of publisher in 2018.",
     "rows": [
       1,
+      113,
       265,
       277,
-      327,
+      335,
       338,
       339,
       340
@@ -714,44 +750,60 @@
   {
     "id": "051",
     "slug": "digital-payments-by-system",
-    "sha256": "21ff3c2d87e0388d99c33771ccd139e9cee3d43ef99f233ff6fa90b6022ae562",
-    "verdict": "keep",
-    "finding": "In 2025–26, UPI handled 690 times as many payments as RTGS in India, but RTGS moved 7.2 times as much money.",
-    "evidence": "UPI and RTGS recorded 24,161.69 and 35.00 crore payments, worth ₹314.23 and ₹2,273.73 lakh crore respectively. Ratios use unrounded data.",
-    "reason": "The original labels actual totals, so readers can see that IMPS handled more payments even as its share fell. The share bars hide that growth; change the original count labels to crore to match the heading.",
+    "sha256": "aeaf30b59940f738dce070390d3c56267a0f819377fad5a6ec4271e281c18164",
+    "verdict": "rethink",
+    "finding": "UPI led on count and RTGS on value in all six fiscal years. In 2025–26 UPI passed 90% of the six-method count for the first time, with 9.84% of value.",
+    "evidence": "Of 2,643,135.65 lakh payments, 2,416,168.86 lakh used UPI. RTGS accounted for ₹227,372,648 crore of ₹319,500,278 crore. IMPS fell from 60,053.35 lakh to 49,431.09 lakh after 2023–24.",
+    "reason": "Rank the two measures separately. Show six years rather than only endpoints so the IMPS reversal is visible.",
     "rows": [
-      12,
-      11,
-      24,
-      23
+      21,
+      27,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72
     ]
   },
   {
     "id": "052",
     "slug": "card-payments",
-    "sha256": "b4c0c97f70ef468da7635c99364daae5f5e546aae4d2e4e8b26a7a86da1da894",
+    "sha256": "4706f693ece419706ff50aa1c9d392232af07985362f4e4fe933edf0d5d75536",
     "verdict": "annotate",
-    "finding": "In India, credit cards overtook debit cards in payment value in January 2021 and in payment count in January 2023.",
-    "evidence": "In January 2021, credit and debit payments totalled ₹64,737 crore and ₹63,157 crore. In January 2023, counts were 2,593.52 lakh and 2,510.09 lakh.",
-    "reason": "The original shows both the fall in debit payments and the rise in credit payments, which the share lines cannot separate. Label the two crossings in January 2021 and January 2023 to show the two-year gap.",
+    "finding": "Debit had the larger average payment in 10 of 11 months in 2026 after 67 straight months of credit leading. November’s debit lead was the largest in the file.",
+    "evidence": "In November debit averaged ₹4,065 against ₹3,399 for credit. Total credit value first led in January 2021 (₹64,737 vs ₹63,157 crore), and count in January 2023 (2,593.52 vs 2,510.09 lakh).",
+    "reason": "Keep monthly counts and amounts on separate scales. Compare average transaction sizes in the text so higher total value is not mistaken for a larger average.",
     "rows": [
-      162,
-      239,
       32,
-      109
+      78,
+      110,
+      156,
+      164,
+      234,
+      242,
+      312
     ]
   },
   {
     "id": "053",
     "slug": "gdp-per-person-comparison",
-    "sha256": "f00f1bbb83e2a088414232c1379cd56301db497f2f0bf8fad17d56e5d77f8bad",
-    "verdict": "annotate",
-    "finding": "At purchasing power parity, India’s GDP per person rose from 19% of the world average in 1990 to 46% in 2025.",
-    "evidence": "In constant 2021 international dollars, India and the world averaged 2,140 and 11,275 in 1990, then 10,039 and 21,914 in 2025.",
-    "reason": "The original shows how much GDP per person rose in each country, including Pakistan, whose share of the world average fell. Add India’s 19% and 46% beside the highlighted row to show how far it caught up.",
+    "sha256": "c5f796d1c07497bd6346849b893a172234d51047d6d7a46bd7e176cd72230faf",
+    "verdict": "rethink",
+    "finding": "India’s GDP per person rose relative to the world average, but the absolute gap widened overall.",
+    "evidence": "India rose from 2,139.83 of 11,275.13 international dollars in 1990 to 10,039.07 of 21,913.51 in 2025. The unrounded gap rose from 9,135 to 12,074 in 2022 and then narrowed to 11,874.",
+    "reason": "Retain the purchasing power scale for all eight paths. An index alone would conceal the widening absolute gap.",
     "rows": [
-      9,
-      16,
+      281,
+      288,
+      25,
+      32,
       1,
       8
     ]
@@ -759,15 +811,16 @@
   {
     "id": "054",
     "slug": "current-account-balance",
-    "sha256": "146d2602bf1d05a63436afe2008c9a5adf2d2f37130cd2292733723687e7e138",
+    "sha256": "7db34d65fd028caa6542138a811a9e83a043f99122b126c8ee15ca68e6cbf1de",
     "verdict": "annotate",
-    "finding": "India’s current account deficit stayed below 1% of GDP for three years after reaching 2.04% in 2022-23.",
-    "evidence": "On the same GDP base, the balance went from −2.04% to −0.72%, −0.58% and a provisional −0.61% in 2025-26.",
-    "reason": "The original’s red and blue columns make deficits and surpluses easy to spot, but the last GDP base change has no label. Name the 2022-23 break and flag the next three deficits below 1% on that same base.",
+    "finding": "India ran a current account deficit in 35 of 39 financial years.",
+    "evidence": "The only positive balances were 0.70%, 1.23%, 2.32% and 0.93% of GDP. Sixteen deficits separated the first three from the last. The 2025–26 estimate is −0.61%.",
+    "reason": "The GDP base changed three times. Keep the breaks visible and compare signs rather than treating the denominator as unchanged.",
     "rows": [
-      36,
-      37,
-      38,
+      15,
+      16,
+      17,
+      34,
       39
     ]
   },
@@ -804,18 +857,21 @@
   {
     "id": "059",
     "slug": "top-imports",
-    "sha256": "269af6a2a41a271b452786282896c489fca7d27727fc259635e67ddae20119c1",
-    "verdict": "keep",
-    "finding": "From 2020-21 to 2025-26, India’s import bills for crude oil and petroleum products, electronics and gold each more than doubled.",
-    "evidence": "In US$ billion, oil rose from 82.7 to 173.9 (+110%), electronics from 54.3 to 116.2 (+114%) and gold from 34.6 to 72.0 (+108%).",
-    "reason": "The original paired dots show how much more India spent on oil than on electronics or gold in both years. The growth bars make doubling easy to check, but those three similar lengths hide large differences in spending.",
+    "sha256": "4dffb135db1c325d121471d680a7d57b211dd6f9677e25bae6c609d7339470a9",
+    "verdict": "rethink",
+    "finding": "Electronics and gold imports together exceeded petroleum imports by US$14.2 billion in 2025–26.",
+    "evidence": "Oil peaked at US$209.4182 billion in 2022–23 and ended at US$173.9419 billion. Electronics rose in all five intervals from US$54.2879 billion to US$116.1762 billion.",
+    "reason": "Gold and electronics are separate groups. Their combined value also exceeded oil in 2020–21. The two endpoints hide four intervening years and the oil peak.",
     "rows": [
       2,
-      12,
+      32,
       9,
       19,
-      10,
-      20
+      29,
+      39,
+      49,
+      59,
+      10
     ]
   },
   {
@@ -982,14 +1038,22 @@
   {
     "id": "074",
     "slug": "women-labour-force-comparison",
-    "sha256": "1e88f18a50e3626b6f05884e36ccfb5bd0b48a48273b600e8ce8ffb8e0b7064e",
-    "verdict": "annotate",
-    "finding": "Women’s labour force participation was 6.1 percentage points lower in Bangladesh than in India in 1990 but 6.3 points higher in 2024.",
-    "evidence": "ILO estimates for women aged 15+: Bangladesh minus India was 24.207% − 30.257% in 1990 and 38.708% − 32.415% in 2024. Gaps use unrounded rates.",
-    "reason": "The original already places Bangladesh next to India and highlights India. Label both countries’ endpoints to show the reversal without adding a change column for every country.",
+    "sha256": "86a2ad14aa77746c01c6f6fc78bb121429121f8b33b55849887e0fc8a59f29bb",
+    "verdict": "rethink",
+    "finding": "India had the largest rise in women’s participation among seven countries from 2020 to 2024, but remained below its 2005 peak.",
+    "evidence": "India rose from 25.998% to 32.415%, up 6.417 points. Pakistan was next at +0.583. India reached 34.852% in 2005. Bangladesh led India by 14.457 points in 2021 and 6.293 in 2024.",
+    "reason": "Starting at India’s 2020 low overstates how unusual the 2024 level was. Show annual paths from 1990 to 2024 for all seven countries and the world in the main chart. Exclude possible 2025 projections.",
     "rows": [
-      10,
-      9,
+      153,
+      138,
+      137,
+      130,
+      129,
+      33,
+      35,
+      26,
+      25,
+      3,
       2,
       1
     ]
@@ -1232,7 +1296,7 @@
     "verdict": "annotate",
     "finding": "In 2024-25, India's rice harvest exceeded wheat by 32.24 million tonnes, more than the entire pulse harvest of 25.68 million tonnes.",
     "evidence": "Rice 150.18 minus wheat 117.94 gives 32.24 million tonnes, 6.56 million more than pulses.",
-    "reason": "The original labels all three harvests clearly, but readers have to subtract the top two. Borrow the bracket and compare that gap with the pulse harvest.",
+    "reason": "The lines require addition. Rice trailed wheat plus pulses by 0.85 million tonnes in 2022–23, then led by 0.28 and 6.56. This was not the first reversal.",
     "rows": [
       75,
       150,
@@ -1246,7 +1310,7 @@
     "verdict": "annotate",
     "finding": "In India, wheat yielded 5 kg less per hectare than rice in 1950-51 but 666 kg more in 2024-25.",
     "evidence": "Wheat minus rice was 663 − 668 = −5 kg per hectare in 1950-51 and 3,595 − 2,929 = 666 in 2024-25.",
-    "reason": "The original’s thin lines make the early crossings easier to follow, but the initial 5 kg gap is too small to read. State it alongside wheat’s final 666 kg lead.",
+    "reason": "The crossing is hard to see. Wheat trailed by 35 kg per hectare in 1965–66, led by 24 the next year and still led by 21 in 1973–74, the smallest later margin.",
     "rows": [
       1,
       76,
@@ -1257,16 +1321,20 @@
   {
     "id": "093",
     "slug": "wheat-yield-by-state",
-    "sha256": "30866c85d8f957b2433daa9807dac0f45aa32599479d48d4921c491f82fcb758",
-    "verdict": "annotate",
-    "finding": "From 2005-06 to 2024-25, wheat yield more than doubled in Uttarakhand but fell by 464 kg per hectare in Tripura.",
-    "evidence": "Uttarakhand rose from 1,633 to 3,310 kg per hectare, above twice 1,633 (3,266). Tripura fell from 2,636 to 2,172.",
-    "reason": "The original ranks current yields against India, while the paired rows make changes and missing years explicit. Keep the national line and label Uttarakhand’s gain and Tripura’s fall.",
+    "sha256": "5aa94490c2fef4cb7636b2f55e7167bfdce359e36e223af4cf6f1b67e69f55aa",
+    "verdict": "rethink",
+    "finding": "India’s wheat yield reached a 20-harvest high of 3,595 kg per hectare in 2024–25. Only four of 22 comparable local series set new highs.",
+    "evidence": "The national yield rose 36 kg per hectare from 3,559. Madhya Pradesh exceeded Uttar Pradesh in 2014–15 (2,850 versus 2,277) and 2015–16 (2,993 versus 2,636) only. In 2024–25 they recorded 3,163 and 3,714 respectively.",
+    "reason": "A comparison of two large producers hides the other states. Keep all 28 places beside the national benchmark. Leave gaps blank and mark the change to Jammu and Kashmir’s boundaries.",
     "rows": [
-      55,
-      27,
-      53,
-      25
+      29,
+      58,
+      305,
+      316,
+      276,
+      287,
+      15,
+      26
     ]
   },
   {
@@ -1482,55 +1550,62 @@
   {
     "id": "110",
     "slug": "child-nutrition",
-    "sha256": "af9186edbc2a606e6f1139dbd5ba4ee560e72d2b18a4d5af1155d8c7d016f266",
+    "sha256": "9c923650371b361ff7f9c6cc4785a6d151009a0abae1eeb1eda0cd3c98923e72",
     "verdict": "annotate",
     "finding": "From 2005–06 to 2023–24, stunting among India’s under-fives fell 18.7 percentage points and wasting fell 0.8 points (provisional).",
-    "evidence": "Under age five only: stunting fell from 48.0% to 29.3% and wasting from 19.8% to 19.0%. Earlier estimates cover a different group.",
+    "evidence": "Under five: stunting fell from 48.0% to 29.3%. Wasting rose from 19.8% to 21.0% before falling to 19.0%. Severe wasting fell from 7.7% to 5.2% in the last interval. Do not join the earlier under-three estimates.",
     "reason": "The original lines show the contrast between declining stunting and nearly flat wasting faster than three columns of bars. Label the under-five starting values of 48.0% and 19.8% so readers use the right 2005–06 estimates.",
     "rows": [
       7,
       10,
       11,
-      14
+      12,
+      14,
+      17,
+      18
     ]
   },
   {
     "id": "111",
     "slug": "births-in-health-facilities",
-    "sha256": "410b4d930f3bab78d384044f525037f8b52e104029f9e0f7c0765957555f9dee",
+    "sha256": "eca6785336b500e20265f15a12ff5a57e811cafd1a0bbad4e281a3799d2ef58f",
     "verdict": "rethink",
     "finding": "In India, the share of births in health facilities rose from 38.7% in 2005–06 to 78.9% in 2015–16 and a provisional 90.6% in 2023–24.",
-    "evidence": "For all births the increase was 40.2 percentage points, then 11.7 points. The 40.8% estimate for 2005–06 covers only the last two births.",
+    "evidence": "For all births the increases were 40.2, 9.7 and 2.0 points across unequal intervals. The 40.8% estimate for 2005–06 covers only the last two births, versus 38.7% for all births.",
     "reason": "The original shows the pace of change, but its two lines nearly meet at 2005–06. Separate rows make clear why 40.8% and 38.7% both appear that year and which one starts the comparison for all births.",
     "rows": [
       3,
       4,
       5,
+      6,
       7
     ]
   },
   {
     "id": "112",
     "slug": "facility-births-by-state",
-    "sha256": "d10aa031fc34ddcc5cde8ff7ca9fe0f9b35e00ef777df2caf704ed5cdb8c0b72",
-    "verdict": "keep",
-    "finding": "From 2019–21 to 2023–24, the share of births in health facilities rose 16.5 percentage points in Nagaland and 2.0 in India (provisional).",
-    "evidence": "Nagaland rose from 45.7% to 62.2%; India rose from 88.6% to 90.6%. Nagaland was still 28.4 points below India.",
-    "reason": "The original shows both Nagaland’s largest gain and how far its final share remained below India’s on one scale. The change bars show small declines more clearly but move the starting and ending shares into numbers alone.",
+    "sha256": "43ba9cee8b3cd8218e894e151afae55911baa18ce866d7895b67504741ff04fe",
+    "verdict": "annotate",
+    "finding": "Nagaland recorded the largest rise in facility births but still had the lowest share among 35 matched states and UTs.",
+    "evidence": "Nagaland rose from 45.7% to 62.2%, India from 88.6% to 90.6%. The gap narrowed from 42.9 to 28.4 points. Of 35 matched places, 28 rose and seven fell, including Chandigarh (−1.1). Manipur reported 79.9% in 2019–21 only.",
+    "reason": "Rank by change and label both pairs of estimates. Keep the common scale and show only the observed dot for Manipur. The later round is provisional and small changes may reflect sampling variation.",
     "rows": [
       18,
-      54,
+      55,
       1,
+      38,
+      30,
+      67,
       37
     ]
   },
   {
     "id": "113",
     "slug": "childhood-vaccination",
-    "sha256": "90a5ac2d706ec7b1bb1d81ee4592af489d67a319eda303b7c36294e6f88f1304",
+    "sha256": "2242c8e8602fb90e3898357b12d8cfad67a7963dcce987fd57a2051a7d08a43c",
     "verdict": "annotate",
     "finding": "India’s two estimates of full childhood vaccination were 7.2 percentage points apart in 2019–21 and 4.5 apart in 2023–24 (provisional).",
-    "evidence": "For children aged 12–23 months, card only minus card or recall fell from 83.8 − 76.6 = 7.2 points to 87.1 − 82.6 = 4.5 points.",
+    "evidence": "For ages 12–23 months, card only minus card or recall fell from 83.8 − 76.6 = 7.2 points to 87.1 − 82.6 = 4.5. The two estimates differ in coverage. The gap cannot isolate recall error.",
     "reason": "The original breaks the lines at the vaccine change and shows both long-term trends. Label the earlier card-seen group separately from card only, and mark the 7.2- and 4.5-point gaps after the break.",
     "rows": [
       9,
@@ -1555,10 +1630,10 @@
   {
     "id": "115",
     "slug": "stunting-by-state",
-    "sha256": "041b4768d12b66cb015896443a87e49498b533de7a31834fa1e7538206b75594",
+    "sha256": "13f84a1ab73de315fd67ab035a1cfc0c9d9bc04977c923c8f52de68f9a1b439f",
     "verdict": "rethink",
-    "finding": "From 2019–21 to 2023–24, stunting among under-fives fell 11.4 percentage points in West Bengal and 6.2 in India (provisional).",
-    "evidence": "West Bengal fell from 33.8% to 22.4% and India from 35.5% to 29.3%. Lakshadweep rose from 32.0% to 34.1%.",
+    "finding": "Estimated stunting fell in 33 of 35 matched states and UTs from 2019–21 to 2023–24, most in West Bengal.",
+    "evidence": "West Bengal fell from 33.8% to 22.4% and India from 35.5% to 29.3%. Lakshadweep rose from 32.0% to 34.1% and the Andaman and Nicobar Islands from 22.5% to 26.7%. Exclude unpaired Manipur.",
     "reason": "The original ranks the latest shares well, but its three dots make the recent change hard to isolate. Signed bars reveal West Bengal’s 11.4-point fall and Lakshadweep’s rise, while dashes make Manipur’s missing estimate explicit.",
     "rows": [
       71,
@@ -1566,36 +1641,56 @@
       48,
       85,
       54,
-      91
+      91,
+      35,
+      72,
+      57
     ]
   },
   {
     "id": "116",
     "slug": "tobacco-use-by-state",
-    "sha256": "72ea830e67db7ce7cb2332420f2eeffda127e9cd1f759e1000ab7d0fafccc7b1",
+    "sha256": "1a95002de3701c702b6c057584f7d2125d955cddc0f074d7add837a8fa2897b0",
     "verdict": "annotate",
-    "finding": "In 2023–24, 61% of women aged 15 or older in Mizoram used tobacco, compared with 8.4% across India.",
-    "evidence": "Mizoram had the highest estimate for women among 35 states and UTs surveyed. Tripura was next at 47.7%.",
-    "reason": "The original shows every state and keeps Manipur’s earlier results visible. Borrow the labels for women in Mizoram and India, since the overlapping rings and dots make 61% and 8.4% hard to read.",
+    "finding": "Men reported higher tobacco use in all 35 matched states and UTs. Mizoram had the highest estimates for both sexes in 2023–24.",
+    "evidence": "India’s gap fell from 38.0 − 8.9 = 29.1 points to 36.3 − 8.4 = 27.9. Mizoram: 73.6% of men and 61.0% of women. Tripura had the narrowest gap (52.1 − 47.7 = 4.4), Bihar the widest (45.8 − 4.0 = 41.8).",
+    "reason": "Keep both survey rounds and both sexes visible. Compare Mizoram with the national estimate for each sex. A ranking by gap would obscure Mizoram’s high levels.",
     "rows": [
-      54,
+      1,
       38,
-      62
+      75,
+      112,
+      54,
+      128,
+      62,
+      136,
+      42,
+      116
     ]
   },
   {
     "id": "117",
     "slug": "overweight-by-state",
-    "sha256": "a29e4c0fdcb792dacc48414f9799b20072fdb2bb250b41119d47fb4c47650637",
+    "sha256": "6308bde6a7983f50d80ca7aeb17feb95100d0f0243f08cad60c4e24f12b6cc3b",
     "verdict": "rethink",
-    "finding": "In Lakshadweep, the share of women aged 15–49 who were overweight or obese rose from 33.5% in 2019–21 to 50.1% in 2023–24, while men’s share fell.",
-    "evidence": "From 2019–21 to 2023–24, women went from 7.8 percentage points below men to 23.8 points above them.",
-    "reason": "Four marks on one row make readers work out which way each group moved. The crossing lines show the reversal in Lakshadweep beside the national rise for both sexes, though they leave out other states.",
+    "finding": "Women had the higher estimated share with BMI of at least 25 in 26 of 35 matched places, up from 17.",
+    "evidence": "Ten places switched to a higher estimate for women and one to men. India’s female minus male difference rose from 1.1 to 3.4 points. Chandigarh moved from +9.6 to −6.6. Jharkhand’s later gap was just 0.1 point.",
+    "reason": "The signs of small differences can depend on rounding or sampling error. Compare changes by sex in Andhra Pradesh with India instead of treating each switch as a reliable reversal.",
     "rows": [
-      34,
-      108,
-      71,
-      145
+      1,
+      38,
+      75,
+      112,
+      30,
+      67,
+      104,
+      141,
+      48,
+      122,
+      2,
+      39,
+      76,
+      113
     ]
   },
   {
@@ -1737,13 +1832,20 @@
   {
     "id": "127",
     "slug": "life-expectancy-comparison",
-    "sha256": "bb5403a2d164a0bab14a634d178d9a8a06a04830bdc9a449582d795604e0cf5d",
-    "verdict": "annotate",
-    "finding": "Life expectancy at birth in Bangladesh was 2.8 years below India’s in 1990 and 2.7 years above it in 2023.",
-    "evidence": "Bangladesh rose from 55.822 to 74.672 years. India rose from 58.618 to 72.003 years. Differences use unrounded estimates.",
-    "reason": "Both plots link the two years, but the original highlights only India. Highlight Bangladesh too and label both countries’ endpoints to show how their order switched.",
+    "sha256": "f8abf7e9746074c3bc20783bb3a6c852d9e71dd67bb5728a014575990c4b4e0d",
+    "verdict": "rethink",
+    "finding": "India saw the largest 2019–21 fall in life expectancy and the largest 2021–22 rebound among the seven countries.",
+    "evidence": "India went from 70.746 to 67.282 to 71.698 years. Bangladesh gained 2.047 years over 2019–23 compared with India’s 1.257. Bangladesh’s lead was 0.202 years in 2003, 3.821 in 2021 and 2.669 in 2023.",
+    "reason": "A bilateral gap conceals the levels and the other countries. Show all eight annual series from 1990 to 2023 and compare the same years across rows. Exclude the 2024 projection.",
     "rows": [
-      10,
+      170,
+      169,
+      162,
+      161,
+      34,
+      33,
+      18,
+      17,
       9,
       2,
       1
@@ -1909,16 +2011,19 @@
   {
     "id": "141",
     "slug": "college-gender-parity-index-by-state",
-    "sha256": "db4b9d69be70efb065ce0522730aca1539f6b7a5a2b849a226d002091b22e83a",
+    "sha256": "54ed03a38b385ac9c539e25a1dbe8a66ee604a5182a2a5757aa0a886e628439e",
     "verdict": "rethink",
-    "finding": "In 2023–24, three union territories had a college enrolment ratio for women more than twice that for men.",
-    "evidence": "The indices were 2.21 in Lakshadweep, 2.17 in Ladakh and 2.08 in Dadra and Nagar Haveli and Daman and Diu. Kerala followed at 1.46.",
-    "reason": "The map’s darkest band starts at 1.5, so readers must check the numbers to spot the three indices above 2. Dots measured from parity show both the distance above 2 and how little the four lowest ratios fall below 1.",
+    "finding": "Four states stayed below parity in higher education enrolment ratios for all five years.",
+    "evidence": "AISHE Table 48, all categories, 2019–20 to 2023–24: 9, 8, 10, 7 and 4 of the same 36 states and UTs had an index below 1. India ranged from 1.01 to 1.08 and is excluded from the counts. The four below 1 every year ended at 0.98 in Arunachal Pradesh, 0.97 in Gujarat, 0.98 in Maharashtra and 0.96 in Odisha. Andhra Pradesh and Madhya Pradesh both ended at 1.00.",
+    "reason": "A single-year view cannot distinguish persistent gaps from temporary ones. Annual counts alone do not show which states stayed below parity, and a printed 1.00 is not below 1.",
     "rows": [
       20,
-      19,
-      9,
-      18
+      60,
+      110,
+      135,
+      15,
+      105,
+      5
     ]
   },
   {
@@ -1969,7 +2074,7 @@
   {
     "id": "145",
     "slug": "patent-applications",
-    "sha256": "5a17133e7514b8b3c1ede477e90f2bf39f1d07b507582297bc7a6cf4f07165a1",
+    "sha256": "e8385727e13bbd4aaaecc29cd618c320db339b662554929dfa9f112ed053db39",
     "verdict": "annotate",
     "finding": "Indian residents filed 44.4% of patent applications in India in 2021–22, 52.3% in 2022–23 and 61.8% in 2024–25.",
     "evidence": "Resident filings divided by published totals: 29,508 of 66,440, 43,301 of 82,811, 68,201 of 1,10,375, respectively.",
@@ -1986,7 +2091,7 @@
   {
     "id": "146",
     "slug": "patent-applications-by-state",
-    "sha256": "576f2e978892948eddc012126f5c71b09470575a7282e881a31e341e060182a9",
+    "sha256": "202fd1026b8b31bfa39287a158575cea06ec02fe5eac9a347188f485756771c9",
     "verdict": "rethink",
     "finding": "Tamil Nadu recorded 15,440 patent applications in 2024–25, just 824 fewer than Karnataka and Maharashtra combined.",
     "evidence": "Karnataka (8,371) and Maharashtra (7,893) totalled 16,264, against 15,440 in Tamil Nadu.",
@@ -2000,7 +2105,7 @@
   {
     "id": "147",
     "slug": "patents-per-person-and-income-by-state",
-    "sha256": "9c94ed327c4c8df22c2411e01a5637ba8a674ffdf49ad43d5e962d7dbc8866d6",
+    "sha256": "180d308d25ab97e068d129280b362e974427444dcbd6ed6d84de258116c8ed13",
     "verdict": "keep",
     "finding": "In 2024–25, Chandigarh had 230 patent applications per million people against Delhi’s 114, at similar incomes per person.",
     "evidence": "Chandigarh: ₹4,89,173 per person and 230.28 filings per million. Delhi: ₹4,92,592 and 113.79. The rate ratio is 2.02.",
@@ -2015,7 +2120,7 @@
   {
     "id": "148",
     "slug": "patent-applications-by-applicant-type",
-    "sha256": "f735f1b8c4a1247fdd6dfd5673c03089da6667b1d0cae8aa148cce17aaab84dc",
+    "sha256": "204353943fed9d7e3baf8cdbec74c083627a490e57c66ff6b7388f21561ae407",
     "verdict": "rethink",
     "finding": "Educational institutions filed 55.2% of Indian applicants’ patent applications in 2024–25, more than all other groups combined.",
     "evidence": "Education accounted for 37,681 filings. Individuals, companies and other bodies, startups and small entities together filed 30,520.",
@@ -2031,7 +2136,7 @@
   {
     "id": "149",
     "slug": "patents-granted",
-    "sha256": "014958df2c7f796bd97e849584e85e3b3e57391c2feb649beffc07f103839d6f",
+    "sha256": "72281d4b133a70be9b205139d5d867b9805741af7fc72b88ea336e35d42a56c1",
     "verdict": "annotate",
     "finding": "India granted 33,504 patents in 2024–25, close to 34,134 in 2022–23 after a spike to 1,03,057 in 2023–24.",
     "evidence": "Grants fell by 69,553 in a year, leaving the total 1.8% below 2022–23.",
@@ -2045,7 +2150,7 @@
   {
     "id": "150",
     "slug": "patents-in-force",
-    "sha256": "4b8d39caa4c4cb93be543f4c4df18dec7607eab687a4787da274a426020212c4",
+    "sha256": "38ef8ace322b289f898e4f0208499c241125be25f3b38af7aaed41a9ce8995d8",
     "verdict": "annotate",
     "finding": "In 2024–25, patents in force in India rose by 3,513 for Indian holders and 3,722 for foreign holders.",
     "evidence": "Indian holdings rose from 47,335 to 50,848; foreign holdings rose from 1,75,910 to 1,79,632.",
@@ -2060,7 +2165,7 @@
   {
     "id": "152",
     "slug": "patent-applications-by-field",
-    "sha256": "3efcf7100feb589cddfbd27d45ec0a8f8aebe0c2887ae65e2f865ce80782e532",
+    "sha256": "844ff40da36e3a8ce0807e63006410ec523b470659a7fd9cebb77a8a2533226c",
     "verdict": "rethink",
     "finding": "Computer science and electronics plus mechanical engineering accounted for 43.8% of India’s patent applications in 2024–25.",
     "evidence": "The two fields had 29,494 and 18,874 applications, or 48,368 of the published 1,10,375.",
@@ -2074,42 +2179,34 @@
   {
     "id": "153",
     "slug": "rd-spending-comparison",
-    "sha256": "02e790505fa5cc5b47693c179cd7a9a7f0942b152132f1e11c385c9ee559b638",
-    "verdict": "keep",
-    "finding": "From 2000 to 2020, R&D spending fell from 0.76% to 0.65% of GDP in India and rose from 0.88% to 2.36% in China.",
-    "evidence": "The difference between China and India grew from 0.13 to 1.71 percentage points, using unrounded shares.",
-    "reason": "The original ranks economies by their 2020 share and highlights India just below China. Its horizontal links show their opposite moves more directly than the tilted links in the alternative, though the value columns give more precision.",
-    "rows": [
-      6,
-      1,
-      8,
-      3
-    ]
+    "sha256": "b60957a0600b12c66a9cc36cfb4fec80bf928919aaf1307516c9458d549a9829",
+    "verdict": "rethink",
+    "finding": "China’s share of GDP spent on R&D passed India’s in 1999.",
+    "evidence": "China minus India was −0.062 percentage points in 1998 and +0.019 in 1999. China stayed ahead through 2020, when its share was 3.65 times India’s. India peaked in 2008.",
+    "reason": "Two endpoints miss the crossing and the peak. The two-country study omits the world benchmark and the two countries with gaps. Keep all five, comparing shares rather than money spent.",
+    "rows": [88, 89, 85, 86, 52, 1, 3]
   },
   {
     "id": "154",
     "slug": "researchers-comparison",
-    "sha256": "2e139acb533af06d06564fe0312861541c7a782da018ab7ca606eecdb7f4df29",
-    "verdict": "annotate",
-    "finding": "From 2000 to 2020, researchers per million people rose from 111 to 259 in India and fell from 133 to 101 in Sri Lanka.",
-    "evidence": "India went from 110.63 to 259.26 researchers per million and Sri Lanka from 132.71 to 100.81. India’s 2020 rate was 2.57 times Sri Lanka’s.",
-    "reason": "The original keeps India and Sri Lanka adjacent in the 2020 ranking, but their 2000 rings are only a few pixels apart. Add the two pairs of rates from the alternative so readers can verify the reversal.",
-    "rows": [
-      6,
-      1,
-      7,
-      2
-    ]
+    "sha256": "3167e9fd7c98e55d9518b9c169f5cbb20337a4ceac08e0c05be5832fc50195c6",
+    "verdict": "rethink",
+    "finding": "India’s researchers per million more than doubled, but the gap to the world rate grew.",
+    "evidence": "World minus India rose from 970 to 1,392 per million. India’s share of the world rate rose from 10.2% to 16.4% and eased to 15.7% in 2020. Only six dates have both values.",
+    "reason": "Two endpoints hide the 2018 reversal. The two-series study loses three peers and India’s two earlier observations. Show dates without interpolation or implying that full-time equivalents count individuals.",
+    "rows": [49, 53, 40, 42, 29, 32, 19, 22, 8, 12, 1, 5]
   },
   {
     "id": "155",
     "slug": "journal-articles",
-    "sha256": "ab7eab02668c513e93742e65e59cce9cfd7edacf04e9b2880ec3cc0a9f9d3aeb",
+    "sha256": "860d1ece1b62189aedcf6a497ea88a69758808d334b9d5666a35a7be053d9e88",
     "verdict": "annotate",
-    "finding": "India’s author-weighted count of science and engineering articles rose by 27,000 to 28,000 each year from 2021 to 2023.",
-    "evidence": "Subtracting each previous year’s count gives increases of 27,385.35, 27,391.96, 27,685.88 articles.",
-    "reason": "The line preserves the full rise to 2,28,174 articles in 2023, which the annual-change bars omit. Label the steep final stretch with the three successive gains of roughly 27,000 articles each.",
+    "finding": "From 2021 to 2023 the annual gains in India’s publication credits grew slightly while percentage growth slowed.",
+    "evidence": "Gains of 27,385.35, 27,391.96 and 27,685.88 divided by the preceding totals give 18.79%, 15.82% and 13.81%. The 2011 gain of 10,759.99 meant 18.46% growth from a lower base.",
+    "reason": "Annual changes alone omit the growing base and the earlier series. Retain all 28 levels, without calculating a change across NSF editions. Credits do not measure quality.",
     "rows": [
+      15,
+      16,
       25,
       26,
       27,
@@ -2561,15 +2658,18 @@
   {
     "id": "190",
     "slug": "armed-forces-comparison",
-    "sha256": "30573a7f9e3f8ac0a1e3578113b551f130d92f67ec56a56005e2ca42d778f3cc",
-    "verdict": "keep",
-    "finding": "From 1990 to 2020, the gap between India and the world in armed forces personnel as a share of the labour force shrank by 69%.",
-    "evidence": "India’s share rose from 0.41% to 0.58% while the world share fell from 1.11% to 0.79%. Using unrounded shares, the gap fell from 0.698 to 0.215 percentage points.",
-    "reason": "The original puts India beside the world in the 2020 ranking, and the linked dots show the two moving in opposite directions. The paired bars give exact values but take more space and break the ranking.",
+    "sha256": "3515d0fb14974c5d18e8df232f97c590722e74fa49be8d3e5e7ff31be38889ca",
+    "verdict": "rethink",
+    "finding": "India’s armed forces made up a higher share of the labour force than China’s in each year from 1996 to 2020.",
+    "evidence": "India minus China was −0.0035 percentage points in 1995, +0.0040 in 1996 and +0.2430 in 2020. India remained below the world average in all 31 years.",
+    "reason": "The original two years hide the crossing. Keep the other five countries and distinguish the change in the ratio from a change in personnel numbers.",
     "rows": [
-      9,
-      16,
+      201,
+      206,
+      193,
+      198,
       1,
+      6,
       8
     ]
   },
@@ -2884,13 +2984,16 @@
   {
     "id": "213",
     "slug": "co2-per-person-comparison",
-    "sha256": "d1487214140186fda6848006c762c31143a4fd063cee34a99b159ef89fa8de2e",
-    "verdict": "keep",
-    "finding": "India’s CO₂ emissions per person more than tripled from 1990 to 2024, yet were only 46% of the world average in 2024.",
-    "evidence": "India rose from 0.6945 to 2.1737 tonnes per person, a factor of 3.13. The 2024 world figure was 4.6938. The brief specifies CO₂, while the CSV says CO₂e. Both ratios use the supplied values.",
-    "reason": "The original already pairs the years on one scale and highlights India across the full row. The added number columns help with exact values but leave less room to distinguish the smaller changes in Pakistan and Bangladesh.",
+    "sha256": "075569c1640b8da121de7e9aa4e0cf76ac11c2a69f9eecf512b68fa5362cf976",
+    "verdict": "rethink",
+    "finding": "India emitted 5.6 times as much CO₂ per person in 2024 as in 1970 but never reached half the world average.",
+    "evidence": "India rose from 0.38983 to 2.17365 tonnes per person. Dividing by the world value in each year gives 9.4% in 1970, 16.7% in 1990 and 46.3% in 2024, the highest of 55 readings.",
+    "reason": "Keep annual levels for the complete panel, including the 2020 dip. Show the change relative to the world without implying a comparison of national totals.",
     "rows": [
-      9,
+      433,
+      440,
+      273,
+      280,
       1,
       8
     ]

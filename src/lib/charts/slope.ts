@@ -104,11 +104,12 @@ export function renderSlope(chart: Of<'slope'>, width: Width): Markup {
     const step = 26
     const top = 56
     const bottom = top + step * rows.length
-    const dot = (cx: number, cy: number, early: boolean) => early
+    const latestOpen = chart.provisionalPeriod === b.points[0]?.row.period && !!chart.provisionalPeriod
+    const dot = (cx: number, cy: number, open: boolean) => open
       ? svg`<circle cx="${cx}" cy="${cy}" r="5" stroke="var(--slate)" stroke-width="1.6" fill="var(--paper)"/>`
       : svg`<circle class="slope-dot" cx="${cx}" cy="${cy}" r="3.6" fill="var(--ink)"/>`
-    const head = svg`${dot(6, 10, true)}<text x="18" y="15">${a.label}</text>
-${dot(102, 10, false)}<text x="114" y="15">${b.label}</text>
+    const head = svg`${dot(6, 10, !latestOpen)}<text x="18" y="15">${a.label}</text>
+${dot(102, 10, latestOpen)}<text x="114" y="15">${b.label}</text>
 <text x="0" y="43" font-weight="600">State or UT</text>
 <text x="${W - 2}" y="43" text-anchor="end" font-weight="600">Change</text>
 ${ticks.map(t => svg`<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${bottom}" stroke="var(--grid)"/>
@@ -116,11 +117,13 @@ ${ticks.map(t => svg`<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${bottom}" 
     const marks = ranked.map((r, i) => {
       const y = top + i * step + step / 2
       const india = r.key === INDIA
+      // Draw the larger ring underneath the solid dot when values coincide.
+      const [open, solid] = latestOpen ? [r.b, r.a] : [r.a, r.b]
       const body = svg`<rect x="0" y="${y - step / 2}" width="${W}" height="${step}" fill="${india ? 'var(--band)' : 'transparent'}"/>
 <line x1="0" x2="${W}" y1="${y + step / 2}" y2="${y + step / 2}" stroke="var(--grid)"/>
 <text class="slope-label" x="2" y="${y + 5}">${compact ? fitRow(r.key, 16) : rowName(r.key)}</text>
 ${r.a && r.b ? svg`<line class="slope-line" x1="${x(r.a.y!)}" x2="${x(r.b.y!)}" y1="${y}" y2="${y}" stroke="var(--slate)" stroke-width="2"/>` : null}
-${r.a ? dot(x(r.a.y!), y, true) : null}${r.b ? dot(x(r.b.y!), y, false) : null}
+${open ? dot(x(open.y!), y, true) : null}${solid ? dot(x(solid.y!), y, false) : null}
 <text x="${W - 2}" y="${y + 5}" text-anchor="end">${change(r)}</text>`
       return svg`<g class="slope" data-geo="${r.key}" font-weight="${india ? 700 : 400}"${tipAttr(tip(r))}>${india ? body : svg`<a href="/states/${r.key}/" aria-label="${tip(r)().replace(/\n/g, '; ')}">${body}</a>`}</g>`
     })

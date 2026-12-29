@@ -9,6 +9,10 @@ import { drawn, show, tipLine, type Of, type SeriesData } from './model'
 /** Horizontal bars by category: one series, grouped series, or stacked to a total. */
 export function renderBars(chart: Of<'bars'>, width: Width, inPanel = false): Markup {
   const series = drawn(chart)
+  // The stored percentages are already rounded to two decimals. Use the counts for one-decimal labels.
+  if (chart.slug === 'assembly-elections-2025-2026') {
+    for (const s of series) for (const p of s.points) p.y = 100 * Number(p.row.seats_won) / Number(p.row.assembly_seats)
+  }
   // Distinguish the denominator of the 2025 pair without renaming the CSV series.
   if (chart.slug === 'employment-by-industry') {
     for (const s of series) if (s.key.startsWith('all-')) s.label = `All, ${s.label}`
@@ -24,6 +28,31 @@ export function renderBars(chart: Of<'bars'>, width: Width, inPanel = false): Ma
         (a, b) => (val(series[0]!, b)?.y ?? -Infinity) - (val(series[0]!, a)?.y ?? -Infinity),
       )
   const name = (k: string) => chart.labels?.[k] ?? rowName(k)
+  if (chart.slug === 'trade-partners') {
+    // The two columns use identical zero-based scales. Sum the source amounts before rounding.
+    const amount = (n: number) => formatNumber(n, chart.format).text
+    const headings = ['Exports', 'Imports']
+    const rowH = narrow ? 40 : 34
+    const first = narrow ? 145 : 195
+    const col = narrow ? 76 : 298
+    const end = (i: number) => first + (i + 1) * col - (narrow ? 10 : 26)
+    const length = scaleLinear([0, Math.max(...series.flatMap(s => s.points.map(p => p.y!)))], [0, end(0) - first - (narrow ? 0 : 68)])
+    const rows = keys.map((k, j) => {
+      const flows = series.map(s => val(s, k)!.y!)
+      const total = flows.reduce((a, b) => a + b, 0)
+      const tip = () => [`${name(k)} · ${chart.punches.unit}`, ...flows.map((v, i) => `${headings[i]}: ${amount(v)}`), `Total: ${amount(total)}`].join('\n')
+      return svg`<g class="row" transform="translate(0 ${28 + j * rowH})"${tipAttr(tip)}>
+        <rect width="${W}" height="${rowH}" fill="transparent"/>
+        <path d="M0 0H${W}" stroke="var(--grid)"/><text y="21">${name(k)}</text>
+        ${flows.map((value, i) => svg`<rect x="${first + i * col}" y="${narrow ? 26 : 10}" height="${narrow ? 6 : 13}" width="${length(value)}" fill="${fillVar(series[i]!.color)}"/>
+          <text x="${end(i)}" y="21" text-anchor="end">${amount(value)}</text>`)}
+        <text x="${W - 2}" y="21" text-anchor="end" font-weight="700">${amount(total)}</text></g>`
+    })
+    return frame(width, 28 + rowH * keys.length, chart.title, svg`<g font-size="${narrow ? 14 : 16}" fill="var(--ink)">
+      <g font-weight="600" fill="var(--slate)"><text y="17">Partner</text>
+      ${headings.map((label, i) => svg`<text y="17" x="${end(i)}" text-anchor="end" fill="${fillVar(series[i]!.color)}">${label}</text>`)}
+      <text x="${W - 2}" y="17" text-anchor="end">Total</text></g>${rows}</g>`)
+  }
   const grouped = !chart.stacked && series.length > 1
   const barH = grouped ? 16 : 14
   // On phones the category name sits above its bars, so long names never clip.

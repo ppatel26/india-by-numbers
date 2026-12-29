@@ -1,7 +1,10 @@
 import { expect, it } from 'vitest'
 import { placed } from '~/content'
 import { coaching, housework, justice, patents } from '~/lib/charts/comparisons'
+import { presentation } from '~/lib/charts/editorial'
+import { surveyGuide } from '~/lib/charts/survey'
 import { places } from '~/lib/geography'
+import { chartSvg } from '~/lib/render'
 
 const widths = ['wide', 'narrow'] as const
 
@@ -61,12 +64,28 @@ it('puts the police and court comparison first without hiding the other states',
   expect(() => justice({ ...chart, series })).toThrow(/review.*conviction/i)
 })
 
-it('marks the halfway point, keeps the survey warning and counts only estimates above 50%', () => {
+it.each(['school-spending-by-state', 'government-school-share-by-state', 'private-coaching-by-state'])(
+  'puts the survey warning once before the marks in the %s download', slug => {
+    const { chart } = placed(slug)
+    const view = presentation(chart)
+    const guide = surveyGuide(chart)!
+    expect(guide.note).toContain('did not design this survey for state estimates')
+    expect(view.subtitle.endsWith(guide.note)).toBe(true)
+    const svg = chartSvg(chart)
+    const text = svg.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+    expect(text.split(guide.note)).toHaveLength(2)
+    expect(svg.slice(0, svg.indexOf('data-geo=')).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')).toContain(guide.note)
+    expect(text.match(/no rural sample/gi)).toHaveLength(1)
+    expect(guide.tableNote ?? guide.note).toContain('Chandigarh had no rural sample')
+  },
+)
+
+it('marks the halfway point and counts only estimates above 50%', () => {
   const { chart } = placed('private-coaching-by-state')
   if (chart.kind !== 'states') throw new Error(chart.slug)
   const result = coaching(chart)
-  expect(result.title).toContain('survey')
-  expect(result.note).toContain('did not design this survey for state estimates')
+  expect(result.title).toContain('survey estimates')
+  expect(result.note).toContain('exclude private coaching')
   for (const width of widths) {
     const html = result.plot(width).html
     expectPlaces(html)

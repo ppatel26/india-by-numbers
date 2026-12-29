@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { csvParse } from 'd3-dsv'
 import { charts, placed } from '~/content'
 import { presentation } from '~/lib/charts/editorial'
+import { tableOf } from '~/lib/charts/table'
 import * as data from '~/lib/data'
 import { chartSvg } from '~/lib/render'
 import { resolveVars } from '~/lib/tokens'
@@ -157,6 +158,27 @@ describe('editorial comparisons', () => {
     expect(() => presentation({ ...chart, data })).toThrow(/cpi-inflation-by-state: data changed/)
   })
 
+  it('keeps all three turnout measures together in the table across method breaks', () => {
+    const table = tableOf(placed('lok-sabha-turnout-by-sex').chart)
+    expect(table.columns).toEqual(['Period', 'Women', 'All electors', 'Men'])
+    expect(table.rows).toHaveLength(18)
+    expect(table.rows.every(r => r.cells[1]!.raw !== '')).toBe(true)
+  })
+
+  it.each(['wide', 'narrow'] as const)('rounds assembly seat shares once, from counts, at %s width', width => {
+    const view = presentation(placed('assembly-elections-2025-2026').chart)
+    const labels = view.plot(width).html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+    expect(labels).toContain('BJP 70.7%')
+    expect(labels).toContain('TVK 46.2%')
+    expect(view.source).toBe('ECI')
+  })
+
+  it('shows only years for court pendency even when the download keys include dates', () => {
+    const { chart } = placed('court-pendency-india')
+    expect(tableOf(chart).rows.map(r => r.head)).toEqual(['2025', '2024', '2023', '2022', '2021'])
+    expect(presentation(chart).fullPeriod).toBe('2021–2025')
+  })
+
   it.each(['wide', 'narrow'] as const)('keeps state links within the correct election year at %s width', width => {
     const { chart } = placed('women-mlas-by-state')
     const plot = presentation(chart).plot(width).html
@@ -174,10 +196,23 @@ describe('editorial comparisons', () => {
     expect(india).toContain('>₹6,996</text>')
   })
 
+  it.each(['wide', 'narrow'] as const)('keeps SRS intervals with the right mortality estimates at %s width', width => {
+    const labels = (slug: string) => presentation(placed(slug).chart).plot(width).html
+      .replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+    const [annual, pooled] = labels('infant-mortality-by-state').split('2022–24 pooled')
+    expect(annual).toContain('India 23–26 24 Chhattisgarh 28–45 36')
+    expect(annual!.match(/\b\d+–\d+\b/g)).toHaveLength(22)
+    expect(pooled).toContain('Goa 7')
+    expect(pooled).not.toMatch(/\d+–\d+/)
+    const ratios = labels('maternal-mortality-by-state')
+    expect(ratios).toContain('Ratio 95% CI India 78–95 87')
+    expect(ratios).toContain('Kerala 0–50 24 Grouped estimate Ratio 95% CI Other states 62–107 84')
+  })
+
   it.each(['wide', 'narrow'] as const)('keeps secondary lookups in the saved image at %s width', width => {
     const labels = (slug: string) => presentation(placed(slug).chart).plot(width).html
       .replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
-    expect(labels('top-imports')).toContain('Electronic goods 54.3 116.2')
+    expect(labels('top-imports')).toContain('Electronic goods 54.3 73.7 77.3 87.8 98.7 116.2')
     expect(labels('lok-sabha-electors')).toContain('911.9 million in 2019')
   })
 

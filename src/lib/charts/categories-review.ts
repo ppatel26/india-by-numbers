@@ -1,4 +1,9 @@
+import { renderBars } from './bars'
+import { countryLines, wheatHarvests } from './chronology'
 import type { Decision } from './decision'
+import { fitRow, renderDots } from './dots'
+import { renderPanels } from './panels'
+import { destinations } from './population-review'
 
 export const categories: Record<string, Decision> = {
   '002': {
@@ -15,6 +20,7 @@ export const categories: Record<string, Decision> = {
     lookup: 'At ages 80 and over, women outnumbered men.',
     title: 'Of those who gave their age, 11% were aged 10–14 and 9.4% were under five',
     subtitle: 'Population shares by age and sex in India’s 2011 census.',
+    unit: '% of people with stated age',
     focus: ['10-14', '0-4'],
   },
   '007': {
@@ -22,9 +28,9 @@ export const categories: Record<string, Decision> = {
     decision: 'Compare the two assumptions on opposite sides of the replacement line. Madhya Pradesh is only 0.02 above that benchmark.',
     lookup: 'Madhya Pradesh’s assumed rate is 2.12 births per woman.',
     title: 'Projections assume 2.64 births per woman in Bihar and 1.81 across India',
-    subtitle: 'Fertility rates assumed in 2020 for the five years 2026–30, with replacement at about 2.1.',
-    note: 'The report gives 22 states and UTs separate rates and groups the north-eastern states except Assam.',
-    focus: ['bihar', 'india'],
+    subtitle: 'Fertility assumptions made in 2020 for 2026–30.',
+    note: 'The report groups seven north-eastern states other than Assam. Only the 22 states and UTs with separate rates appear here.',
+    focus: ['bihar', 'india', 'madhya-pradesh'],
   },
   '010': {
     question: 'How far apart are projected birth and death rates?',
@@ -41,88 +47,113 @@ export const categories: Record<string, Decision> = {
     lookup: 'Tamil Nadu’s estimated birth rate was also less than half Bihar’s.',
     title: 'Bihar’s estimated birth rate was more than twice Kerala’s',
     subtitle: 'The 2024 SRS survey estimated live births and deaths per 1,000 people in all 36 states and UTs.',
-    note: 'Estimates for small states and territories are less precise.',
-    focus: ['bihar', 'kerala'],
+    note: '95% confidence intervals for births per 1,000: Bihar 25.6–28.0, Kerala 10.5–11.8. Smaller states and UTs have smaller samples and less precise estimates.',
+    focus: ['bihar', 'kerala', 'tamil-nadu'],
   },
   '013': {
     question: 'How far apart are the assumed sex ratios at birth?',
     decision: 'Mark both states at the upper end and Haryana at the lower end. Keep the 1,000 line for equal numbers of girls and boys.',
-    lookup: 'India’s assumption is below 1,000, as are all 22 state and territory values.',
+    lookup: 'India’s assumption of 905 girls per 1,000 boys is below equal counts, as are all 22 state and territory values.',
     title: 'Projections assume 949 girls per 1,000 boys in Kerala and Chhattisgarh, 882 in Haryana',
     subtitle: 'Sex ratios at birth for 2026 in 22 states and union territories, projected in 2020.',
     note: '',
-    focus: ['kerala', 'chhattisgarh', 'haryana'],
+    focus: ['india', 'kerala', 'chhattisgarh', 'haryana'],
   },
   '015': {
     question: 'Where did registered births include more girls than boys?',
     decision: 'Mark the one dot above 1,000. Limit the comparison to reporting areas and to registrations, not all births.',
     lookup: 'The Andaman and Nicobar Islands were just below 1,000.',
-    title: 'Only Arunachal Pradesh registered more girls than boys',
-    subtitle: 'Girls per 1,000 boys among births registered in 2024 in 35 states and union territories.',
-    note: 'The ratios exclude births registered more than a year late. The India figure excludes Sikkim, which has no data.',
-    focus: ['arunachal-pradesh'],
+    title: 'Among reporting areas in 2024, only Arunachal Pradesh registered more girls than boys',
+    subtitle: 'Girls per 1,000 boys among registered births in 35 states and UTs.',
+    note: 'Nagaland fell from 1,068 in 2022 to 1,007 in 2023 and 806 in 2024. India excludes Sikkim. All ratios exclude births registered more than a year late.',
+    focus: ['india', 'arunachal-pradesh', 'andaman-nicobar', 'nagaland'],
+    plot(chart, width) {
+      if (chart.kind !== 'dots') throw new Error(chart.slug)
+      return renderDots({ ...chart, labels: { sikkim: 'Sikkim: no data' }, refs: [{ value: 1000, label: 'Equal counts: 1,000' }] }, width)
+    },
   },
   '024': {
     question: 'How much did the US population born in India grow?',
-    decision: 'Compare US estimates on the same birthplace definition in both years. The UAE counts citizens, so a close ranking with the US would mislead.',
-    lookup: 'Pakistan’s estimate was lower in 2024 than in 1990.',
+    decision: 'Separate citizenship from birthplace. Align the ten histories at one scale so the US rise, Pakistan’s decline and Qatar’s intervening peak remain visible without ten crossing lines.',
+    lookup: 'Pakistan fell from 2,818,248 in 1990 to 1,597,134 in 2024. Qatar peaked in 2015.',
     title: 'The US population born in India grew about sevenfold from 1990 to 2024',
-    subtitle: 'Mid-year estimates for the ten largest destinations in 2024, compared with 1990.',
-    note: 'The five Gulf countries count Indian citizens. The other five count people born in India.',
-    focus: ['United States of America'],
+    subtitle: 'Ten largest destinations in 2024. Dots show mid-year estimates every five years to 2020, then 2024.',
+    note: '* UN DESA adds refugees to these estimates. All lines use the same scale and count residents, not departures.',
+    period: '1990 and 2024 totals, 1990–2024 trends',
+    alternative: '1990 and 2024',
+    plot: destinations,
   },
   '025': {
-    question: 'How close did fertility rates get in India, Nepal and Sri Lanka?',
-    decision: 'Mark the three rows on the same scale. Their rates differed by 2.67 births per woman in 1990 and just 0.01 in 2023.',
-    lookup: 'Pakistan’s 2023 rate still exceeded the 2.1 replacement line.',
-    title: 'Fertility in India, Nepal and Sri Lanka converged at about two births per woman',
-    subtitle: 'Children a woman would have at the birth rates of 1990 and 2023.',
-    note: 'The World Bank uses UN estimates for all seven countries, not India’s SRS survey rates. It calculates the world average separately.',
-    focus: ['india', 'Nepal', 'Sri Lanka'],
+    question: 'When did fertility in India fall below the world average?',
+    decision: 'Keep all countries on the same scale. Print the signed gap either side of the crossing because it is smaller than a line width. Stop before the 2024 projection.',
+    lookup: 'India, Nepal and Sri Lanka ended within 0.01 births per woman of one another. Pakistan remained above 2.1.',
+    title: 'India’s fertility rate fell below the world average in 2011',
+    subtitle: 'Births per woman. UN country estimates and World Bank global average.',
+    alternative: '1990 vs 2023',
+    plot: countryLines,
   },
   '053': {
     question: 'How close was India’s GDP per person to the world average?',
-    decision: 'Divide India’s figure by the world figure in each year. Keep the dollar scale so readers can see that both rose.',
+    decision: 'Keep all eight annual paths. Show the gap in dollars as well as the ratio. The gap widened overall but narrowed after its 2022 peak.',
     lookup: 'China was below the world average in 1990 and above it in 2025.',
     title: 'India’s GDP per person rose from 19% to 46% of the world average',
-    subtitle: 'GDP per person in 1990 and 2025, in constant 2021 international dollars to account for price differences between countries.',
-    note: '',
-    focus: ['india', 'World'],
+    subtitle: 'International dollars at 2021 prices, adjusted for differences in purchasing power.',
+    alternative: '1990 vs 2025',
+    plot: countryLines,
   },
   '066': {
     question: 'Which activity saw the largest rise in participation for both women and men?',
     decision: 'Mark unpaid care, the largest increase in both panels. Stacking the activities would double-count people who did more than one.',
     lookup: 'Over 90% of women did unpaid housework in both surveys.',
-    title: 'Participation in unpaid care rose by 8.2 percentage points for women and 5.2 for men',
-    subtitle: 'Share of people aged 15–59 in India who did each activity on the survey day, 2019 and 2024.',
-    focus: ['unpaid domestic services', 'unpaid caregiving'],
+    title: 'Unpaid care saw the largest rise in participation for both women and men',
+    subtitle: 'Share of people aged 15–59 in India who did each activity on their survey day.',
+    focus: ['unpaid caregiving'],
+    plot(chart, width) {
+      if (chart.kind !== 'dots' || !chart.panels) throw new Error(chart.slug)
+      const panels = chart.panels.map(p => ({ ...p, label: p.label.split(' ')[0]!, note: `Unpaid care: +${p.series.includes('female-2024') ? '8.2' : '5.2'} percentage points` }))
+      return renderPanels({ ...chart, panels }, width, renderDots)
+    },
   },
   '070': {
     question: 'How did agriculture’s share of jobs for women compare with its share of all jobs?',
-    decision: 'Compare the two 2025 bars, not women with men. Stacking them would count women twice.',
+    decision: 'Show the two 2025 series alone. The all-worker benchmark includes women and cannot stand in for men. The history stays in the reference view; the frozen table has no men-only series.',
     lookup: 'Construction accounted for 4.6% of women workers and 12% of all workers in 2025.',
     title: 'Agriculture employed 59.8% of women workers and 43% of all workers in 2025',
-    subtitle: 'Share of India’s workers of all ages by industry, usual status, 2011–12 to 2025.',
-    note: 'Split years run July to June. PLFS replaced NSS in 2017–18 and changed its sample design in calendar 2025.',
+    subtitle: 'Share of each group of workers in India by industry, all ages, usual status.',
+    note: 'All workers include women. The 2025 survey used a new sample design.',
+    period: '2025',
+    alternative: 'Earlier years',
     focus: ['agriculture'],
+    plot(chart, width) {
+      if (chart.kind !== 'bars') throw new Error(chart.slug)
+      const series = chart.series.filter(s => s.key.endsWith('-2025')).map(s => s.key === 'all-2025'
+        ? { ...s, key: 'benchmark', label: 'All workers', color: 'ink' as const } : { ...s, label: 'Women' })
+      return renderBars({ ...chart, series }, width)
+    },
   },
   '073': {
-    question: 'How did youth unemployment compare with the overall rate in India?',
-    decision: 'Use the national estimates rather than two states with matching rounded rates. The youth estimate was higher in all 36 states and UTs.',
+    question: 'Where was the youth unemployment estimate higher than the rate for everyone aged 15 and over?',
+    decision: 'Compare all 36 pairs, excluding India from the count. Mark small samples on their rows. The age groups overlap, so individual standard errors do not establish the precision of their differences.',
     lookup: 'Gujarat was below India for both age groups.',
-    title: 'India’s unemployment rate was 9.9% at ages 15–29 and 3.1% at ages 15 and over',
-    subtitle: 'Unemployed share of the labour force in 2025, with ages 15–29 in both groups.',
-    note: 'Rates use usual status over the past year. Some state samples are small. Chandigarh covers urban areas only.',
-    focus: ['india'],
+    title: 'Youth unemployment estimates exceeded the rate for ages 15+ in all 36 states and UTs',
+    subtitle: 'Unemployed share of each age group’s labour force in 2025, by usual status over the past year.',
+    note: 'Ages 15+ include ages 15–29. * Small samples make these estimates less precise. Chandigarh covers urban areas only.',
+    focus: ['india', 'gujarat'],
+    plot(chart, width) {
+      if (chart.kind !== 'dots') throw new Error(chart.slug)
+      const small = ['andaman-nicobar', 'chandigarh', 'dnh-dd', 'ladakh', 'lakshadweep']
+      const labels = Object.fromEntries(small.map(k => [k, `${fitRow(k, width === 'wide' ? 30 : 15)}*`]))
+      return renderDots({ ...chart, labels }, width)
+    },
   },
   '074': {
-    question: 'How did women’s labour force participation in Bangladesh compare with India’s?',
-    decision: 'Mark both countries. The two years show a reversal without claiming when it happened. Use the same ILO model for both.',
-    lookup: 'Sri Lanka’s rate fell between the two estimates.',
-    title: 'Women’s labour force participation in Bangladesh overtook India’s',
-    subtitle: 'Share of women aged 15 and over working or seeking work, ILO modelled estimates for 1990 and 2024.',
-    note: '',
-    focus: ['Bangladesh', 'india'],
+    question: 'How far has women’s labour force participation in India recovered relative to its past and its peers?',
+    decision: 'Plot levels on shared axes so the reader can see when countries trade places. Draw India in heavier ink above the other lines and mark its 2005 peak and 2020 low.',
+    lookup: 'Sri Lanka started above India in 1990 but finished below it in 2024, at 31.0% against 32.4%.',
+    title: 'Women’s labour force participation in India recovered but stayed below its 2005 peak',
+    subtitle: 'Share of women aged 15 and over working or looking for work. ILO modelled estimates.',
+    alternative: '1990 vs 2024',
+    plot: countryLines,
   },
   '075': {
     question: 'How much higher was spending per person in urban India than in rural India?',
@@ -153,20 +184,20 @@ export const categories: Record<string, Decision> = {
   },
   '084': {
     question: 'How did internet use differ between women and men across India?',
-    decision: 'Use the national gap of 16.2 percentage points. The direction is consistent across all states and UTs, but small local gaps are uncertain.',
+    decision: 'The national gap was 16.2 points in CAMS. Date the 36 local comparisons: NSS 593 Table 3 asks about the same age and recall window in a shorter survey. Its Goa estimates reverse order, but RSE Table 3 gives relative errors of 6.61% for men and 12.47% for women, not for the gap.',
     lookup: 'Kerala’s estimates exceeded India’s for both women and men.',
-    title: 'In India, 49.3% of women and 65.5% of men used the internet',
-    subtitle: 'Share of people aged 15 and over who used the internet in the past three months, 2022–23.',
-    note: 'The survey covered only 80 urban households in Chandigarh.',
+    title: 'In 2022–23, men reported more internet use than women in all 36 states and UTs',
+    subtitle: 'Share of people aged 15 and over who used the internet in the previous three months.',
+    note: 'Small gaps may reflect sampling error. The survey covered just 80 households in Chandigarh, all urban.',
     focus: ['india'],
   },
   '085': {
     question: 'How common was copying and pasting among young men and women?',
-    decision: 'Show the 12-point gap without ranking it against the 10.9-point gap for sending files. The data here give no margin for that difference.',
+    decision: 'Separate reported ability from three-month activity. NSS 593 Statements 3, 6, 7 and 11 repeat the distinction for ages 15–24, but the January–March 2025 survey is outside this CAMS table.',
     lookup: 'More young people of each sex sent a message with a file than used copy and paste.',
     title: '76.9% of young men and 64.9% of young women used copy and paste',
-    subtitle: 'Share of people aged 15–24 in India who reported each skill or activity, 2022–23.',
-    note: 'Email refers to ability, other tasks to actual use in the past three months.',
+    subtitle: 'Share of people aged 15–24 in India reporting digital activities or email skills in 2022–23.',
+    note: 'The survey asked about internet use, attachments and copying in the past three months. For email it asked about ability, not use.',
     focus: ['used copy and paste in last 3 months'],
   },
   '087': {
@@ -180,30 +211,35 @@ export const categories: Record<string, Decision> = {
   },
   '088': {
     question: 'How does the urban to rural debt ratio change when only borrowers count?',
-    decision: 'Mark both household totals. The two debt averages share a scale, unlike the much larger asset values.',
+    decision: 'Compare the urban/rural ratio for all households (120,336/59,748 = 2.01) and borrowers (536,861/170,533 = 3.15). Label both bases on one debt scale; give assets a separate scale.',
     lookup: 'Rural cultivators had higher average assets than rural non-cultivators.',
-    title: 'Urban households owed about twice as much as rural households on average',
-    subtitle: 'Average assets and cash debt per household in India, in rupees on 30 June 2018.',
-    note: 'The overall averages include debt-free households. Among borrowers alone, the urban average was just over three times the rural average. Cash debt includes interest due.',
+    title: 'Urban debt averaged twice rural debt across all households, but over three times as much among borrowers',
+    subtitle: 'Average cash debt and assets per household in India on 30 June 2018.',
+    note: 'All households include those with no debt. Borrowers owed cash loans, including interest due. Asset bars use a separate scale.',
     focus: ['urban all', 'rural all'],
+    plot(chart, width) {
+      if (chart.kind !== 'bars' || !chart.panels) throw new Error(chart.slug)
+      const series = chart.series.map(s => ({ ...s, label: s.key === 'debt' ? 'All' : s.key === 'debt-indebted' ? 'Borrowers' : s.label }))
+      const panels = chart.panels.toReversed().map(p => ({ ...p, label: p.label === 'Debt' ? 'Debt per household' : 'Assets per household · all households' }))
+      return renderPanels({ ...chart, series, panels }, width, renderBars)
+    },
   },
   '090': {
-    question: 'How much rural debt carried annual interest of 20% to 25%?',
-    decision: 'Mark the same band in both panels. Separate bars avoid adding percentages based on different amounts of debt.',
+    question: 'What share of rural debt fell in the survey’s 20–25% annual interest band?',
+    decision: 'Mark the band in both panels: 44.0% for non-institutional debt versus 2.3% for institutions. Statement 3.15 prints 20–25 and 25–30 without specifying where the shared boundary falls. Do not invent a convention.',
     lookup: 'For urban households, 31.4% of debt to non-institutional lenders carried no interest.',
-    title: 'In rural India, 44% of non-institutional debt carried 20% to 25% interest',
-    subtitle: 'Share of outstanding household cash debt by annual interest rate and lender type on 30 June 2018.',
-    note: 'Each lender type has separate rural and urban totals.',
+    title: 'In rural India, 44% of debt to non-institutional lenders fell in the 20–25% interest band',
+    subtitle: 'Share of rupees owed by households on 30 June 2018, grouped by annual interest rate.',
     focus: ['20 to 25'],
   },
   '093': {
-    question: 'How did wheat yields change in India’s two biggest wheat producers in 2024–25?',
-    decision: 'Compare gains in the two states producing half of India’s wheat. Madhya Pradesh still gained more in percentage terms from a 2006–07 start.',
+    question: 'Which states and UTs harvested more wheat per hectare than India as a whole?',
+    decision: 'Rank all 28 places by the latest yield alongside the national figure. A single colour scale shows 20 harvests without joining missing estimates or crossing boundary changes.',
     lookup: 'Uttar Pradesh was above the India yield in 2024–25 and Madhya Pradesh was below it.',
-    title: 'Wheat yields rose 96% in Madhya Pradesh and 41% in Uttar Pradesh',
-    subtitle: 'Kilograms of wheat per hectare sown in 2005–06 and 2024–25, by state and union territory.',
-    note: 'India’s 2024–25 yield was 3,595 kg per hectare. The 2024–25 figures may change. Jammu and Kashmir included Ladakh in 2005–06 but not in 2024–25. Source: Agricultural Statistics at a Glance 2024-25, Department of Agriculture and Farmers Welfare, Government of India (desagri.gov.in). Reproduced with its permission.',
-    focus: ['madhya-pradesh', 'uttar-pradesh'],
+    title: 'Three states and two UTs exceeded India’s wheat yield in 2024–25',
+    subtitle: 'Wheat harvested per hectare sown, in kilograms.',
+    alternative: 'Endpoints',
+    plot: wheatHarvests,
   },
   '099': {
     question: 'How much did farm households owe to commercial banks and moneylenders?',
@@ -223,5 +259,23 @@ export const categories: Record<string, Decision> = {
     subtitle: 'Share of households by area of land possessed in rural India, July to December 2018.',
     note: 'The rural total includes farm households. Land leased in counts, but land leased out does not.',
     focus: ['less than 0.01 ha', '0.01 to 0.40 ha'],
+  },
+  '190': {
+    question: 'When did India’s armed forces overtake China’s as a share of the labour force?',
+    decision: 'Retain the full panel, including Sri Lanka. Give the change of sign in percentage points because the lines nearly coincide in 1995 and 1996.',
+    lookup: 'In 2020 India was below the world average of 0.79% and above China’s 0.33%.',
+    title: 'Military share of the labour force: India passed China in 1996',
+    subtitle: 'Active personnel include paramilitary units available for military operations.',
+    alternative: '1990 vs 2020',
+    plot: countryLines,
+  },
+  '213': {
+    question: 'How close did India’s CO₂ emissions per person come to the world average?',
+    decision: 'Compare annual levels from 1970 on one scale. State the ratio at the original 1990 baseline as well so the result does not rely on the earlier start.',
+    lookup: 'In 2024 Indonesia emitted 2.87 tonnes per person, above India’s 2.17 and below the world average of 4.69.',
+    title: 'India’s CO₂ emissions per person grew more than fivefold but stayed below half the world average',
+    subtitle: 'Tonnes per person, excluding land use and forestry.',
+    alternative: '1990 vs 2024',
+    plot: countryLines,
   },
 }

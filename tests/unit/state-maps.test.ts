@@ -36,6 +36,17 @@ describe('tile maps', () => {
     }
   })
 
+  it('shows four-digit crime rates in whole units on phones and keeps exact rates in the readout', () => {
+    const map = renderPlot(chart('crime-rate-by-state'), 'map', 'narrow').html
+    const tile = (slug: string) => map.split(`data-geo="${slug}"`)[1]!.split('</a>')[0]!
+    expect(tile('delhi')).toContain('>1360</text>')
+    expect(tile('kerala')).toContain('>1389</text>')
+    expect(tile('delhi')).toContain('Delhi: 1,360.2')
+    expect(tile('kerala')).toContain('Kerala: 1,389.0')
+    expect(tile('punjab')).toContain('>222.5</text>')
+    expect(map).not.toContain('thousand')
+  })
+
   it.each(['human-trafficking', 'patent-applications', 'factory-jobs', 'small-firm-workers', 'renewable-capacity'])('%s uses area for totals, with neutral tiles', measure => {
     const c = byState(chart(`${measure}-by-state`))!
     const map = renderPlot(c, 'map', 'narrow').html

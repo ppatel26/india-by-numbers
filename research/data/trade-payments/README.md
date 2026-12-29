@@ -4,7 +4,8 @@ Data for the Trade topic (`src/content/topics/trade.ts`) and the Digital payment
 Economy topic, both on the site since 25 Nov 2026. "Proposed charts" at the end gives the
 recommendation they were built from.
 
-All values come from the Reserve Bank of India (RBI). Read on 25 Nov 2026.
+All values come from the Reserve Bank of India (RBI). We read the Handbook on 25 Nov 2026
+and updated the payments data on 29 Dec 2026.
 
 ## Questions these data answer
 
@@ -20,7 +21,7 @@ All values come from the Reserve Bank of India (RBI). Read on 25 Nov 2026.
 | Publisher | Release | Release date | Data period | Link | Read |
 | --- | --- | --- | --- | --- | --- |
 | RBI | Handbook of Statistics on the Indian Economy 2025-26: Tables 58, 111 to 131, 143, 144, 241, and "Notes on Tables" | 31 Jul 2026 ("Date : Jul 31, 2026" on every table page) | 1968-69 to 2025-26 (varies by table) | [Handbook list](https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20Economy); each table is `https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=<23825 + table number>` | 25 Nov 2026 |
-| RBI | Payment System Indicators (PSI), monthly, June 2021 to October 2026 (65 releases) | Not stated. The pages give no release date | June 2020 to October 2026, and financial years 2020-21 to 2025-26 | [PSI, October 2026](https://www.rbi.org.in/Scripts/PSIUserView.aspx?Id=65); the release for month N is `PSIUserView.aspx?Id=N`, with Id 1 = June 2021 | 25 Nov 2026 |
+| RBI | Payment System Indicators (PSI), monthly, June 2021 to November 2026 (66 releases) | Not stated. The pages give no release date | June 2020 to November 2026, and financial years 2020-21 to 2025-26 | [PSI, November 2026](https://www.rbi.org.in/Scripts/PSIUserView.aspx?Id=66); the release for month N is `PSIUserView.aspx?Id=N`, with Id 1 = June 2021 | 29 Dec 2026 |
 | RBI | Website policies, "Copyright Policy" | Not stated | Not applicable | [Disclaimer and Website Policies](https://www.rbi.org.in/Scripts/Disclaimer.aspx) | 25 Nov 2026 |
 
 **Reuse terms.** The RBI Copyright Policy says: "The material featured on this website may be
@@ -51,8 +52,8 @@ Proposed: on the site, all of these take the `Provisional` status word.
   the same figures as the XLSX. The economy topic used the same route for Table 133.
   `pipeline/common/text.mjs` was not needed, because the HTML pages load without a browser.
 - **PSI archive.** The PSI page lists its archive by year through an ASP.NET form.
-  `fetch_psi.py` posts the form for 2021 to 2026 and saves each month. The archive has 65 releases,
-  from June 2021 (Id 1) to October 2026 (Id 65). The form returns no releases for 2016 to 2020. RBI
+  `fetch_psi.py` posts the form for 2021 to 2026 and saves each month. We used 66 releases,
+  from June 2021 (Id 1) to November 2026 (Id 66). The form returns no releases for 2016 to 2020. RBI
   spells December 2024 "Decmber" in the archive list.
 - **HTTP 418.** RBI answered HTTP 418 to a GET request that carried a form `Content-Type` header.
   `fetch_psi.py` sends that header only with the form post.
@@ -65,7 +66,7 @@ Proposed: on the site, all of these take the `Provisional` status word.
 
 ```sh
 pipeline/trade-payments/fetch_handbook.sh                      # Handbook tables and RBI policy page
-python3 -I pipeline/trade-payments/fetch_psi.py                # 65 PSI releases
+python3 -I pipeline/trade-payments/fetch_psi.py                # 66 PSI releases
 python3 -I pipeline/trade-payments/build_trade_payments.py     # ten CSVs; stops if a check fails
 ```
 
@@ -141,9 +142,9 @@ A "-" in the table gives an empty value.
 - Table 119, "Direction of Foreign Trade - US Dollar", 2021-22 to 2025-26, exports and imports.
 - `level`: `group` (OECD, OPEC, Eastern Europe, Asia, Africa, Latin America, Others, Unspecified),
   `region` (European Union, North America, Asia and Oceania, Other OECD, SAARC, Other Asian
-  Countries), `country` (the 40 countries RBI names), `total`. `group` and `region` name the parent.
-- RBI lists only selected countries under each group ("Of which:"), so countries do not add up to
-  their group.
+  Countries), `country` (the 38 partners RBI names), `total`. `group` and `region` name the parent.
+- RBI lists only selected partners under each group ("Of which:"), so their figures do not add up
+  to the group total. The chart shows the 12 largest by exports plus imports in 2025-26.
 
 ### `forex-reserves-end-march.csv` (580 rows)
 
@@ -153,10 +154,10 @@ A "-" in the table gives an empty value.
   in ₹ crore and US$ million. RBI marks negligible values "-"; these rows are empty, with `note`.
 - Total at end-March 2026: US$ 6,91,108 million.
 
-### `payments-monthly.csv` (2,772 rows)
+### `payments-monthly.csv` (2,808 rows)
 
-- PSI Parts I and II, volume (lakh transactions) and value (₹ crore), June 2020 to October 2026
-  (77 months), for 18 items: `rtgs`, `neft`, `imps`, `upi`, `nach-credit`, `nach-debit`,
+- PSI Parts I and II, volume (lakh transactions) and value (₹ crore), June 2020 to November 2026
+  (78 months), for 18 items: `rtgs`, `neft`, `imps`, `upi`, `nach-credit`, `nach-debit`,
   `retail-credit-transfers`, `card-payments`, `credit-cards`, `debit-cards`,
   `prepaid-payment-instruments`, `paper-based-instruments`, `total-retail-payments`,
   `total-payments`, `total-digital-payments`, `mobile-payments`, `internet-payments`,
@@ -180,14 +181,14 @@ A "-" in the table gives an empty value.
 - Check: Handbook Table 58 (2021-22 to 2025-26, volume in whole lakh, value in whole ₹ crore)
   agrees within rounding with all 80 values compared (8 items, 5 years, volume and value).
 
-### `payment-infrastructure-monthly.csv` (693 rows)
+### `payment-infrastructure-monthly.csv` (702 rows)
 
-- PSI Part III, in lakh, end of month, June 2020 to October 2026: `cards`, `credit-cards`,
+- PSI Part III, in lakh, end of month, June 2020 to November 2026: `cards`, `credit-cards`,
   `debit-cards`, `ppis` (prepaid instruments), `atms` or `atms-and-crms`, `micro-atms`,
   `pos-terminals`, `bharat-qr`, `upi-qr`. Same latest-print rule.
 - UPI QR is empty for June to August 2020 ("-"; RBI: "New inclusion w.e.f. September 2020").
 
-## Checks done on 25 Nov 2026
+## Checks done on 25 Nov 2026 (payments rechecked on 29 Dec 2026)
 
 `build_trade_payments.py` stops with an error if any of these values differs. Each value was read
 from the RBI HTML table text.
@@ -202,8 +203,10 @@ from the RBI HTML table text.
 | `merchandise-trade-by-partner.csv` | Exports to the USA 2025-26 US$ 87,316.0 million; imports from China 2025-26 US$ 1,31,633.4 million; total imports 2025-26 US$ 7,76,013.6 million | Table 119 |
 | `forex-reserves-end-march.csv` | Total end-March 2026 US$ 6,91,108 million; total end-March 1969 US$ 769 million; gold end-March 2026 ₹ 10,94,309 crore | Table 144 |
 | `payments-monthly.csv` | UPI volume October 2026, 2,54,666.92 lakh; RTGS value October 2026, ₹ 2,34,53,839 crore; UPI value October 2025, ₹ 27,27,791 crore | PSI October 2026 |
-| `payments-annual.csv` | UPI volume 2025-26, 24,16,168.86 lakh; total digital payments value 2025-26, ₹ 32,51,03,565 crore; RTGS value 2025-26, ₹ 22,73,72,648 crore | PSI October 2026 |
+| `payments-monthly.csv` | November 2026: UPI 2,47,150.06 lakh transactions worth ₹ 31,12,917 crore; credit cards 6,473.23 lakh worth ₹ 2,20,018 crore; debit cards 1,013.09 lakh worth ₹ 41,178 crore. Mobile payments in October 2026, ₹ 43,18,653 crore | PSI November 2026 |
+| `payments-annual.csv` | UPI volume 2025-26, 24,16,168.86 lakh; total digital payments value 2025-26, ₹ 32,51,03,565 crore; RTGS value 2025-26, ₹ 22,73,72,648 crore | PSI November 2026 |
 | `payment-infrastructure-monthly.csv` | PoS terminals October 2026, 107.12 lakh; credit cards October 2026, 1,267.16 lakh; UPI QR October 2025, 7,174.34 lakh | PSI October 2026 |
+| `payment-infrastructure-monthly.csv` | UPI QR November 2026, 10,324.44 lakh; credit cards November 2025, 1,150.02 lakh | PSI November 2026 |
 
 Cross-table checks that also stop the script:
 
@@ -215,6 +218,21 @@ Cross-table checks that also stop the script:
 
 The script also reports, without stopping: the Table 58 comparison (0 of 80 differ by more than
 rounding), and the difference between Table 111 and Table 115 for 2024-25 imports (below).
+
+### Revisions in the November 2026 PSI
+
+On 29 Dec 2026 we checked all 3,681 previous rows against releases 1 to 65. All matched.
+The November 2026 print changed five figures. RBI gives no publication day for these revisions.
+It repeated all 36 figures for 2025-26 without change. It also left UPI, credit card and debit
+card payment counts and values unchanged for both November 2025 and October 2026.
+
+| Period | Item | Previous print | Previous value | November 2026 print |
+| --- | --- | --- | ---: | ---: |
+| October 2026 | Mobile payments (lakh transactions) | October 2026 | 2,17,600.03 | 2,17,601.20 |
+| October 2026 | Mobile payments (₹ crore) | October 2026 | 43,18,543.77 | 43,18,653 |
+| November 2025 | Cards (lakh) | December 2025 | 11,465.79 | 11,467.05 |
+| November 2025 | Credit cards (lakh) | December 2025 | 1,148.76 | 1,150.02 |
+| November 2025 | PoS terminals (lakh) | December 2025 | 112.54 | 112.53 |
 
 ## Gaps and cautions
 
@@ -251,8 +269,9 @@ rounding), and the difference between Table 111 and Table 115 for 2024-25 import
 - **Revisions in the Handbook.** 2025-26 is preliminary or provisional in every table; 2024-25 is
   revised. The next Handbook (estimated July 2027, from the 31 Jul 2026 date of this edition) will
   change them. Keep the old values in this README when that happens (CONTRIBUTING.md, step 4).
-- **PSI revisions.** 676 of the 2,772 monthly values change by more than rounding between the first
-  and the latest print. UPI, NEFT, RTGS and IMPS never change. Card values change by up to 3.01%
+- **PSI revisions.** 678 of the 2,808 monthly values change by more than rounding between the first
+  and the latest print (more than 0.005 lakh transactions or ₹ 0.5 crore). UPI, NEFT, RTGS and IMPS
+  do not change between those prints. Card figures change by up to 3.01%
   (debit card volume, May 2021). Internet payments change most: the value for June 2021 rose from
   ₹ 34,68,700 crore (June 2021 release) to ₹ 67,09,926 crore (June 2022 release). Do not chart
   internet payments without a caution, or leave them out.
@@ -285,8 +304,8 @@ rounding), and the difference between Table 111 and Table 115 for 2024-25 import
 
 ## Raw files
 
-Paths are relative to `raw/trade-payments/`. URL prefix: `https://www.rbi.org.in/Scripts/`. Read on
-25 Nov 2026 (UTC times in `_log.tsv`).
+Paths are relative to `raw/trade-payments/`. URL prefix: `https://www.rbi.org.in/Scripts/`.
+The checksums identify the files read on 25 Nov 2026, except for PSI Id 66, read on 29 Dec 2026.
 
 | File | URL (after the prefix) | SHA-256 |
 | --- | --- | --- |
@@ -383,6 +402,7 @@ Paths are relative to `raw/trade-payments/`. URL prefix: `https://www.rbi.org.in
 | `psi/psi-2026-08.html` | `PSIUserView.aspx?Id=63` | `3be9a4ba2148e5b83d5cd9f9db53d176af4534f5b2455369805a600a05d498ad` |
 | `psi/psi-2026-09.html` | `PSIUserView.aspx?Id=64` | `dd8ed0caca62b410f8451397bc6bbed108c41c8c7ecb33aa47d41c206fc57569` |
 | `psi/psi-2026-10.html` | `PSIUserView.aspx?Id=65` | `1122ee30089c6b4e22937bc728a42b1ece5cc54832bfe5de54b971daa9b970dd` |
+| `psi/psi-2026-11.html` | `PSIUserView.aspx?Id=66` | `b52997c4c831033b75d68f0eb94b0f1d0e83ba22ec8a80b60cc4dd9895a14a03` |
 
 ## Proposed charts
 
@@ -399,8 +419,8 @@ PSI months).
 | `top-imports` | `bars` | `merchandise-trade-by-commodity.csv`, `flow=imports`, `period=2025-26`, without `Total` | 2025-26 | What India buys: oil, electronics and gold. |
 | `trade-partners` | `dots` (`by: partner`) | `merchandise-trade-by-partner.csv`, `level=country`, `period=2025-26`, two series `exports` and `imports` | 2025-26 | Shows surplus partners (USA) beside deficit partners (China, Russia). |
 | `forex-reserves` | `area` (stacked) | `forex-reserves-end-march.csv`, `unit=US$ million`, the four components | 1968-69 to 2025-26 | The rise of reserves since 1991, and the recent growth of gold. Import cover (Table 241) can go in the table or in `know`. |
-| `upi-transactions` | `line` | `payments-monthly.csv`, `item=upi`, `measure=volume` | June 2020 to October 2026 | The fastest-growing payment system; monthly volume in lakh, shown in crore. |
-| `digital-payments-by-system` | `line` (panels: volume, value) | `payments-monthly.csv`, items `upi`, `neft`, `imps`, `credit-cards`, `debit-cards` | June 2020 to October 2026 | UPI against older systems: debit card use falls while credit card value grows. RTGS value is far larger and needs its own panel or a note. |
+| `upi-transactions` | `line` | `payments-monthly.csv`, `item=upi`, `measure=volume` | June 2020 to November 2026 | The fastest-growing payment system; monthly volume in lakh, shown in crore. |
+| `digital-payments-by-system` | `line` (panels: volume, value) | `payments-monthly.csv`, items `upi`, `neft`, `imps`, `credit-cards`, `debit-cards` | June 2020 to November 2026 | UPI against older systems: debit card use falls while credit card value grows. RTGS value is far larger and needs its own panel or a note. |
 
 ### Recommendation
 

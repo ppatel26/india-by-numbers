@@ -60,10 +60,10 @@ export function rainfall(rows: Rows) {
 }
 
 export function upi(rows: Rows, width: Width) {
-  const count = 'Number of payments, crore: UPI'
-  const amount = 'Value of payments, ₹ lakh crore: UPI'
+  const count = 'Number of payments: UPI'
+  const amount = 'Value of payments: UPI'
   const months = rows.filter(r => r.series === count).map(r => r.period!).sort()
-  const start = months.indexOf('2020-10')
+  const start = months.indexOf('2020-11')
   const end = months.length - 1
   const total = (series: string, i: number) => value(rows, 'India', series, months[i])
   const right = WIDTH[width] - 97
@@ -71,7 +71,7 @@ export function upi(rows: Rows, width: Width) {
   const y = scaleLinear([0, 14], [299, 12])
   const body: Markup[] = [0, 3, 6, 9, 12].map(n => svg`<path d="M36 ${y(n)}H${right}" stroke="var(--grid)"/><text x="28" y="${y(n) + 5}" text-anchor="end">${n}×</text>`)
   for (let i = start; i <= end; i += width === 'wide' ? 12 : 24) {
-    body.push(svg`<text x="${x(i)}" y="324" text-anchor="middle">Oct ${months[i]!.slice(0, 4)}</text>`)
+    body.push(svg`<text x="${x(i)}" y="324" text-anchor="middle">Nov ${months[i]!.slice(0, 4)}</text>`)
   }
   for (const series of [amount, count]) {
     const multiple = months.map((_, i) => total(series, i) / total(series, start))
@@ -81,7 +81,7 @@ export function upi(rows: Rows, width: Width) {
     body.push(svg`<path d="${path}" stroke="${ink}" stroke-width="2.5" fill="none"/><circle cx="${right}" cy="${y(last)}" r="4" fill="${ink}"/>
       <text x="${right + 9}" y="${y(last) + 5}" fill="${ink}" font-weight="600">${series === count ? 'Count' : 'Value'} ${last.toFixed(1)}×</text>`)
   }
-  return frame(width, 334, 'UPI growth since October 2020', svg`<g font-size="14" fill="var(--ink)">${body}</g>`)
+  return frame(width, 334, 'UPI growth since November 2020', svg`<g font-size="14" fill="var(--ink)">${body}</g>`)
 }
 
 export function waterfall(rows: Rows, width: Width) {

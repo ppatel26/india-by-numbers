@@ -130,9 +130,11 @@ export function compactNumber(value: number, fmt: Format = {}): Shown {
 /** The international unit for an axis that reaches `peak`: one unit on every tick. */
 export interface IntlScale {
   per: number
-  word: '' | ' million' | ' billion'
+  word: '' | ' million' | ' billion' | ' trillion'
 }
-export const intlScale = (peak: number): IntlScale => (peak >= 1e9 ? { per: 1e9, word: ' billion' } : peak >= 1e6 ? { per: 1e6, word: ' million' } : { per: 1, word: '' })
+export const intlScale = (peak: number): IntlScale => peak >= 1e12 ? { per: 1e12, word: ' trillion' }
+  : peak >= 1e9 ? { per: 1e9, word: ' billion' }
+  : peak >= 1e6 ? { per: 1e6, word: ' million' } : { per: 1, word: '' }
 
 /**
  * An axis tick: as formatNumber, but crore and lakh ticks print `d` decimals, so 20 crore, not 20.0.

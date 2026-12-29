@@ -180,6 +180,8 @@ interface ChartBase {
   /** Cross-country comparisons that do not use the state register. */
   geography?: string
   status?: readonly Status[]
+  /** When only one observation period is provisional, identify it in the plot and credit. */
+  provisionalPeriod?: string
   note?: string
   sources: readonly Source[]
   format?: Format

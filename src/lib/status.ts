@@ -1,5 +1,6 @@
-import type { Status } from '~/content/types'
+import type { Chart, Status } from '~/content/types'
 import { svg, type Markup } from './markup'
+import { parsePeriod } from './period'
 
 // The same six marks accompany the status words on the ledger, charts and exports.
 const marks: Record<Status, Markup> = {
@@ -13,4 +14,10 @@ const marks: Record<Status, Markup> = {
 
 export function statusMark(status: Status) {
   return svg`<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">${marks[status]}</svg>`
+}
+
+export function statusLabel(chart: Chart, status: Status) {
+  if (status === 'Projection' && chart.slug === 'patents-per-person-and-income-by-state') return 'Projection: population only'
+  if (status !== 'Provisional' || !chart.provisionalPeriod) return status
+  return `${status}: ${parsePeriod(chart.provisionalPeriod).label.replace('-', '–')}`
 }

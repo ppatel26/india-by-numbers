@@ -1,11 +1,12 @@
 import { scaleLinear } from 'd3-scale'
 import type { Chart } from '~/content/types'
+import { points as dataPoints } from '~/lib/data'
 import { fmt } from '~/lib/format'
 import { INDIA, isPlace } from '~/lib/geography'
 import { attr, svg } from '~/lib/markup'
 import { fillVar } from '~/lib/tokens'
 import { WIDTH, frame, tipAttr } from './axes'
-import { changeColor } from './changes'
+import { changeColor, commodityHistory } from './changes'
 import type { Decision } from './decision'
 import { rowName } from './dots'
 import { wrapLines } from './line'
@@ -44,14 +45,30 @@ function changes({ columns, focus, fallsFirst, gap, bySex }: Comparison): Decisi
     const places = keys.has(INDIA)
     const groups = bySex ? ['Women', 'Men'] : ['']
     const labels = columns.map(key => get(bySex ? `women-${key}` : key).label.replace('Women, ', '').replace('-', '–'))
-    const digits = chart.format?.decimals
+    // Table 4.4 prints rounded shares alongside the underlying death counts.
+    // Keep the published shares for lookup, but subtract before rounding.
+    const shares = new Map<string, Map<string, number>>()
+    if (chart.slug === 'road-deaths-by-road-user' && chart.kind === 'dots') {
+      for (const s of chart.series) {
+        const counts = dataPoints({ ...s, where: { ...s.where, indicator: 'deaths' } }, 'category')
+        const total = counts.find(p => p.x === 'all')?.y
+        const groups = counts.filter(p => p.x !== 'all')
+        if (!total || groups.length !== keys.size || groups.reduce((n, p) => n + p.y!, 0) !== total) throw new Error(`${chart.slug}: check ${s.key} counts`)
+        const exact = new Map(groups.map(p => [p.x, 100 * p.y! / total]))
+        for (const key of keys) {
+          if (exact.get(key)?.toFixed(1) !== value(key, s.key)?.toFixed(1)) throw new Error(`${chart.slug}: check ${s.key} share for ${key}`)
+        }
+        shares.set(s.key, exact)
+      }
+    }
+    const digits = shares.size ? 2 : chart.format?.decimals
     const points = chart.format?.unit === '%'
     const measure = gap ? 'Gap' : 'Change'
     const rows = [...keys].map(key => {
       const pairs = groups.map(group => {
         const levels = columns.map(c => value(key, group ? `${group.toLowerCase()}-${c}` : c))
-        const a = levels.at(-2)
-        const b = levels.at(-1)
+        const a = shares.get(columns.at(-2)!)?.get(key) ?? levels.at(-2)
+        const b = shares.get(columns.at(-1)!)?.get(key) ?? levels.at(-1)
         const delta = a == null || b == null ? null : +(b - a).toFixed(digits)
         return { group, levels, delta }
       })
@@ -115,48 +132,6 @@ function changes({ columns, focus, fallsFirst, gap, bySex }: Comparison): Decisi
   }
 }
 
-/** Both year-on-year rates need to be read against zero, not just subtracted. */
-function industry(chart: Chart, width: Width) {
-  if (chart.kind !== 'bars' || !chart.order) throw new Error(`${chart.slug}: expected sectors`)
-  const { name, value } = observations(chart)
-  const rows = chart.order.map(key => ({ key, a: value(key, 'sep-2026')!, b: value(key, 'oct-2026')! }))
-  const narrow = width === 'narrow'
-  const w = WIDTH[width]
-  const step = narrow ? 76 : 56
-  const bottom = 36 + rows.length * step
-  const levels = rows.flatMap(r => [r.a, r.b])
-  const x = scaleLinear([Math.min(0, ...levels), Math.max(0, ...levels)], [narrow ? 58 : 296, w - (narrow ? 58 : 172)])
-  return frame(width, bottom + 18, chart.title, svg`<g font-size="${narrow ? 14 : 16}" fill="var(--ink)">
-    <circle cx="6" cy="12" r="5" stroke="var(--slate)" stroke-width="2" fill="var(--paper)"/>
-    <text x="18" y="17">Sep 2026 (final)</text>
-    <circle cx="${narrow ? 140 : 210}" cy="12" r="5" fill="var(--ink)"/>
-    <text x="${narrow ? 152 : 222}" y="17">Oct 2026 (quick estimate)</text>
-    ${!narrow && svg`<text x="${w - 2}" text-anchor="end" y="17">Change (percentage points)</text>`}
-    <text x="${x(0)}" text-anchor="middle" y="${bottom + 10}" fill="var(--slate)">0%</text>
-    <path d="M0 30H${w}" stroke="var(--rule)"/>
-    ${rows.map(({ key, a, b }, i) => {
-      const y = 36 + step * i + (narrow ? 49 : 28)
-      const label = narrow ? y - 31 : y + 5
-      const focus = key === 'Mining & Quarrying'
-      const change = fmt(b - a, { signed: true, decimals: 1 })
-      return svg`<g font-weight="${focus ? 600 : 400}">
-        <text y="${label}">${name(key)}</text>
-        <text x="${w - 2}" y="${label}" text-anchor="end">${change}${narrow ? ' percentage points' : ''}</text>
-        <path d="M${x(0)} ${y - 16}v32" stroke="var(--slate)"/>
-        <path d="M${x(a)} ${y}H${x(b)}" stroke="${focus ? 'var(--year3)' : 'var(--other)'}" stroke-width="3"/>
-        <circle cx="${x(a)}" cy="${y}" r="5" stroke="var(--slate)" stroke-width="2" fill="var(--paper)"/>
-        <circle cx="${x(b)}" cy="${y}" r="5" fill="var(--ink)"/>
-        ${[a, b].map(n => {
-          const before = n === Math.min(a, b)
-          const offset = before ? -10 : 10
-          // Keep the label for a small contraction clear of the zero line.
-          const tx = !before && n < 0 ? Math.max(x(n) + offset, x(0) + 6) : x(n) + offset
-          return svg`<text x="${tx}" y="${y + 5}" text-anchor="${before ? 'end' : 'start'}">${fmt(n, chart.format).replace('-', '−')}</text>`
-        })}
-      </g>`
-    })}</g>`)
-}
-
 /** The national shares are published separately, not the mean of the two sex-specific shares. */
 function causes(chart: Chart, width: Width) {
   if (chart.kind !== 'dots' || !chart.order) throw new Error(`${chart.slug}: expected cause groups`)
@@ -195,15 +170,83 @@ function causes(chart: Chart, width: Width) {
 }
 
 export const paired: Record<string, Decision> = {
+  '029': {
+    question: 'Which prices rose fastest in November, and how much weight did they carry?',
+    decision: 'Rank by the November rate. Pair the two readings with the fixed weight so that the fastest rise cannot be mistaken for the largest contribution.',
+    lookup: 'Transport rose 5.98% in November and carried 8.80% of the basket.',
+    title: 'Prices rose fastest for restaurants and accommodation in November',
+    subtitle: 'Year-on-year inflation by spending division. The dashed line marks November’s overall rate.',
+    unit: '% change · % of basket',
+    plot(chart, width) {
+      const { get, name, value } = observations(chart)
+      const narrow = width === 'narrow', w = WIDTH[width]
+      const rows = get('2026-11').points.toSorted((a, b) => b.y! - a.y!)
+      const x = scaleLinear([0, 11], narrow ? [2, 170] : [322, 617])
+      const col = (j: number) => w - 2 - (2 - j) * (narrow ? 58 : 94)
+      const step = narrow ? 51 : 37, end = 42 + rows.length * step
+      const headers = ['Oct', 'Nov', 'Weight'].map((label, j) => svg`<text x="${col(j)}" y="23" text-anchor="end">${label}</text>`)
+      return frame(width, end, chart.title, svg`<g fill="var(--ink)" font-size="${narrow ? 14 : 16}">
+        <g font-weight="600">${!narrow && svg`<text y="23">Spending division</text>`}
+          <text x="${x(0)}" y="23">0%</text><text x="${x(6.17)}" y="23" text-anchor="middle">6.17%</text>
+          <text x="${x(11)}" y="23" text-anchor="end">11%</text>${headers}
+          <rect x="${col(0) - 39}" y="14" width="8" height="8" fill="var(--slate)"/>
+          <circle cx="${col(1) - 36}" cy="18" r="5" fill="var(--paper)" stroke="var(--s1)" stroke-width="2"/></g>
+        ${rows.map((p, i) => {
+          const oct = value(p.x, '2026-10')!, nov = p.y!, y = 39 + i * step
+          return svg`<g transform="translate(0 ${y})"><path d="M0 -4H${w}" stroke="var(--grid)"/>
+            <text y="${narrow ? 12 : 19}">${name(p.x)}</text>
+            <g transform="translate(0 ${narrow ? 31 : 14})">
+              <path d="M${x(0)} 0H${x(11)}" stroke="var(--grid)"/>
+              <path d="M${x(6.17)} -10v20" stroke="var(--slate)" stroke-dasharray="3 2"/>
+              <path d="M${x(oct)} 0H${x(nov)}" stroke="var(--slate)" stroke-width="2"/>
+              <rect x="${x(oct) - 4}" y="-4" width="8" height="8" fill="var(--slate)"/>
+              <circle cx="${x(nov)}" r="5" fill="none" stroke="var(--s1)" stroke-width="2"/>
+              ${[oct, nov, Number(p.row.weight_combined)].map((v, j) => svg`<text x="${col(j)}" y="5" text-anchor="end" font-weight="${j === 1 ? 600 : 400}">${v.toFixed(2)}</text>`)}
+            </g></g>`
+        })}</g>`)
+    },
+  },
+  '051': {
+    question: 'Which system handled the most payments and which moved the most money?',
+    decision: 'Rank each measure separately. Six annual columns keep the IMPS reversal visible even though UPI dwarfs the other counts on a common axis.',
+    lookup: 'IMPS payments peaked at 6.01 billion in 2023–24 and fell to 4.94 billion in 2025–26.',
+    title: 'UPI handled the most payments, but RTGS moved seven times as much money',
+    subtitle: 'Six domestic payment systems, ranked by their 2025–26 totals. Values at current prices.',
+    note: '',
+    plot(chart, width) {
+      const { keys, name, value } = observations(chart)
+      const narrow = width === 'narrow', w = WIDTH[width]
+      const step = narrow ? 48 : 34, h = 70 + keys.size * step
+      const panels = ['volume', 'value'].map((measure, i) => {
+        const years = chart.kind === 'bars' ? chart.series.filter(s => s.key.startsWith(measure)) : []
+        const rows = [...keys].map(key => ({ key, values: years.map(s => value(key, s.key)! / (i ? 1e5 : 1e4)) }))
+          .sort((a, b) => b.values.at(-1)! - a.values.at(-1)!)
+        const cell = narrow ? w / 6 : 118
+        const col = (j: number) => w - 3 - (5 - j) * cell
+        const max = Math.max(...rows.flatMap(r => r.values))
+        const ink = i ? 'var(--s5)' : 'var(--s1)'
+        return svg`<g transform="translate(0 ${i * h})">
+          <g font-weight="600"><text y="18"${attr('data-alt', i ? 'Value (₹ lakh crore)' : 'Payments (crore)')}>${i ? 'Value (₹ trillion)' : 'Payments (billion)'}</text>
+          ${years.map((s, j) => svg`<text x="${col(j)}" y="45" text-anchor="end">${s.label.slice(narrow ? 2 : 0).replace('-', '–')}</text>`)}</g>
+          ${rows.map((r, k) => svg`<g transform="translate(0 ${56 + k * step})">
+            <path d="M0 0H${w}" stroke="var(--grid)"/><text y="${narrow ? 16 : 22}" font-weight="${k === 0 ? 700 : 500}">${name(r.key)}</text>
+            ${r.values.map((v, j) => svg`<g transform="translate(${col(j)} ${narrow ? 35 : 22})">
+              <rect x="${5 - cell}" y="-15" width="${(cell - 5) * v / max}" height="20" fill="${ink}" opacity="0.22"/>
+              <text text-anchor="end" font-weight="${j === 5 ? 700 : 400}"${attr('data-alt', i ? undefined : (v * 100).toFixed(1))}>${v.toFixed(v >= 100 ? 1 : 2)}</text></g>`)}</g>`)}</g>`
+      })
+      return frame(width, 2 * h, chart.title, svg`<g fill="var(--ink)" font-size="${narrow ? 14 : 16}">${panels}</g>`)
+    },
+  },
   '008': {
-    question: 'How did the fall in Gujarat’s fertility rate compare with India’s?',
-    decision: 'Signed bars put the falls on one baseline. Sorting dots by the latest rate hides Gujarat in the middle, but the dots still show distance from replacement level.',
+    question: 'How widespread was the decline in estimated fertility between 2019 and 2024?',
+    decision: 'All 22 changes are negative. Keep the two rates and signed bars but name the final-year reversals. The rounded estimates cannot establish which decline was significantly larger.',
     lookup: 'Assam fell from 2.2 to 1.9 children per woman, a drop of 0.3.',
-    title: 'Estimated fertility fell by 0.4 children per woman in Gujarat and 0.2 in India',
-    subtitle: 'Children a woman would have at 2019 and 2024 birth rates in 22 larger states and UTs.',
-    note: 'The SRS survey rounds estimates to one decimal place, so small changes may not show.',
+    title: 'Fertility estimates were lower in 2024 than in 2019 in all 22 states and UTs shown',
+    subtitle: 'Children per woman at each year’s birth rates, rounded to one decimal place.',
+    note: 'Two estimates rose from 2023 to 2024: Bihar from 2.8 to 2.9 and Jharkhand from 2.1 to 2.2.',
+    period: '2019 and 2024',
     alternative: 'Rates',
-    plot: changes({ columns: ['2019', '2024'], focus: ['gujarat'], fallsFirst: true }),
+    plot: changes({ columns: ['2019', '2024'], focus: ['bihar', 'jharkhand'], fallsFirst: true }),
   },
   '014': {
     question: 'How much did the estimated sex ratio at birth rise in Gujarat and Uttarakhand?',
@@ -215,48 +258,53 @@ export const paired: Record<string, Decision> = {
     alternative: 'Ratios',
     plot: changes({ columns: ['2018-20', '2022-24'], focus: ['gujarat', 'uttarakhand'] }),
   },
-  '041': {
-    question: 'Did the smaller fall in mining output in October mean growth had turned positive?',
-    decision: 'Paired dots show both rates relative to zero. A bar for the 5.6-point improvement alone could suggest output grew.',
-    lookup: 'Electricity and gas growth rose from 11.3% to 21.0%, up 9.7 percentage points.',
-    title: 'The annual fall in mining output eased from 6.2% to 0.6%',
-    subtitle: 'Year-on-year growth in India’s Index of Industrial Production, September and October 2026, base 2022–23.',
-    note: '',
-    plot: industry,
-  },
   '059': {
-    question: 'How large were the leading import bills in each year?',
-    decision: 'Keep the ranked dots and label both years for the top three groups. Growth rates alone hide the differences in spending.',
-    lookup: 'Electronic goods rose from US$54.3 billion to US$116.2 billion.',
-    focus: ['Petroleum, Crude & products', 'Electronic goods', 'Gold'],
+    question: 'Which import bill grew every year and which peaked in 2022–23?',
+    decision: 'Compare the top three separately on the same scale as exports. Match the dashed petroleum and solid electronics lines across charts. Adding gold to electronics hides both paths. Keep all ten groups in the annual ranking.',
+    title: 'India’s electronics imports rose every year as oil fell from its 2022–23 peak',
+    subtitle: 'India’s ten largest goods imports in 2025–26, US$ billion.',
+    note: 'Petroleum includes crude oil. The ranking excludes “Other Commodities”. Changes use unrounded customs values.',
+    lookup: 'Coal and coke peaked at US$49.7 billion in 2022–23.',
+    alternative: '2020–21 vs 2025–26',
+    plot: (chart, width, social) => commodityHistory(chart).plot(width, social),
   },
   '080': {
     question: 'How much did rural food shares change between the two surveys?',
-    decision: 'Count absolute changes under two percentage points, excluding the India row. Bihar and Kerala illustrate small changes in opposite directions despite their large gap in levels.',
+    decision: 'Count absolute changes under two points, excluding India. Emphasise the five larger increases and Tripura’s 2.30-point fall. Haryana at +1.96 is inside the cutoff.',
     lookup: 'India’s share rose from 46.38% to 47.04%, up 0.66 percentage points.',
     title: 'Rural food shares changed by less than 2 percentage points in 30 of 36 states and UTs',
     subtitle: 'Food’s estimated share of monthly spending per person in 2022–23 and 2023–24.',
-    note: 'Spending excludes the value of free welfare items. Small differences may reflect sampling error. State margins are not shown.',
+    note: 'Bold state and UT rows changed by at least two points in either direction. This cutoff describes size, not statistical significance. Spending excludes the imputed value of free welfare items.',
     alternative: 'Shares',
-    plot: changes({ columns: ['2022-23', '2023-24'], focus: ['bihar', 'kerala'] }),
+    plot: changes({ columns: ['2022-23', '2023-24'], focus: ['puducherry', 'jammu-kashmir', 'rajasthan', 'meghalaya', 'tamil-nadu', 'tripura'] }),
   },
   '086': {
     question: 'How did the gender gap in account ownership compare with India’s?',
-    decision: 'Compare two large states with the national gap on one baseline. Equal rounded estimates need not mean equal ownership.',
+    decision: 'Compare Gujarat and Maharashtra with India, not a maximum: Sikkim’s gap was 9.8 points. Both surveys include joint accounts, but MIS §2.28 specifies use of GSMA services in the prior year and CAMS §1.10 defines mobile payment services more broadly.',
     lookup: 'In Puducherry both estimates were 98.6%, a reported gap of zero.',
-    title: 'Men led women in account ownership by about 8 percentage points in Gujarat and Maharashtra',
+    title: 'The account ownership gap was about 8 points in Gujarat and Maharashtra, against 3.4 across India',
     subtitle: 'Estimated share of adults aged 18 and over with an account at a bank, another financial institution or a mobile money provider, 2022–23.',
-    note: 'Includes joint accounts. The gap is men’s share minus women’s. Samples in small states and UTs are limited.',
+    note: 'The gap is men’s share minus women’s in percentage points. Ownership includes joint accounts and does not measure use. Small state and UT samples limit precision.',
     alternative: 'Ownership',
     plot: changes({ columns: ['person', 'female', 'male'], focus: ['gujarat', 'maharashtra'], gap: true }),
   },
+  '107': {
+    question: 'How large was the estimated gap in life expectancy at birth in each place?',
+    decision: 'The differences run from 70.0 − 69.1 = 0.9 years in Bihar to 78.4 − 71.3 = 7.1 in Himachal Pradesh. Sort by that gap, print both levels and the published total, and keep the dots for comparing levels.',
+    lookup: 'Kerala’s estimates for women (78.7) and men (72.5) both exceeded Himachal Pradesh’s, despite the smaller gap.',
+    title: 'Women’s estimated life expectancy was higher in all 22 states and UTs with life tables',
+    subtitle: 'Life expectancy at birth in years, 2020–24. The gap is the estimate for women minus that for men.',
+    note: 'The other 14 states and UTs lack separate estimates. Small gaps may reflect sampling error. State margins are not shown.',
+    alternative: 'Paired dots',
+    plot: changes({ columns: ['total', 'male', 'female'], focus: ['himachal-pradesh', 'bihar'], gap: true }),
+  },
   '108': {
     question: 'What share of deaths did non-communicable diseases account for overall and for each sex?',
-    decision: 'Two columns on one scale show the published overall shares alongside women’s and men’s. The two dot panels omit the total, and a trend line would obscure the overlap.',
+    decision: 'Keep the common scale and the published total: 91,025 of 151,472 coded deaths, or 60.1%. A trend line would obscure that the two pools share two years.',
     lookup: 'Injuries made up 12.6% of men’s deaths and 7.5% of women’s in 2022–24.',
-    title: 'Non-communicable diseases accounted for an estimated 60% of deaths in India in 2022–24',
+    title: 'Non-communicable diseases accounted for 60% of coded deaths in India’s 2022–24 sample',
     subtitle: 'Share of deaths by cause among women, men and both sexes combined.',
-    note: 'Both survey periods include deaths in 2022 and 2023.',
+    unit: '% of coded deaths',
     plot: causes,
   },
   '115': {
@@ -281,11 +329,11 @@ export const paired: Record<string, Decision> = {
   },
   '195': {
     question: 'Which road users accounted for a larger share of deaths in 2024 than in 2023?',
-    decision: 'Change bars distinguish small declines from unchanged shares. The paired dots show how large each group is, but the two years often overlap.',
-    lookup: 'Pedestrians’ share rose from 20.4% to 20.6%, up 0.2 percentage points.',
+    decision: 'Subtract 77,539/172,890 from 81,780/177,175 for a 1.31-point increase. Rounded shares alone obscure the small decline for cars and light vehicles.',
+    lookup: 'Pedestrians’ share rose from 20.4% to 20.6%, up 0.24 percentage points from counts.',
     title: 'Two-wheeler users’ share of road deaths rose from 44.8% to 46.2%',
     subtitle: 'Police-recorded deaths within 30 days of a crash in India, by road user killed, 2023 and 2024.',
-    note: 'Changes are in percentage points. The ministry used West Bengal’s 2023 breakdown to divide its 2024 total among road users.',
+    note: 'Changes use death counts, not the rounded shares shown. MoRTH used West Bengal’s 2023 breakdown to divide its 2024 total among road users.',
     alternative: 'Shares',
     plot: changes({ columns: ['2023', '2024'], focus: ['two-wheelers'] }),
   },

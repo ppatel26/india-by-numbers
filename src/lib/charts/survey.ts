@@ -18,6 +18,18 @@ const warnings: Record<string, { reason: string; places: string[] }> = {
   'school-spending-by-state': {
     reason: 'Relative standard error above 25%', places: ['arunachal-pradesh', 'chandigarh', 'dnh-dd', 'ladakh', 'lakshadweep', 'puducherry'],
   },
+  'government-school-share-by-state': {
+    reason: 'No rural sample', places: ['chandigarh'],
+  },
+}
+
+// CMS 2025, section 1.7. The school-share plot marks Chandigarh directly.
+const design = 'MoSPI did not design this survey for state estimates.'
+const coverage = `${design} Chandigarh had no rural sample.`
+export const surveyLeads: Record<string, string> = {
+  'school-spending-by-state': coverage,
+  'government-school-share-by-state': design,
+  'private-coaching-by-state': coverage,
 }
 
 export const rse = (pt: Point) => pt.row.rse_percent || pt.row.rse
@@ -67,8 +79,9 @@ export function surveyGuide(chart: Chart) {
   } else if (chart.kind === 'states' && chart.data.interval) {
     note = chart.note ?? 'Whiskers show 95% confidence intervals.'
     tableNote = 'Overlapping 95% confidence intervals can make rankings uncertain.'
-  } else if (['school-spending-by-state', 'government-school-share-by-state', 'private-coaching-by-state'].includes(chart.slug)) {
-    note = 'MoSPI did not design this survey for state estimates.'
+  } else if (surveyLeads[chart.slug]) {
+    note = surveyLeads[chart.slug]!
+    if (chart.slug === 'government-school-share-by-state') tableNote = coverage
   } else if (chart.slug === 'infant-mortality-by-state' || chart.slug === 'birth-death-rates-by-state') {
     note = 'Manipur’s estimates rest on just 130 SRS sample units.'
   } else if (chart.slug === 'facility-births-by-state') {

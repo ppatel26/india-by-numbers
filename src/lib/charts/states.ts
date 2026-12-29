@@ -14,13 +14,15 @@ const href = (p: Place) => `/states/${p.slug}/`
 // These findings open on the map. Keep the same emphasis in the ranked view,
 // without changing the colour scale or the selected-state outline.
 const mapFocus: Record<string, readonly string[]> = {
+  'population-growth-by-state': ['nagaland'],
   'claude-use-by-state': ['maharashtra', 'karnataka', 'tamil-nadu', 'delhi'],
   'clean-cooking-fuel-by-state': ['jharkhand'],
-  'women-in-panchayats-by-state': ['assam', 'uttar-pradesh'],
   'human-trafficking-by-state': ['telangana', 'maharashtra'],
   'missing-children-traced-by-state': ['odisha', 'punjab'],
   'overnight-trip-households-by-state': ['rajasthan', 'tamil-nadu'],
 }
+
+const census2011 = (chart: Of<'states'>) => ['population-growth-by-state', 'urban-share-by-state'].includes(chart.slug)
 
 /** "1.20 points above India (6.09%)" */
 function gapText(chart: Of<'states'>, data: StateData, y: number): string {
@@ -35,7 +37,10 @@ function gapText(chart: Of<'states'>, data: StateData, y: number): string {
 
 export function stateTip(chart: Of<'states'>, data: StateData, p: Place): string {
   const pt = data.values.find((v) => v.place.slug === p.slug)?.pt
-  if (!pt || pt.y === null) return `${p.name}: No data${chart.missing?.[p.slug] ? `. ${chart.missing[p.slug]}` : ''}`
+  if (!pt || pt.y === null) {
+    if (census2011(chart) && chart.missing?.[p.slug]) return `${p.name}: ${chart.missing[p.slug]}`
+    return `${p.name}: No data${chart.missing?.[p.slug] ? `. ${chart.missing[p.slug]}` : ''}`
+  }
   const ci = pt.interval ? `95% interval ${fmt(pt.interval[0], chart.format)} to ${fmt(pt.interval[1], chart.format)}` : ''
   const precision = rse(pt) ? `Relative standard error: ${rse(pt)}%` : flagged(chart, pt) && !pt.row.estimate_basis ? warningKey(chart) : ''
   const value = fmt(pt.y, { ...chart.format, decimals: undefined, scale: 'none' }, pt.raw)
@@ -63,8 +68,9 @@ export function renderRanked(chart: Of<'states'>, width: Width): Markup {
   const m = { top: key ? 52 : 30, right: intervals ? 108 : Math.max(56, longest * 7.4 + 10), bottom: 8, left: nameColumn(names, narrow) }
   // The no-data line wraps at the plot width.
   const perLine = Math.floor((W - 8) / 7)
-  const missLines: string[] = []
-  for (const word of missing.length ? `No data: ${missing.join(', ')}.`.split(' ') : []) {
+  const missLines = census2011(chart) ? data.values.flatMap(({ place, pt }) =>
+    pt?.y == null ? [`${place.name}: ${chart.missing?.[place.slug]}`] : []) : []
+  for (const word of missing.length && !census2011(chart) ? `No data: ${missing.join(', ')}.`.split(' ') : []) {
     const last = missLines.at(-1)
     if (last !== undefined && last.length + word.length + 1 <= perLine) missLines[missLines.length - 1] = `${last} ${word}`
     else missLines.push(word)
@@ -169,7 +175,8 @@ export function bins(chart: Of<'states'>, data: StateData): Bin[] {
   const edges = chart.bins ? [...chart.bins] : auto(6)
   // Spread the bins over the whole ramp (lightest to darkest), so neighbouring bins read apart.
   const n = edges.length + 1
-  const ramp = Array.from({ length: Math.min(n, seq.length) }, (_, i) => seq[n === 1 ? seq.length - 1 : Math.round((i * (seq.length - 1)) / (Math.min(n, seq.length) - 1))]!)
+  const ramp: Token[] = Array.from({ length: Math.min(n, seq.length) }, (_, i) => seq[n === 1 ? seq.length - 1 : Math.round((i * (seq.length - 1)) / (Math.min(n, seq.length) - 1))]!)
+  if (chart.slug === 'population-growth-by-state' && edges[0] === 0) ramp[0] = 'div-6'
   // Bin edges are round numbers: print them as such (30,000, not 30,000.00).
   const v = (n: number) => fmt(n, { ...f, decimals: decimalsOf(String(n)) })
   return [...edges, Infinity]
@@ -205,9 +212,10 @@ const units: Record<string, string> = { k: 'thousand', L: 'lakh', M: 'million', 
 
 /** Keep units in the key. A map whose values stay under 10,000 shows them as published;
  * a map that reaches 10,000 shows every tile in short form (8.06k, 1.03M), so tiles never mix styles;
- * on a phone, values longer than four characters keep two significant digits. */
+ * on a phone, round four-digit values to whole units instead of switching just some to thousands. */
 function tileValue(value: number | null, narrow: boolean, compact: boolean) {
   if (value === null) return { text: '–' }
+  if (!compact && narrow && value >= 1000) return { text: value.toFixed(0) }
   if (!compact && String(value).replace('.', '').length <= (narrow ? 4 : 7)) return { text: String(value) }
   const v = compactNumber(value)
   // A phone tile fits four characters: 1.53M reads 1.5M, 4.99Cr reads 5Cr.
@@ -241,6 +249,7 @@ export function renderTiles(chart: Of<'states'>, width: Width): Markup {
     const ink = token ? textOn(token) : 'var(--ink)'
     const fill = token ? colorVar(token) : has ? 'var(--grid)' : `url(#${noData})`
     const highlighted = has && focus?.includes(place.slug)
+    const territory = place.type === 'ut' && !(census2011(chart) && ['JK', 'LA'].includes(place.code))
     const mark = has && flagged(chart, pt) ? '*' : ''
     const v = tileValue(has ? pt.y! * (chart.format?.multiply ?? 1) : null, narrow, compact)
     // A rounded tile must not appear to belong to the next colour band.
@@ -263,7 +272,7 @@ export function renderTiles(chart: Of<'states'>, width: Width): Markup {
       ? svg`<circle cx="${x + tileW / 2}" cy="${y + (narrow ? 34 : 51)}" r="${radius(pt.y!)}" fill="var(--s1)"/>` : null
     return svg`<a href="${href(place)}" class="tile" data-geo="${place.slug}" ${tipAttr(() => stateTip(chart, data, place))}>
 <rect x="${x}" y="${y}" width="${tileW}" height="${size}" rx="2" fill="${fill}"/>
-${place.type === 'ut' ? svg`<path d="M${x + tileW - 10} ${y}h10v10z" fill="var(--paper)"/>` : null}${name}${symbol}${highlighted && svg`<path d="M${x + 3} ${y + size - 2}h${tileW - 6}" stroke="${ink}" stroke-width="2"/>`}
+${territory ? svg`<path d="M${x + tileW - 10} ${y}h10v10z" fill="var(--paper)"/>` : null}${name}${symbol}${highlighted && svg`<path d="M${x + 3} ${y + size - 2}h${tileW - 6}" stroke="${ink}" stroke-width="2"/>`}
 <text x="${x + tileW / 2}" y="${y + size - (narrow ? 5 : 8)}" text-anchor="middle" font-size="14" fill="${ink}"${attr('font-weight', highlighted ? 600 : null)}${attr('data-alt', v.alt)}>${v.text}</text></a>`
   })
   const mapW = GRID.cols * (tileW + gap)
@@ -272,7 +281,7 @@ ${place.type === 'ut' ? svg`<path d="M${x + tileW - 10} ${y}h10v10z" fill="var(-
   const lx = narrow ? 0 : mapW + 40
   const ly = narrow ? mapH + 16 : 8
   const anyMissing = data.values.some((v) => !v.pt || v.pt.y === null)
-  const items = [...b.map((x) => ({ fill: colorVar(x.token), label: x.label })), ...(anyMissing ? [{ fill: `url(#${noData})`, label: 'No data' }] : [])]
+  const items = [...b.map((x) => ({ fill: colorVar(x.token), label: x.label })), ...(anyMissing ? [{ fill: `url(#${noData})`, label: census2011(chart) ? 'Included in another state' : 'No data' }] : [])]
   const key = warningKey(chart)
   const headings = [head.sub, chart.total ? 'Circle area shows the total' : '',
     // Non-breaking spaces keep each pair whole: a line breaks only after a "·", which it then drops.

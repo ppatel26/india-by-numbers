@@ -73,7 +73,7 @@ const PUBLISHERS: readonly Publisher[] = [
     dataSets: [
       { name: 'Consumer Price Index', detail: 'Base 2012=100 to Dec 2025, base 2024=100 from Jan 2026', rhythm: 'Monthly, on the 12th', match: /Consumer Price Index|CPI/ },
       { name: 'National Accounts', detail: 'GDP, GVA and state income', rhythm: 'Quarterly, with annual revisions', match: /National Accounts|GDP|state accounts/ },
-      { name: 'Index of Industrial Production', detail: 'Base 2011-12 and base 2022-23', rhythm: 'Monthly, on the 28th', match: /Industrial Production/ },
+      { name: 'Index of Industrial Production', detail: 'Bases 2004-05, 2011-12 and 2022-23', rhythm: 'Monthly, on the 28th', match: /Industrial Production/ },
       { name: 'Periodic Labour Force Survey', detail: 'Monthly and quarterly bulletins, annual report', rhythm: 'Monthly, quarterly and yearly', match: /PLFS/ },
       { name: 'Time Use Survey', detail: 'Reports for 2019 and 2024', rhythm: 'Two rounds so far, 2019 and 2024', match: /Time Use/ },
       { name: 'Women and Men in India', detail: 'Election tables, from ECI data', rhythm: 'Yearly', match: /Women and Men in India/ },
@@ -178,10 +178,9 @@ const PUBLISHERS: readonly Publisher[] = [
     short: 'PIB',
     logos: ['pib'],
     full: 'Press Information Bureau, Government of India',
-    topics: ['economy', 'health', 'elections', 'defence', 'ai-in-india'],
+    topics: ['health', 'elections', 'defence', 'ai-in-india'],
     dataSets: [
       { name: 'IndiaAI Mission and data centres', detail: 'Allocations, project approvals, model support and installed power', rhythm: 'Parliamentary replies', match: /IndiaAI Mission|Installed data centre/ },
-      { name: 'Industrial production, quick estimate', detail: 'For MoSPI', rhythm: 'Monthly', match: /IIP/ },
       { name: 'State election turnout', detail: 'For ECI', rhythm: 'After each phase of polling', match: /poll|turnout/i },
       { name: 'NFHS-5 anaemia by state', detail: 'A Lok Sabha reply of 17 Dec 2021', rhythm: 'One release', match: /NFHS-5/ },
       { name: 'Ministry of Defence releases', detail: 'Defence exports by year and by public and private sector, and the split of the 2026-27 defence budget', rhythm: 'Exports each April. Budget backgrounder each February', match: /[Dd]efence/ },

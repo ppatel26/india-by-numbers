@@ -140,9 +140,10 @@ const ROUNDS = [
 
 /** Both breaks on the spending and food lines. */
 const ROUND_BREAKS: readonly Breakpoint[] = [
-  { x: '2009-10', label: 'Modified recall period' },
-  { x: '2022-23', label: 'HCES method', before: 'NSS rounds' },
+  { x: '2009-10', before: 'Mixed recall', label: 'New recall' },
+  { x: '2022-23', before: 'NSS', label: 'HCES' },
 ]
+const ROUND_NOTE = 'The survey used mixed recall through 2004–05 and modified mixed recall from 2009–10. HCES introduced three visits in 2022–23. Spending excludes the imputed value of free welfare items.'
 
 const SECTORS = [
   ['rural', 'Rural', 's4'],
@@ -272,7 +273,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Even after adjusting for inflation, spending per person rose in both rural and urban India from 2022-23 to 2023-24. These two surveys used the same method.',
+          text: 'The state figures use prices at the time of each survey. For India as a whole, the survey also reports spending at 2011-12 prices so that a rise in prices does not count as a rise in consumption.',
         },
         {
           chart: {
@@ -283,7 +284,7 @@ const topic: Topic = {
             subtitle: 'Monthly spending per person in rural and urban India, adjusted to 2011–12 prices.',
             punches: { office: 'MoSPI', unit: '₹ at 2011-12 prices', period: '2023-24' },
             status: ['Survey estimate', 'Method break'],
-            note: 'Surveys were irregular. The recall period changed in 2009-10 and the survey design in 2022-23.',
+            note: ROUND_NOTE,
             sources: [hces2023_24],
             format: { unit: '₹', decimals: 0 },
             y: { min: 0 },
@@ -295,7 +296,7 @@ const topic: Topic = {
               'At current prices, rural MPCE was ₹1,430 in 2011-12 and ₹4,122 in 2023-24. Urban MPCE was ₹2,630 and ₹6,996.',
               HCES_BREAK_KNOW,
               'The 1999-00 and 2004-05 rounds use the mixed recall period (MRP). From 2009-10, MoSPI uses the modified mixed recall period (MMRP).',
-              'All values are without imputation for free items.',
+              'The estimates exclude the imputed value of free welfare items.',
             ],
             processing: [
               'Read Table 3.3 of NSS Report No. 592: India, rural and urban, current prices and 2011-12 prices.',
@@ -309,7 +310,7 @@ const topic: Topic = {
     },
     {
       title: 'What share of spending goes on food?',
-      lede: 'Food took more than half of rural spending in each survey from 1999-00 to 2011-12. It took just under half in 2022-23 and 2023-24, when the survey used a new method.',
+      lede: 'In 2023-24, food took a larger share of a smaller budget in rural India. It accounted for 47.04% of monthly spending of ₹4,122 per person in villages and 39.68% of ₹6,996 in towns.',
       blocks: [
         {
           chart: {
@@ -320,8 +321,7 @@ const topic: Topic = {
             subtitle: 'Food as a share of monthly per capita consumption expenditure, rural and urban, India.',
             punches: { office: 'MoSPI', unit: '% of MPCE', period: '2023-24' },
             status: ['Survey estimate', 'Method break'],
-            note: 'Lines break where the survey method changed: in 2009-10 (recall period) and in 2022-23 (HCES).',
-            tableCopy: { note: 'The survey method changed in 2009-10 (recall period) and 2022-23 (HCES).' },
+            note: ROUND_NOTE,
             sources: [hces2023_24, hcesApi(4)],
             format: { unit: '%', decimals: 2 },
             y: { min: 0, max: 70, step: 10 },
@@ -330,8 +330,8 @@ const topic: Topic = {
             series: roundSeries(ITEM_SHARES, { geography: 'india', item_group: 'food: total' }),
             know: [
               'Food covers cereals, pulses, milk, sugar and salt, edible oil, egg, fish and meat, vegetables, fruit, spices, beverages and processed food.',
-                            HCES_BREAK_KNOW,
-              'Values are without imputation for free items.',
+              HCES_BREAK_KNOW,
+              'The estimates exclude the imputed value of free welfare items.',
             ],
             processing: [
               'Read Tables 3.11R and 3.11U of NSS Report No. 592, row "food: total".',
@@ -342,7 +342,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In 2023-24, beverages and processed food were the largest item in rural budgets. Outside food, transport took the largest share.',
+          text: 'The largest rural food category includes beverages, processed food and purchased meals. Outside food, transport took the largest share.',
         },
         {
           chart: {
@@ -353,8 +353,7 @@ const topic: Topic = {
             subtitle: 'Share of monthly per capita consumption expenditure in villages, by item group, food and non-food.',
             punches: { office: 'MoSPI', unit: '% of MPCE', period: '2023-24' },
             status: ['Survey estimate'],
-            note: 'Rural households, values without imputation. Small groups have no label inside their tile, and the table lists every group.',
-            tableCopy: { note: 'Rural households, values without imputation.' },
+            note: 'Beverages and processed food include purchased meals. The paan and tobacco group includes intoxicants. Spending excludes the imputed value of free welfare items.',
             sources: [hces2023_24],
             format: { unit: '%', decimals: 2 },
             by: 'item_group',
@@ -412,7 +411,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The gap between Bihar and Kerala narrowed. From 2022-23 to 2023-24, the estimated rural food share fell in Bihar and rose in Kerala.',
+          text: 'A large gap between states need not mean much changed within them. Between the two surveys, the rural food share rose by at least two percentage points in five states and UTs. Only Tripura recorded a fall that large.',
         },
         {
           chart: {
@@ -588,7 +587,7 @@ const topic: Topic = {
     },
     {
       title: 'How does internet use differ between women and men?',
-      lede: 'In the 2022-23 survey, women aged 15 and over were less likely than men of the same age range to report recent internet use in every state and UT.',
+      lede: 'In 2022-23, an estimated 49.3% of women aged 15 and over and 65.5% of men the same age reported using the internet in the previous three months.',
       blocks: [
         {
           chart: {
@@ -630,7 +629,7 @@ const topic: Topic = {
             slug: 'digital-skills',
             checked: CHECKED,
             title: 'Digital skills of young people in India, women and men, 2022-23',
-            subtitle: 'Share of people aged 15 to 24 who did each task in the last 3 months, India.',
+            subtitle: 'Digital activities in the past three months and self-reported email ability among people aged 15 to 24 in India.',
             punches: { office: 'MoSPI', unit: '% aged 15-24', period: '2022-23' },
             status: ['Survey estimate'],
             note: 'Email is a skill the person says they have. The other tasks were done in the last 3 months.',
@@ -697,7 +696,7 @@ const topic: Topic = {
     },
     {
       title: 'How common is household debt, and how much do borrowers owe?',
-      lede: 'In Telangana, 67.2% of rural households owed money on 30 June 2018, more than twice the urban share of 30.2%.',
+      lede: 'The debt survey covers all households, not just farm households. In ten of the 34 states and UTs with estimates for both areas, a larger share of urban than rural households owed money.',
       blocks: [
         {
           chart: {
@@ -742,7 +741,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Across India, debt was less common in towns, but urban borrowers owed more. Among households in debt, the average was {{₹536861 plain 0}} in towns and {{₹170533 plain 0}} in villages.',
+          text: 'Urban households were less likely to owe money, but those that did owed more. Including debt-free households brings the urban and rural averages closer together.',
         },
         {
           chart: {
@@ -835,7 +834,7 @@ const topic: Topic = {
             subtitle: 'Share of outstanding cash debt in each band of annual interest on 30 June 2018, by type of lender, rural and urban.',
             punches: { office: 'MoSPI', unit: '% of debt', period: '30 Jun 2018' },
             status: ['Survey estimate'],
-            note: 'The shares for each lender type in each sector add up to 100%. The rate is the annual rate of interest on the loan.',
+            note: 'Each lender type has separate rural and urban totals. NSO does not say which band includes a rate of exactly 20% or 25%. A share of 0.0% means a negligible amount.',
             sources: [aidis2019, aidisPress],
             format: { unit: '%', decimals: 1 },
             by: 'interest_rate_band',

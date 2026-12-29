@@ -176,6 +176,8 @@ def wdi_rows(raw, code, unit, licence, proj_from=None, status="", keep=PANEL, em
         row_status = status
         if proj_from and int(r["date"]) >= proj_from:
             row_status = "projection"
+        if code == "IP.JRN.ARTC.SC" and int(r["date"]) < 2003:
+            row_status = "earlier NSF editions"
         country = "india" if iso3 == "IND" else r["country"]["value"]
         rows.append([country, iso3, r["date"], value, unit, code, row_status, release])
     rows.sort(key=lambda r: (PANEL.index(r[1]), r[2]))

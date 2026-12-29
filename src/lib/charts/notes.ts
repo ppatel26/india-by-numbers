@@ -210,7 +210,7 @@ function callout(c: Callout, chart: WithNotes, box: NoteBox, taken: Box[]): Mark
   const lx = best.x < px ? best.r.r - 2 : best.r.l + 2
   const ly = best.y < py ? best.r.b : best.r.t
   const far = (gapX > 12 || gapY > 16) && !(crowded && taken.some((b) => b !== best.r && crosses([px, py, lx, ly], b)))
-  const ring = box.hollow === s.color
+  const ring = box.hollow === s.color || (chart.provisionalPeriod && p.row.period === chart.provisionalPeriod)
   return svg`${far ? svg`<path d="M${px} ${py}L${lx} ${ly}" stroke="var(--slate)" fill="none"/>` : null}<circle cx="${px}" cy="${py}" r="3.5" fill="${ring ? 'var(--paper)' : colorVar(s.color)}" stroke="${ring ? colorVar(s.color) : 'var(--paper)'}" stroke-width="1.5"/>
 <text x="${best.x}" y="${best.y}" font-size="14" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3">${best.lines.map((l, i) => svg`<tspan x="${best.x}" dy="${i === 0 ? 0 : 14}"${attr('data-alt', altLines(best.lines)?.[i])}>${l}</tspan>`)}</text>`
 }

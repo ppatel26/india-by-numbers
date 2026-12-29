@@ -42,7 +42,7 @@ function patents(narrow: boolean): Offsets {
   }
 }
 
-function scatter(chart: Chart, width: 'wide' | 'narrow'): Markup {
+function scatter(chart: Chart, width: 'wide' | 'narrow', social = false): Markup {
   if (chart.kind !== 'scatter') throw new Error(`${chart.slug}: expected a scatter`)
   const { sx, sy, pts, india, none } = scatterData(chart)
   if (!india?.x || !india.y) throw new Error(`${chart.slug}: need both India benchmarks`)
@@ -57,6 +57,18 @@ function scatter(chart: Chart, width: 'wide' | 'narrow'): Markup {
   const y = literacy ? scaleLinear([5, 75], [bottom, top]) : scaleLog([2, 280], [bottom, top]).base(2)
   const offsets = literacy ? education(narrow) : patents(narrow)
   const pair = literacy ? ['UK', 'WB'] : ['TN', 'HR']
+  if (social && !literacy) {
+    const rows = pair.map(code => pts.find(p => p.place.code === code)!)
+    const rate = scaleLinear([0, Math.max(...rows.map(p => p.y.y!))], [0, 438])
+    return frame(width, 188, chart.title, svg`<g font-size="20" fill="var(--ink)">
+      <text y="28">State</text><text x="338" y="28" text-anchor="end">Annual income per person</text>
+      <text x="382" y="28">Applications per million people</text>
+      ${rows.map((p, i) => svg`<g transform="translate(0 ${80 + i * 68})">
+        <text font-weight="600">${p.place.name}</text><text x="338" text-anchor="end">${show(chart, p.x, sx).text}</text>
+        <rect x="382" y="-18" width="${rate(p.y.y!)}" height="22" fill="var(--year3)"/>
+        <text x="${394 + rate(p.y.y!)}" font-weight="600">${show(chart, p.y, sy).text}</text></g>`)}
+    </g>`)
+  }
   const wrap = literacy ? ['JK', 'MP', 'UP', 'AP', 'HP', 'AR'] : ['JK', 'MP', 'UP']
   const metric = literacy ? 'Literacy' : 'Income'
   const marks = pts.map(p => {
@@ -107,11 +119,11 @@ function scatter(chart: Chart, width: 'wide' | 'narrow'): Markup {
 export const scatters: Record<string, Decision> = {
   '143': {
     question: 'How far apart were college enrolment ratios in places with similar literacy rates?',
-    decision: 'Uttarakhand and West Bengal have the same reported literacy rate. Avoid comparing small UTs where students from elsewhere can inflate enrolment ratios.',
+    decision: 'Both 2025 literacy estimates are 84.6%, while the 2023–24 enrolment ratios are 48.5% and 24.6%. Keep both dates explicit until the full 2023–24 PLFS series and national guide can be replaced together.',
     lookup: 'Telangana had lower literacy than India but a higher college enrolment ratio.',
     title: 'Similar literacy, but Uttarakhand’s college enrolment ratio was nearly twice West Bengal’s',
-    subtitle: 'One dot per state or UT. Estimated literacy at ages 7 and over in 2025, college enrolment in 2023–24.',
-    note: 'The ratio counts college students of any age where they study, per 100 residents aged 18–23. The comparison cannot establish cause.',
+    subtitle: 'Each dot pairs a state or UT’s 2025 literacy estimate (ages 7 and over) with its 2023–24 college enrolment per 100 residents aged 18–23.',
+    note: 'Students of any age count where they study. The two measures cover different years and populations and cannot establish cause.',
     plot: scatter,
   },
   '147': {

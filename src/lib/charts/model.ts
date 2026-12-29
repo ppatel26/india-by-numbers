@@ -30,6 +30,9 @@ function byColumn(chart: Chart): string | undefined {
 const resolve = (chart: Chart, s: Series): SeriesData => {
   const category = categoryKinds.has(chart.kind)
   const x = s.x ?? byColumn(chart)
+  const data = points({ ...s, x }, category ? 'category' : 'time')
+  // LS 3295 labels its annual columns by year alone, unlike the dates used as CSV keys.
+  if (chart.slug === 'court-pendency-india') for (const p of data) p.label = p.x.slice(0, 4)
   return {
     key: s.key,
     label: s.label,
@@ -37,7 +40,7 @@ const resolve = (chart: Chart, s: Series): SeriesData => {
     dash: s.dash,
     hidden: s.hidden,
     format: s.format,
-    points: points({ ...s, x }, category ? 'category' : 'time'),
+    points: data,
   }
 }
 
@@ -125,6 +128,15 @@ export function timelineOf(chart: Of<'states'>): { label: string; chart: Of<'sta
 export function statesOf(chart: Of<'states'>): StateData {
   const pts = points({ ...chart.data, x: chart.data.x ?? 'geography' }, 'category')
   const by = new Map(pts.map((p) => [p.x, p]))
+  // Annexure 6 prints zero even for 0 deaths / 0 crashes. Preserve its raw CSV
+  // value but withhold the undefined rate from maps, comparisons and ranks.
+  if (chart.slug === 'road-accident-severity-by-state') {
+    const crashes = points({ ...chart.data, where: { ...chart.data.where, indicator: 'accidents' } }, 'category')
+    for (const { x, y } of crashes) {
+      const rate = by.get(x)
+      if (rate && y === 0) by.set(x, { ...rate, y: null })
+    }
+  }
   return {
     india: by.get(INDIA),
     values: places.map((place) => ({ place, pt: by.get(place.slug) })),

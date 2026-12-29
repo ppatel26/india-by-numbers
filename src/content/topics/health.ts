@@ -1,5 +1,6 @@
 import type { Chart, Series, Source, Topic } from '../types'
-import { WDI, WDI_ABOUT, comparison } from '../international'
+import { WDI, WDI_ABOUT } from '../international'
+import { annualComparison } from '~/lib/charts/chronology'
 
 
 // The ORGI catalogue gives "Date published 2026-05-20".
@@ -271,7 +272,7 @@ const NSS76_NOT_CENSUS =
 const NSS76_SMALL_STATES =
   'NSO warns that samples in the smaller states and UTs may be too small for reliable estimates.'
 const NSS76_GEOGRAPHY =
-  'In 2018, Ladakh was part of the state of Jammu and Kashmir, and Dadra and Nagar Haveli and Daman and Diu were two UTs. The chart has no value for Ladakh or for the merged UT.'
+  'In 2018, Jammu and Kashmir included Ladakh. Dadra and Nagar Haveli and Daman and Diu were separate UTs, with no combined estimate.'
 
 // Women and men, NFHS-5 (hollow) and NFHS-6 (filled), for one adult indicator.
 const nfhsAdult = (measure: 'overweight' | 'tobacco', ages: string): Series[] =>
@@ -381,32 +382,30 @@ const topic: Topic = {
           chart: {
             kind: 'line',
             slug: 'maternal-mortality',
-            editorial: { form: 'reference', reason: 'Keep the missing bulletins visible and the target clear of the last estimates.' },
-            title: 'Maternal mortality in India, 1997-98 to 2022-24',
-            subtitle: 'Maternal deaths per 100,000 live births in three-year periods, except 1997–98 (two years).',
+            editorial: { form: 'reference', reason: 'Keep the gaps between pooled estimates. Label the starting ratio and qualify the last point with its published confidence interval.' },
+            title: 'Maternal mortality in India, 1997–98 to 2022–24',
+            subtitle: 'Maternal deaths per 100,000 live births. The 2022–24 estimate was 87 (95% confidence interval: 78–95).',
             punches: { office: 'ORGI', unit: 'per 1,00,000', period: '2022-24' },
             status: ['Survey estimate'],
-            note: 'Intervals vary through 2011-13. ORGI published no bulletin for 2012-14 or 2013-15.',
+            note: 'The first estimate covers two years, the rest three. We found no ORGI bulletin for 2012–14 or 2013–15. The last two periods overlap, so 88 to 87 need not mean a real fall.',
             sources: [withTable(SRS_COMPENDIUM, 'Table 13'), SRS_MMR_2022_24],
             format: { decimals: 0 },
             y: { min: 0, max: 400, step: 100 },
-            refs: [{ y: 70, label: 'SDG target: below 70', below: true }],
-            // The line breaks at the gap and the chart labels it "No data".
-            // LATER: the board joins the points up to 2011-13 and names the gap "No data 2012-14, 2013-15"; the line splits where periods are not consecutive.
-            // LATER: the board labels every point with its value only; a callout per point would crowd the line.
+            refs: [{ y: 70, label: 'Global SDG: below 70 by 2030', below: true, since: '2015-17' }],
+            callouts: [{ series: 'india', x: '1997-98', label: '398 in 1997–98' }],
             series: [
               { key: 'india', label: 'India', color: 'ink', file: 'health/mmr-india-1997-2024.csv', where: { geography: 'india' } },
             ],
             know: [
               'The maternal mortality ratio counts the women who die from pregnancy or childbirth for every 1,00,000 live births.',
               'SRS pools three years for each value because maternal deaths are rare in a sample. 1997-98 covers two years.',
-              'The periods to 2011-13 are not consecutive, and ORGI lists no bulletin for 2012-14 or 2013-15.',
-              'The Sustainable Development Goal (SDG) target is a ratio below 70.',
+              'The periods to 2011-13 are irregular. We found no bulletin for 2012-14 or 2013-15 in the ORGI catalogue.',
+              'Sustainable Development Goal 3.1 calls for a global maternal mortality ratio below 70 by 2030. It is not an India-specific threshold.',
             ],
             processing: [
               'Take 1997-98 to 2011-13 from Table 13 of the SRS Compendium 1971-2013.',
               'Take 2014-16 to 2022-24 from the trend chart labels in the SRS Special Bulletin on Maternal Mortality 2022-24.',
-              'Plot one point per pooled period and leave a gap where ORGI has no bulletin.',
+              'Plot one point per pooled period, leaving gaps. Take the latest 95% confidence interval from Table 1 of the same bulletin.',
               'Keep the ratios as ORGI prints them, as whole numbers.',
             ],
             nextRelease: 'not announced',
@@ -456,13 +455,13 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'In 2020-24, life expectancy was higher for women in all 22 states and union territories with estimates. The gap ranged from 0.9 years in Bihar to 7.1 years in Himachal Pradesh.' },
+        { text: 'The estimated gap in 2020-24 ranged from 0.9 years in Bihar to 7.1 years in Himachal Pradesh.' },
         {
           chart: {
             kind: 'dots',
             slug: 'life-expectancy-by-state',
             title: 'Life expectancy at birth by state and sex, 2020-24',
-            subtitle: 'Women and men, India and the 22 states with life tables.',
+            subtitle: 'Women and men, India and the 22 states and UTs with life tables.',
             punches: { office: 'ORGI', unit: 'years', period: '2020-24' },
             status: ['Survey estimate'],
             note: 'Rows are sorted by the total for women and men. The other 14 states and UTs have no life table.',
@@ -480,14 +479,14 @@ const topic: Topic = {
               'SRS publishes life tables for India, the 21 bigger states and Himachal Pradesh. It gives no figure for the other 14 states and UTs.',
               'Each figure covers the five years 2020 to 2024 together.',
               'For women and men together, life expectancy ranges from 64.7 years in Chhattisgarh to 75.6 years in Kerala.',
-              'Women outlive men in all 22 states. The gaps on this page are our subtraction of the published values.',
+              'The estimate for women is higher in all 22 states and UTs with life tables. Small differences may reflect sampling error.',
               'SRS "Jammu and Kashmir" is the union territory. Ladakh is not in the life tables.',
             ],
             processing: [
               'Take life expectancy at birth, residence total, for women, men and the total from Statement 3 of the SRS life tables 2020-24.',
-              'Sort the states by the published total.',
+              'Sort the comparison by the gap and the paired dots by the published total.',
               'Compute the gap between women and men by subtraction, to one decimal place.',
-              'Show states with no published table as "No data".',
+              'Include only places with separate estimates in the comparison.',
             ],
             nextRelease: 'not announced',
           },
@@ -504,10 +503,10 @@ const topic: Topic = {
             slug: 'causes-of-death',
             checked: '2026-11-25',
             title: 'Deaths by cause group in India, 2021-23 and 2022-24',
-            subtitle: 'Share of deaths in each major cause group, women and men, India.',
+            subtitle: 'Share of coded deaths in each major cause group in India.',
             punches: { office: 'ORGI · SRS', unit: '% of deaths', period: '2022-24' },
             status: ['Survey estimate'],
-            note: 'The two periods share the years 2022 and 2023.',
+            note: 'Verbal autopsies covered 159,296 coded deaths in 2021–23 and 151,472 in 2022–24. Both periods include 2022 and 2023. These shares do not measure the risk of dying.',
             sources: [withTable(SRS_COD_2021_23, 'Table 2.1A'), withTable(SRS_COD_2022_24, 'Table 2.1A')],
             format: { unit: '%', decimals: 1 },
             by: 'cause',
@@ -607,6 +606,7 @@ const topic: Topic = {
             subtitle: 'Children with stunting, wasting or severe wasting, India.',
             punches: { office: 'IIPS', unit: '%', period: '2023-24' },
             status: ['Survey estimate', 'Method break', 'Provisional'],
+            provisionalPeriod: '2023-24',
             note: 'Solid lines cover children under 5, dashed lines children under 3. Both have a value for 2005-06.',
             tableCopy: { note: 'Estimates cover children under 5 unless the heading says “under 3”. Both age groups have values for 2005-06.' },
             sources: [withTable(NFHS_3, 'Tables 10.2 and 10.3'), withTable(NFHS_4, 'Table 10.2'), NFHS_6],
@@ -646,6 +646,7 @@ const topic: Topic = {
             related: ['facility-births-by-state', 'birth-death-rates-by-state'],
             punches: { office: 'IIPS', unit: '%', period: '2023-24' },
             status: ['Survey estimate', 'Method break', 'Provisional'],
+            provisionalPeriod: '2023-24',
             note: 'The dashed line counts the last two births before the survey, and the solid line counts all births. 2005-06 has both.',
             tableCopy: { note: 'Both definitions apply in 2005-06.' },
             sources: [withTable(NFHS_3, 'Tables 8.12 and 8.23'), withTable(NFHS_4, 'Table 8.27'), NFHS_6],
@@ -676,13 +677,15 @@ const topic: Topic = {
           chart: {
             kind: 'slope',
             slug: 'facility-births-by-state',
-            checked: '2026-11-27',
+            checked: '2026-12-28',
             title: 'Births in health facilities by state and UT, 2019-21 and 2023-24',
             subtitle: 'Percentage of births in the five years before each survey (NFHS-5 and NFHS-6).',
             punches: { office: 'IIPS', unit: '%', period: '2019-21 and 2023-24' },
             status: ['Survey estimate', 'Provisional'],
-            note: 'Change is in percentage points (pp). NFHS-6 did not survey Manipur or report its earlier figure.',
-            sources: [withTable(NFHS_6, 'Indicator 35, Institutional births (%)')],
+            provisionalPeriod: '2023-24',
+            note: 'Change is in percentage points (pp). Manipur was not surveyed in 2023–24.',
+            tableCopy: { note: 'Change is in percentage points (pp).' },
+            sources: [withTable(NFHS_6, 'Indicator 35, Institutional births (%)'), withTable(NFHS_5, 'Table 8.31, Manipur')],
             format: { decimals: 1, unit: '%' },
             series: [
               { key: 'nfhs5', label: '2019-21', color: 'slate', file: 'health/nfhs-key-indicators-by-state.csv', where: { round: 'NFHS-5', indicator: 'institutional-births' } },
@@ -697,7 +700,7 @@ const topic: Topic = {
               'The change is derived: the 2023-24 value minus the 2019-21 value, in percentage points.',
             ],
             processing: [
-              'Take both values for each state and UT from the NFHS-6 state and UT fact sheets.',
+              'Take both values from the NFHS-6 fact sheets where available. For Manipur, use the NFHS-5 India report, Table 8.31, page 320, for 2019-21 only.',
               'Draw both periods on one scale. Join the two values of a state only when both exist.',
               'Derived: subtract the 2019-21 value from the 2023-24 value for the change.',
             ],
@@ -712,6 +715,7 @@ const topic: Topic = {
             subtitle: 'Children aged 12 to 23 months with all basic doses, India.',
             punches: { office: 'IIPS', unit: '%', period: '2023-24' },
             status: ['Survey estimate', 'Method break', 'Provisional'],
+            provisionalPeriod: '2023-24',
             note: 'From NFHS-5 the survey counts the pentavalent vaccine as well as DPT. The break marks this change.',
             tableCopy: { note: 'From NFHS-5 (2019-21) the survey counts the pentavalent vaccine as well as DPT. Do not compare “Card seen” with the later “Card only” estimates.' },
             sources: [withTable(NFHS_1, 'Table 9.10'), withTable(NFHS_2, 'Table 6.9'), withTable(NFHS_3, 'Tables 9.3 and 9.6'), withTable(NFHS_4, 'Tables 9.3 and 9.6'), NFHS_6],
@@ -780,6 +784,7 @@ const topic: Topic = {
             subtitle: 'Share of children under 5 who are too short for their age.',
             punches: { office: 'IIPS', unit: '%', period: '2023-24' },
             status: ['Survey estimate', 'Provisional'],
+            provisionalPeriod: '2023-24',
             note: 'Three UTs have no 2015-16 value because their boundaries changed. NFHS-6 did not survey Manipur.',
             tableCopy: { note: 'Boundary changes prevent a comparison for three UTs in 2015-16.' },
             sources: [withTable(NFHS_4, 'Table 10.2'), withTable(NFHS_5, 'Table 10.2, Manipur'), NFHS_6],
@@ -827,12 +832,13 @@ const topic: Topic = {
             subtitle: 'Share of people aged 15 and over who use any kind of tobacco.',
             punches: { office: 'IIPS', unit: '%', period: '2023-24' },
             status: ['Survey estimate', 'Provisional'],
-            note: 'Rings are 2019-21, dots 2023-24. NFHS-6 did not survey Manipur.',
+            provisionalPeriod: '2023-24',
+            note: 'NFHS-6 did not survey Manipur.',
             tableCopy: { note: '' },
             sources: [withTable(NFHS_6, 'indicators 98 and 99'), withTable(NFHS_5, 'Table 2.36, Manipur')],
             format: { decimals: 1, unit: '%' },
             by: 'geography',
-            hollow: ['women-nfhs5', 'men-nfhs5'],
+            hollow: ['women-nfhs6', 'men-nfhs6'],
             pin: ['india'],
             sortBy: 'men-nfhs6',
             axis: { min: 0, max: 80 },
@@ -864,12 +870,13 @@ const topic: Topic = {
             subtitle: 'Share of people aged 15 to 49 with a body mass index of 25 or more.',
             punches: { office: 'IIPS', unit: '%', period: '2023-24' },
             status: ['Survey estimate', 'Provisional'],
-            note: 'Rings are 2019-21, dots 2023-24. NFHS-6 did not survey Manipur.',
+            provisionalPeriod: '2023-24',
+            note: 'NFHS-6 did not survey Manipur.',
             tableCopy: { note: '' },
             sources: [withTable(NFHS_6, 'indicators 76 and 77'), withTable(NFHS_5, 'Tables 10.20.1 and 10.20.2, Manipur')],
             format: { decimals: 1, unit: '%' },
             by: 'geography',
-            hollow: ['women-nfhs5', 'men-nfhs5'],
+            hollow: ['women-nfhs6', 'men-nfhs6'],
             pin: ['india'],
             sortBy: 'women-nfhs6',
             axis: { min: 0, max: 60 },
@@ -906,7 +913,7 @@ const topic: Topic = {
             subtitle: 'Share of residents with any disability, rural and urban combined.',
             punches: { office: 'MoSPI · NSS', unit: '% of persons', period: 'Jul to Dec 2018' },
             status: ['Survey estimate'],
-            note: 'In the Andaman and Nicobar Islands, the relative standard error is 16.61%.',
+            note: `The relative standard error is 16.61% in the Andaman and Nicobar Islands. ${NSS76_GEOGRAPHY}`,
             sources: [withTable(NSS_583, 'Table 1.2 and Table RSE1'), nss583Api(1)],
             format: { unit: '%', decimals: 1 },
             data: { file: DISABILITY_STATE, where: { sex: 'person', sector: 'rural+urban' }, note: 'note' },
@@ -938,10 +945,10 @@ const topic: Topic = {
             slug: 'disability-by-type',
             checked: '2026-11-25',
             title: 'People with a disability by type in India, 2018',
-            subtitle: 'Percentage of women and men with each disability.',
+            subtitle: 'Share of the whole population and of each sex with each type of disability.',
             punches: { office: 'MoSPI · NSS', unit: '% of persons', period: 'Jul to Dec 2018' },
             status: ['Survey estimate'],
-            note: 'People with multiple disabilities count in each relevant category.',
+            note: 'People with multiple disabilities count in each relevant category. The share of women in “Other” was positive but rounded to 0.0%.',
             sources: [withTable(NSS_583, 'Table 4.1 and Statement 4'), nss583Api(2)],
             format: { unit: '%', decimals: 1 },
             by: 'disability_type',
@@ -983,7 +990,7 @@ const topic: Topic = {
             slug: 'disability-aid-received',
             checked: '2026-11-25',
             title: 'Aid or help received by people with a disability in India, 2018',
-            subtitle: 'People with a disability by the main source of aid or help, women and men, India.',
+            subtitle: 'Main source of aid from government or other organisations among people with disabilities in India.',
             punches: { office: 'MoSPI · NSS', unit: '% of persons with disability', period: 'Jul to Dec 2018' },
             status: ['Survey estimate'],
             note: 'Each person counts once, under the source they named as most important. Shares may not add to 100 because of rounding.',
@@ -1019,10 +1026,10 @@ const topic: Topic = {
             slug: 'disability-government-aid-by-state',
             checked: '2026-11-25',
             title: 'People with a disability who got aid or help from the government, by state and UT, 2018',
-            subtitle: 'Share of people with a disability whose main aid or help came from the government, 34 states and UTs.',
+            subtitle: 'Share of all people with disabilities who named government as their main source of aid, including those without aid in the total.',
             punches: { office: 'MoSPI · NSS', unit: '% of persons with disability', period: 'Jul to Dec 2018' },
             status: ['Survey estimate'],
-            note: 'Small states and UTs rest on small samples: Goa on 137 people with a disability.',
+            note: `Goa’s sample included just 137 people with disabilities. ${NSS76_GEOGRAPHY}`,
             sources: [withTable(NSS_583, 'Table 32.1'), nss583Api(13)],
             format: { unit: '%', decimals: 1 },
             data: { file: DISABILITY_AID, where: { aid: 'government', sex: 'person', sector: 'rural+urban' }, note: 'note' },
@@ -1057,9 +1064,9 @@ const topic: Topic = {
             subtitle: 'Shares of health spending paid by households and by government, India.',
             punches: { office: 'MoHFW · WHO', unit: '% of spending', period: '2000 to 2023-24' },
             status: ['Method break'],
-            note: 'Solid lines and dots: Indian accounts, % of total spending. Dashed lines: WHO estimates, % of current spending.',
+            note: 'Solid lines and dots: Indian accounts, % of total spending. Dashed lines: WHO, % of current spending, excluding capital. WHO counts domestic government spending.',
             tableCopy: {
-              note: 'Indian accounts include capital spending. WHO excludes it and uses the calendar year in which the Indian financial year starts.',
+              note: 'Indian accounts include capital spending. WHO excludes it, counts domestic government spending and uses the calendar year in which the Indian financial year starts.',
               footnotes: {
                 'Provisional public expenditure share derived from Table 1.5': 'From Table 1.5',
                 'Out-of-pocket share from NSS 75th round, 2017-18; new data sources added from NHA 2022-23': 'NSS 2017-18 and new sources from 2022-23',
@@ -1179,10 +1186,11 @@ const topic: Topic = {
               'SRS gives a single-year rate for India and the 21 bigger states. The 15 smaller states and UTs get a three-year pool, 2022-24.',
               'Compare a state with the states in its own group, because the two groups use different periods.',
               'Manipur\'s rate of 2 rests on 130 SRS sample units only.',
-              'Rural and urban rates exist for India and the 21 bigger states only.',
+              'Table 1 gives rural and urban rates for smaller places too. Table 5 omits their breakdown by sex within rural and urban areas.',
             ],
             processing: [
               'Take the rate for India and each of the 36 states and UTs from Table 1 of the SRS Bulletin 2024.',
+              'Show the 95% confidence limits from Table 3, columns 8 and 9. ORGI withholds them for the pooled rates because samples are small and intervals wide.',
               'Record for each state whether ORGI gives a single year or a three-year pool.',
               'Keep the rates as ORGI prints them, as whole numbers.',
               'Colour the map in fixed bins of 5 per 1,000.',
@@ -1195,12 +1203,12 @@ const topic: Topic = {
           chart: {
             kind: 'states',
             slug: 'maternal-mortality-by-state',
-            title: 'Maternal mortality by state, 2022-24',
-            subtitle: 'Deaths from pregnancy or childbirth per 100,000 live births in 19 states.',
+            title: 'Maternal mortality ratios by state, 2022–24',
+            subtitle: 'Maternal deaths per 100,000 live births in India, 19 states and the remaining states and UTs combined.',
             punches: { office: 'ORGI', unit: 'per 1,00,000', period: '2022-24' },
             status: ['Survey estimate'],
-            note: 'The bar chart’s whiskers show 95% confidence intervals. SRS groups the remaining states and UTs together.',
-            tableCopy: { note: 'SRS groups the remaining states and UTs together.' },
+            note: 'Wide 95% confidence intervals make small differences between states uncertain.',
+            tableCopy: { note: 'SRS reports the remaining states and UTs together: 84 maternal deaths per 100,000 live births (95% confidence interval: 62–107).' },
             sources: [withTable(SRS_MMR_2022_24, 'Table 1')],
             format: { decimals: 0 },
             // Whiskers show the 95% confidence interval SRS publishes for each state.
@@ -1217,7 +1225,7 @@ const topic: Topic = {
             ],
             processing: [
               'Take each ratio and its 95% confidence interval from Table 1 of the SRS Special Bulletin on Maternal Mortality 2022-24.',
-              'Rank the states by the published ratio and show the group as one bar.',
+              'Order the 19 states by the published ratio. Show the combined estimate for the remaining states and UTs separately.',
               'Keep the ratios and the interval limits as ORGI prints them, as whole numbers.',
             ],
             nextRelease: 'not announced',
@@ -1232,7 +1240,7 @@ const topic: Topic = {
             title: 'Registration of births and deaths by state and UT, 2024',
             subtitle: 'Registered births and deaths as a share of the births and deaths ORGI estimates, 36 states and UTs.',
             punches: { office: 'ORGI · CRS', unit: '% of estimated', period: '2024' },
-            note: 'ORGI prints 100.0% for each state where registered events exceed its estimate.',
+            note: 'ORGI caps state and UT figures at 100%. Registrations count events where they happened, estimates where people lived. Registrations in 2024 include earlier births and deaths.',
             sources: [withTable(CRS_2024, 'Statement 2')],
             format: { decimals: 1, unit: '%' },
             by: 'geography',
@@ -1254,6 +1262,7 @@ const topic: Topic = {
             processing: [
               'Take the estimated births and deaths and the level of registration for India and each state and UT from Statement 2 of the CRS report 2024.',
               'Add the registered births and deaths for 2024 from Statements 10 and 11, and check that the states add up to India.',
+              'For Nagaland, divide the births registered after one year in Statement 27 (57,670) by all 61,219 birth registrations in Statement 10.',
               "Check that each estimate equals the state's SRS 2024 rate times its mid-year population.",
               'The data file also keeps our own ratio of registered to estimated events, marked derived. It is not capped at 100.',
             ],
@@ -1267,14 +1276,15 @@ const topic: Topic = {
       lede: 'The United Nations (UN) estimates that life expectancy in India was lower than in Pakistan and Indonesia in 1990, but higher than in both by 2023.',
       blocks: [
         {
-          chart: comparison({
+          chart: annualComparison({
             slug: 'life-expectancy-comparison',
             file: 'wdi-life-expectancy.csv',
-            title: 'Life expectancy at birth, India and other countries, 1990 and 2023',
-            subtitle: 'Years a newborn could expect to live, seven countries and the world. UN estimates, through the World Bank.',
+            title: 'Life expectancy at birth in India and other countries',
+            subtitle: 'Life expectancy at birth in years. The UN models the country estimates. The World Bank calculates the world average.',
             unit: 'years',
             latest: '2023',
             format: { decimals: 1 },
+            status: ['Modelled estimate'],
             sources: [WDI.lifeExpectancy],
             know: [
               'WDI takes these values from the UN Population Division, World Population Prospects 2024, medium variant. We checked all seven countries against the UN file. They agree to three decimals.',
@@ -1283,7 +1293,7 @@ const topic: Topic = {
               'The world value is the World Bank average of the countries in WDI. It differs slightly from the UN world figure.',
               'WDI notes that the UN annual values are interpolated from five-year data, so they may not reflect real events.',
             ],
-            processing: ['Check every country value against the WPP 2024 Demographic Indicators file, medium variant.', 'Show each value to one decimal place. Rank the rows by the 2023 value.'],
+            processing: ['Check every country value against the WPP 2024 Demographic Indicators file, medium variant.', 'Order the rows by the 2023 estimate. Compare 2019, 2021 and 2023 using the same dates for every row.'],
           }),
         },
         {

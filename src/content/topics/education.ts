@@ -142,7 +142,9 @@ const MYS = 'education/education-mean-years-schooling-by-state.csv'
 const ALL_PERSONS = { sex: 'person', sector: 'rural+urban' } as const
 
 const NSS_STATE_KNOW =
-  'MoSPI says the survey was not designed for state estimates. Sample sizes in small states and UTs may be too small for reliable values.'
+  'MoSPI warns against drawing conclusions about individual states or UTs from this national survey (Report 595, section 1.7). Chandigarh had no rural sample.'
+
+const SCHOOL_BREAKS = 'Schools began reporting online in 2018–19. In 2022–23 they switched to individual pupil records and the ministry revised population projections. Do not compare across either change.'
 
 const spendSeries = (key: string, label: string, color: Series['color'], schoolType: string): Series => ({
   key,
@@ -246,7 +248,7 @@ const topic: Topic = {
   hindi: 'शिक्षा',
   question: 'How does access to education vary across India?',
   standfirst:
-    'Schools reported {{247219766 crore 2}} pupils from pre-primary to class 12 in 2025-26, little changed from {{246932680 crore 2}} a year earlier.',
+    'India’s reported dropout rate in classes 9 and 10 fell each year from 16.4% in 2022-23 to 9.5% in 2025-26.',
   figures: [
     { chart: 'school-enrolment-trend', series: 'enrol-total-new', label: 'Students, pre-primary to class 12' },
     { chart: 'ger-higher-secondary-by-state', label: 'Enrolment ratio, classes 11 and 12' },
@@ -255,23 +257,23 @@ const topic: Topic = {
   nextRelease: 'not announced',
   parts: [
     {
-      title: 'Which classes gained pupils and which lost them?',
-      lede: 'From 2024-25 to 2025-26, enrolment in classes 1 to 5 fell from {{104381347 crore 2}} to {{101915874 crore 2}}. Enrolment rose in pre-primary and in classes 9 to 12.',
+      title: 'How have dropout rates and enrolment changed?',
+      lede: 'Dropout remained higher in classes 9 and 10 than in the lower classes. Meanwhile, enrolment in classes 1 to 5 fell from {{104381347 crore 2}} in 2024-25 to {{101915874 crore 2}} in 2025-26.',
       blocks: [
         {
           chart: {
             kind: 'line',
             slug: 'school-enrolment-trend',
             title: 'School enrolment and dropout in India, 2012-13 to 2025-26',
-            subtitle: 'Enrolment, gross enrolment ratio and dropout rate by school level, India.',
+            subtitle: SCHOOL_BREAKS,
             punches: { office: 'MoE', unit: 'crore · %', period: '2025-26' },
             status: ['Method break'],
-            note: 'Lines break in 2018-19 and 2022-23, where the count changed method. Do not compare across them.',
-            tableCopy: { unit: 'students · %', note: 'The counting method changed in 2018-19 and again in 2022-23. Do not compare figures across either change.' },
+            note: 'The gross enrolment ratio counts pupils of any age per 100 children of the official age for that level. No dropout cohort could be verified for 2017–18.',
+            tableCopy: { unit: 'students · %' },
             sources: SCHOOL_TREND_SOURCES,
             series: [
               ...trendSeries,
-              // Read for the first headline figure and the standfirst; not drawn.
+              // Read for the first headline figure; not drawn.
               {
                 key: 'enrol-total-new',
                 label: 'All levels, pre-primary to 12',
@@ -283,11 +285,11 @@ const topic: Topic = {
               },
             ],
             panels: [
+              { label: 'Dropout rate, %', series: trendPanel('dropout'), own: true },
               { label: 'Enrolment', series: trendPanel('enrol'), own: true },
               { label: 'Gross enrolment ratio', series: trendPanel('ger') },
-              { label: 'Dropout rate, %', series: trendPanel('dropout'), own: true },
             ],
-            breaks: [{ x: '2018-19', label: 'UDISE+' }, { x: '2022-23', label: 'New data' }],
+            breaks: [{ x: '2018-19', label: '2018–19' }, { x: '2022-23', label: '2022–23' }],
             know: [
               'UDISE+ is a yearly Ministry of Education count of every school. Schools enter their own data. The 2025-26 reference date was 31 March 2026.',
               'Values for 2012-13 to 2017-18 come from archived copies of the UDISE Flash Statistics.',
@@ -312,14 +314,14 @@ const topic: Topic = {
     },
     {
       title: 'Where are secondary school dropout rates highest?',
-      lede: 'In 2025-26, India’s dropout rate in classes 9 and 10 was more than twice the rate in classes 6 to 8 (3.6%).',
+      lede: 'In the 2025-26 report, India’s dropout rate in classes 9 and 10 was more than twice the rate in classes 6 to 8 (3.6%).',
       blocks: [
         {
           chart: {
             kind: 'states',
             slug: 'dropout-rate-by-state',
             title: 'Dropout rate in classes 9 and 10 by state, 2025-26',
-            subtitle: 'Share of students in classes 9 and 10 who left school during the year.',
+            subtitle: 'The 2025–26 report counts pupils in classes 9 and 10 who were not enrolled in any grade the following school year.',
             punches: { office: 'MoE', unit: '%', period: '2025-26' },
             sources: [udise2025_26],
             format: { unit: '%', decimals: 1 },
@@ -329,7 +331,7 @@ const topic: Topic = {
             better: 'low',
             short: 'Dropout, classes 9-10',
             know: [
-              'The dropout rate is the share of students at a level who leave school during the year. This chart shows classes 9 and 10.',
+              'The dropout rate is the share of pupils in a given grade who were not enrolled in any grade the following school year (UDISE+ 2025-26, page 188). The year shown is the report year.',
               'The India rate fell from 11.5% in 2024-25 to 9.5% in 2025-26.',
               'Dropout rates from 2022-23 use student-level data and are not comparable with rates up to 2021-22.',
               'UDISE+ is an administrative count. Schools enter their own data.',
@@ -450,7 +452,7 @@ const topic: Topic = {
     },
     {
       title: 'What do families spend on school?',
-      lede: 'In the 2025 household survey, families reported spending about ten times as much per pupil at recognised private unaided schools as at government schools. Costs include transport, books and uniforms as well as fees.',
+      lede: 'School costs include transport, books and uniforms as well as fees. The 2025 household survey covered India as a whole. Small samples make some state and territory estimates unreliable.',
       blocks: [
         {
           chart: {
@@ -458,15 +460,15 @@ const topic: Topic = {
             slug: 'school-spending-by-level-and-type',
             checked: '2026-11-25',
             title: 'Spending per pupil by school type and level, 2025',
-            subtitle: 'Average household spending for the academic year, in current rupees.',
+            subtitle: 'Average amount households in India paid or owed per pupil for the academic year, April–June 2025 survey.',
             punches: { office: 'MoSPI', unit: '₹ a year', period: '2025' },
             status: ['Survey estimate'],
-            note: 'Excludes private coaching.',
+            note: 'The survey covered 57,742 pupils across all levels and school types. Costs exclude private coaching.',
             sources: [cmse2025, cmse2025Api],
             format: { unit: '₹', decimals: 0 },
             by: 'level',
             rowHead: 'Level',
-            order: ['pre-primary', 'primary', 'middle', 'secondary', 'higher secondary', 'all levels'],
+            order: ['all levels', 'pre-primary', 'primary', 'middle', 'secondary', 'higher secondary'],
             labels: {
               'pre-primary': 'Pre-primary',
               primary: 'Primary, 1-5',
@@ -498,7 +500,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Across all school types, estimated spending per pupil was similar in Bihar (₹5,656) and Chhattisgarh (₹5,844).',
+          text: 'The gap between the estimates for Bihar (₹5,656) and Chhattisgarh (₹5,844) was smaller than the standard error of either estimate.',
         },
         {
           chart: {
@@ -507,10 +509,9 @@ const topic: Topic = {
             editorial: { form: 'reference', reason: 'Keep the map and uncertainty flags. Chandigarh has no rural sample.' },
             checked: '2026-11-25',
             title: 'Spending per school student by state, 2025',
-            subtitle: 'Average annual household spending across all schools, excluding private coaching.',
+            subtitle: 'Average amount families paid or owed per pupil for the academic year, excluding private coaching.',
             punches: { office: 'MoSPI', unit: '₹ a year', period: '2025' },
             status: ['Survey estimate'],
-            note: 'Small states and UTs have wide margins of error. Chandigarh has no rural sample.',
             sources: [cmse2025, cmse2025Api],
             format: { unit: '₹', decimals: 0 },
             data: { file: SPEND, where: { level: 'all levels', school_type: 'all', ...ALL_PERSONS }, x: 'geography' },
@@ -533,7 +534,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In Bihar and Chhattisgarh, just over four in five pupils attended government schools. Nationally, the survey put that share at 66.0% in rural areas and 30.1% in urban areas.',
+          text: 'In both Bihar and Chhattisgarh, the survey put the share of pupils attending government schools at just over four in five.',
         },
         {
           chart: {
@@ -542,6 +543,7 @@ const topic: Topic = {
             checked: '2026-11-25',
             title: 'Students in government schools by state, 2025',
             subtitle: 'Share of students from pre-primary to class 12 who attend a government school, by state.',
+            note: 'Government schools exclude privately run schools that receive government aid.',
             punches: { office: 'MoSPI', unit: '% students', period: '2025' },
             status: ['Survey estimate'],
             sources: [cmse2025, cmse2025Api],
@@ -565,7 +567,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The spending figures leave out private coaching. The survey estimated that 52.5% of pupils in Bihar took extra tuition, compared with 4.5% in Chhattisgarh.',
+          text: 'The survey estimated that 52.5% of pupils in Bihar took private coaching, compared with 4.5% in Chhattisgarh.',
         },
         {
           chart: {
@@ -575,6 +577,7 @@ const topic: Topic = {
             checked: '2026-11-25',
             title: 'Students who take private coaching by state, 2025',
             subtitle: 'Share of school students who took private coaching or tuition in the current academic year.',
+            note: 'The school spending estimates exclude private coaching. The survey gives no sampling errors for these shares.',
             punches: { office: 'MoSPI', unit: '% students', period: '2025' },
             status: ['Survey estimate'],
             sources: [cmse2025, cmse2025Api],
@@ -600,15 +603,15 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How has college enrolment changed for women and men?',
-      lede: 'From 2011-12 to 2023-24, the college enrolment ratio rose from 19.7 to 31.2 for women and from 22.5 to 28.9 for men.',
+      title: 'How has higher education enrolment changed for women and men?',
+      lede: 'From 2011-12 to 2023-24, the gross enrolment ratio in higher education rose from 19.7 to 31.2 for women and from 22.5 to 28.9 for men.',
       blocks: [
         {
           chart: {
             kind: 'line',
             slug: 'college-enrolment-ratio',
-            title: 'College enrolment ratio in India by sex, 2011-12 to 2023-24',
-            subtitle: 'Higher education students of all ages per 100 people aged 18 to 23.',
+            title: 'Higher education enrolment ratio in India by sex, 2011-12 to 2023-24',
+            subtitle: 'Higher education students of any age per 100 people aged 18 to 23 of the same sex.',
             punches: { office: 'MoE', unit: 'GER 18-23', period: '2023-24' },
             sources: [aisheTimeSeries, aishe2023_24],
             format: { decimals: 1 },
@@ -629,7 +632,7 @@ const topic: Topic = {
             know: [
               'The ratio divides enrolment in higher education, of any age, by the population aged 18 to 23.',
               'All years use population projections based on Census 2011, so the series is consistent from 2011-12.',
-              'In 2017-18 women were ahead for the first time: 24.6 against 24.5. In 2023-24 the ratio was 31.2 for women and 28.9 for men.',
+              'Women first led in this series in 2017-18, by 24.6 to 24.5. They still narrowly led in 2021-22, by 28.5 to 28.3. In 2023-24 the ratios were 31.2 for women and 28.9 for men.',
               'Universities and colleges submit data to AISHE voluntarily. The 2023-24 report came out on 8 July 2026.',
             ],
             processing: [
@@ -747,7 +750,7 @@ const topic: Topic = {
             title: 'College gender parity index by state, 2023-24',
             subtitle: "Often called the college sex ratio: women's college enrolment ratio divided by men's, by state and UT. Above 1, women are ahead.",
             punches: { office: 'MoE', unit: 'GPI', period: '2023-24' },
-            note: 'An index of 1 means the same enrolment ratio for women and men.',
+            note: 'An index of 1 means equal enrolment ratios. A few students can shift the index in small UTs.',
             sources: [aishe2023_24],
             format: { decimals: 2 },
             data: { file: GPI_HE, where: { period: '2023-24', social_group: 'all categories' }, x: 'geography' },
@@ -760,12 +763,13 @@ const topic: Topic = {
             know: [
               "The index divides the women's college enrolment ratio by the men's. Each ratio counts students of any age and divides by the population aged 18 to 23. An index of 1 means parity.",
               'This is not a head count of students. It compares enrolment rates, so it allows for there being fewer women than men aged 18 to 23.',
-              'In 2023-24 four states were below 1, so men were ahead: Odisha, Gujarat, Arunachal Pradesh and Maharashtra.',
+              'Arunachal Pradesh, Gujarat, Maharashtra and Odisha were below 1 in all five years. Andhra Pradesh and Madhya Pradesh reached 1.00 at the published precision in 2023-24.',
               'Students who study in another state count where they study. Small UTs have few people aged 18 to 23, so a small change in students moves their index a lot.',
               'Universities and colleges submit data to AISHE voluntarily.',
             ],
             processing: [
               'Read Table 48 of the AISHE 2023-24 final report, all categories, for every state and UT, 2019-20 to 2023-24.',
+              'For each year, count how many of the 36 states and UTs had a published index below 1. Exclude India and ties at 1.00.',
               'Check the 2023-24 values against Table 20 of the same report. All 37 agree.',
               'Match state names to the site geography table.',
             ],
@@ -779,14 +783,14 @@ const topic: Topic = {
       lede: 'A 2025 survey estimated that 81.1% of people aged 7 and over could read and write: 87.5% of men and 74.9% of women.',
       blocks: [
         {
-          // LATER: the board draws 2025 as ranked bars (Tamil Nadu in series-1) with 2011 as rings; dots is the closest kind.
           chart: {
             kind: 'dots',
             slug: 'literacy-by-state',
             title: 'Literacy by state and UT, 2025 survey and 2011 Census',
             subtitle: 'People aged 7 and over who can read and write, by state.',
             punches: { office: 'MoSPI', unit: '% 7+', period: '2025' },
-            status: ['Survey estimate'],
+            coverage: '2011 Census, 2025 survey',
+            status: ['Survey estimate', 'Method break'],
             note: 'Filled dots: 2025 survey. Rings: 2011 Census. In 2011, Andhra Pradesh included Telangana and Jammu and Kashmir included Ladakh.',
             tableCopy: { note: 'The 2025 figures are survey estimates and the 2011 figures are Census counts. In 2011, Andhra Pradesh included Telangana and Jammu and Kashmir included Ladakh.' },
             sources: [plfsAnnual2025, census2011Pca],
@@ -854,13 +858,12 @@ const topic: Topic = {
             kind: 'scatter',
             slug: 'literacy-and-college-enrolment-by-state',
             title: 'Literacy and college enrolment by state and UT, 2025 and 2023-24',
-            subtitle: 'Share of people aged 7 and over who can read and write, 2025, against the gross enrolment ratio in higher education, ages 18 to 23, 2023-24. One dot per state or UT.',
+            subtitle: 'Estimated literacy at ages 7 and over in 2025 and higher education students of any age per 100 residents aged 18–23 in 2023–24.',
             punches: { office: 'MoSPI · MoE', unit: '% 7+ · GER 18-23', period: '2025 and 2023-24' },
             status: ['Survey estimate'],
-            note: 'An association, not a cause. The two measures are about one year apart: no literacy estimate by state exists for 2023-24. The lines mark India.',
+            note: 'The lines mark India. The measures cover different years and populations and cannot establish cause.',
             tableCopy: {
-              subtitle: 'Share of people aged 7 and over who can read and write in 2025 and gross enrolment ratio in higher education for ages 18 to 23 in 2023-24, by state and UT.',
-              note: 'An association, not a cause. The two measures are about one year apart: no literacy estimate by state exists for 2023-24.',
+              note: 'Students count where they study. The measures cover different years and populations and cannot establish cause.',
             },
             sources: [plfsAnnual2025, aishe2023_24],
             x: { key: 'literacy', label: 'Literacy, % aged 7+', color: 'slate', format: { unit: '%' }, file: LITERACY, where: { period: '2025', sex: 'person' } },
@@ -868,7 +871,7 @@ const topic: Topic = {
             labels: ['mizoram', 'telangana', 'puducherry', 'chandigarh', 'bihar', 'lakshadweep'],
             know: [
               'This chart shows how the two measures sit together in each state. It does not show that one causes the other.',
-              'The periods do not match. Literacy is from PLFS, January to December 2025. The enrolment ratio is from AISHE 2023-24, the latest report. PLFS gives no literacy by state for 2023-24, and the Census gives it for 2011 only.',
+              'This comparison uses January to December 2025 literacy estimates from PLFS and 2023-24 enrolment ratios from AISHE. PLFS also published state literacy estimates for 2023-24 in Appendix A, Table 7. Those estimates are not plotted here.',
               'Literacy counts everyone aged 7 and over. The enrolment ratio divides enrolment in higher education, of any age, by the population aged 18 to 23.',
               'Students who study in another state count where they study, so small UTs with many colleges, such as Puducherry and Chandigarh, show high ratios.',
               'Literacy in 2025 is a survey estimate. Universities and colleges submit data to AISHE voluntarily.',

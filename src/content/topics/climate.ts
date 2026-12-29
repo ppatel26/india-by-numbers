@@ -1,5 +1,6 @@
 import type { Source, Topic } from '../types'
-import { WDI, WDI_ABOUT, comparison } from '../international'
+import { WDI, WDI_ABOUT } from '../international'
+import { annualComparison } from '~/lib/charts/chronology'
 
 
 const IMD_SEASON_2026: Source = {
@@ -115,7 +116,7 @@ const topic: Topic = {
       series: 'rain-mm',
       x: '2026',
       format: { decimals: 1, suffix: ' mm' },
-      label: 'Monsoon rain, 87% of the long-period average',
+      label: 'Monsoon rain, 87% of IMD’s normal',
       period: 'Jun to Sep 2026',
     },
     { chart: 'annual-temperature-anomaly', series: 'anomaly', x: '2025', label: '2025 temperature above the 1991 to 2020 average' },
@@ -125,22 +126,22 @@ const topic: Topic = {
   parts: [
     {
       title: 'How large was the rainfall shortfall?',
-      lede: 'India received 759.4 mm from June to September. Over the same four months in 1971 to 2020, the country averaged 868.6 mm.',
+      lede: 'India received 759.4 mm from June to September 2026. The India Meteorological Department (IMD) sets the 1971 to 2020 normal for those months at 868.6 mm.',
       blocks: [
         {
           chart: {
             kind: 'columns',
             slug: 'monsoon-rainfall',
             title: 'Monsoon rainfall in India, 1901 to 2026',
-            subtitle: 'June to September rainfall, departure from the LPA (1971 to 2020 mean), India.',
-            tableCopy: { subtitle: 'June to September rainfall in India, in mm and as a percentage above or below the 1971 to 2020 mean.' },
+            subtitle: 'June to September rainfall relative to IMD’s 1971–2020 normal for India.',
+            tableCopy: { subtitle: 'June to September rainfall in India, in mm and as a percentage above or below IMD’s 1971–2020 normal.', unit: '% from IMD normal' },
             punches: { office: 'IMD', unit: '% from LPA', period: 'JUN-SEP 2026' },
             status: ['Provisional'],
             note: 'Only the 2026 value is provisional. IMD may revise it in its final monsoon report.',
             sources: [IMD_PUNE_ALL_INDIA, IMD_SEASON_2026],
             format: { decimals: 1, unit: '%' },
             y: { min: -30, max: 30, step: 10 },
-            sign: { above: 's5', below: 's1', aboveLabel: 'Wetter than average', belowLabel: 'Drier than average' },
+            sign: { above: 's5', below: 's1', aboveLabel: 'Wetter than normal', belowLabel: 'Drier than normal' },
             // LATER: "Provisional" applies to the 2026 value only; status is set per chart.
             series: [
               { key: 'india', label: 'India', color: 'ink', file: 'climate/monsoon-rainfall-all-india-1901-2026.csv', y: 'departure_pct_from_lpa', where: { geography: 'india', season: 'jun-sep' } },
@@ -153,7 +154,7 @@ const topic: Topic = {
             ],
             // LATER: the board also labels "2026: 12.6% below"; a callout on the last column is cut off.
             know: [
-              'The long-period average (LPA) is the mean June to September rainfall for India over 1971 to 2020: 868.6 mm.',
+              'We use IMD’s published 1971–2020 normal (long-period average, or LPA) of 868.6 mm, not a mean calculated from the displayed annual totals.',
               'The 2026 value comes from real-time data.',
               'IMD gives the 2026 departure as -12.6% in its all-India table and rounds it to -13% in its daily weather report.',
             ],
@@ -166,17 +167,18 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'In Central India, July’s surplus more than offset June’s shortfall. The South Peninsula got less rain than usual in all four months.' },
+        { text: 'Central India received 85.7 mm less than normal in June and 105.5 mm more in July. The South Peninsula and the East and Northeast region fell short in all four months.' },
         {
           chart: {
             kind: 'columns',
             slug: 'monsoon-2026-by-month',
             editorial: { form: 'monsoon', reason: 'Adjacent months show reversals. The season has its own rainfall baseline.' },
             title: 'Monsoon rainfall by month, India and four regions, 2026',
-            subtitle: 'Departure from the long-period average for each month and the season, 2026.',
+            subtitle: 'Rainfall in 2026 above or below IMD’s 1971–2020 normal for each month and the season.',
+            tableCopy: { unit: '% from IMD normal' },
             punches: { office: 'IMD', unit: '% from LPA', period: 'JUN-SEP 2026' },
             status: ['Provisional'],
-            note: 'Each month is compared with its own long-period average. The last column is the whole season.',
+            note: 'The seasonal departure compares June–September totals. It is not an average of monthly percentages.',
             sources: [IMD_PUNE_RFSTATS_2026, IMD_SEASON_2026],
             format: { decimals: 1, unit: '%' },
             y: { min: -60, max: 40, step: 20 },
@@ -217,7 +219,7 @@ const topic: Topic = {
     },
     {
       title: 'Which parts of India were short of rain?',
-      lede: 'The India Meteorological Department (IMD) divides the four regions into 36 subdivisions. Those it classed as deficient covered 42% of India’s area.',
+      lede: 'IMD divides the four regions into 36 subdivisions. Those it classed as deficient covered 42% of India’s area.',
       blocks: [
         {
           chart: {
@@ -248,6 +250,7 @@ const topic: Topic = {
             know: [
               'IMD publishes 2026 rain by meteorological subdivision, not by state. Maharashtra has four subdivisions, and Haryana, Chandigarh and Delhi share one.',
               'IMD gives each subdivision a category: excess, normal or deficient. The colours follow it.',
+              'The 30 September report gives 1,482.3 mm for Odisha. The IMD Pune monthly archive gives a different total. We use the daily report consistently for all subdivisions.',
               'IMD rounds the subdivision departures to whole numbers. India\'s -13% is -12.6% in IMD\'s all-India table.',
               'The 2026 values come from real-time data. IMD may revise them in its final monsoon report.',
             ],
@@ -296,7 +299,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'The year began with the warmest winter since 1901 but ended with a cooler than usual October to December.' },
+        { text: 'While the year as a whole was warmer than usual, October to December was cooler.' },
         {
           chart: {
             kind: 'columns',
@@ -304,7 +307,6 @@ const topic: Topic = {
             title: 'Temperature in India by season, 2025',
             subtitle: 'Air temperature over land in °C above or below each season’s 1991–2020 average.',
             punches: { office: 'IMD', unit: '°C vs 1991-2020', period: '2025' },
-            note: 'Winter: Jan–Feb. Pre-monsoon: Mar–May. Monsoon: Jun–Sep. Post-monsoon: Oct–Dec.',
             sources: [IMD_CLIMATE_2025],
             format: { decimals: 2, unit: '°C', signed: true },
             y: { min: -0.5, max: 1.5, step: 0.5 },
@@ -330,7 +332,7 @@ const topic: Topic = {
     },
     {
       title: 'How has India’s mix of power plants changed?',
-      lede: 'Since March 2014, coal and lignite capacity has grown even as its share has fallen. Capacity measures how much power plants can supply at once. Actual generation also depends on how often they run.',
+      lede: 'India now has more solar capacity than wind and large hydro combined. Installed capacity measures how much power plants can supply at once. Electricity generation also depends on how often they run.',
       blocks: [
         {
           chart: {
@@ -340,8 +342,7 @@ const topic: Topic = {
             subtitle: 'Utility capacity by source. Before 2014: thermal, nuclear, and hydro with renewables.',
             punches: { office: 'CEA', unit: 'MW', period: '30 NOV 2026' },
             status: ['Method break'],
-            note: 'Dates are uneven before 1997. The breaks mark changes in what CEA counts.',
-            tableCopy: { note: 'Dates are uneven before 1997. CEA sources or coverage changed in 1998, 2006, 2014 and 2022.' },
+            note: 'Dates are uneven before 1997. CEA changed sources in 1998 and 2006, revised renewables in 2014 and included off-grid capacity by March 2022. Long outages led to exclusions in April 2025 and August 2026.',
             sources: [CEA_GROWTH, CEA_EXECUTIVE, CEA_CAPACITY],
             format: { scale: 'none', decimals: 0, suffix: ' MW' },
             y: { min: 0, max: 600000, step: 100000 },
@@ -374,6 +375,7 @@ const topic: Topic = {
               'Use the CEA growth booklet to March 1997. Use the historical table in the March 2006 Executive Summary for March 1998 to March 2005.',
               'Use each March Executive Summary for 2006 to 2013. Group capacity by thermal, nuclear, and hydro and other renewables for all historical dates.',
               'Use the monthly Installed Capacity reports from March 2014. Check the historical and monthly figures in their overlap.',
+              'For the solar comparison, subtract wind and large hydro from solar before dividing MW by 1,000. The November and December 2024 annotations use page 1 of those CEA Installed Capacity reports. The historical table has March readings and November 2026.',
             ],
             checked: '2026-12-18',
             nextRelease: '2027-01-15 (estimated)',
@@ -388,7 +390,7 @@ const topic: Topic = {
             punches: { office: 'CEA', unit: '%', period: '30 NOV 2026' },
             status: ['Method break'],
             note: 'Non-fossil is nuclear, hydro and other renewables. The other renewables line starts in March 2008.',
-            tableCopy: { note: 'Non-fossil includes nuclear, hydro and other renewables. The share of other renewables starts in March 2008.' },
+            tableCopy: { note: 'Non-fossil includes nuclear, large hydro and the other renewables shown from 2008. CEA changed sources in 1998 and 2006, revised renewables in 2014 and included off-grid capacity by March 2022. Long outages led to exclusions in April 2025 and August 2026.' },
             sources: [CEA_GROWTH, CEA_EXECUTIVE, CEA_CAPACITY],
             format: { decimals: 1, unit: '%' },
             y: { min: 0, max: 60, step: 10 },
@@ -414,6 +416,7 @@ const topic: Topic = {
             processing: [
               'Add nuclear, hydro and other renewables. Divide by total capacity and multiply by 100.',
               'Use the CEA published shares for March and November 2026.',
+              'For the May and June 2025 annotations, divide nuclear plus total renewable capacity by total installed capacity in each CEA monthly report (page 1). These additional months are not in the historical table.',
               'Keep reporting methods in separate lines.',
             ],
             checked: '2026-12-18',
@@ -463,10 +466,10 @@ const topic: Topic = {
       lede: 'These emissions cover more than electricity generation. In 2024, India emitted less than half the world average of 4.69 tonnes of carbon dioxide per person.',
       blocks: [
         {
-          chart: comparison({
+          chart: annualComparison({
             slug: 'co2-per-person-comparison',
             file: 'wdi-co2-per-person.csv',
-            title: 'CO2 emissions per person, India and other countries, 1990 and 2024',
+            title: 'CO₂ emissions per person in India and other countries',
             subtitle: 'Tonnes per person, excluding land use and forestry.',
             unit: 't CO2 per person',
             latest: '2024',
@@ -478,8 +481,8 @@ const topic: Topic = {
               'WDI says EDGAR estimates of fossil fuel and industry emissions are accurate to within 4% to 35% at the country level.',
               "The site has no Indian government figure for CO2 per person. India's own inventory is in its reports to the UN climate convention.",
             ],
-            processing: ['Show each value to two decimal places. Rank the rows by the 2024 value.'],
-          }),
+            processing: ['Divide India’s emissions per person by the world figure for the same year before rounding.', 'Show each value to two decimal places. Rank the rows by the 2024 value.'],
+          }, 1970),
         },
       ],
     },

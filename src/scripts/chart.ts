@@ -203,14 +203,16 @@ addEventListener(
   { passive: true },
 )
 
-// Only the map follows the slider. The chart, table and downloads use the latest release.
+// Only the map follows the slider. The chart, table and downloads keep their own coverage.
 function syncPeriod(frame: Element): void {
   const timeline = frame.querySelector('[data-timeline]')
   if (!timeline) return
   const steps = timeline.querySelectorAll<HTMLElement>('[data-step]')
   const latest = steps[steps.length - 1]!
   const step = timeline.closest('[hidden]') ? latest : timeline.querySelector<HTMLElement>('[data-step]:not([hidden])')!
-  frame.querySelector('.chart-title')!.textContent = step.dataset.title!
+  const title = frame.querySelector('.chart-title')!
+  const source = title.querySelector('.source-copy') ?? title
+  source.textContent = step.dataset.title!
   frame.querySelector('[data-hallmark-period]')!.textContent = step.dataset.periodLabel!.replaceAll('-', '–')
   const provisional = frame.querySelector<HTMLElement>('.provisional')
   if (provisional) provisional.hidden = step !== latest

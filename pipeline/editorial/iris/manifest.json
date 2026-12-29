@@ -3,13 +3,13 @@
     "id": "151",
     "slug": "patents-by-field",
     "finding": "Communication and biomedical inventions each drew about 10,000 applications. India granted 6,723 communication patents and 2,701 biomedical patents.",
-    "sha256": "8bc182cf56a7a9a1bebb81518eb203f5e14c071c578a6a6956afce1bf28e5c06"
+    "sha256": "3fd1aaf1b03ca4967b7d0091c7dc00ddcec28575f7fbe4288adda5e4bee0c995"
   },
   {
     "id": "050",
     "slug": "upi-transactions",
-    "finding": "From October 2020 to October 2026, UPI payment counts grew 12.3-fold while the average payment fell from ₹1,864 to ₹1,238.",
-    "sha256": "d6bd18ab42579735e2408967a62498522f653afe86c44a62839814460c42cab5"
+    "finding": "The average UPI payment fell year on year in 65 of 66 months, including all 60 months after November 2021.",
+    "sha256": "a4ff24d9f01569c6ad240932aa1d2d6b1465e84951ee84f48c030c4d077b502f"
   },
   {
     "id": "170",
@@ -44,8 +44,8 @@
   {
     "id": "058",
     "slug": "top-exports",
-    "finding": "India’s electronics exports rose 332% from 2020-21 to 2025-26, but engineering goods gained more in dollars.",
-    "sha256": "46fd6627882ea28ebf730785de0c7c1e82a30ffbb75f6acbdbb0718e3232e7c1"
+    "finding": "In 2025–26, electronics exports rose by US$9.41 billion while petroleum exports fell by US$9.56 billion.",
+    "sha256": "b35557f3590918b9ccacfdd599136ee573aec2a16008d871e58c914649d6019a"
   },
   {
     "id": "069",

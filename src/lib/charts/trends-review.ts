@@ -33,7 +33,7 @@ function rounds(chart: Chart, width: Width, groups: SeriesData[], ticks: number[
         const v = p.y!
         const fill = key === 'census' ? (v === peak || v < 0 ? changeColor(v) : 'other')
           : projected ? 'paper' : earlier ? 'other' : 'year3'
-        return svg`<text y="${y + 5}"${attr('font-weight', v === peak ? 600 : undefined)}>${p.label}${p.note?.includes('Nagaland') || p.note === 'Provisional' ? '*' : ''}</text>
+        return svg`<text y="${y + 5}"${attr('font-weight', v === peak ? 600 : undefined)}>${p.label}${p.note?.includes('Nagaland') ? '*' : ''}</text>
           ${dots ? svg`<path d="M${x.range()[0]} ${y}H${x.range()[1]}" stroke="var(--grid)"/>
             <circle cx="${x(v)}" cy="${y}" r="5" fill="${earlier ? 'var(--paper)' : 'var(--s3)'}" stroke="${earlier ? 'var(--slate)' : 'none'}" stroke-width="2"/>`
           : svg`<rect x="${x(Math.min(v, 0))}" y="${y - 8}" width="${Math.abs(x(v) - x(0))}" height="16"
@@ -84,6 +84,7 @@ function factories(chart: Chart, width: Width) {
     return { ...s, label: jobs ? 'People' : 'Nominal GVA', color: jobs ? 'ink' : 's5', multiply: 1 / base.y!, format: undefined } as const
   })
   const plot = embed(renderLine({ ...chart, series, panels: undefined, format: { decimals: 2, suffix: '×' },
+    markers: [{ x: '2014-15', label: 'Wider coverage' }],
     y: { min: 0, max: 5, step: 1 }, refs: [{ y: 1, label: '2008-09 level', below: true }],
   }, width).html, 0, 0, w)
   // The survey reports GVA in ₹ lakh. Convert to rupees only for the levels, not for the ratios.
@@ -102,34 +103,38 @@ function factories(chart: Chart, width: Width) {
       <path d="M0 26H${w}" stroke="var(--rule)"/>${levels}</g>`)
 }
 
-type Gap = { period: string; a: number; b: number; group?: string; decimals?: number }
+type Gap = { period: string; a: number; b: number; group?: string; decimals?: number; self?: number }
 
 /** Differences are within a row, never across two survey designs or reporting periods. */
 function gaps(chart: Chart, width: Width, headings: [string, string], rows: Gap[], unit: 'points' | 'GW' = 'points') {
   const w = WIDTH[width]
   const narrow = width === 'narrow'
-  const aX = narrow ? 116 : 220
-  const bX = narrow ? 208 : 390
+  const employment = rows[0]?.self !== undefined
+  const selfX = narrow ? 110 : 210
+  const aX = employment ? (narrow ? 171 : 340) : narrow ? 116 : 220
+  const bX = employment ? (narrow ? 226 : 470) : narrow ? 208 : 390
   const left = bX + (narrow ? 12 : 28)
-  const right = w - (narrow ? 48 : 78)
+  const right = w - (narrow ? unit === 'GW' ? 56 : 48 : 78)
   const values = rows.map(r => r.a - r.b)
   const x = scaleLinear([Math.min(0, ...values), Math.max(0, ...values)], [left, right])
-  const header = narrow && unit === 'GW' ? 36 : 18
+  const header = narrow && (unit === 'GW' || employment) ? 36 : 18
   let top = header + 16
-  const body = rows.map(({ period, a, b, group, decimals = 1 }) => {
+  const body = rows.map(({ period, a, b, group, decimals = 1, self }) => {
     const gap = a - b
     const y = top + (group ? 48 : 17)
     top = y + 17
     const number = (v: number) => v.toFixed(decimals) + (unit === 'GW' ? '' : '%')
     return svg`${group ? svg`<text y="${y - 25}" font-weight="600" fill="var(--slate)">${group}</text>` : null}
       <text y="${y + 5}">${period}</text>
+      ${self !== undefined && svg`<text x="${selfX}" y="${y + 5}" text-anchor="end" font-weight="600">${number(self)}</text>`}
       <g text-anchor="end"><text x="${aX}" y="${y + 5}">${number(a)}</text><text x="${bX}" y="${y + 5}">${number(b)}</text>
-      <text x="${w - 2}" y="${y + 5}" font-weight="600">${gap > 0 ? '+' : gap < 0 ? '−' : ''}${Math.abs(gap).toFixed(unit === 'GW' ? 1 : decimals)}</text></g>
+      <text x="${w - 2}" y="${y + 5}" font-weight="600">${gap > 0 ? '+' : gap < 0 ? '−' : ''}${Math.abs(gap).toFixed(decimals)}</text></g>
       <path d="M${x(0)} ${y - 17}v34" stroke="var(--slate)"/>
       <rect x="${x(Math.min(0, gap))}" y="${y - 8}" width="${Math.abs(x(gap) - x(0))}" height="16" fill="${colorVar(changeColor(gap))}"/>`
   })
   return frame(width, top + 2, chart.title, svg`<g font-size="${narrow ? 14 : 16}" fill="var(--ink)">
     <g text-anchor="end" font-weight="600"><text x="${aX}" y="${header}">${headings[0]}</text>
+      ${employment && (narrow ? svg`<text x="${selfX}" y="18">Self-</text><text x="${selfX}" y="36">employed</text>` : svg`<text x="${selfX}" y="18">Self-employed</text>`)}
       ${(narrow ? headings[1] : headings[1].replace('\n', ' ')).split('\n').reverse().map((label, i) => svg`<text x="${bX}" y="${header - i * 16}">${label}</text>`)}
       <text x="${w - 2}" y="${header}">Gap (${unit})</text></g><path d="M0 ${header + 9}H${w}" stroke="var(--rule)"/>${body}</g>`)
 }
@@ -162,16 +167,21 @@ function parity(chart: Chart, width: Width) {
   const x = scaleLinear([2019, 2023], [28, panel - 28])
   const y = scaleLinear([0.95, 1.15], [174, 32])
   const path = line<Point>().x(p => x(p.t)).y(p => y(p.y!))
-  const panels = drawn(chart).map(({ label, color, points }, i) => svg`
+  const groups = drawn(chart).sort((a, b) => Number(b.key === 'st') - Number(a.key === 'st'))
+  const panels = groups.map(({ key, label, points }, i) => {
+    const focus = key === 'st'
+    const stroke = colorVar(focus ? 'year3' : key === 'all' ? 'ink' : 'slate')
+    return svg`
     <g transform="translate(${narrow ? 0 : i * (panel + 24)},${narrow ? i * 224 : 0})">
-      <text y="16" font-weight="600">${label}</text>
+      <text y="16" font-weight="600" fill="${stroke}">${label}</text>
       <path d="M0 ${y(1)}H${panel}" stroke="var(--slate)" stroke-dasharray="2 3"/>
       <text x="${panel}" y="${y(1) + 17}" text-anchor="end" fill="var(--slate)">Parity = 1</text>
-      <path d="${path(points)}" stroke="${colorVar(color)}" fill="none" stroke-width="2"/>
-      ${points.map(p => svg`<circle cx="${x(p.t)}" cy="${y(p.y!)}" r="4" fill="${colorVar(color)}"/>
-        <text x="${x(p.t)}" y="${y(p.y!) + (p.y! < 1 ? 19 : -15)}" text-anchor="middle">${p.raw}</text>
+      <path d="${path(points)}" stroke="${stroke}" fill="none" stroke-width="${focus ? 3.5 : 2}"/>
+      ${points.map(p => svg`<circle cx="${x(p.t)}" cy="${y(p.y!)}" r="${focus ? 5 : 4}" fill="${stroke}"/>
+        <text x="${x(p.t)}" y="${y(p.y!) + (p.y! < 1 ? 19 : -15)}" text-anchor="middle" font-weight="${focus ? 600 : 400}">${p.raw}</text>
         <text x="${x(p.t)}" y="201" text-anchor="middle" fill="var(--slate)">${p.label}</text>`)}
-    </g>`)
+    </g>`
+  })
   return frame(width, narrow ? 658 : 210, chart.title, svg`<g font-size="14" fill="var(--ink)">${panels}</g>`)
 }
 
@@ -201,10 +211,10 @@ export const trends: Record<string, Decision> = {
     plot: inflation,
   },
   '037': {
-    question: 'Which sector accounted for more than half of India’s gross value added at each end of the series?',
+    question: 'When did services first account for more than half of India’s gross value added?',
     decision: 'Compare each sector to half the total on its own GDP base. The near match between the two majority shares is incidental.',
     lookup: 'Industry accounted for 25.87% of gross value added in 2025-26.',
-    title: 'Services made up over half of India’s GVA in 2025–26, as the primary sector did in 1950–51',
+    title: 'Services first accounted for more than half of India’s GVA in 2012–13',
     subtitle: 'Sector shares of gross value added (GVA) at current prices.',
     note: 'The primary sector includes farming, forestry, fishing and mining. The base year changed from 2011–12 to 2022–23.',
     alternative: 'Composition',
@@ -212,7 +222,9 @@ export const trends: Record<string, Decision> = {
       if (chart.kind !== 'area') throw new Error(chart.slug)
       return renderLine({ ...chart, kind: 'line', format: { unit: '%', decimals: 2 }, y: { min: 0, max: 65, step: 10 },
         breaks: [{ x: '2022-23', label: 'New base' }],
-        callouts: [{ series: 'primary-2011-12', x: '1950-51', label: `Primary: ${drawn(chart)[0]!.points[0]!.raw}% in 1950-51` }],
+        refs: [{ y: 50, label: '' }],
+        callouts: [{ series: 'tertiary-2011-12', x: '2012-13', label: '2012–13: 50.03%' },
+          { series: 'primary-2011-12', x: '1950-51', label: `Primary: ${drawn(chart)[0]!.points[0]!.raw}%` }],
       }, width)
     },
   },
@@ -220,36 +232,37 @@ export const trends: Record<string, Decision> = {
     question: 'How much did factory value added grow relative to employment?',
     decision: 'Index each series to its own starting level. Separate scales hide relative growth, while the two endpoint totals preserve the units.',
     lookup: 'Registered factories engaged about 21 million people in 2024-25.',
-    title: 'In India’s factories, nominal value added more than quadrupled and employment nearly doubled',
+    title: 'In India’s factories, nominal value added grew faster than employment',
+    unit: 'multiples of 2008–09 · people · ₹',
     subtitle: 'Gross value added at current prices and people working in registered factories, 2008–09 to 2024–25.',
     note: 'Employment includes unpaid workers and working owners. Coverage expanded in 2014–15. Some states later raised registration thresholds.',
     plot: factories,
   },
   '068': {
-    question: 'How common was casual work at the start and end of the July to June surveys?',
-    decision: 'Compare the first and last July to June PLFS rounds. The casual share fell 5.1 points while the regular share fell 1.1 points, so the crossover does not imply growth in regular work.',
+    question: 'Which type of work gained share between the first and last July–June PLFS rounds?',
+    decision: 'Print self-employment alongside regular and casual work. Its share rose 6.2 points while the others fell 1.1 and 5.1 points. The signed gap shows why the crossover is not evidence of growth in regular jobs.',
     lookup: 'In calendar 2024 the regular share was 22.4%, compared with 20.0% for casual labour.',
-    title: 'The share of India’s workers in casual labour fell from 25% in 2017–18 to 20% in 2023–24',
-    period: '2017–18 to 2025',
-    subtitle: 'Shares of workers of all ages in regular wage or salary jobs and casual labour, by usual status.',
-    note: 'Gap = regular minus casual, in percentage points. The rest were self-employed. Calendar years overlap the July–June rounds. The sample design changed in 2025.',
-    alternative: 'All work types',
+    title: 'Self-employment rose from 52.2% to 58.4% of India’s workers between 2017–18 and 2023–24',
+    subtitle: 'Shares of workers of all ages by usual status, including unpaid family helpers in self-employment.',
+    note: 'Gap: regular wage or salary share minus casual labour share, in percentage points. From 2004–05, secondary work required at least 30 days a year. The 2022–24 calendar estimates overlap July–June rounds.',
+    alternative: 'Trends',
     plot(chart, width) {
       const data = drawn(chart)
-      const rows = [['-jul-jun', 'July to June'], ['-calendar', 'January to December'], ['', 'January to December · new sample']].flatMap(([suffix, label]) => {
+      const rows = [['-nss-early', 'NSS · July to June'], ['-nss', 'NSS · 30-day rule'], ['-jul-jun', 'PLFS · July to June'], ['-calendar', 'PLFS · January to December'], ['', 'PLFS · January to December · new sample']].flatMap(([suffix, label]) => {
         const regular = data.find(s => s.key === `regular${suffix}`)!
         const casual = data.find(s => s.key === `casual${suffix}`)!
-        return regular.points.map((p, i) => ({ period: p.label, a: p.y!, b: casual.points.find(q => q.x === p.x)!.y!, group: i ? undefined : label }))
+        const self = data.find(s => s.key === `self-employed${suffix}`)!
+        return regular.points.map((p, i) => ({ period: p.label, a: p.y!, b: casual.points.find(q => q.x === p.x)!.y!, self: self.points.find(q => q.x === p.x)!.y!, group: i ? undefined : label }))
       })
       return gaps(chart, width, ['Regular', 'Casual'], rows)
     },
   },
   '103': {
     question: 'Did the number and average size of farm holdings move together?',
-    decision: 'Separate bars avoid connecting an incomplete census to the later counts. The rule sets apart 2005-06 and the status attaches only to the latest average.',
+    decision: 'Separate bars isolate 2005–06. Compare 138.348 million with 146.454 million holdings and mark only the 2015–16 mean provisional. These are historical figures: the ministry announced 2021–22 results on 9 December 2026.',
     lookup: 'The average holding covered 1.15 hectares in 2010-11.',
-    title: 'India’s farm holdings grew 5.9% in number but shrank in average size',
-    subtitle: 'Land farmed as one unit, regardless of ownership, in the 2010–11 and 2015–16 Agriculture Censuses.',
+    title: 'From 2010–11 to 2015–16, India’s farm holdings grew 5.9% in number but shrank in average size',
+    subtitle: 'The Agriculture Census counts land farmed as one unit, regardless of ownership. The panels use different scales.',
     note: '* The 2005-06 census excluded Jharkhand. Source: Agricultural Statistics at a Glance 2024-25, Department of Agriculture and Farmers Welfare, Government of India (desagri.gov.in). Reproduced with its permission.',
     plot: holdings,
   },
@@ -259,7 +272,7 @@ export const trends: Record<string, Decision> = {
     lookup: 'The earlier definition gave 40.8% in 2005-06, compared with 38.7% for all births.',
     title: 'The share of births in hospitals or clinics in India rose from 38.7% to 90.6%',
     subtitle: 'All births in the five years before each survey, from 2005–06 to 2023–24.',
-    note: '* The 2023–24 estimate is provisional. The earlier measure covers only ever-married women. The 2005–06 survey used both definitions.',
+    note: 'The earlier measure covers only ever-married women. The 2005–06 survey used both definitions.',
     plot(chart, width) {
       const [early, all] = drawn(chart)
       return rounds(chart, width, [
@@ -281,14 +294,15 @@ export const trends: Record<string, Decision> = {
     question: 'How much of India’s health spending did government and households each cover?',
     decision: 'Government and out-of-pocket shares were within one point in both years using the new sources. Do not rank them or pool them with WHO figures that exclude capital spending.',
     lookup: 'In 2021-22 the government share exceeded the out-of-pocket share by 8.6 percentage points.',
-    title: 'Government and households each paid about 43% of India’s health bill',
-    period: '2017–18 to 2023–24',
-    subtitle: 'Shares of total spending in 2023–24, with the gap in percentage points (government minus household out-of-pocket payments).',
-    note: 'India’s financial-year accounts include capital spending. WHO uses calendar years and excludes it. Insurers and others pay the balance.',
+    title: 'Government and households each paid about 43% of India’s health bill in 2023–24',
+    period: 'NHA: FY 2017–18 to 2023–24, WHO: 2023',
+    unit: '% of total (NHA) or current (WHO) health spending',
+    subtitle: 'India’s National Health Accounts (NHA) show near-equal shares of total spending since adding sources in 2022–23. WHO counts only current spending, excluding capital.',
+    note: 'Gap: government share minus household out-of-pocket share, in percentage points. WHO uses domestic government spending and calendar years. Insurers and others pay the balance.',
     alternative: 'Since 2000',
     plot(chart, width) {
       const data = drawn(chart)
-      const headings: Record<string, string> = { '2017-18': 'India · total spending, new household survey', '2022-23': 'New data sources', '2023': 'WHO · current spending only' }
+      const headings: Record<string, string> = { '2017-18': 'NHA · total spending, new household survey', '2022-23': 'NHA · total spending, new sources', '2023': 'WHO · current spending, domestic government' }
       const rows = ['', '-who'].flatMap(suffix => {
         const govt = data.find(s => s.key === `ghe${suffix}`)!
         const household = data.find(s => s.key === `oope${suffix}`)!
@@ -300,31 +314,52 @@ export const trends: Record<string, Decision> = {
       return gaps(chart, width, ['Govt', 'Households'], rows)
     },
   },
+  '138': {
+    question: 'When did women’s higher education enrolment ratio first exceed men’s, and how large was the lead?',
+    decision: 'Keep all three paths. Label the crossover (24.6 versus 24.5) and the later near-tie (28.5 versus 28.3): the lines almost coincide in both years. Gap bars alone would lose the levels.',
+    lookup: 'Women still led by 0.2 percentage points in 2021–22.',
+    title: 'Women’s higher education enrolment ratio exceeded men’s by 2.3 percentage points in 2023–24',
+    subtitle: 'India’s gross enrolment ratios count students of any age per 100 people aged 18 to 23 of the same sex.',
+    plot(chart, width) {
+      if (chart.kind !== 'line') throw new Error(chart.slug)
+      return renderLine({ ...chart, y: { min: 18, max: 33 }, markers: [], callouts: [
+        { series: 'women', x: '2017-18', label: '2017–18: women first lead by 0.1 point' },
+        { series: 'women', x: '2021-22', label: '2021–22: women ahead by 0.2 points' },
+      ] }, width)
+    },
+  },
   '140': {
-    question: 'How far above parity were women’s college enrolment ratios in the latest year?',
-    decision: 'Read the latest indices relative to 1, not as student counts or percentage-point gaps. All three are at least 1.08, unlike the narrow crossings in earlier years.',
-    lookup: 'The Scheduled Castes index reached 1.11 in 2023-24.',
-    title: 'Women’s college enrolment ratio was 8% higher than men’s in India in 2023–24',
-    subtitle: 'India’s gender parity index divides women’s gross enrolment ratio by men’s.',
+    question: 'Which group fell below parity in 2021–22 and then crossed back above it?',
+    decision: 'Put Scheduled Tribes first with a heavier line. Identical scales and a parity guide in each panel show the reversal from 1.02 to 0.98 to 1.03 without hiding the other groups’ tie at 1.01.',
+    lookup: 'Scheduled Castes had an index of 1.01 in 2021–22 and 1.11 in 2023–24.',
+    title: 'Among Scheduled Tribes, women’s enrolment ratio overtook men’s again in 2022–23',
+    subtitle: 'India’s gender parity index divides women’s gross enrolment ratio in higher education by men’s.',
     note: 'Each ratio divides students of all ages by the population of the same sex aged 18 to 23.',
     plot: parity,
   },
   '210': {
     question: 'When did installed solar capacity pass wind and large hydro combined?',
-    decision: 'A gap at each observation shows the switch without interpolating a crossing date. A stacked area makes readers add two bands on moving baselines.',
-    lookup: 'Solar led by 7.9 GW in March 2025.',
-    title: 'India’s solar capacity exceeded wind and large hydro combined by 68.5 GW in November 2026',
+    decision: 'Add the CEA monthly report checks around the switch (−0.76 to +2.73 GW). Keep signed gaps and both levels instead of asking readers to add two bands on moving baselines.',
+    lookup: 'Solar led by 7.88 GW in March 2025 and 68.45 GW in November 2026.',
+    title: 'India’s solar capacity overtook wind and large hydro combined in December 2024',
     unit: 'GW',
     period: 'Mar 2022 to Nov 2026',
-    subtitle: 'Installed capacity in gigawatts, including off-grid power, March 2022 to November 2026.',
-    note: 'CEA removed plants on long outages in April 2025 and August 2026. Gaps use unrounded figures.',
+    subtitle: 'Installed capacity in gigawatts, including off-grid power. The gap is solar minus wind and large hydro.',
+    note: 'Gaps use unrounded figures. CEA’s November and December reports supplement the March readings for 2024. The method breaks apply to the full history. CEA excluded plants on long outages only for other fuels.',
     alternative: 'All sources',
     plot(chart, width) {
       const data = drawn(chart)
       const solar = data.find(s => s.key === 'solar')!
-      const rows = solar.points.filter(p => p.t >= 2022).map(p => {
+      const rows = solar.points.filter(p => p.t >= 2022).flatMap(p => {
         const mw = (key: string) => data.find(s => s.key === key)!.points.find(q => q.x === p.x)!.y!
-        return { period: p.label.slice(3), decimals: 2, a: p.y! / 1000, b: (mw('wind') + mw('large-hydro')) / 1000 }
+        const row = { period: p.label.slice(3), decimals: 2, a: p.y! / 1000, b: (mw('wind') + mw('large-hydro')) / 1000 }
+        // Page 1, All India and RES breakdown, CEA Installed Capacity reports.
+        // Monthly crossover checks supplement the March snapshots in the table.
+        if (p.x !== '2024-03-31') return [row]
+        return [row,
+          { period: 'Nov 2024', decimals: 2, a: 94167.83 / 1000, b: (47959.13 + 46968.17) / 1000 },
+          { period: 'Dec 2024', decimals: 2, a: 97864.72 / 1000, b: (48163.16 + 46968.17) / 1000 },
+        ]
       })
       return gaps(chart, width, ['Solar', 'Wind +\nlarge hydro'], rows, 'GW')
     },

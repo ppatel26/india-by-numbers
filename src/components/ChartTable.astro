@@ -1,6 +1,6 @@
 ---
 import type { Chart } from '~/content/types'
-import { heat, pinOf, sortOf, tableOf } from '~/lib/charts/table'
+import { displayTable, heat, pinOf, sortOf } from '~/lib/charts/table'
 import { fmt } from '~/lib/format'
 import { colorVar, textOn } from '~/lib/tokens'
 import { isPlace } from '~/lib/geography'
@@ -11,7 +11,7 @@ interface Props {
   chart: Chart
 }
 const { chart } = Astro.props
-const t = tableOf(chart)
+const t = displayTable(chart)
 const sort = sortOf(chart, t)
 const notes = chartNotes(chart.slug, t, chart.tableCopy?.footnotes)
 // "Rank (of 35)": the count hides on phones, so the header fits on one line. Screen readers still hear it.

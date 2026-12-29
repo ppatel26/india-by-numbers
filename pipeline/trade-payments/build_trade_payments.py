@@ -5,8 +5,8 @@ Run fetch_handbook.sh and fetch_psi.py first. Then, from the repository root:
     python3 -I pipeline/trade-payments/build_trade_payments.py
 
 Reads the HTML tables of the RBI Handbook of Statistics on the Indian Economy 2025-26 (released
-31 Jul 2026) and the 65 monthly releases of the RBI Payment System Indicators (June 2021 to
-October 2026). Writes ten CSVs to research/data/trade-payments/. Every value keeps the digits RBI
+31 Jul 2026) and the 66 monthly releases of the RBI Payment System Indicators (June 2021 to
+November 2026). Writes ten CSVs to research/data/trade-payments/. Every value keeps the digits RBI
 prints; the script removes only the Indian digit-group commas. "-" and empty cells stay empty.
 
 The script stops with an error if a checked value (CHECKS) or a cross-table check differs.
@@ -508,8 +508,9 @@ def latest(prints, key):
 
 def payments(raw):
     files = sorted(f for f in os.listdir(os.path.join(raw, "psi")) if re.match(r"psi-\d{4}-\d{2}\.html$", f))
-    if len(files) != 65:
-        fail("expected 65 PSI releases, found %d" % len(files))
+    expected = ["psi-%s.html" % add_months("2021-06", i) for i in range(66)]
+    if files != expected:
+        fail("missing or unexpected PSI releases: %s" % sorted(set(expected) ^ set(files)))
     flows, infra = [], []
     for f in files:
         a, b = parse_psi(os.path.join(raw, "psi", f), f[4:11])
@@ -592,12 +593,21 @@ CHECKS = [  # (csv, {column: value}, published value, where RBI prints it)
     ("payments-monthly.csv", dict(period="2026-10", item="upi", measure="volume"), "254666.92", "PSI October 2026"),
     ("payments-monthly.csv", dict(period="2026-10", item="rtgs", measure="value"), "23453839", "PSI October 2026"),
     ("payments-monthly.csv", dict(period="2025-10", item="upi", measure="value"), "2727791", "PSI October 2026"),
-    ("payments-annual.csv", dict(period="2025-26", item="upi", measure="volume"), "2416168.86", "PSI October 2026"),
-    ("payments-annual.csv", dict(period="2025-26", item="total-digital-payments", measure="value"), "325103565", "PSI October 2026"),
-    ("payments-annual.csv", dict(period="2025-26", item="rtgs", measure="value"), "227372648", "PSI October 2026"),
+    ("payments-monthly.csv", dict(period="2026-11", item="upi", measure="volume"), "247150.06", "PSI November 2026"),
+    ("payments-monthly.csv", dict(period="2026-11", item="upi", measure="value"), "3112917", "PSI November 2026"),
+    ("payments-monthly.csv", dict(period="2026-11", item="credit-cards", measure="volume"), "6473.23", "PSI November 2026"),
+    ("payments-monthly.csv", dict(period="2026-11", item="credit-cards", measure="value"), "220018", "PSI November 2026"),
+    ("payments-monthly.csv", dict(period="2026-11", item="debit-cards", measure="volume"), "1013.09", "PSI November 2026"),
+    ("payments-monthly.csv", dict(period="2026-11", item="debit-cards", measure="value"), "41178", "PSI November 2026"),
+    ("payments-monthly.csv", dict(period="2026-10", item="mobile-payments", measure="value"), "4318653", "PSI November 2026"),
+    ("payments-annual.csv", dict(period="2025-26", item="upi", measure="volume"), "2416168.86", "PSI November 2026"),
+    ("payments-annual.csv", dict(period="2025-26", item="total-digital-payments", measure="value"), "325103565", "PSI November 2026"),
+    ("payments-annual.csv", dict(period="2025-26", item="rtgs", measure="value"), "227372648", "PSI November 2026"),
     ("payment-infrastructure-monthly.csv", dict(period="2026-10", item="pos-terminals"), "107.12", "PSI October 2026"),
     ("payment-infrastructure-monthly.csv", dict(period="2026-10", item="credit-cards"), "1267.16", "PSI October 2026"),
     ("payment-infrastructure-monthly.csv", dict(period="2025-10", item="upi-qr"), "7174.34", "PSI October 2026"),
+    ("payment-infrastructure-monthly.csv", dict(period="2026-11", item="upi-qr"), "10324.44", "PSI November 2026"),
+    ("payment-infrastructure-monthly.csv", dict(period="2025-11", item="credit-cards"), "1150.02", "PSI November 2026"),
 ]
 
 

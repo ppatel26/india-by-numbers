@@ -5,15 +5,15 @@ import { formatDate } from '~/lib/period'
 import { checkedOf } from '~/lib/site'
 import { sourceBrief } from '~/lib/sources'
 import { seriesOf, statesOf } from './model'
-import { flagged, rse } from './survey'
+import { flagged, rse, surveyLeads } from './survey'
 import { openView, renderPlot, type View } from './index'
-import { ageGap, exportsGain, jobs } from './changes'
+import { ageGap, commodityHistory, jobs } from './changes'
 import { coaching, housework, justice, patents } from './comparisons'
 import { farmDebt, monsoon } from './field'
 import { currentAccount, payments } from './finance'
 import { reviewed } from './collection'
 
-const findings = { ageGap, exportsGain, jobs, coaching, housework, justice, patents, farmDebt, monsoon, currentAccount, payments }
+const findings = { ageGap, commodityHistory, jobs, coaching, housework, justice, patents, farmDebt, monsoon, currentAccount, payments }
 export type Finding = keyof typeof findings
 type FindingView = ReturnType<typeof findings[Finding]> & { period?: string; unit?: string; tableCopy?: Chart['tableCopy'] }
 
@@ -101,7 +101,8 @@ export function presentation(chart: Chart) {
   const edit = review?.edit
   const open = finding || edit?.plot ? 'chart' : openView(chart)
   const title = edit?.title ?? finding?.title ?? chart.title
-  const subtitle = edit?.subtitle ?? finding?.subtitle ?? chart.subtitle
+  // Standalone images lack the page’s survey panel. Keep design limits before the marks.
+  const subtitle = [edit?.subtitle ?? finding?.subtitle ?? chart.subtitle, surveyLeads[chart.slug]].filter(Boolean).join(' ')
   const note = finding ? finding.note : edit?.note ?? chart.note
   const source = sourceBrief(chart.sources)
   const sourceLabel = source.includes(' · ') ? 'Sources' : 'Source'
@@ -110,6 +111,11 @@ export function presentation(chart: Chart) {
   const reason = chart.editorial?.reason ?? review?.reason
   const { mapPeriod, fullPeriod, tableUnit } = dataDetails(chart)
   const period = edit?.period ?? finding?.period ?? fullPeriod
+  const endpoints = chart.kind === 'dots' && alternative && chart.series.some(s => s.hidden)
+    ? chart.series.filter(s => !s.hidden).map(s => s.label).sort() : []
+  const originalPeriod = chart.kind === 'states' ? mapPeriod
+    : endpoints.length === 2 && endpoints.every(s => /^\d{4}(-\d{2})?$/.test(s))
+    ? endpoints.join(', ').replaceAll('-', '–') : fullPeriod
   // The number switch changes the scale on the marks. Keep the hallmark scale-neutral.
   const originalUnit = chart.kind === 'pyramid' ? '% of population' : tableUnit.replace(/₹ (lakh )?crore/, '₹')
   const unit = chartUnit(edit?.unit ?? finding?.unit ?? originalUnit)
@@ -118,9 +124,9 @@ export function presentation(chart: Chart) {
     ...(edit.note !== undefined && { note: chart.note ?? '' }),
     ...chart.tableCopy,
   } : chart.tableCopy ?? finding?.tableCopy
-  function plot(width: 'wide' | 'narrow', view: Exclude<View, 'table'> = open === 'map' ? 'map' : 'chart') {
+  function plot(width: 'wide' | 'narrow', view: Exclude<View, 'table'> = open === 'map' ? 'map' : 'chart', social = false) {
     if (view !== 'chart') return renderPlot(chart, view, width)
-    if (finding) return finding.plot(width)
+    if (finding) return finding.plot(width, social)
     if (!edit) return renderPlot(chart, view, width)
     const revised = { ...chart, title, focus: edit.focus }
     const colors = edit.colors
@@ -132,7 +138,7 @@ export function presentation(chart: Chart) {
       revised.callouts = [...edit.callouts, ...(revised.callouts ?? []).filter(c =>
         !edit.callouts!.some(e => e.x === c.x && e.series === c.series))]
     }
-    return edit.plot ? edit.plot(revised, width) : renderPlot(revised, view, width)
+    return edit.plot ? edit.plot(revised, width, social) : renderPlot(revised, view, width)
   }
-  return { title, subtitle, note, unit, originalUnit, tableUnit, period, fullPeriod, mapPeriod, tableCopy, source, sourceLabel, checked, open, plot, alternative, reason }
+  return { title, subtitle, note, unit, originalUnit, tableUnit, period, originalPeriod, fullPeriod, mapPeriod, tableCopy, source, sourceLabel, checked, open, plot, alternative, reason }
 }

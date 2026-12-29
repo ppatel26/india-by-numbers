@@ -355,9 +355,9 @@ def cpi(raw: Path, today: date) -> list[Change]:
 
 
 def iip(raw: Path, today: date) -> list[Change]:
-    """Index of Industrial Production, base 2022-23: general index and the three sectors. MoSPI revises earlier months."""
+    """Index of Industrial Production, base 2022-23: general index and all four sectors. MoSPI revises earlier months."""
     api = mospi("iip/getIIPData", {"Format": "JSON", "base_year": "2022-23", "frequency": "Monthly",
-                                   "category_code": "4,12,2,13"}, raw, "iip2223-monthly")
+                                   "category_code": "4,12,2,13,14"}, raw, "iip2223-monthly")
     new = [{"geography": "india", "period": ym(r["year"], r["month"]), "value": r["growth_rate"], "unit": "percent",
             "category": r["category"], "base": "2022-23", "index": r["index"]}
            for r in api if not r["sub_category"] and ym(r["year"], r["month"]) >= "2024-04" and r["growth_rate"] not in (None, "")]

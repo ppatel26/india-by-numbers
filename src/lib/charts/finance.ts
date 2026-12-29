@@ -41,11 +41,11 @@ export function payments(chart: Chart) {
     if (count <= 0 || value <= 0) throw new Error(`${chart.slug}: expected positive UPI totals for ${p.x}`)
     return { period: p.x, label: p.label, count, value, average: formatNumber(value / count, { unit: '₹', decimals: 0 }) }
   })
-  const start = months.findIndex(m => m.period === '2020-10')
-  const base = months[start]
   const last = months.at(-1)
+  const start = months.findIndex(m => m.period === `2020-${last?.period.slice(-2)}`)
+  const base = months[start]
   if (!base || !last || last === base || last.label.toUpperCase() !== chart.punches.period) {
-    throw new Error(`${chart.slug}: expected October 2020 and a later month ending in ${chart.punches.period}`)
+    throw new Error(`${chart.slug}: expected matching calendar months in 2020 and ${chart.punches.period}`)
   }
   if (last.value <= base.value || last.count / base.count <= last.value / base.value) {
     throw new Error(`${chart.slug}: cannot say UPI count grew faster than value through ${last.label}`)
@@ -74,7 +74,9 @@ export function payments(chart: Chart) {
         body.push(svg`<path d="M36 ${y(n)}H${right}" stroke="var(--grid)"/><text x="28" y="${y(n) + 5}" text-anchor="end">${n}×</text>`)
       }
       const stride = 12 * Math.ceil((months.length - 1) * 66 / (12 * (right - 36)))
-      for (let i = start; i < months.length; i += stride) {
+      // The first observation predates the matched November used for the index.
+      body.push(svg`<text x="${x(0)}" y="324" text-anchor="middle">${months[0]!.label}</text>`)
+      for (let i = months.length - 1; x(i) - x(0) >= 66; i -= stride) {
         body.push(svg`<text x="${x(i)}" y="324" text-anchor="middle">${months[i]!.label}</text>`)
       }
       const ends = (['value', 'count'] as const).map(key => {

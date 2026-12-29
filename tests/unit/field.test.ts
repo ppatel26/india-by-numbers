@@ -41,6 +41,8 @@ it.each(['wide', 'narrow'] as const)('names and links all 28 dots at their measu
   expect(html).toContain('India ₹10,218')
   expect(html).toContain('India 50.2%')
   const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+  expect(text).toContain('Kerala ₹17,915 · 69.9%')
+  expect(text).toContain('Mizoram ₹17,964 · 8.0%')
   expect(text).toContain(`No data: ${none.map(p => p.name).join(', ')}.`)
 })
 

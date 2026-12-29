@@ -115,6 +115,13 @@ const smvdsbReport: Source = {
   url: 'https://www.maavaishnodevi.org/sites/default/files/2023-08/Administrative_Report_2023-24.pdf',
 }
 
+const smvdsbWeb: Source = {
+  publisher: smvdsbReport.publisher,
+  release: 'Yatra Statistics, monthly totals for 2024 and 2025 (web page, updated October 2026)',
+  released: 'not stated',
+  url: 'https://www.maavaishnodevi.org/yatrastatistics',
+}
+
 const jkDigest: Source = {
   publisher: 'Directorate of Economics and Statistics, Jammu and Kashmir',
   release: 'Digest of Statistics 2024-25, Table 27.03, yatris to the Vaishno Devi and Amarnath holy caves',
@@ -223,6 +230,8 @@ const RELIGION_BY_STATE = 'religion-culture/religion-by-state-2011.csv'
 
 const PLACES_OF_WORSHIP = 'religion-culture/places-of-worship-by-state-2001-2011.csv'
 
+const CENSUS_UNITS = 'DNH & DD combines Dadra and Nagar Haveli with Daman and Diu. Andhra Pradesh includes Telangana and Jammu and Kashmir includes Ladakh.'
+
 const religionSeries = (religion: (typeof RELIGIONS)[number], key: string): Series => ({
   key,
   label: religion,
@@ -328,10 +337,10 @@ const topic: Topic = {
             kind: 'line',
             title: 'Population share by religion in India, 1951 to 2011',
             subtitle: 'Each panel shows a trend on its own scale. Compare levels using the 2011 shares above the plots. In 1981 the Census used the household head’s religion.',
-            tableCopy: { subtitle: 'Share of people by religion at each Census. In 1951 the Census used a single “Others” category. In 1981 it used the household head’s religion.' },
+            tableCopy: { subtitle: 'Share of people covered by each census religion table. In 1951, “Others” combined the last two categories.', note: '' },
             punches: { office: 'ORGI', unit: '% of people', period: '1951 to 2011' },
             status: ['Method break'],
-            note: 'The Census did not count Assam in 1981 or Jammu and Kashmir in 1991. Coverage also changed in other years.',
+            note: 'The 1951 figures exclude Jammu and Kashmir, Pondicherry, the North East Frontier Agency and part of Punjab. The 1961 and 1971 figures exclude Sikkim, and 1961 also excludes Arunachal Pradesh. The 1981 count omits Assam, 1991 omits Jammu and Kashmir and 33 Maharashtra villages, and 2001 omits three subdivisions of Manipur.',
             sources: [...historicalReligion, c01Census2001, c01],
             format: { unit: '%', decimals: 2 },
             series: [...religionTrend, religionOthers1951],
@@ -357,228 +366,18 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many places of worship are there per lakh people?',
-      lede: 'In 2011, the Census counted {{3013315 lakh 2}} buildings or parts of buildings used only for worship. That works out to 249 per lakh people.',
-      blocks: [
-        {
-          chart: {
-            kind: 'states',
-            slug: 'places-of-worship-by-state',
-            checked: CHECKED,
-            title: 'Places of worship per lakh people by state and UT, 2011',
-            subtitle: 'Census houses used only as a temple, mosque, church, gurudwara or other place of worship, per lakh people.',
-            punches: { office: 'ORGI', unit: 'per lakh people', period: '2011' },
-            note: 'A census house is a building or part of one with its own entrance. In 2011, Telangana was part of Andhra Pradesh and Ladakh part of Jammu and Kashmir.',
-            sources: [h01, a02States],
-            format: { decimals: 0 },
-            data: { file: PLACES_OF_WORSHIP, where: { period: '2011', residence: 'total' }, x: 'geography', y: 'per_lakh_people' },
-            open: 'map',
-            scale: 'seq',
-            short: 'Places of worship',
-            missing: { telangana: 'In Andhra Pradesh in 2011', ladakh: 'In Jammu and Kashmir in 2011' },
-            know: [
-              'The Census counts census houses: a building, or part of one, with its own main entrance. A temple complex with several entrances can count more than once.',
-              'A census house counts as a place of worship only when its sole use is worship. A building used as both a home and a temple counts as residence-cum-other use.',
-              'The count comes from the houselisting, the first phase of Census 2011. The table does not split places of worship by religion.',
-              'Small UTs swing the rate. Lakshadweep, with 466 places of worship, has the highest rate.',
-              'ORGI publishes counts. The rate per lakh people is our calculation, marked Derived.',
-            ],
-            processing: [
-              'Read the India and state rows of Table H-01 (Excel): occupied census houses by use, total, rural and urban.',
-              'Check that every row adds up, and that the state counts sum to the India count.',
-              'Map each Census 2011 unit to a present-day state or UT. Leave Telangana and Ladakh empty.',
-              'Add the counts of Dadra and Nagar Haveli and of Daman and Diu.',
-              'Divide each count by the Census 2011 population of the unit (Table A-02), times one lakh, to two decimals.',
-            ],
-            nextRelease: 'not announced',
-          },
-        },
-        {
-          text: 'Between 2001 and 2011, Assam went from 338 places of worship per lakh people to 512. In neighbouring Tripura the rate fell from 402 to 282.',
-        },
-        {
-          chart: {
-            kind: 'slope',
-            slug: 'places-of-worship-change-by-state',
-            checked: CHECKED,
-            title: 'Places of worship per lakh people by state and UT, 2001 and 2011',
-            subtitle: 'Both censuses counted only buildings or parts of buildings used solely for worship.',
-            punches: { office: 'ORGI', unit: 'per lakh people', period: '2001 and 2011' },
-            note: 'We calculated India’s 2001 rate from all 35 state and UT tables.',
-            sources: [h01Census2001, c01Census2001, h01, a02States],
-            format: { decimals: 0 },
-            series: [
-              { key: '2001', label: '2001', color: 'slate', file: PLACES_OF_WORSHIP, where: { period: '2001', residence: 'total' }, x: 'geography', y: 'per_lakh_people' },
-              { key: '2011', label: '2011', color: 'ink', file: PLACES_OF_WORSHIP, where: { period: '2011', residence: 'total' }, x: 'geography', y: 'per_lakh_people' },
-            ],
-            labels: ['himachal-pradesh', 'kerala'],
-            missing: {
-              telangana: 'In Andhra Pradesh in 2001 and 2011',
-              ladakh: 'In Jammu and Kashmir in 2001 and 2011',
-              manipur: 'No 2001 rate: the 2001 population count leaves out three sub-divisions of Senapati district',
-            },
-            know: [
-              'Census 2001 and Census 2011 had the same 35 states and UTs, and the same rule: a census house used only for worship.',
-              'ORGI published the 2001 table one state at a time, with no India row. The 2001 India count is the sum of the 35 state counts, marked Derived.',
-              'A rate can fall while the count rises, when the population grows faster. Tripura is the only state where the count fell.',
-              'Census 2001 population tables leave out the Mao-Maram, Paomata and Purul sub-divisions of Senapati district, Manipur. The 2001 house table does not say whether it leaves them out too, so Manipur has no 2001 rate.',
-              'The rates are our calculation from published counts, marked Derived.',
-            ],
-            processing: [
-              'Read the state rows (Total) of the 35 Census 2001 H-01 files, and the India and state rows of the 2011 file.',
-              'Check that each row adds up: houses equal vacant plus occupied, and occupied equals the nine uses.',
-              'Add the 35 state counts for the 2001 India value. In both years, add the counts of Dadra and Nagar Haveli and of Daman and Diu.',
-              'Divide each 2001 count by the Census 2001 population in Table C-01, and each 2011 count by the Census 2011 population in Table A-02, times one lakh.',
-            ],
-            nextRelease: 'not announced',
-          },
-        },
-      ],
-    },
-    {
-      title: 'How often do households travel for religious reasons?',
-      lede: 'The 2025-26 domestic tourism survey estimated 16.1 overnight trips for religious reasons per 100 households in the 365 days before each interview. Household members travelling together counted as one trip.',
-      blocks: [
-        {
-          chart: {
-            kind: 'bars',
-            slug: 'pilgrimage-trips',
-            checked: CHECKED,
-            title: 'Overnight trips for pilgrimage and other purposes in India, 2025-26',
-            subtitle: 'Overnight trips in the last 365 days for every 100 households, by the leading purpose of the trip, rural and urban, India.',
-            punches: { office: 'MoSPI', unit: 'trips per 100 households', period: '2025-26' },
-            status: ['Survey estimate'],
-            note: 'Denominator: all households, with or without a trip. The survey does not split trips by religion.',
-            sources: [nss597],
-            format: { decimals: 1 },
-            by: 'purpose',
-            rowHead: 'Leading purpose',
-            order: PILGRIM_PURPOSES.map(([k]) => k),
-            labels: Object.fromEntries(PILGRIM_PURPOSES),
-            series: [tripSeries('rural+urban', 'Rural and urban', 'ink'), tripSeries('rural', 'Rural', 's4'), tripSeries('urban', 'Urban', 's5')],
-            related: ['overnight-trips-by-purpose'],
-            know: [
-              'The Domestic Tourism Expenditure Survey asked households about overnight trips that ended in the last 365 days. Each trip has one leading purpose.',
-              'A trip counts once, however many household members travel together on it.',
-              'The survey covers trips of every faith. It is the only national measure of pilgrimage.',
-              'Business, social, education and other trips use a 30-day period, so they are not in this chart. The Transport topic shows them.',
-            ],
-            processing: [
-              'Read Statement 3.2 of NSS Report 597: overnight trips per 100 households, by leading purpose, rural, urban and all areas.',
-              'Keep the four purposes with a 365-day reference period.',
-            ],
-            nextRelease: 'not announced',
-          },
-        },
-        {
-          text: 'The Vaishno Devi Shrine Board counts individual registrations, not household trips. It registered {{1395832 lakh 2}} pilgrims in 1986 and {{9522225 lakh 2}} in 2023.',
-        },
-        {
-          chart: {
-            kind: 'line',
-            slug: 'vaishno-devi-pilgrims',
-            checked: CHECKED,
-            title: 'Pilgrims to the Vaishno Devi shrine, 1986 to 2023',
-            subtitle: 'Pilgrims who registered for the yatra to the Vaishno Devi shrine, Jammu and Kashmir, each calendar year.',
-            punches: { office: 'SMVDSB', unit: 'pilgrims', period: '1986 to 2023' },
-            note: 'The yatra was suspended from 18 March to 16 August 2020 (COVID-19).',
-            sources: [smvdsbReport],
-            series: [{ key: 'pilgrims', label: 'Vaishno Devi', color: 'ink', file: 'religion-culture/vaishno-devi-pilgrims-1986-2023.csv' }],
-            callouts: [{ series: 'pilgrims', x: '2020', label: '2020: COVID-19 closure' }],
-            know: [
-              'The Shri Mata Vaishno Devi Shrine Board is a statutory board under a 1988 Act of Jammu and Kashmir. It counts pilgrims as they register for the yatra.',
-              'Each yearly report repeats the whole series from 1986. Every report from 2016-17 to 2023-24 prints the same figures.',
-              'The J&K Digest of Statistics, from the Tourism Department, prints different values for some years. For 2021 it gives 58.33 lakh.',
-              'The board publishes 2024 and 2025 only on its website. The chart waits for the 2024-25 report.',
-            ],
-            processing: [
-              'Read section 6.1 of Administrative Report 2023-24 (PDF): number of pilgrims by calendar year, 1986 to 2023.',
-              'Check that the report numbers the rows 1 to 38, one for each year.',
-            ],
-            nextRelease: 'not announced',
-          },
-        },
-        {
-          text: 'At Amarnath, the figure is for visits to the cave. Jammu and Kashmir’s Tourism Department recorded {{512000 lakh 2}} pilgrims in 2024.',
-        },
-        {
-          chart: {
-            kind: 'line',
-            slug: 'amarnath-yatris',
-            checked: CHECKED,
-            title: 'Yatris to the Amarnath cave, 1995 to 2024',
-            subtitle: 'Yatris who visited the Amarnath holy cave, Jammu and Kashmir, each year.',
-            punches: { office: 'DES J&K', unit: 'yatris', period: '1995 to 2024' },
-            note: 'The yatra was not held in 2020 or 2021 (COVID-19). The gap shows those years.',
-            tableCopy: { note: 'The dashes for 2020 and 2021 mean the yatra was not held because of COVID-19.' },
-            sources: [jkDigest],
-            format: { multiply: 1e5, scale: 'lakh', decimals: 2 },
-            series: [{ key: 'yatris', label: 'Amarnath', color: 'ink', file: 'religion-culture/amarnath-yatris-1963-2024.csv', where: { period: AMARNATH_YEARS } }],
-            know: [
-              'The Directorate of Economics and Statistics, Jammu and Kashmir, takes the count from the Tourism Department and prints it in lakh, to two decimals.',
-              'The table prints 0 for 2020 and 2021 and notes that the yatra was not allowed. The chart shows no value for those years.',
-              'The table also gives some years from 1963 to 1990. They are in the data file, not on the chart.',
-              'A Rajya Sabha summary of 2012 gives different counts for 2009 to 2012. The Shri Amarnathji Shrine Board site did not load when we checked.',
-            ],
-            processing: [
-              'Read the Amarnath column of Table 27.03 in the Digest of Statistics 2024-25 (PDF).',
-              'Leave 2020 and 2021 empty, as the yatra was not held.',
-              'Show the yearly series from 1995.',
-            ],
-            nextRelease: 'not announced',
-          },
-        },
-        {
-          text: 'In 2026, {{122464 lakh 2}} pilgrims travelled through the Haj Committee of India. Pilgrims who booked with private operators are outside that count.',
-        },
-        {
-          chart: {
-            kind: 'columns',
-            slug: 'haj-pilgrims',
-            checked: CHECKED,
-            title: 'Haj pilgrims through the Haj Committee of India, 1990 to 2026',
-            subtitle: 'Pilgrims who went on Haj through the Haj Committee of India, each Haj. 2006 had two Hajs.',
-            punches: { office: 'HCoI', unit: 'pilgrims', period: '1990 to 2026' },
-            status: ['Snapshot'],
-            note: 'Read from the Haj Committee web page at 22:34 IST on 30 Nov 2026. It leaves out pilgrims who go with private tour operators.',
-            sources: [hajRecord],
-            markers: [{ x: '2020', label: 'COVID-19: no trips 2020–21' }],
-            series: [
-              { key: 'pilgrims', label: 'Pilgrims', color: 'ink', file: 'religion-culture/haj-pilgrims-1990-2026.csv', x: 'haj' },
-              { key: 'quota', label: 'Quota', color: 'slate', hidden: true, file: 'religion-culture/haj-pilgrims-1990-2026.csv', x: 'haj', y: 'quota' },
-            ],
-            know: [
-              'The Haj Committee of India is a statutory body under the Haj Committee Act, 2002. India\'s Haj quota is shared between the committee and private Haj group organisers.',
-              'The chart counts only pilgrims through the committee. No dated release gives the pilgrims who went with private organisers.',
-              'The page gives no date. We saved it and give the time we read it, so we mark the figures "Snapshot".',
-              'Ministry of Minority Affairs reports and PIB releases print the quota, not the pilgrims who went. The table shows both.',
-              'The committee cancelled trips in 2020 and 2021 because of COVID-19. In 2006 the Haj fell twice in one calendar year.',
-            ],
-            processing: [
-              'Save the \"Previous record\" page of the Haj Committee and record its sha256 and the time we read it.',
-              'Read the first table: quota and pilgrims proceeded, by Haj.',
-              'Check that each printed sum, such as 139871+116, adds up to the printed total.',
-            ],
-            nextRelease: 'not announced',
-          },
-        },
-      ],
-    },
-    {
       title: 'How does the Census group mother tongues?',
       lede: 'In 2011, 43.63% of people reported Hindi or a mother tongue the Census grouped under Hindi, such as Bhojpuri. Knowing Hindi as a second language did not put someone in this group.',
       blocks: [
         {
-          // LATER: the board draws languages outside the Eighth Schedule as hollow bars, prints the number of
-          // people beside each bar, and labels the Hindi bar "Includes Bhojpuri and other mother tongues grouped under Hindi".
           chart: {
             slug: 'mother-tongues',
             kind: 'bars',
-            title: 'India’s 15 most common mother tongues, 2011',
+            title: 'India’s 15 largest Census language groups by mother tongue, 2011',
             subtitle: 'These language groups accounted for 95.87% of the population.',
             punches: { office: 'ORGI', unit: '% of people', period: '2011' },
             // The board gives Bhojpuri's count. No CSV holds it, so the note names it without the number.
-            note: 'Hindi includes Bhojpuri. * Outside the 22 scheduled languages.',
+            note: 'The Census groups several mother tongues under one language. Hindi includes Bhojpuri. * Outside the 22 scheduled languages.',
             sources: [c16],
             format: { unit: '%', decimals: 2 },
             by: 'language',
@@ -625,6 +424,216 @@ const topic: Topic = {
       ],
     },
     {
+      title: 'How many places of worship are there per lakh people?',
+      lede: 'In 2011, the Census counted {{3013315 lakh 2}} buildings or parts of buildings used only for worship. That works out to 249 per lakh people.',
+      blocks: [
+        {
+          chart: {
+            kind: 'states',
+            slug: 'places-of-worship-by-state',
+            checked: CHECKED,
+            title: 'Places of worship per lakh people by state and UT, 2011',
+            subtitle: 'Census houses used only as a temple, mosque, church, gurudwara or other place of worship, per lakh people.',
+            punches: { office: 'ORGI', unit: 'per lakh people', period: '2011' },
+            note: 'A census house is a building or part of one with its own entrance. In 2011, Telangana was part of Andhra Pradesh and Ladakh part of Jammu and Kashmir.',
+            sources: [h01, a02States],
+            format: { decimals: 0 },
+            data: { file: PLACES_OF_WORSHIP, where: { period: '2011', residence: 'total' }, x: 'geography', y: 'per_lakh_people' },
+            open: 'map',
+            scale: 'seq',
+            short: 'Places of worship',
+            missing: { telangana: 'In Andhra Pradesh in 2011', ladakh: 'In Jammu and Kashmir in 2011' },
+            know: [
+              'The Census counts census houses: a building, or part of one, with its own main entrance. A temple complex with several entrances can count more than once.',
+              'A census house counts as a place of worship only when its sole use is worship. A building used as both a home and a temple counts as residence-cum-other use.',
+              'The count comes from the houselisting, the first phase of Census 2011. The table does not split places of worship by religion.',
+              'Small UTs swing the rate. Lakshadweep, with 466 places of worship, has the highest rate.',
+              'ORGI publishes counts. The rate per lakh people is our calculation, marked Derived.',
+            ],
+            processing: [
+              'Read the India and state rows of Table H-01 (Excel): occupied census houses by use, total, rural and urban.',
+              'Check that every row adds up, and that the state counts sum to the India count.',
+              'Map each Census 2011 unit to a present-day state or UT. Leave Telangana and Ladakh empty.',
+              'Add the counts of Dadra and Nagar Haveli and of Daman and Diu.',
+              'Divide each count by the Census 2011 population of the unit (Table A-02), times one lakh, to two decimals.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+        {
+          text: 'The rate fell in 12 of the 33 states and union territories with figures for both years. Only Tripura saw the count fall too, from 12,872 places of worship to 10,366. In the other eleven, the population grew faster than the count.',
+        },
+        {
+          chart: {
+            kind: 'slope',
+            slug: 'places-of-worship-change-by-state',
+            checked: CHECKED,
+            title: 'Places of worship per lakh people by state and UT, 2001 and 2011',
+            subtitle: 'The change is the 2011 rate minus the 2001 rate, in places used only for worship per lakh people.',
+            punches: { office: 'ORGI', unit: 'per lakh people', period: '2001 and 2011' },
+            note: `India’s 2001 count includes Manipur’s 5,251 places of worship. The population count omitted three Manipur subdivisions. We cannot tell whether the house count also omitted them, so we show no 2001 rate for Manipur. ${CENSUS_UNITS}`,
+            sources: [h01Census2001, c01Census2001, h01, a02States],
+            format: { decimals: 0 },
+            series: [
+              { key: '2001', label: '2001', color: 'slate', file: PLACES_OF_WORSHIP, where: { period: '2001', residence: 'total' }, x: 'geography', y: 'per_lakh_people' },
+              { key: '2011', label: '2011', color: 'ink', file: PLACES_OF_WORSHIP, where: { period: '2011', residence: 'total' }, x: 'geography', y: 'per_lakh_people' },
+            ],
+            labels: ['himachal-pradesh', 'kerala'],
+            missing: {
+              telangana: 'In Andhra Pradesh in 2001 and 2011',
+              ladakh: 'In Jammu and Kashmir in 2001 and 2011',
+              manipur: 'No 2001 rate: the 2001 population count leaves out three sub-divisions of Senapati district',
+            },
+            know: [
+              'Census 2001 and Census 2011 had the same 35 states and UTs, and the same rule: a census house used only for worship.',
+              'ORGI published the 2001 table one state at a time, with no India row. The national rate uses all 35 house counts, including Manipur, and the published C-01 population. Their coverage may differ slightly.',
+              'A rate can fall while the count rises, when the population grows faster. Tripura is the only state where the count fell.',
+              'Census 2001 population tables leave out the Mao-Maram, Paomata and Purul sub-divisions of Senapati district, Manipur. The 2001 house table does not say whether it leaves them out too, so Manipur has no 2001 rate.',
+              'The rates are our calculation from published counts, marked Derived.',
+            ],
+            processing: [
+              'Read the state rows (Total) of the 35 Census 2001 H-01 files, and the India and state rows of the 2011 file.',
+              'Check that each row adds up: houses equal vacant plus occupied, and occupied equals the nine uses.',
+              'Add the 35 state counts for the 2001 India value. In both years, add the counts of Dadra and Nagar Haveli and of Daman and Diu.',
+              'Divide each 2001 count by the Census 2001 population in Table C-01, and each 2011 count by the Census 2011 population in Table A-02, times one lakh.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+      ],
+    },
+    {
+      title: 'How often do households travel for religious reasons?',
+      lede: 'The 2025-26 domestic tourism survey estimated 16.1 overnight trips for religious reasons per 100 households in the 365 days before each interview. Household members travelling together counted as one trip.',
+      blocks: [
+        {
+          chart: {
+            kind: 'bars',
+            slug: 'pilgrimage-trips',
+            checked: CHECKED,
+            title: 'Overnight trips for pilgrimage and other purposes in India, 2025-26',
+            subtitle: 'Overnight trips in the last 365 days for every 100 households, by the leading purpose of the trip, rural and urban, India.',
+            punches: { office: 'MoSPI', unit: 'trips per 100 households', period: '2025-26' },
+            status: ['Survey estimate'],
+            note: 'The survey covered 246,113 households, including those that made no trips. Household members travelling together count as one trip, not separate pilgrims.',
+            sources: [nss597],
+            format: { decimals: 1 },
+            by: 'purpose',
+            rowHead: 'Leading purpose',
+            order: PILGRIM_PURPOSES.map(([k]) => k),
+            labels: Object.fromEntries(PILGRIM_PURPOSES),
+            series: [tripSeries('rural+urban', 'Rural and urban', 'ink'), tripSeries('rural', 'Rural', 's4'), tripSeries('urban', 'Urban', 's5')],
+            related: ['overnight-trips-by-purpose'],
+            know: [
+              'The Domestic Tourism Expenditure Survey asked households about overnight trips that ended in the last 365 days. Each trip has one leading purpose.',
+              'A trip counts once, however many household members travel together on it.',
+              'The survey covers trips of every faith. It is the only national measure of pilgrimage.',
+              'Business, social, education and other trips use a 30-day period, so they are not in this chart. The Transport topic shows them.',
+            ],
+            processing: [
+              'Read Statement 3.2 of NSS Report 597: overnight trips per 100 households, by leading purpose, rural, urban and all areas.',
+              'Keep the four purposes with a 365-day reference period.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+        {
+          text: 'The Vaishno Devi Shrine Board counts registrations, not household trips. Its 2023-24 report ends in 2023. The Board’s separate web figures fell to {{9484182 lakh 2}} in 2024 and {{6978806 lakh 2}} in 2025.',
+        },
+        {
+          chart: {
+            kind: 'line',
+            slug: 'vaishno-devi-pilgrims',
+            checked: CHECKED,
+            title: 'Pilgrims to the Vaishno Devi shrine, 1986 to 2023',
+            subtitle: 'Pilgrims who registered for the yatra to the Vaishno Devi shrine, Jammu and Kashmir, each calendar year.',
+            punches: { office: 'SMVDSB', unit: 'pilgrims', period: '1986 to 2023' },
+            note: 'The yatra was suspended from 18 March to 16 August 2020 (COVID-19).',
+            sources: [smvdsbReport],
+            series: [{ key: 'pilgrims', label: 'Vaishno Devi', color: 'ink', file: 'religion-culture/vaishno-devi-pilgrims-1986-2023.csv' }],
+            callouts: [{ series: 'pilgrims', x: '2020', label: '2020: COVID-19 closure' }],
+            know: [
+              'The Shri Mata Vaishno Devi Shrine Board is a statutory board under a 1988 Act of Jammu and Kashmir. It counts pilgrims as they register for the yatra.',
+              'Each yearly report repeats the whole series from 1986. Every report from 2016-17 to 2023-24 prints the same figures.',
+              'The J&K Digest of Statistics, from the Tourism Department, prints different values for some years. For 2021 it gives 58.33 lakh.',
+              'The line stops at the last calendar year in the 2023-24 Administrative Report. The Board’s separate Yatra Statistics web page gives later totals for 2024 and 2025.',
+            ],
+            processing: [
+              'Read section 6.1 of Administrative Report 2023-24 (PDF): number of pilgrims by calendar year, 1986 to 2023.',
+              'Check that the report numbers the rows 1 to 38, one for each year.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+        {
+          text: 'At Amarnath, the figure is for visits to the cave. Jammu and Kashmir’s Tourism Department recorded {{512000 lakh 2}} pilgrims in 2024.',
+        },
+        {
+          chart: {
+            kind: 'line',
+            slug: 'amarnath-yatris',
+            checked: CHECKED,
+            title: 'Yatris to the Amarnath cave, 1995 to 2024',
+            subtitle: 'Yatris who visited the Amarnath holy cave, Jammu and Kashmir, each year.',
+            punches: { office: 'DES J&K', unit: 'yatris', period: '1995 to 2024' },
+            note: 'The yatra was not held in 2020 or 2021 (COVID-19). The gap shows those years.',
+            tableCopy: { note: 'The Digest reports counts to the nearest thousand.' },
+            spans: [{ from: '2020', to: '2021', label: '' }],
+            markers: [{ x: '2020', label: 'Not held 2020–21' }],
+            sources: [jkDigest],
+            format: { multiply: 1e5, scale: 'lakh', decimals: 2 },
+            series: [{ key: 'yatris', label: 'Amarnath', color: 'ink', file: 'religion-culture/amarnath-yatris-1963-2024.csv', where: { period: AMARNATH_YEARS } }],
+            know: [
+              'The Directorate of Economics and Statistics, Jammu and Kashmir, takes the count from the Tourism Department and prints it in lakh, to two decimals.',
+              'The table prints 0 for 2020 and 2021 and notes that the yatra was not allowed. The chart shows no value for those years.',
+              'The table also gives some years from 1963 to 1990. They are in the data file, not on the chart.',
+              'A Rajya Sabha summary of 2012 gives different counts for 2009 to 2012. The Shri Amarnathji Shrine Board site did not load when we checked.',
+            ],
+            processing: [
+              'Read the Amarnath column of Table 27.03 in the Digest of Statistics 2024-25 (PDF).',
+              'Leave 2020 and 2021 empty, as the yatra was not held.',
+              'Show the yearly series from 1995.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+        {
+          text: 'In 2026, {{122464 lakh 2}} pilgrims travelled through the Haj Committee of India. Pilgrims who booked with private operators are outside that count.',
+        },
+        {
+          chart: {
+            kind: 'columns',
+            slug: 'haj-pilgrims',
+            checked: CHECKED,
+            title: 'Haj pilgrims through the Haj Committee of India, 1990 to 2026',
+            subtitle: 'Pilgrims who went on Haj through the Haj Committee of India, each Haj. 2006 had two Hajs.',
+            punches: { office: 'HCoI', unit: 'pilgrims', period: '1990 to 2026' },
+            status: ['Snapshot'],
+            note: 'Read from the Haj Committee web page at 22:34 IST on 30 Nov 2026. It leaves out pilgrims who go with private tour operators.',
+            sources: [hajRecord],
+            markers: [{ x: '2006 – I', label: 'Two Hajs in 2006' }, { x: '2020', label: 'No trips 2020–21' }],
+            series: [
+              { key: 'pilgrims', label: 'Pilgrims', color: 'ink', file: 'religion-culture/haj-pilgrims-1990-2026.csv', x: 'haj' },
+              { key: 'quota', label: 'Quota', color: 'slate', hidden: true, file: 'religion-culture/haj-pilgrims-1990-2026.csv', x: 'haj', y: 'quota' },
+            ],
+            know: [
+              'The Haj Committee of India is a statutory body under the Haj Committee Act, 2002. India\'s Haj quota is shared between the committee and private Haj group organisers.',
+              'The chart counts only pilgrims through the committee. No dated release gives the pilgrims who went with private organisers.',
+              'The page gives no date. We saved it and give the time we read it, so we mark the figures "Snapshot".',
+              'Ministry of Minority Affairs reports and PIB releases print the quota, not the pilgrims who went. The table shows both.',
+              'The committee cancelled trips in 2020 and 2021 because of COVID-19. In 2006 the Haj fell twice in one calendar year.',
+            ],
+            processing: [
+              'Save the \"Previous record\" page of the Haj Committee and record its sha256 and the time we read it.',
+              'Read the first table: quota and pilgrims proceeded, by Haj.',
+              'Check that each printed sum, such as 139871+116, adds up to the printed total.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+      ],
+    },
+    {
       title: 'How do religion and language differ between states?',
       lede: 'In 2011, Hindus were the largest religious group in 27 of the 34 states and union territories shown here. Christians were the largest group in four, Muslims in two and Sikhs in Punjab.',
       blocks: [
@@ -637,6 +646,7 @@ const topic: Topic = {
             subtitle: 'States and UTs ranked by Hindu share. The last three groups appear in grey, in the order of the key. The table gives each share.',
             tableCopy: { subtitle: 'Share of people in each state and UT by the religion they reported in the 2011 Census.' },
             punches: { office: 'ORGI', unit: '% of people', period: '2011' },
+            note: CENSUS_UNITS,
             sources: [c01States],
             format: { unit: '%', decimals: 2 },
             by: 'geography',
@@ -673,7 +683,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'In Kerala, Hindus were the largest religious group at 54.73% of the population. One mother tongue was common to nearly everyone: 97.03% of residents reported Malayalam.',
+          text: 'In Kerala, Hindus were the largest religious group at 54.73% of the population. The Census grouped 97.03% of residents under Malayalam by mother tongue.',
         },
         {
           // LATER: the board has Map and Chart tabs (tiles coloured by the largest language), and rows for
@@ -681,8 +691,8 @@ const topic: Topic = {
           chart: {
             slug: 'mother-tongues-by-state',
             kind: 'table',
-            title: 'Three largest mother tongues in each state and UT, 2011',
-            subtitle: 'People by reported mother tongue, each state and UT as in Census 2011.',
+            title: 'Three largest Census language groups by mother tongue in each state and UT, 2011',
+            subtitle: 'Share of residents by language group, based on reported mother tongue.',
             punches: { office: 'ORGI', unit: '% of people', period: '2011' },
             note: 'The ranking leaves out the "Others" group. "Hindi" includes mother tongues such as Bhojpuri.',
             sources: [c16States],
@@ -706,6 +716,7 @@ const topic: Topic = {
               'Read the state language statements of Table C-16 (Excel): people by language in each state and UT.',
               'Leave out the "Others" group and rank the languages by people in each unit.',
               'Keep the three largest, and divide each count by all people in the unit, to two decimals.',
+              'For the combined share, add the three counts before dividing by the 2011 Census population in Table A-02. Round only the result.',
               'Map each Census 2011 unit to a present-day state or UT. Add the two 2011 UTs of Dadra and Nagar Haveli and Daman and Diu.',
             ],
             nextRelease: 'not announced',
@@ -752,7 +763,7 @@ const topic: Topic = {
     ],
   },
   // The board lists Table C-01 and its Appendix on one line; they are two files with two URLs.
-  sources: [c01States, c01Appendix, c01Census2001, ...historicalReligion, h01, h01Census2001, a02States, c16, nss597, smvdsbReport, jkDigest, hajRecord, gazette4505, gazette5913],
+  sources: [c01States, c01Appendix, c01Census2001, ...historicalReligion, h01, h01Census2001, a02States, c16, nss597, smvdsbReport, smvdsbWeb, jkDigest, hajRecord, gazette4505, gazette5913],
   rail: [
     {
       title: 'Census 2027',

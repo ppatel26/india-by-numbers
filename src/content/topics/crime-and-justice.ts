@@ -194,11 +194,11 @@ const ATROCITY_KNOW =
 const CENSUS_BASE_KNOW =
   'NCRB computes this rate with the Scheduled Caste or Scheduled Tribe population of Census 2011, not with a projection for 2024. Most other NCRB rates use the projected population of 2024.'
 
-/** Year-end pendency from LS 3295. The answer gives 2021 and 2022 with no day. */
-const YEAR_END = ['2021', '2022', '2023-12-31', '2024-12-31', '2025-12-31']
+/** LS 3295 gives years only. The dates in the source files are lookup keys, not verified snapshot dates. */
+const ANNUAL_PENDENCY = ['2021', '2022', '2023-12-31', '2024-12-31', '2025-12-31']
 
 const NJDG_KNOW =
-  'Each answer quotes the National Judicial Data Grid (NJDG) on a stated date. NJDG is a live dashboard, and counts for nearby dates can differ by more than real change. Gujarat had 19,67,723 cases on 9 Mar 2026 and 15,60,074 on 23 Mar 2026.'
+  'The answers quote the National Judicial Data Grid (NJDG). It is a live dashboard, and counts for nearby dates can differ by more than real change. Gujarat had 19,67,723 cases on 9 Mar 2026 and 15,60,074 on 23 Mar 2026.'
 
 /** The Department of Justice's conditions of 14 Dec 2026: credit it as publisher and copyright holder. */
 const DOJ_CREDIT =
@@ -273,7 +273,7 @@ const topic: Topic = {
             subtitle: 'Cognizable crimes registered by police per lakh people.',
             punches: { office: 'NCRB', unit: 'per lakh people', period: '2015-2024' },
             status: ['Method break'],
-            note: 'NCRB changed its population base in 2018 and 2020. The BNS replaced the IPC on 1 July 2024.',
+            note: 'NCRB changed population estimates in 2018 and 2020. On 1 July 2024 the BNS replaced the IPC and excluded offences such as simple hurt from this count. The 2023 and 2024 rates are not directly comparable.',
             tableCopy: {
               footnotes: {
                 'Technical Group on Population Projections, July 2020, National Commission on Population, MoHFW': 'MoHFW projections, Jul 2020',
@@ -394,7 +394,7 @@ const topic: Topic = {
             title: 'Charge-sheeting and conviction rates by state, 2024',
             subtitle: 'Share of cases closed by the police with a charge-sheet, and share of completed trials that ended in a conviction, IPC and BNS crimes, by state and UT.',
             punches: { office: 'NCRB', unit: '% of cases', period: '2024' },
-            note: 'The two rates have different bases: cases closed by the police, and trials completed in court.',
+            note: 'Police closures and completed trials cover different cases. Trials can concern earlier years, so these rates do not show how often a charge-sheet led to conviction.',
             sources: [cii2024v3],
             format: { unit: '%', decimals: 1 },
             by: 'geography',
@@ -536,7 +536,7 @@ const topic: Topic = {
     },
     {
       title: 'How many cases are pending in the courts?',
-      lede: 'On 31 December 2025, district and subordinate courts had {{47657328 crore 2}} cases pending. High Courts had {{6390530 lakh 2}} and the Supreme Court had 92,101.',
+      lede: 'For 2025, the Department of Justice reported {{47657328 crore 2}} cases pending in district and subordinate courts, {{6390530 lakh 2}} in High Courts and 92,101 in the Supreme Court. Its answer gives no exact date for these counts.',
       blocks: [
         {
           chart: {
@@ -544,15 +544,15 @@ const topic: Topic = {
             slug: 'court-pendency-india',
             checked: CHECKED_COURTS,
             title: 'Cases pending in the courts of India, 2021 to 2025',
-            subtitle: 'Cases pending at the end of each year, in the district and subordinate courts and in the 25 High Courts. Panels have different scales.',
-            tableCopy: { subtitle: 'Cases pending at the end of each year in the district and subordinate courts and in the 25 High Courts.' },
+            subtitle: 'Cases pending in district and subordinate courts and in the 25 High Courts, on separate scales.',
+            tableCopy: { subtitle: 'Cases pending in district and subordinate courts and in the 25 High Courts.' },
             punches: { office: 'MoLJ', unit: 'cases', period: '2021-2025' },
-            note: `From one Lok Sabha answer, which quotes NJDG. It gives 2021 and 2022 with no date. The values for 2023 to 2025 are as on 31 December. ${DOJ_CREDIT}`,
+            note: `Lok Sabha answer 3295 gives years only, not exact dates. ${DOJ_CREDIT} Accessed 14 December 2026.`,
             sources: [ls3295],
             format: { scale: 'crore', decimals: 2 },
             series: [
-              { key: 'district', label: 'District and subordinate courts', color: 'ink', file: DISTRICT, where: { geography: 'india', case_type: 'all', pending_for: 'all', period: YEAR_END } },
-              { key: 'high', label: 'High Courts', color: 'ink', file: HIGH, where: { court: 'high-courts-total', case_type: 'all', pending_for: 'all', period: YEAR_END }, format: { scale: 'lakh', decimals: 2 } },
+              { key: 'district', label: 'District and subordinate courts', color: 'ink', file: DISTRICT, where: { geography: 'india', case_type: 'all', pending_for: 'all', period: ANNUAL_PENDENCY } },
+              { key: 'high', label: 'High Courts', color: 'ink', file: HIGH, where: { court: 'high-courts-total', case_type: 'all', pending_for: 'all', period: ANNUAL_PENDENCY }, format: { scale: 'lakh', decimals: 2 } },
             ],
             panels: [
               { label: 'District and subordinate courts', series: ['district'], own: true },
@@ -561,14 +561,13 @@ const topic: Topic = {
             know: [
               'Pendency is a count of cases, not a rate. The answers give no population or number of judges to divide by.',
               NJDG_KNOW,
-              'For a trend, use these year-end values from one answer. Do not read a change between two nearby dates in different answers as a trend.',
-              'The High Courts total does not include the Supreme Court. The Supreme Court had 92,101 cases pending at the end of 2025.',
-              'A Lok Sabha answer of 13 Feb 2026 gives the same values for 2023 to 2025 and dates them to 31 December.',
+              'The High Courts total does not include the Supreme Court. The answer lists 92,101 Supreme Court cases for 2025.',
+              'The download uses 31 December as a date for 2023 to 2025. Do not treat it as an observation date: Lok Sabha answer 3295 gives only the year.',
             ],
             processing: [
               'Read Annexures I and II of Lok Sabha unstarred question 3295 (7 Aug 2026).',
               'Check that the states add up to the Total row in each annexure.',
-              'Check 2023 to 2025 against Lok Sabha unstarred question 2362 (13 Feb 2026). All agree.',
+              'Compare with the 31 December totals in Lok Sabha answer 2362 (13 Feb 2026). District totals agree for 2023 to 2025 but the High Court totals differ in all three years. Use answer 3295 throughout.',
             ],
             nextRelease: 'not announced',
           },
@@ -613,7 +612,7 @@ const topic: Topic = {
     },
     {
       title: 'What does NCRB report on crimes against Scheduled Castes and Tribes, deaths in custody, trafficking and missing children?',
-      lede: 'For crimes against Scheduled Castes and Scheduled Tribes, NCRB uses each group’s 2011 Census population, not a 2024 projection. In 2024, police recorded 55,698 crimes against Scheduled Castes, or 27.7 per lakh Scheduled Caste residents.',
+      lede: 'For crimes against Scheduled Castes and Scheduled Tribes, NCRB counts cases where the accused belongs to neither group. It uses each group’s 2011 Census population, not a 2024 projection. In 2024, police recorded 55,698 crimes against Scheduled Castes, or 27.7 per lakh Scheduled Caste residents.',
       blocks: [
         {
           chart: {
@@ -624,7 +623,7 @@ const topic: Topic = {
             title: 'Recorded crimes against Scheduled Castes by state, 2024',
             subtitle: 'Crimes against Scheduled Caste people registered by the police, per lakh Scheduled Caste people (Census 2011), by state and UT.',
             punches: { office: 'NCRB', unit: 'per lakh SC people', period: '2024' },
-            note: 'A higher recorded rate can mean that more crimes are reported and registered. NCRB says states should not be compared on crime figures alone.',
+            note: 'NCRB counts cases where the accused belongs to neither a Scheduled Caste nor a Scheduled Tribe. Mizoram recorded just two cases. Reporting and registration vary by state.',
             sources: [cii2024v2],
             format: { decimals: 1 },
             data: { file: SC_ST, where: { period: '2024', group: 'scheduled-castes', indicator: 'crime-rate' }, x: 'geography' },
@@ -664,7 +663,7 @@ const topic: Topic = {
             title: 'Recorded crimes against Scheduled Tribes by state, 2024',
             subtitle: 'Cases registered by police per lakh Scheduled Tribe residents, using 2011 census populations.',
             punches: { office: 'NCRB', unit: 'per lakh ST people', period: '2024' },
-            note: 'Reporting varies. NCRB cautions against comparing states on recorded crime alone.',
+            note: 'NCRB counts cases where the accused belongs to neither a Scheduled Caste nor a Scheduled Tribe. Kerala recorded 145 cases and Madhya Pradesh 3,165. Reporting and registration vary by state.',
             sources: [cii2024v2],
             format: { decimals: 1 },
             data: { file: SC_ST, where: { period: '2024', group: 'scheduled-tribes', indicator: 'crime-rate' }, x: 'geography' },
@@ -935,7 +934,7 @@ const topic: Topic = {
       ['Prisons', '31 December 2024, with India from 2014.'],
       ['Other 2024 data', 'Crimes against Scheduled Castes and Scheduled Tribes, deaths in police custody and in prisons, trafficking and missing children.'],
       ['India only', 'Deaths by cause, and cases against police for human rights violations.'],
-      ['Courts', 'District courts by state on 30 July 2026. National totals for 2021 and 2022 have no exact date. Those for 2023 to 2025 are for 31 December. High Courts and the Supreme Court for India only.'],
+      ['Courts', 'District courts by state on 30 July 2026. The national series for 2021 to 2025 gives years only. High Courts and the Supreme Court for India only.'],
     ],
     missing: [
       'No crime figures for cities.',

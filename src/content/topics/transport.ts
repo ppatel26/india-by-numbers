@@ -125,7 +125,7 @@ const MODES = [
   ['others', 'Other'],
 ] as const
 
-/** Modes of overnight trips, largest share first. Walking, bicycle, cycle rickshaw and water transport are each 0.3% or less. */
+/** Primary modes of overnight trips. The largest omitted share is rural walking (0.4%). */
 const OVERNIGHT_MODES = [
   ['bus', 'Bus'],
   ['rail', 'Inter-city rail'],
@@ -251,13 +251,13 @@ const topic: Topic = {
   figures: [
     { chart: 'road-deaths-india', series: 'deaths', label: 'Road deaths recorded by the police', period: '2024', format: { scale: 'none', decimals: 0 } },
     { chart: 'road-deaths-per-lakh-by-state', label: 'Road deaths per lakh people' },
-    { chart: 'two-wheeler-commute-by-state', label: 'Workers who go to work by two-wheeler' },
+    { chart: 'two-wheeler-commute-by-state', label: 'Two-wheeler use among workers aged 15+ commuting at least 1 km' },
   ],
   nextRelease: 'not announced',
   parts: [
     {
       title: 'Where are road death rates highest?',
-      lede: 'Uttar Pradesh recorded the most deaths in 2024. Relative to population, Tamil Nadu had the highest recorded rate.',
+      lede: 'Uttar Pradesh recorded the most road deaths in 2024 (24,118). Tamil Nadu had the highest rate per lakh people, followed by Chhattisgarh.',
       blocks: [
         {
           chart: {
@@ -281,7 +281,7 @@ const topic: Topic = {
               UNDERCOUNT_KNOW,
               RATE_KNOW,
               REPORTING_KNOW,
-              'States with more people record more deaths. Uttar Pradesh recorded the most, 24,118. The rate divides by population.',
+              'Uttar Pradesh recorded the most deaths, 24,118. The rate divides the death count by population, not by journeys made.',
               "West Bengal's 2024 total was recast from e-DAR data. MoRTH says the total is valid.",
             ],
             processing: [
@@ -304,7 +304,8 @@ const topic: Topic = {
             title: 'Road deaths per 100 accidents by state, 2024',
             subtitle: 'People killed for every 100 road accidents recorded by the police, by state and UT.',
             punches: { office: 'MoRTH', unit: 'deaths per 100 accidents', period: '2024' },
-            note: 'Police-recorded, deaths within 30 days of the accident. A state that records few minor accidents shows a high value.',
+            note: 'Deaths within 30 days. Missing minor crashes can raise the rate. Lakshadweep had no recorded crashes, so the published 0.0 is not a rate.',
+            missing: { lakshadweep: 'No recorded crashes in 2024. The published 0.0 cannot be used as a rate.' },
             sources: [rai2024],
             format: { decimals: 1 },
             data: { file: BY_STATE, where: { period: '2024', indicator: 'severity' }, x: 'geography' },
@@ -318,7 +319,7 @@ const topic: Topic = {
               'The measure depends on which accidents the police record. Where minor accidents go unrecorded, each recorded accident looks more deadly.',
               POLICE_KNOW,
               UNDERCOUNT_KNOW,
-              'Lakshadweep recorded 0 deaths in 2024, so its value is 0.0.',
+              'Lakshadweep recorded no deaths and no accidents in 2024. We leave its rate undefined. The CSV preserves the 0.0 printed in Annexure 6.',
             ],
             processing: [
               'Read Annexure 6 of Road Accidents in India 2024: deaths per 100 accidents, 2023 and 2024. India is the "National Average" row.',
@@ -332,7 +333,7 @@ const topic: Topic = {
     },
     {
       title: 'Have road deaths risen over time?',
-      lede: 'In 2024, police recorded fewer accidents than in 2015, yet more people died.',
+      lede: 'Both counts fell in 2020. By 2024, deaths had passed their 2015 level, but recorded accidents had not.',
       blocks: [
         {
           chart: {
@@ -373,7 +374,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Population growth alone cannot explain the increase. Deaths per lakh people rose from 2.7 in 1970 to 12.6 in 2024.',
+          text: 'Deaths per lakh people rose from 2.7 in 1970 to 12.6 in 2024. This rate measures deaths relative to population, not the risk on any one journey.',
         },
         {
           chart: {
@@ -383,12 +384,13 @@ const topic: Topic = {
             title: 'Road deaths per lakh people in India, 1970 to 2024',
             subtitle: 'Police counts of people who died within 30 days of a crash.',
             punches: { office: 'MoRTH', unit: 'per lakh people', period: '1970-2024' },
-            note: 'Before 1995, MoRTH reports only 1970, 1980 and 1990.',
+            note: 'Before 1995, MoRTH reports only 1970, 1980 and 1990. From 2021 it uses the Registrar General’s population projections. It does not specify earlier population sources by year.',
+            status: ['Method break'],
             sources: [rai2024],
             format: { decimals: 1 },
             y: { min: 0 },
             series: [{ key: 'rate', label: 'Road deaths per lakh people', color: 'ink', file: TREND, where: { indicator: 'deaths-per-lakh-population' } }],
-            callouts: [{ series: 'rate', x: '2020', label: '2020: Covid-19 lockdown' }],
+            callouts: [{ series: 'rate', x: '2020', label: '2020: 10.4 during lockdown year' }],
             know: [
               RATE_KNOW,
               'For years before 2021, MoRTH uses the population printed in Annexure 1 and does not name its source for each year.',
@@ -417,7 +419,8 @@ const topic: Topic = {
             title: 'Road deaths by road user in India, 2023 and 2024',
             subtitle: 'Share of people killed in road accidents, by the kind of road user they were, India.',
             punches: { office: 'MoRTH', unit: '% of road deaths', period: '2024' },
-            note: 'Police-recorded, deaths within 30 days of the accident. The road user is the person killed, not the vehicle that hit them.',
+            note: 'Police count deaths within 30 days, by the victim’s mode of travel. MoRTH used West Bengal’s 2023 breakdown to divide its 2024 total among road users.',
+            status: ['Method break'],
             sources: [rai2024],
             format: { unit: '%', decimals: 1 },
             by: 'road_user',
@@ -452,9 +455,9 @@ const topic: Topic = {
             slug: 'helmet-and-seat-belt-deaths',
             checked: CHECKED,
             title: 'Road deaths of people without a helmet or seat belt in India, 2024',
-            subtitle: 'Drivers and passengers, as recorded by police.',
+            subtitle: 'Police counts of drivers and passengers who died within 30 days of a crash.',
             punches: { office: 'MoRTH', unit: 'persons killed', period: '2024' },
-            note: 'MoRTH gives no count of those who wore a helmet or seat belt.',
+            note: 'MoRTH used West Bengal’s 2023 breakdown for 2024. Without counts for people who wore helmets or belts, these figures cannot show how much protection they offered.',
             sources: [rai2024],
             format: { scale: 'none', decimals: 0 },
             by: 'device',
@@ -554,7 +557,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Students were more likely to walk than to take a bus. The difference was clearest in villages.',
+          text: 'Nationally, more students walked than took a bus. In cities, the estimates point the other way, but the difference is small relative to the sampling errors.',
         },
         {
           chart: {
@@ -591,7 +594,7 @@ const topic: Topic = {
     },
     {
       title: 'How do households travel on overnight trips?',
-      lede: 'For commutes, the National Household Travel Survey records only the main mode. For overnight travel, a family that took a bus and a train counts under both.',
+      lede: 'The National Household Travel Survey assigns each trip to the mode that covered the longest distance. A household can count under both bus and rail if they were the main modes on different trips, not just two legs of one trip.',
       blocks: [
         {
           chart: {
@@ -599,10 +602,10 @@ const topic: Topic = {
             slug: 'overnight-trip-mode',
             checked: CHECKED,
             title: 'How Indian households travelled on overnight trips, 2025-26',
-            subtitle: 'Share using each mode among households that reported an overnight trip in a 28-day period.',
+            subtitle: 'Share of households with a domestic overnight trip in the last 28 travel days that used each mode as the main one on at least one trip.',
             punches: { office: 'MoSPI', unit: '% of households', period: '2025-26' },
             status: ['Survey estimate'],
-            note: 'Trips covered at least 50 km and kept someone away for over 24 hours. Households could report several modes. Each omitted mode accounted for at most 0.3%.',
+            note: 'The main mode covered the longest distance. A household can count under several modes across trips. Trips covered at least 50 km and kept someone away for over 24 hours. Each omitted mode accounted for at most 0.4%.',
             sources: [nhtsFactSheet],
             format: { unit: '%', decimals: 1 },
             by: 'category',
@@ -625,7 +628,8 @@ const topic: Topic = {
               where: { table: 'NHTS 2025-26 fact sheet, Table 7', sector, category: modeKeys(OVERNIGHT_MODES) },
             })),
             know: [
-              'The survey counted domestic journeys completed over 28 consecutive days. Each day began at 3 am. Outward and return journeys counted separately.',
+              'The survey counted domestic journeys completed over 28 consecutive travel days. Each day began at 3 am. Outward and return journeys counted separately.',
+              'Walking, bicycle, cycle rickshaw and water transport are omitted. Walking was the main mode for 0.4% of rural households that made an overnight trip.',
               'In fact sheet Table 6, 70.2% of households that made an overnight trip made it for socialising, communication or religious practice.',
               DTES_KNOW,
               NHTS_KNOW,
@@ -650,10 +654,11 @@ const topic: Topic = {
             slug: 'overnight-trip-households-by-state',
             checked: CHECKED,
             title: 'Households that made an overnight trip, by state, 2025-26',
-            subtitle: 'Share of households that made at least one overnight trip: a holiday, pilgrimage, health or shopping trip in the last 365 days, or a business, social, education or other trip in the last 30 days, by state and UT.',
+            subtitle: 'The Domestic Tourism Expenditure Survey (DTES) interviewed households from July 2025 to June 2026 about the previous 365 days for holidays, pilgrimage, health and shopping, and 30 days for other trips.',
             punches: { office: 'MoSPI', unit: '% of households', period: '2025-26' },
             status: ['Survey estimate'],
-            note: 'Denominator: all households. Derived from MoSPI\'s counts of households in Appendix A Table 1. Rural and urban together.',
+            note: 'Shares use all households, rural and urban together. NSO gives no standard errors for these shares. The smallest samples were in Lakshadweep (240 households) and Ladakh (360).',
+            noRank: true,
             sources: [dtesReport, dtesT1],
             format: { unit: '%', decimals: 1 },
             data: { file: TOURISM_STATES, where: { sector: 'rural+urban', trip_type: 'overnight', indicator: 'share-of-households-with-trip' }, x: 'geography' },
@@ -679,7 +684,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The same number appears twice: 16.1 trips per 100 households. For pilgrimages that covers a year. For social visits it covers just 30 days.',
+          text: 'Rural households made more overnight trips for health care per 100 households. For holidays the pattern reversed: 4.0 rural trips against 13.5 urban trips in the same 365-day window.',
         },
         {
           chart: {
@@ -835,7 +840,7 @@ const topic: Topic = {
       'No accidents by road type, cause or time of day, and no city figures. MoRTH prints them, but we have not made these charts yet.',
       'No road length or vehicle count after 2022.',
       'No trip distance: the NHTS does not publish one.',
-      'No road accident data for 2025: a dated MoRTH report comes first.',
+      'The road charts use the 2024 edition. The 2025 edition is not yet included.',
       'No tourism comparison with the 2014-15 round, which counted pilgrimage trips over 30 days.',
       'Neither publisher states a reuse licence.',
     ],

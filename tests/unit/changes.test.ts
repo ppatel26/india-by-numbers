@@ -1,20 +1,20 @@
 import { expect, it } from 'vitest'
 import { placed } from '~/content'
-import { ageGap, exportsGain, jobs } from '~/lib/charts/changes'
+import { ageGap, commodityHistory, jobs } from '~/lib/charts/changes'
 
 const goods = placed('top-exports').chart
 const industry = placed('employment-by-industry-history').chart
 const census = placed('population-pyramid-1961').chart
 const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 
-it.each(['wide', 'narrow'] as const)('shows both levels and ranks unrounded dollar gains, not export totals (%s)', width => {
-  const view = exportsGain(goods)
-  expect(view.title).toContain('US$46 billion, ahead of electronics at US$37 billion')
+it.each(['wide', 'narrow'] as const)('separates annual changes from five-year gains and keeps the intervening export peak (%s)', width => {
+  const view = commodityHistory(goods)
   const html = view.plot(width).html
   expect(html).toContain(`role="img" aria-label="${view.title}`)
-  expect(text(html)).toContain('Engineering goods 76.7 122.4 +45.7 Electronic goods 11.1 48.0 +36.9 Petroleum products 25.8 53.8 +28.0')
+  expect(text(html)).toContain('Petroleum −9.56 in 1 yr Electronics +9.41 in 1 yr')
+  expect(text(html)).toContain('Petroleum products 25.8 67.5 97.5 84.2 63.4 53.8 +28.0')
   // 8.4 minus 6.0 would give the wrong result here.
-  expect(text(html)).toContain('Marine products 6.0 8.4 +2.5')
+  expect(text(html)).toMatch(/Marine products 6.0 .*8.4 \+2.5/)
 })
 
 it.each(['wide', 'narrow'] as const)('keeps all survey rounds, method breaks and the agricultural rebound after the summary (%s)', width => {
@@ -52,14 +52,14 @@ it.each(['wide', 'narrow'] as const)('preserves the small 60+ gap in both number
   })
 })
 
-it('recalculates the headline and calls for review if the leading export gain changes', () => {
+it('calls for review when a revision overturns the one-year offset or the five-year ranking', () => {
   if (goods.kind !== 'dots') throw new Error(goods.slug)
-  const revised = (multiply: number) => exportsGain({
+  const revised = (year: string) => commodityHistory({
     ...goods,
-    series: goods.series.map(s => s.key === '2020-21' ? { ...s, multiply } : s),
+    series: goods.series.map(s => s.key === year ? { ...s, multiply: 1.2 } : s),
   })
-  expect(revised(0.95).title).toContain('US$50 billion')
-  expect(() => revised(1.2)).toThrow(/top-exports:.*review.*gain/i)
+  expect(() => revised('2024-25')).toThrow(/review.*offsetting/i)
+  expect(() => revised('2020-21')).toThrow(/top-exports:.*review.*gain/i)
 })
 
 it('rejects unsupported claims after a revision to an industry or sex', () => {

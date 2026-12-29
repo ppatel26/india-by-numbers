@@ -1,5 +1,6 @@
 import type { Color, Series, Source, Topic } from '../types'
-import { WDI, WDI_ABOUT, comparison } from '../international'
+import { WDI, WDI_ABOUT } from '../international'
+import { annualComparison } from '~/lib/charts/chronology'
 
 // Data: research/data/science-technology (README: "Proposed charts", "Gaps and cautions") and
 // research/data/international (the WDI comparisons). tests/unit/prose.test.ts checks every number
@@ -12,7 +13,7 @@ import { WDI, WDI_ABOUT, comparison } from '../international'
 
 // ---------------------------------------------------------------- Sources
 
-const IP_INDIA = 'Office of the CGPDTM (IP India)'
+const IP_INDIA = 'Office of the Controller General of Patents, Designs and Trade Marks, Government of India (ipindia.gov.in)'
 
 // The annual report page gives "Published on 02-05-2026" for almost every report, which looks like
 // a re-upload date. The 2024-25 PDF was created on 24 Nov 2025.
@@ -89,7 +90,7 @@ const FIELDS: Readonly<Record<string, string>> = {
   'computer science and electronics': 'Computer science and electronics',
   'mechanical engineering': 'Mechanical engineering',
   chemical: 'Chemical, with pharmaceuticals',
-  'bio-medical': 'Bio-medical',
+  'bio-medical': 'Biomedicine',
   communication: 'Communication',
   electrical: 'Electrical',
   physics: 'Physics',
@@ -175,6 +176,44 @@ const topic: Topic = {
               'Read the 2014-15 table from the page image (the report is a scan). Check 2013-14 and 2014-15 against Appendix C of the Annual Report 2022-23. All agree.',
               'Check 2015-16 to 2022-23 against the Annual Report 2022-23, and 2020-21 to 2024-25 against the trends table in the 2024-25 report. All agree.',
               'Check that residents and the three routes add up to the total each year. All do, except 2006-07.',
+              'Divide resident applications by the published total for all applicants, not the sum of the categories.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
+        {
+          text: 'Educational institutions accounted for more than four-fifths of the increase in resident filings from FY 2023-24 to FY 2024-25.',
+        },
+        {
+          chart: {
+            kind: 'columns',
+            slug: 'patent-applications-by-applicant-type',
+            checked: CHECKED,
+            title: 'Patent applications by Indian applicants by type of applicant, 2020-21 to 2024-25',
+            subtitle: 'Patent applications filed by Indian applicants each financial year, by the category the applicant files under.',
+            punches: { office: 'IP India', unit: 'applications', period: '2024-25' },
+            note: 'The zero for educational institutions in 2020–21 predates their separate fee category, introduced in September 2021. That year the categories sum to 24,336, ten above the published resident total.',
+            tableCopy: { note: '' }, // The exception is marked on the 2020–21 row.
+            sources: [ar2425],
+            format: COUNT,
+            panels: APPLICANT_TYPES.map(([key, label]) => ({ label, series: [key] })),
+            series: APPLICANT_TYPES.map(([applicant_type, label, color]) => ({
+              key: applicant_type,
+              label,
+              color,
+              file: BY_TYPE,
+              where: { geography: 'india', origin: 'indian', applicant_type },
+            })),
+            know: [
+              'An applicant files under one category, and the category sets the fee. Individuals, startups, small entities and educational institutions pay lower fees.',
+              'The Patents (Amendment) Rules of September 2021 gave educational institutions their own lower fee. The table gives them 0 in 2020-21 and 7,405 in 2021-22.',
+              'Companies and other bodies are "other than natural persons" that are not a startup, a small entity or an educational institution.',
+              'For 2020-21 the categories add up to 24,336, against a published total of 24,326.',
+              YEAR_KNOW,
+            ],
+            processing: [
+              'Read the table "Trends in Category-Wise Patent of Applications" in Chapter 2 of the Annual Report 2024-25: Indian applicants.',
+              'Check that the categories add up to the Indian total each year, and that the total equals the applications by residents in Appendix C. All agree, except the sum for 2020-21.',
             ],
             nextRelease: 'not announced',
           },
@@ -190,7 +229,7 @@ const topic: Topic = {
             title: 'Patent applications by Indian applicants by state, 2024-25',
             subtitle: 'Patent applications filed by Indian applicants, by the state or UT of the applicant, all routes.',
             punches: { office: 'IP India', unit: 'applications', period: '2024-25' },
-            note: 'Counts, not rates: a state with more people and more firms files more. The office lists no applications from Lakshadweep.',
+            note: 'Counts use the applicant’s address. The office does not list Lakshadweep, so its count is unknown.',
             sources: [ar2425],
             format: COUNT,
             data: { file: BY_STATE, where: { period: '2024-25', route: 'all routes' }, x: 'geography' },
@@ -262,47 +301,11 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        {
-          text: 'Educational institutions accounted for more than four-fifths of the increase in resident filings from FY 2023-24 to FY 2024-25.',
-        },
-        {
-          chart: {
-            kind: 'columns',
-            slug: 'patent-applications-by-applicant-type',
-            checked: CHECKED,
-            title: 'Patent applications by Indian applicants by type of applicant, 2020-21 to 2024-25',
-            subtitle: 'Patent applications filed by Indian applicants each financial year, by the category the applicant files under.',
-            punches: { office: 'IP India', unit: 'applications', period: '2024-25' },
-            note: 'The table gives no filings by educational institutions in 2020-21, before they had a category of their own.',
-            sources: [ar2425],
-            format: COUNT,
-            panels: APPLICANT_TYPES.map(([key, label]) => ({ label, series: [key] })),
-            series: APPLICANT_TYPES.map(([applicant_type, label, color]) => ({
-              key: applicant_type,
-              label,
-              color,
-              file: BY_TYPE,
-              where: { geography: 'india', origin: 'indian', applicant_type },
-            })),
-            know: [
-              'An applicant files under one category, and the category sets the fee. Individuals, startups, small entities and educational institutions pay lower fees.',
-              'The Patents (Amendment) Rules of September 2021 gave educational institutions their own lower fee. The table gives them 0 in 2020-21 and 7,405 in 2021-22.',
-              'Companies and other bodies are "other than natural persons" that are not a startup, a small entity or an educational institution.',
-              'For 2020-21 the categories add up to 24,336, against a published total of 24,326.',
-              YEAR_KNOW,
-            ],
-            processing: [
-              'Read the table "Trends in Category-Wise Patent of Applications" in Chapter 2 of the Annual Report 2024-25: Indian applicants.',
-              'Check that the categories add up to the Indian total each year, and that the total equals the applications by residents in Appendix C. All agree, except the sum for 2020-21.',
-            ],
-            nextRelease: 'not announced',
-          },
-        },
       ],
     },
     {
       title: 'How many patents does India grant, and how many remain in force?',
-      lede: 'In FY 2023-24, the office granted {{103057 plain 0}} patents, more than the 92,168 applications it received. Applicants must request an examination, and a grant can come years after filing.',
+      lede: 'The patent office examines an application only when the applicant asks it to. A grant can come years after filing.',
       blocks: [
         {
           chart: {
@@ -318,8 +321,8 @@ const topic: Topic = {
             stacked: true,
             series: [
               { key: 'indian', label: 'Indian patentees', color: 's4', file: GRANTS, where: { geography: 'india', measure: 'patents granted', patentee: 'indian' } },
-              { key: 'foreign', label: 'Foreign patentees', color: 's5', file: GRANTS, where: { geography: 'india', measure: 'patents granted', patentee: 'foreign' } },
-              // Derived: the sum of Indian and foreign patentees. The figures, the table and the prose; not drawn.
+              { key: 'foreign', label: 'Foreign patentees', color: 'div-1', file: GRANTS, where: { geography: 'india', measure: 'patents granted', patentee: 'foreign' } },
+              // Derived sum: the labels and table use it, not a third segment in the stack.
               { key: 'all', label: 'All patentees', color: 'ink', hidden: true, file: GRANTS, where: { geography: 'india', measure: 'patents granted', patentee: 'all' } },
             ],
             know: [
@@ -343,21 +346,24 @@ const topic: Topic = {
             slug: 'patents-in-force',
             checked: CHECKED,
             title: 'Patents in force in India held by Indian and foreign patentees, 2005-06 to 2024-25',
-            subtitle: 'Patents in force at the end of each financial year, by whether the patentee is Indian or foreign.',
+            subtitle: 'Patents in force at each financial year end, including earlier grants. The latest count is for 1 April 2025.',
             punches: { office: 'IP India', unit: 'patents', period: '2024-25' },
             note: 'A patent stays in force for up to 20 years from filing while its owner pays the yearly renewal fee.',
             sources: [ar2425, ar1415],
             format: COUNT,
             series: [
               { key: 'indian', label: 'Indian patentees', color: 's4', file: GRANTS, where: { geography: 'india', measure: 'patents in force', patentee: 'indian' } },
-              { key: 'foreign', label: 'Foreign patentees', color: 's5', file: GRANTS, where: { geography: 'india', measure: 'patents in force', patentee: 'foreign' } },
+              { key: 'foreign', label: 'Foreign patentees', color: 'div-1', file: GRANTS, where: { geography: 'india', measure: 'patents in force', patentee: 'foreign' } },
             ],
             know: [
               'A patent in force has been granted, has not expired and has not lapsed for an unpaid renewal fee.',
               'The report for 2024-25 gives the count "as on April 1, 2025".',
               YEAR_KNOW,
             ],
-            processing: ['Read Appendix D of the Annual Reports 2024-25 and 2014-15, as for patents granted.'],
+            processing: [
+              'Read Appendix D of the Annual Reports 2024-25 and 2014-15, as for patents granted.',
+              'Add the patents in force held by Indian and foreign holders. Divide the foreign count by that total, not by the year’s grants.',
+            ],
             nextRelease: 'not announced',
           },
         },
@@ -453,15 +459,15 @@ const topic: Topic = {
     },
     {
       title: 'How much does India invest in research and development?',
-      lede: 'India spent 0.65% of GDP on research and development in 2020, down from 0.76% in 2000. This includes work done in India by businesses, universities, government and non-profits, whoever paid for it.',
+      lede: 'India’s research spending rose to 0.86% of GDP in 2008, then fell to 0.65% in 2020. That was the last year with figures for all four countries.',
       blocks: [
         {
-          chart: comparison({
+          chart: annualComparison({
             slug: 'rd-spending-comparison',
-            checked: CHECKED,
             file: 'wdi-rd-spending.csv',
-            title: 'Research and development spending, 2000 and 2020',
+            title: 'Research and development spending as a share of GDP',
             subtitle: 'Domestic spending as a share of GDP in four countries and worldwide.',
+            status: ['Survey estimate'],
             unit: '% of GDP',
             latest: '2020',
             base: '2000',
@@ -472,53 +478,59 @@ const topic: Topic = {
             know: [
               'Research and development spending counts the current and capital spending of firms, government, universities and non-profit bodies on research done in the country, whoever pays for it.',
               'The UNESCO Institute for Statistics collects the figures from national research surveys. In India the Department of Science and Technology (DST) runs the survey.',
-              'DST published new estimates in 2026, from its first national survey since 2018-19. They start in 2021-22 and are much higher. WDI does not carry them yet, so this chart stops at 2020.',
+              'India’s new survey starts a separate series in 2021. The December WDI update adds two Indian values but gives implausible world shares above 100% for 2005 to 2016. The chart uses the November update throughout.',
             ],
-            processing: ['Leave out Bangladesh, Nepal and Pakistan, which have no 2020 value.', 'Show each value to two decimals.', 'Rank the rows by the 2020 value.'],
-          }),
+            processing: ['Keep the four countries and the world with values in both 2000 and 2020. Leave gaps between survey years.', 'Subtract India’s share from China’s before rounding to three decimal places.'],
+          }, 1996),
         },
         {
-          text: 'Over the same period, the number of researchers per million people in India more than doubled, even as research spending took a smaller share of GDP.',
+          text: 'A new Indian survey changed how spending was measured. The World Bank’s December update puts it at 0.83% of GDP in 2021 and 0.82% in 2022. These estimates do not show how much spending grew from 2020.',
         },
         {
-          chart: comparison({
+          chart: annualComparison({
             slug: 'researchers-comparison',
-            checked: CHECKED,
             file: 'wdi-researchers-per-million.csv',
-            title: 'Researchers per million people, India and other countries, 2000 and 2020',
-            subtitle: 'Researchers engaged in research and development, per million people, five rows with a value in both years.',
-            unit: 'per million people',
+            title: 'Researchers per million people in India and other countries',
+            subtitle: 'Full-time equivalents in research and development per million people.',
+            unit: 'full-time equivalents per million people',
+            status: ['Survey estimate'],
             latest: '2020',
             base: '2000',
             countries: ['IND', 'CHN', 'IDN', 'LKA', 'WLD'],
             format: { decimals: 0 },
             sources: [WDI.researchers],
-            note: 'Bangladesh, Nepal and Pakistan lack data for one of the two years.',
+            note: 'Bangladesh, Nepal and Pakistan lack 2020 figures. Survey methods differ by country.',
             know: [
-              'Researchers are professionals who do research or develop concepts, theories, models, techniques, instruments, software or methods. WDI divides their number by the mid-year population.',
+              'Two people who each spend half their working time on research count as one full-time researcher. WDI divides the total by the mid-year population in millions.',
               'The figures come from national research surveys. WDI notes that the timing and coverage of these surveys, and their methods, differ between countries.',
             ],
-            processing: ['Leave out Bangladesh, Nepal and Pakistan.', 'Show each value to the nearest whole researcher.', 'Rank the rows by the 2020 value.'],
-          }),
+            processing: ['Keep the four countries and the world with values in both 2000 and 2020.', 'For each year with both estimates, subtract India’s rate from the world rate and divide India’s rate by the world rate. Round only after calculating.'],
+          }, 1996),
         },
         {
-          text: 'India’s share of scientific and technical publications amounted to {{228174.31 plain 0}} articles in 2023. A paper with one of its three authors in India adds a third of an article to that total.',
+          text: 'Research papers often cross borders. If one of three authors lists an Indian institution and the others list institutions abroad, India gets credit for a third of the paper.',
         },
         {
           chart: {
             kind: 'line',
             slug: 'journal-articles',
-            checked: CHECKED,
-            title: 'Scientific and technical journal articles from India, 1996 to 2023',
-            subtitle: 'Articles in science and engineering journals with at least one author in India, counted by share of authors, each calendar year.',
-            punches: { office: 'World Bank', unit: 'articles', period: '2023' },
-            note: 'An article counts to each country by its share of authors, so a year\'s count can have decimals.',
+            checked: '2026-12-28',
+            title: 'Science and engineering publications credited to India',
+            subtitle: 'Selected journal articles and conference papers, weighted by the share of authors at Indian institutions.',
+            punches: { office: 'World Bank', unit: 'publication credits', period: '2023' },
+            status: ['Method break'],
+            breaks: [{ x: '2003', label: '2003: new edition', before: ' ' }],
+            note: 'Only papers with English titles and abstracts count.',
+            tableCopy: { footnotes: { 'earlier NSF editions': 'Earlier NSF editions used different database snapshots. Counts may not be comparable with those from 2003 onwards.' } },
             sources: [WDI.articles],
             format: { scale: 'none', decimals: 0 },
-            series: [{ key: 'india', label: 'India', color: 'ink', file: 'international/wdi-journal-articles.csv', where: { country: 'india' } }],
+            series: [
+              { key: 'earlier', label: 'India', color: 'ink', file: 'international/wdi-journal-articles.csv', where: { country: 'india', status: 'earlier NSF editions' }, note: 'status' },
+              { key: 'india', label: 'India', color: 'ink', file: 'international/wdi-journal-articles.csv', where: { country: 'india', status: '' } },
+            ],
             know: [
               'The National Science Foundation (NSF) of the United States counts the articles in its Science and Engineering Indicators, from the Scopus database. The World Bank reprints the count in WDI.',
-              'Articles are counted by the share of authors in each country: an article with three authors, one of them in India, counts one third to India.',
+              'The NSF divides credit for journal articles and selected conference papers by the share of authors with institutional addresses in each country. It does not use nationality.',
               'WDI says values before 2003 come from earlier editions of the NSF report and may not be strictly comparable with later years. Scopus holds articles with an English title and abstract only.',
               'No Indian office publishes its own count, so this chart uses the WDI series for India alone.',
             ],
@@ -538,7 +550,7 @@ const topic: Topic = {
     ],
     frequency: [
       ['IP India annual report', 'Yearly, for the financial year April to March, some months after the year ends. Latest: 2024-25.'],
-      ['WDI', 'Several updates a year. This page uses the update of 11 Nov 2026.'],
+      ['WDI', 'The charts use the 11 Nov 2026 release. The separate figures for India’s new survey come from the 16 Dec 2026 release.'],
     ],
     revisions: [
       ['IP India', 'Each report reprints ten years of filings and grants. The years that overlap in the 2014-15, 2022-23 and 2024-25 reports agree.'],
@@ -547,7 +559,8 @@ const topic: Topic = {
     breaks: [
       'From 2022-23 the office counts pharmaceutical applications as chemical.',
       'Educational institutions became a category of applicant in 2021-22.',
-      'In WDI, India\'s research spending stops at 2020, before the new DST survey.',
+      'India’s new research spending survey starts in 2021. The earlier series ends in 2020.',
+      'Publication counts before 2003 come from earlier editions of the NSF report.',
     ],
     coverage: [
       ['Applications', 'All India. By state for 2023-24 and 2024-25, from the address of the Indian applicant.'],
@@ -557,10 +570,13 @@ const topic: Topic = {
       'India\'s own research spending and researchers (DST), and mobile data prices (TRAI). Both allow reuse only after permission by mail. We asked on 2 Dec 2026, and will add the figures when they reply.',
       'No grants by state.',
       'No values for Lakshadweep.',
-      'Bangladesh, Nepal and Pakistan have no research spending or researcher values for the comparison years.',
+      'Bangladesh, Nepal and Pakistan lack 2020 figures for both research measures.',
     ],
   },
-  sources: [ar2425, ar1415, WDI.rd, WDI.researchers, WDI.articles],
+  sources: [ar2425, ar1415, WDI.rd, WDI.researchers, WDI.articles, {
+    ...WDI.rd, release: 'World Development Indicators, India’s new research spending survey (GB.XPD.RSDV.GD.ZS)', released: '2026-12-16',
+    url: 'https://api.worldbank.org/v2/country/IND/indicator/GB.XPD.RSDV.GD.ZS?date=2021:2022&format=json',
+  }],
   related: [
     { label: 'Education: College enrolment ratio by state', href: '/charts/college-enrolment-ratio-by-state/' },
     { label: 'Living standards: Internet use by state, women and men', href: '/charts/internet-use-women-and-men/' },

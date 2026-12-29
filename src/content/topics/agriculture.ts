@@ -249,18 +249,17 @@ const topic: Topic = {
             kind: 'dots',
             slug: 'wheat-yield-by-state',
             checked: CHECKED_ASG,
-            title: 'Wheat yield by state, 2005-06 and 2024-25',
-            subtitle: 'Kilograms of wheat per hectare, by state and UT. Hollow rings show 2005-06.',
+            title: 'Wheat yield by state and UT',
+            subtitle: 'Kilograms of wheat per hectare sown, by state and UT.',
             punches: { office: 'DA&FW', unit: 'kg per hectare', period: '2024-25' },
-            note: `The line marks the India yield in 2024-25. ${ASG_CREDIT}`,
+            note: `The 2024–25 figures may change. Jammu and Kashmir included Ladakh until 2019–20. ${ASG_CREDIT}`,
             tableCopy: {
-              subtitle: 'Kilograms of wheat per hectare, by state and UT.',
-              note: `India’s yield was 3,595 kg per hectare in 2024-25. ${ASG_CREDIT}`,
+              subtitle: 'Kilograms of wheat per hectare sown in India and the states and UTs with a figure for 2005–06 or 2024–25.',
             },
             sources: [asg2425],
             format: { decimals: 0 },
             by: 'geography',
-            rowHead: 'State or UT',
+            rowHead: 'India, state or UT',
             sortBy: '2024-25',
             hollow: ['2005-06'],
             refs: [{ value: 3595, label: 'India 3,595' }],
@@ -276,10 +275,13 @@ const topic: Topic = {
               'andaman-nicobar': 'No row of its own in Table 2.32',
               'dnh-dd': 'Table 2.32 gives Dadra and Nagar Haveli and Daman and Diu apart',
             },
-            series: [
-              { key: '2024-25', label: '2024-25', color: 's6', file: CROP_YIELD, x: 'geography', where: { crop: 'wheat', period: '2024-25', geography: WHEAT_STATES } },
-              { key: '2005-06', label: '2005-06', color: 's6', file: CROP_YIELD, x: 'geography', where: { crop: 'wheat', period: '2005-06', geography: WHEAT_STATES } },
-            ],
+            series: Array.from({ length: 20 }, (_, i): Series[] => {
+              const period = `${2024 - i}-${String(2025 - i).slice(-2)}`
+              return [
+                { key: period, label: period, color: 's6', file: CROP_YIELD, hidden: period !== '2005-06' && period !== '2024-25', where: { crop: 'wheat', period, geography: WHEAT_STATES } },
+                { key: `india-${period}`, label: period, color: 'ink', file: CROPS, hidden: true, where: { crop: 'wheat', period, geography: 'india', measure: 'yield' } },
+              ]
+            }).flat(),
             know: [
               ASG_KNOW,
               'India harvested 3,595 kg of wheat per hectare in 2024-25 (Table 2.5(a)).',
@@ -289,6 +291,7 @@ const topic: Topic = {
             ],
             processing: [
               'Read Table 2.32 of Agricultural Statistics at a Glance 2024-25: wheat yield by state, 2005-06 to 2024-25. "NA" is no value.',
+              'Keep all 20 harvests for places with a yield at either endpoint. Take India’s yields from Table 2.5(a), not an average of states.',
               'Check the major states against Table 2.5(b). All agree. Check Punjab 5,123 in 2024-25 by eye.',
               'Leave out Dadra and Nagar Haveli, Daman and Diu, and "Others", which have no place on the site map.',
               'Match state names to the site geography table.',
@@ -352,7 +355,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Across all land sizes, average monthly income in Meghalaya and Punjab was more than twice the national average.',
+          text: 'Across all land sizes, estimated monthly income in Meghalaya, Punjab and Haryana was more than twice the national average.',
         },
         {
           chart: {
@@ -360,10 +363,11 @@ const topic: Topic = {
             slug: 'farm-income-by-state',
             checked: CHECKED,
             title: 'Income of agricultural households by state, 2018-19',
-            subtitle: 'Average monthly income per agricultural household, all sources, rupees at current prices, by state.',
+            subtitle: 'Average monthly income per rural farm household from wages, crops, livestock, non-farm businesses and rent from leasing out land, 2018–19.',
             punches: { office: 'MoSPI', unit: '₹ a month', period: '2018-19' },
             status: ['Survey estimate'],
-            note: 'Net receipts after paid out expenses. Rural agricultural households only. Small states have small samples.',
+            note: 'The survey excludes pensions and remittances and deducts only expenses households paid. Some state samples are small. Jammu and Kashmir includes Ladakh.',
+            tableCopy: { note: 'The survey excludes pensions and remittances and deducts only expenses households paid. Some state samples are small.' },
             sources: [report587, nss77Api(24)],
             format: { unit: '₹', decimals: 0 },
             data: { file: INCOME, where: { land_possessed: 'all sizes', source: 'total', expenses: 'paid out expenses' }, x: 'geography' },
@@ -400,7 +404,9 @@ const topic: Topic = {
             slug: 'farm-households-in-debt-by-state',
             checked: CHECKED,
             title: 'Rural farm households in debt by state, 2019',
-            subtitle: 'Share with a loan outstanding at the first interview, January to August 2019.',
+            subtitle: 'Share with an outstanding loan at the first interview, January–August 2019. Jammu and Kashmir includes Ladakh. Some state samples are small.',
+            note: 'Do not compare these estimates with the 2018 All India Debt and Investment Survey, which covered all households, not just rural farm households.',
+            tableCopy: { subtitle: 'Share with an outstanding loan at the first interview, January–August 2019. Some state samples are small.' },
             punches: { office: 'MoSPI', unit: '% of households', period: '2019' },
             status: ['Survey estimate'],
             sources: [report587],
@@ -436,10 +442,10 @@ const topic: Topic = {
             editorial: { form: 'farmDebt', reason: 'Compare debt at similar incomes without losing the identity of any state.' },
             checked: CHECKED,
             title: 'Income and debt of agricultural households by state, 2018-19 and 2019',
-            subtitle: 'Average monthly income per agricultural household, 2018-19, against the share of agricultural households in debt, 2019, by state. One dot per state.',
+            subtitle: 'Monthly income per rural farm household after paid expenses only, 2018–19, and the share in debt at the first interview in 2019.',
             punches: { office: 'MoSPI', unit: '₹ a month · % of households', period: '2018-19 and 2019' },
             status: ['Survey estimate'],
-            note: 'An association, not a cause. Both measures come from the same survey, NSS round 77. The lines mark India.',
+            note: 'The lines mark India. State averages cannot tell us why a household borrowed.',
             sources: [report587, nss77Api(24)],
             x: {
               key: 'income',
@@ -566,7 +572,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Moneylenders, relatives, friends and other non-institutional lenders held more than half the debt in four states: Manipur, Telangana, Jharkhand and Andhra Pradesh.',
+          text: 'The survey put the share owed to non-institutional lenders above half in Manipur, Telangana and Jharkhand, and at about half in Andhra Pradesh.',
         },
         {
           chart: {
@@ -577,7 +583,7 @@ const topic: Topic = {
             subtitle: 'Share of the amount of loans outstanding from non-institutional and from institutional sources, by state.',
             punches: { office: 'MoSPI', unit: '% of amount owed', period: '2019' },
             status: ['Survey estimate'],
-            note: 'Each total adds the published sources, so a row can add to anywhere from 99.7% to 100.3%. Small states have small samples.',
+            note: 'The survey rounded each lender’s share before we added them. Andhra Pradesh’s 50.1% is about half, not a clear majority. Some state samples are small.',
             sources: [report587],
             format: { unit: '%', decimals: 1 },
             missing: MISSING,
@@ -694,7 +700,7 @@ const topic: Topic = {
             checked: CHECKED_ASG,
             title: 'Number and average size of operational holdings in India, 2005-06 to 2015-16',
             subtitle: 'Operational holdings of all sizes and their average size, Agriculture Census, India. Panels have different scales.',
-            tableCopy: { subtitle: 'Number of operational holdings of all sizes and average size in hectares, Agriculture Census, India.' },
+            tableCopy: { subtitle: 'Number of operational holdings of all sizes and average size in hectares, Agriculture Census, India.', note: ASG_CREDIT },
             punches: { office: 'DA&FW', unit: 'holdings · hectares', period: '2005-06 to 2015-16' },
             status: ['Provisional'],
             note: `The 2005-06 census leaves out Jharkhand. The 2015-16 average sizes are provisional. ${ASG_CREDIT}`,
@@ -717,7 +723,7 @@ const topic: Topic = {
             ],
             know: [
               'An operational holding is all the land used wholly or partly for agricultural production and operated as one unit by one person or with others, whoever owns it.',
-              'The census comes every five years. The 2021-22 census had published no results on 25 Nov 2026.',
+              'The Agriculture Ministry announced 2021-22 figures on 9 December 2026. This historical series covers only the three censuses in Agricultural Statistics at a Glance 2024-25.',
               'The 2005-06 census leaves out Jharkhand, so part of the rise to 2010-11 is Jharkhand coming in.',
               'NSS surveys also estimate holdings, from a sample of rural households. Their figures differ from the census.',
               ASG_KNOW,
@@ -743,7 +749,7 @@ const topic: Topic = {
     ],
     frequency: [
       ['Crop statistics', 'Agricultural Statistics at a Glance comes once a year. The 2024-25 edition gives crops to 2024-25.'],
-      ['Agriculture Census', 'Every five years. The latest results are for 2015-16. The 2021-22 census had published none on 25 Nov 2026.'],
+      ['Agriculture Census', 'Usually every five years. The edition used here covers 2005-06, 2010-11 and 2015-16.'],
       ['NSS round 77', 'One survey round, January to December 2019, with two visits to each household. Report cover dated September 2021.'],
       ['Earlier rounds', 'NSS round 70 (2013) and round 59 (2003).'],
       ['Next round', 'No date published.'],

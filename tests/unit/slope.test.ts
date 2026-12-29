@@ -12,14 +12,16 @@ function slope(slug: string) {
 
 it.each(['facility-births-by-state', 'food-share-change-by-state'])('ranks %s by signed change after India, with the same precision as the table', slug => {
   const chart = slope(slug)
-  const complete = tableOf(chart).rows.filter(row => row.cells[2]!.raw !== '')
+  const table = tableOf(chart).rows
+  const complete = table.filter(row => row.cells[2]!.raw !== '')
+  const incomplete = table.filter(row => row.cells[2]!.raw === '' && row.cells.some(cell => cell.raw !== ''))
   const [india, ...states] = complete
   const ranked = [india!, ...states.sort((a, b) => Number(b.cells[2]!.raw) - Number(a.cells[2]!.raw))]
   for (const width of ['wide', 'narrow'] as const) {
     const html = renderSlope(chart, width).html
     const rows = [...html.matchAll(/data-geo="([^"]+)"(.*?)<\/g>/gs)]
-    expect(rows.map(r => r[1])).toEqual(ranked.map(r => r.key))
-    rows.forEach((row, i) => {
+    expect(rows.map(r => r[1])).toEqual([...ranked, ...incomplete].map(r => r.key))
+    rows.slice(0, ranked.length).forEach((row, i) => {
       expect(row[2]!.match(/<circle /g)).toHaveLength(2)
       expect(row[2]).toContain(`>${ranked[i]!.cells[2]!.shown.text}</text>`)
     })
@@ -28,7 +30,14 @@ it.each(['facility-births-by-state', 'food-share-change-by-state'])('ranks %s by
 
 it('keeps missing data distinct from zero and limits the denominator caveat to births', () => {
   const births = slope('facility-births-by-state')
-  expect(renderSlope(births, 'wide').html).toContain('No data: Manipur')
+  expect(tableOf(births).rows.find(row => row.key === 'manipur')?.cells.map(c => c.raw)).toEqual(['79.9', '', ''])
+  for (const width of ['wide', 'narrow'] as const) {
+    const manipur = renderSlope(births, width).html.split('data-geo="manipur"')[1]!.split('</g>')[0]!
+    expect(manipur.match(/<circle /g)).toHaveLength(1)
+    expect(manipur).not.toContain('slope-line')
+    expect(manipur).toContain('2019-21: 79.9%')
+    expect(manipur).toContain('2023-24: No data')
+  }
   expect(surveyGuide(births)?.note).toContain('unweighted number of births')
   expect(surveyGuide(slope('food-share-change-by-state'))?.note).not.toContain('births')
   const html = renderSlope(slope('places-of-worship-change-by-state'), 'wide').html

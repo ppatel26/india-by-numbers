@@ -98,11 +98,31 @@ export function chartImage(p: Placed): Buffer {
   const { chart, topic } = p
   const pig = pigments[topic.slug]
   const view = presentation(chart)
+  // Describe only the comparison that fits on the card, not the longer plot on the page.
+  switch (chart.slug) {
+    case 'patent-applications-by-state':
+      view.subtitle = 'Eight states with the most resident applications in FY 2024–25, by applicant address.'
+      break
+    case 'patents-per-person-and-income-by-state':
+      view.subtitle = 'Patent filings by Indian applicants in FY 2024–25. Rates use projected populations.'
+      break
+    case 'patent-applications-by-field':
+      view.title = 'Patent filings in India by field of invention'
+      break
+    case 'researchers-comparison':
+      view.subtitle = 'Full-time equivalents per million people in the six years with figures for both India and the world.'
+      view.period = '2000–2020'
+      break
+  }
   const head = textBlock(view.title, 64, 112, 1072, 40, svg` font-weight="600" fill="var(--ink)"`, 50, 2)
-  const sub = textBlock(view.subtitle, 64, 120 + head.height, 1072, 20, svg` fill="var(--slate)"`, 28, 2)
+  // Social cards show the leading lines without the ten-row ledger.
+  const subtitle = chart.kind === 'dots' && chart.by === 'commodity'
+    ? `India’s three largest goods ${chart.slug === 'top-imports' ? 'imports' : 'exports'} in 2025–26, US$ billion.`
+    : view.subtitle
+  const sub = textBlock(subtitle, 64, 120 + head.height, 1072, 20, svg` fill="var(--slate)"`, 28, 2)
   const top = 136 + head.height + sub.height
   const room = H - top - 70
-  const s = chart.kind === 'table' ? undefined : view.plot('wide').html
+  const s = chart.kind === 'table' ? undefined : view.plot('wide', undefined, true).html
   const [, vw, vh] = s ? (s.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)!.map(Number) as [number, number, number]) : [0, 1, 1]
   const width = Math.min(1072, (room * vw) / vh)
   // A plot squeezed below half the card's width is unreadable: show the first rows of its table instead.

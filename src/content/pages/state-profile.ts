@@ -215,11 +215,11 @@ const stateProfile: StateProfile = {
       measures: [
         { label: 'Road deaths per lakh people', chart: 'road-deaths-per-lakh-by-state' },
         { label: 'Road deaths per 100 accidents', chart: 'road-accident-severity-by-state' },
-        { label: 'Workers who go to work by two-wheeler', chart: 'two-wheeler-commute-by-state' },
-        { label: 'Households that made an overnight trip', chart: 'overnight-trip-households-by-state' },
+        { label: 'Two-wheeler use among workers aged 15+ commuting at least 1 km', chart: 'two-wheeler-commute-by-state' },
+        { label: 'Households reporting an overnight trip', chart: 'overnight-trip-households-by-state', noRank: true },
       ],
       footnote:
-        'Police records cover deaths within 30 days of a crash. Underreporting can lower the count. Two-wheeler estimates are less precise in small states and UTs. Do not compare overnight trips from the tourism survey with the travel survey.',
+        'Police count deaths within 30 days. Underreporting can lower the count. Two-wheeler estimates are less precise in small states and UTs. The tourism survey asked about trips over 365 or 30 days, depending on purpose. It gives no standard errors for household shares. The travel survey defines trips differently.',
     },
     {
       topic: 'climate',

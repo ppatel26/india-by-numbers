@@ -2,6 +2,7 @@
 import type { Placed } from '~/content'
 import type { Chart, Pick, Source } from '~/content/types'
 import { byState, drawn, ranked, show, statesOf } from './charts/model'
+import { stateTableTimeline } from './charts/table'
 import { latest, select, type Point } from './data'
 import { INDIA, places, type Place } from './geography'
 import { formatDate, parsePeriod, yyMmOf } from './period'
@@ -10,6 +11,8 @@ import { newer, releasedText } from './sources'
 
 /** Every pick a chart reads. */
 export function picksOf(chart: Chart): Pick[] {
+  const history = stateTableTimeline(chart)
+  if (history.length) return history.map(s => s.chart.data)
   if (chart.kind === 'states' || chart.kind === 'table' || chart.kind === 'sankey') return [chart.data]
   if (chart.kind === 'pyramid') return [chart.left, chart.right]
   if (chart.kind === 'scatter') return [chart.x, chart.y]
@@ -23,19 +26,22 @@ export function dateRange(p: { chart: Chart }): string {
 
 export function observationRange(chart: Chart) {
   const rows = picksOf(chart).flatMap((k) => select(k))
-  const periods = [...new Set(rows.map((r) => r.period ?? r.date ?? r.effective_date).filter((x): x is string => !!x))]
+  const periods = [...new Set(rows.map((r) => chart.slug === 'court-pendency-india'
+    ? r.period?.slice(0, 4) : r.period ?? r.date ?? r.effective_date ?? r.election_year).filter((x): x is string => !!x))]
   if (periods.length === 0) return { count: 0, label: chart.punches.period }
-  const sorted = periods.map((x) => ({ x, t: safeT(x) })).sort((a, b) => a.t - b.t)
-  const label = (x: string) => (Number.isNaN(safeT(x)) ? x : parsePeriod(x, yyMmOf(periods)).label)
+  // A month such as 2006-07 looks like a financial year in isolation.
+  const kind = yyMmOf(periods)
+  const sorted = periods.map((x) => ({ x, t: safeT(x, kind) })).sort((a, b) => a.t - b.t)
+  const label = (x: string) => (Number.isNaN(safeT(x, kind)) ? x : parsePeriod(x, kind).label)
   return {
     count: sorted.length,
     label: sorted.length <= 3 ? sorted.map((s) => label(s.x)).join(', ') : `${label(sorted[0]!.x)} to ${label(sorted.at(-1)!.x)}`,
   }
 }
 
-const safeT = (x: string): number => {
+const safeT = (x: string, kind?: 'month' | 'span'): number => {
   try {
-    return parsePeriod(x).t
+    return parsePeriod(x, kind).t
   } catch {
     return NaN
   }

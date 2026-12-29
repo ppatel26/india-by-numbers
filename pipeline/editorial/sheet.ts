@@ -3,11 +3,11 @@ import type { Chart } from '~/content/types'
 import { openView, renderPlot } from '~/lib/charts'
 import { presentation } from '~/lib/charts/editorial'
 import { decisions } from '~/lib/charts/collection'
-import { tableOf } from '~/lib/charts/table'
+import { displayTable, tableOf } from '~/lib/charts/table'
 import collection from './iris/collection.json'
 import { svg } from '~/lib/markup'
 import { SITE } from '~/lib/site'
-import { statusMark } from '~/lib/status'
+import { statusLabel, statusMark } from '~/lib/status'
 import { tokenCss } from '~/lib/tokens'
 import { value, type Rows } from './data'
 import { change, columns, differences, pairs, rainfall, timeUse, upi, waterfall } from './plots'
@@ -24,8 +24,7 @@ function proposal(id: string, chart: Chart, rows: Rows, width: Width) {
   switch (id) {
     case '151': {
       const data = pairs(rows, 'Applications filed', 'Patents granted').sort((a, b) => b.a - a.a)
-      const ratio = value(rows, 'Communication', 'Patents granted') / value(rows, 'Bio-medical', 'Patents granted')
-      for (const p of data) if (p.name === 'Bio-medical') p.name = 'Biomedicine'
+      const ratio = value(rows, 'Communication', 'Patents granted') / value(rows, 'Biomedicine', 'Patents granted')
       return {
         title: `India granted ${ratio.toFixed(1)} times as many patents in communication as in biomedicine`,
         subtitle: 'Each field drew about 10,000 filings in 2024–25.',
@@ -35,8 +34,8 @@ function proposal(id: string, chart: Chart, rows: Rows, width: Width) {
     }
     case '050': return {
       title: 'The number of UPI payments grew faster than their total value',
-      subtitle: 'Monthly transactions in India, relative to October 2020 (1×).',
-      unit: 'multiples of Oct 2020',
+      subtitle: 'Monthly transactions in India, relative to November 2020 (1×).',
+      unit: 'multiples of Nov 2020',
       plot: upi(rows, width),
       note: 'Domestic payments only. Values are at current prices.',
     }
@@ -127,17 +126,22 @@ function proposal(id: string, chart: Chart, rows: Rows, width: Width) {
   }
 }
 
-function tableSheet(chart: Chart, width: Width) {
-  const { columns, rows } = tableOf(chart)
+function tableSheet(chart: Chart, width: Width, stage: Stage) {
+  const combined = chart.slug === 'mother-tongues-by-state' && stage === 'final'
+  const { columns, rows } = combined ? displayTable(chart) : tableOf(chart)
   // Pair each language with its share instead of squeezing seven columns onto a phone.
-  const paired = columns.length === 7
-  const headers = paired ? columns.filter((_, i) => !i || i % 2) : columns
+  const paired = chart.slug === 'mother-tongues-by-state'
+  const headers = combined ? ['State or UT · top three', columns[2], columns[4], columns[6]]
+    : paired ? columns.filter((_, i) => !i || i % 2) : columns
   return svg`<table class="reference"><thead><tr>${headers.map(h => svg`<th>${h}</th>`)}</tr></thead>
-    <tbody>${rows.map(r => svg`<tr><td>${r.head}</td>${r.cells.map((c, i) => {
-      if (paired && i % 2) return null
-      const share = paired && !c.empty ? r.cells[i + 1]!.shown.text : ''
-      return svg`<td>${c.shown.text}${share && (width === 'wide' ? ' ' : svg`<br>`)}${share}</td>`
-    })}</tr>`)}</tbody></table>`
+    <tbody>${rows.map(r => {
+      const cells = combined ? r.cells.slice(1) : r.cells
+      return svg`<tr><td>${r.head}${combined && svg`${width === 'wide' ? ' · ' : svg`<br>`}${r.cells[0]!.shown.text}`}</td>${cells.map((c, i) => {
+        if (paired && i % 2) return null
+        const share = paired && !c.empty ? cells[i + 1]!.shown.text : ''
+        return svg`<td>${c.shown.text}${share && (width === 'wide' ? ' ' : svg`<br>`)}${share}</td>`
+      })}</tr>`
+    })}</tbody></table>`
 }
 
 export function sheet(id: string, chart: Chart, rows: Rows, width: Width, stage: Stage) {
@@ -154,7 +158,7 @@ export function sheet(id: string, chart: Chart, rows: Rows, width: Width, stage:
   const baseline = id === '105' && chart.kind === 'line'
     ? { ...chart, refs: chart.refs?.map(r => ({ ...r, below: false })) } : chart
   const view = presentation(chart)
-  const table = chart.kind === 'table' && tableSheet(chart, width)
+  const table = chart.kind === 'table' && tableSheet(chart, width, stage)
   const draft = stage === 'synthesis'
   const candidate = draft && !study ? proposal(id, baseline, rows, width) : undefined
   const { title, subtitle, plot, note } = stage === 'final' ? { ...view, plot: table || view.plot(width) }
@@ -163,14 +167,14 @@ export function sheet(id: string, chart: Chart, rows: Rows, width: Width, stage:
         subtitle: baseline.subtitle, note: baseline.note,
         plot: table || renderPlot(baseline, openView(baseline) === 'map' && !(draft && study?.verdict === 'rethink') ? 'map' : 'chart', width),
       }
-  const period = stage === 'final' ? view.period : candidate?.period ?? view.fullPeriod
+  const period = stage === 'final' ? view.period : candidate?.period ?? view.originalPeriod
   const unit = table ? view.tableUnit : stage === 'final' ? view.unit : candidate?.unit ?? view.originalUnit
   const html = `<!doctype html><meta charset="utf-8"><style>${css}</style>` + svg`
     <article class="${width}"><h1>${title}</h1><p>${subtitle}</p><main>${plot}</main>
     <footer>${note && svg`<p>${note}</p>`}
       <div class="attribution"><span>${view.sourceLabel}: <strong>${view.source}</strong></span><span>Checked ${view.checked}</span></div>
       <div class="details"><span>${period}</span><span>${unit}</span>
-        ${chart.status?.map(s => svg`<span class="status">${statusMark(s)}${s}</span>`)}</div>
+        ${chart.status?.map(s => svg`<span class="status">${statusMark(s)}${statusLabel(chart, s)}</span>`)}</div>
       <div class="credit"><strong>${SITE.name}</strong><span>/charts/${chart.slug}/ · Graphic: CC BY 4.0</span></div>
     </footer></article>`.html
   return { html, review: { ...review, headline: title } }

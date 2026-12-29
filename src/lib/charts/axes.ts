@@ -53,7 +53,7 @@ export function tickLabels(ticks: readonly number[], f: Format | undefined): (t:
   const auto: Format['scale'] = f?.scale === undefined && peak >= 1e5 ? (peak >= 1e7 ? 'crore' : 'lakh') : f?.scale
   const base: Format = { ...f, scale: auto, decimals: undefined, unit: f?.unit === 'pp' ? '' : f?.unit }
   // The automatic scale counts too: 0.5 lakh ticks need a decimal, or they print as 1 lakh.
-  const per = (auto === 'crore' ? 1e7 : auto === 'lakh' ? 1e5 : 0) / (f?.multiply ?? 1)
+  const per = (auto === 'lakh crore' ? 1e12 : auto === 'crore' ? 1e7 : auto === 'lakh' ? 1e5 : 0) / (f?.multiply ?? 1)
   const exact = (d: number) => ticks.every((t) => Math.abs(Math.round((t / per) * 10 ** d) - (t / per) * 10 ** d) < 1e-6)
   const d = per ? ([0, 1, 2].find(exact) ?? 2) : 0
   // The international form picks its own unit and decimals for the whole axis.
@@ -63,7 +63,7 @@ export function tickLabels(ticks: readonly number[], f: Format | undefined): (t:
   const di = [0, 1, 2].find(exactIntl) ?? 2
   // The baseline reads plain 0; the unit, the scale word (crore, lakh) and any suffix sit on the
   // top tick only, as "%" does: 160 crore, 120, 80.
-  const bare = (x: string) => x.replace(/ (crore|lakh|thousand|million|billion)$/, '')
+  const bare = (x: string) => x.replace(/ (lakh crore|crore|lakh|thousand|million|billion|trillion)$/, '')
   return (t, withUnit) => {
     if (t === 0 && !withUnit) return { text: '0' }
     const shown = formatTick(t, { ...base, unit: withUnit ? base.unit : '', suffix: withUnit ? base.suffix : '' }, d, intl, di)

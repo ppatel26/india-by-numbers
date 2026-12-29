@@ -66,13 +66,14 @@ function ranking(chart: Chart, w: number, parts: Part[], max: number, focus: Par
 }
 
 /** Compare the leading pair with the remainder, then show each leaf once. */
-function largestTwo(chart: Chart, width: Width) {
+function largestTwo(chart: Chart, width: Width, social = false) {
   if (chart.kind !== 'treemap') throw new Error(chart.slug)
-  const { parts, published } = treemapData(chart)
+  const { parts, tops, published } = treemapData(chart)
   const w = WIDTH[width]
   const weights = chart.format?.unit === '%'
   const total = published!.y!
-  const ranked = parts.sort(descending)
+  // Show the full distribution on a short card by keeping “Other fields” together.
+  const ranked = social && chart.parent ? tops.map(p => ({ ...p, group: false })).sort(descending) : parts.sort(descending)
   const pair = ranked.slice(0, 2)
   const leading = sum(pair)
   const summary = overview(w, { label: weights ? 'Two largest divisions' : 'Two largest fields', value: leading },
@@ -110,6 +111,7 @@ function ruralSpending(chart: Chart, width: Width) {
   const max = Math.max(...parts.map(p => p.value))
   const milk = parts.find(p => p.key === 'milk and milk products')!
   milk.label = 'Milk and milk products'
+  parts.find(p => p.key === 'pan, tobacco and intoxicants')!.label = 'Paan, tobacco and intoxicants'
   const focus = [milk, parts.find(p => p.key === 'cereal')!]
   const narrow = width === 'narrow'
   const w = narrow ? WIDTH.narrow : WIDTH.half
@@ -241,21 +243,21 @@ export const shares: Record<string, Decision> = {
   },
   '078': {
     question: 'How much of total rural spending went to milk products and how much to cereals?',
-    decision: 'Two lists keep the food and non-food totals. A common scale makes item shares easier to compare than tile areas, even for small groups.',
+    decision: 'Two lists preserve totals and compare milk (8.44%) with cereals (4.97%) on one scale. Restore intoxicants in the 3.84% label and explain which group includes purchased meals.',
     lookup: 'Conveyance accounted for 7.59% of total spending.',
     title: 'Rural households spent more on milk and milk products than on cereals',
     subtitle: 'Share of total monthly spending per person in rural India, 2023-24.',
-    note: 'Spending excludes the value of free items such as grain.',
+    note: 'The 9.84% for beverages and processed food includes purchased meals. Spending excludes the imputed value of free welfare items.',
     alternative: 'Treemap', plot: ruralSpending,
   },
   '148': {
     question: 'When did educational institutions file more patent applications than all other Indian applicants combined?',
     decision: 'A halfway mark shows when the share crossed 50%. Five panels or pairs of counts would make readers calculate the share each year.',
     lookup: 'In FY 2022-23, educational institutions filed 19,155 applications, or 44.2%.',
-    title: 'Educational institutions filed 55.2% of domestic patent applications in FY 2024-25',
+    title: 'Educational institutions filed 55.2% of residents’ patent applications in 2024–25',
     period: '2021–22 to 2024–25',
     unit: 'applications and %',
-    subtitle: 'Indian applicants’ filings by fee category, FY 2021-22 to FY 2024-25.',
+    subtitle: 'Filings by Indian residents by fee category, FY 2021–22 to 2024–25.',
     note: 'Educational institutions gained a separate fee category in September 2021.',
     alternative: 'By applicant', plot: applicants,
   },
@@ -263,18 +265,18 @@ export const shares: Record<string, Decision> = {
     question: 'What share of patent applications came from the two largest fields of invention?',
     decision: 'The strip compares the two leaders together with the rest. Unlike the treemap, the ranked bars name every small field and distinguish reported zeros.',
     lookup: 'Biotechnology accounted for 4,263 of the 12,114 applications in “Other fields”.',
-    title: 'Computing, electronics and mechanical engineering drew 43.8% of patent filings',
-    subtitle: 'Applications in India by field of invention, FY 2024-25.',
+    title: 'Patent filings in India by field, including the breakdown of “Other fields”',
+    subtitle: 'Two fields accounted for 43.8% of filings in FY 2024–25: computer science and electronics, and mechanical engineering.',
     note: '',
     alternative: 'Treemap', plot: largestTwo,
   },
   '160': {
-    question: 'How many Lok Sabha seats did women hold in each state and union territory?',
-    decision: 'One block per seat places women MPs within each delegation. Separate bars detach them from the total, while a percentage alone hides the size of the delegation.',
-    lookup: 'Women held 6 of Madhya Pradesh’s 29 seats.',
-    title: 'West Bengal had more women MPs than Uttar Pradesh despite fewer seats',
-    subtitle: 'Women held 74 of 543 seats in the 18th Lok Sabha on 20 December 2024.',
-    note: 'The total includes Surat, won unopposed.',
+    question: 'How many Lok Sabha seats did women win in each state and union territory?',
+    decision: 'Keep one block per seat to show delegation sizes. Use election returns, not December membership: the counts match ECI Table 41.1, including Kerala’s zero before the Wayanad by-election.',
+    lookup: 'Women won 6 of Madhya Pradesh’s 29 seats.',
+    title: 'West Bengal elected more women to the Lok Sabha than Uttar Pradesh despite having fewer seats',
+    subtitle: 'Women won 74 of 543 seats (13.63%) in the 2024 general election.',
+    note: 'The total includes Surat, won unopposed. It excludes later changes from by-elections.',
     plot: seats,
   },
   '179': {
@@ -288,11 +290,10 @@ export const shares: Record<string, Decision> = {
   },
   '185': {
     question: 'How much of the defence budget goes to pay and pensions compared with capital spending, upkeep and operations?',
-    decision: 'The two bars show the near tie. Blue groups pay with pensions. Magenta groups capital spending with upkeep and operations. Repeating the same colours in both bars would wrongly pair pay with capital spending.',
+    decision: 'Keep the ministry’s budget estimate separate from the RBI series. Blue groups pay with pensions (48.24%). Magenta groups capital with upkeep and operations (48.12%). Economic Affairs spending under Demand 30 is outside this allocation.',
     lookup: 'Civil organisations account for 3.64% of the allocation.',
     title: 'Defence pay and pensions nearly match capital spending, upkeep and operations',
-    subtitle: 'Shares of India’s Ministry of Defence budget for 2026–27.',
-    note: 'The ministry includes pensions and civil organisations. The RBI series excludes both.',
+    subtitle: 'Shares of India’s Ministry of Defence budget estimate for 2026–27.',
     alternative: 'By head', plot: budget,
   },
 }

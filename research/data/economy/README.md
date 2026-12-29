@@ -2,7 +2,7 @@
 
 Data gathered on 17 Nov 2026 from MoSPI (NSO), the Reserve Bank of India (RBI), FBIL (through RBI) and PIB. All values are as published, except where a row says "derived". Initial read on 17 Nov 2026. See the publisher check for the 18 Nov update.
 
-The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in` (`getNASData` for national accounts, `getIIPData` for industrial production). Its values match the GDP press note of 31 Aug 2026 and the IIP release of 28 Oct 2026.
+The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in` (`getNASData` for national accounts, `getIIPData` for industrial production). The latest GDP and IIP figures use the releases of 30 Nov and 28 Dec 2026 respectively.
 
 ## Questions this topic answers
 
@@ -69,11 +69,11 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in` (`getNASData` 
 
 - Type: monthly line, with breaks at April 2013 and April 2024.
 - Unit: % change in the Index of Industrial Production (IIP) on the same month a year earlier.
-- Geography: India. The chart covers April 2006 to March 2013 on base 2004-05, April 2013 to March 2024 on base 2011-12, and April 2024 to October 2026 on base 2022-23.
-- CSVs: `iip-growth-base-2004-05.csv` holds 132 published year-on-year rates from April 2006 to March 2017. `iip-growth-monthly.csv` holds base 2011-12 and base 2022-23, with mining, manufacturing, and electricity and gas for the latest base.
-- Sentence: "Industrial output grew by 13.2% in October 2026, the fastest on base 2022-23, with manufacturing up 14.3% and electricity and gas up 21.0%. Mining fell by 0.6%."
-- Source: MoSPI eSankhyiki `getIIPData`, all three bases. PIB published the latest release for MoSPI on 30 November 2026.
-- The first 12 API growth rates on each base equal the index minus 100. Exclude those rates because they compare with the base-year average. Base 2004-05 supplies year-on-year rates for April 2012 to March 2013. The three bases give different rates in the overlap. October 2026 is a quick estimate. The final rate for September 2026 is 6.3% (quick estimate 6.7%). The base 2011-12 series gives a fall of 57.3% in April 2020 during the lockdown.
+- Geography: India. The chart covers April 2006 to March 2013 on base 2004-05, April 2013 to March 2024 on base 2011-12, and April 2024 to November 2026 on base 2022-23.
+- CSVs: `iip-growth-base-2004-05.csv` holds 132 published year-on-year rates from April 2006 to March 2017. `iip-growth-monthly.csv` holds base 2011-12 and base 2022-23. The latest base covers 32 months each for the general index, mining, manufacturing, electricity and gas, and water supply, sewerage and waste management.
+- Industrial output grew 2.8% year on year in November 2026 (quick estimate). Mining fell 4.7%. Manufacturing rose 2.8%, electricity and gas 9.8%, and water, sewerage and waste 5.1%.
+- Source: MoSPI eSankhyiki `getIIPData`, all three bases. The [NSO release of 28 December 2026](https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf) revised October growth from 13.2% to 14.2% and mining from −0.6% to zero. PDF SHA-256: `7ce6c29c1b3fe6a5fd3df260af8ca6bc81d3a0ad9facfe224eb33698cf8990cc`.
+- The first 12 API growth rates on each base equal the index minus 100. Exclude those rates because they compare with the base-year average. Base 2004-05 supplies year-on-year rates for April 2012 to March 2013. The three bases give different rates in the overlap. The base 2011-12 series gives a fall of 57.3% in April 2020 during the lockdown. The NSO published no rate for April 2021.
 
 ### E7. Rupees per US dollar, yearly average, 1950 to 2025-26
 
@@ -94,16 +94,16 @@ The main source is the MoSPI eSankhyiki API at `api.mospi.gov.in` (`getNASData` 
 
 - Type: line, daily.
 - Unit: rupees per US dollar (FBIL reference rate).
-- Geography: India. Period: 1 Jan 2026 to 24 Dec 2026 (working days).
+- Geography: India. Period: 1 Jan 2026 to 29 Dec 2026 (working days).
 - CSV: `usd-inr-daily-2026.csv`
-- Sentence: "On 24 December 2026 a dollar cost ₹92.8311, down from ₹92.9061 on 23 December. On 16 December the rupee was at its strongest since 11 March 2026 (₹91.9257). It was weakest on 20 May 2026, at ₹96.8441 per dollar."
+- Sentence: "On 29 December 2026 a dollar cost ₹93.6424, up from ₹93.3745 on 28 December. It cost ₹96.8441 on 20 May and ₹96.7733 on 8 October."
 - Source: FBIL reference rates from the RBI Reference Rate Archive, read each weekday by `pipeline/refresh/refresh.py` since 1 Dec 2026. The RBI home page confirms the 15 Dec 2026 rate as of 1:00 pm IST. FBIL gives no rate on market holidays, such as 10 and 24 Nov 2026.
 
 ### E9. The rupee since 1998, month by month
 
 - Type: line, monthly. On the topic page, E8, E9 and E7 share one card with a period switch.
 - Unit: rupees per US dollar, monthly average of daily reference rates.
-- Geography: India. Period: September 1998 to December 2026 (December is 1 to 24 December).
+- Geography: India. Period: September 1998 to December 2026 (December is 1 to 29 December).
 - CSV: `usd-inr-monthly.csv`. The `days` column counts the working days in each average; `source` names the rate.
 - Source: RBI Reference Rate Archive (RBI reference rate, 25 Aug 1998 to 9 Jul 2018); FBIL reference rates from `https://www.fbil.org.in/wasdm/refrates/fetchfiltered` (10 Jul 2018 to 31 Dec 2025); `usd-inr-daily-2026.csv` (2026).
 - **Derived.** We compute each monthly average. RBI publishes monthly averages (Handbook Table 205), but only from 2022.
@@ -188,8 +188,8 @@ ASI covers registered factories: sections 2m(i) and 2m(ii) of the Factories Act,
 | --- | --- | --- | --- |
 | Real GDP growth, latest quarter | 7.9% | Q2 2026-27 (July to September 2026) | MoSPI press note, 30 Nov 2026 |
 | Real GDP growth, latest year | 7.8% (Provisional Estimate) | 2025-26 | MoSPI eSankhyiki API, base 2022-23 |
-| Industrial production growth | 13.2% (quick estimate) | October 2026 | PIB/MoSPI release, 30 Nov 2026 |
-| Rupees per US dollar (FBIL reference rate) | 92.8311 | 24 Dec 2026 | RBI Reference Rate Archive |
+| Industrial production growth | 2.8% (quick estimate) | November 2026 | NSO release, 28 Dec 2026 |
+| Rupees per US dollar (FBIL reference rate) | 93.6424 | 29 Dec 2026 | RBI Reference Rate Archive |
 | Income per person, India (per capita NNI, base 2011-12, current prices) | ₹2,05,324 | 2024-25 | RBI Handbook 2025-26, Table 9 |
 | Highest and lowest state income per person | Sikkim ₹6,46,183; Bihar ₹69,211 | 2024-25 | MoSPI eSankhyiki API, base 2011-12 |
 
@@ -499,6 +499,10 @@ The data refresh of 4 Dec 2026 added 93.0431 rupees per US dollar for 4 Dec from
 | RBI Reference Rate Archive, USD, 19 Nov to 4 Dec 2026, refresh run | Daily through 4 Dec 2026 | https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx | 4 Dec 2026 | `5088c77d8603dd061ab6fffe6d128c50bd5b5ae6d982e51b06842e2a08311e73` |
 | RBI Current Rates, source FBIL | 4 Dec 2026, 1:00 pm IST | https://www.rbi.org.in/ | 4 Dec 2026 | `0ddb8ec06b6ba23fe0363b91aaef114c44d4cb2950e1359cddd9698e653cbb27` |
 | RBI Reference Rate Archive, USD, 1 to 6 Dec 2026, second read | Daily through 4 Dec 2026 | https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx | 6 Dec 2026 | `2c460a81fe5856683e4a6700daa25321401d0dcffd0891f398ab76f00fa5c29a` |
+
+## Publisher check on 29 Dec 2026
+
+The [RBI archive](https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx) for 10–29 December adds ₹93.3745 and ₹93.6424 for 28 and 29 December. The December mean across 20 working days is ₹92.6272. Archive response SHA-256: `fe59ecbb041f36de0fb3ad6660406aa613dbb2feafc0d9df9159e2ac53407a15`.
 
 ## Publisher check on 25 Dec 2026
 

@@ -166,6 +166,23 @@ test('the timeline steps the state map back to January', async ({ page }) => {
   await expect(period).toHaveText('Jan 2026', { useInnerText: true })
 })
 
+test('the enrolment map changes year without replacing the five-year chart or table @mobile', async ({ page }) => {
+  await page.goto('/charts/college-gender-parity-index-by-state/')
+  const chart = page.locator('#college-gender-parity-index-by-state')
+  const title = chart.locator('h1')
+  const finding = await title.innerText()
+  await chart.getByRole('tab', { name: 'Map' }).click()
+  await chart.getByRole('slider').fill('0')
+  await expect(title).toContainText('2019-20', { useInnerText: true })
+  await expect(chart.locator('.files')).toContainText('2019–20 to 2023–24')
+  await chart.getByRole('tab', { name: 'Table' }).click()
+  await expect(chart.getByRole('columnheader')).toHaveCount(6)
+  await expect(chart.locator('tbody tr')).toHaveCount(37)
+  await chart.getByRole('tab', { name: 'Chart' }).click()
+  await expect(title).toHaveText(finding, { useInnerText: true })
+  await expect(chart.locator('.hallmark dd').first()).toHaveText('2019–20 to 2023–24', { useInnerText: true })
+})
+
 test('a historical map does not inherit the latest comparison or its date @mobile', async ({ page }) => {
   await page.goto('/charts/patent-applications-by-state/?tab=map')
   const chart = page.locator('#patent-applications-by-state')

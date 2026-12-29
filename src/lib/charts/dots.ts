@@ -103,7 +103,7 @@ export function renderDots(chart: Of<'dots'>, width: Width): Markup {
   const rounds = [true, false].map(ring => {
     const dates = new Set(series.filter(s => hollow.includes(s.key) === ring).map(s => s.label.match(period)?.[1]))
     return { ring, date: dates.size === 1 ? [...dates][0] : undefined }
-  })
+  }).sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''))
   const paired = split && rounds.every(r => r.date) && subjects.every(([, group]) => group.length === 2 && group.filter(s => hollow.includes(s.key)).length === 1)
   const lanes = paired ? subjects : split ? series.map(s => [s.label, [s]] as const) : [['', series] as const]
   const laneW = split ? nameColumn(lanes.map(([name]) => name), narrow) + 12 : 0
@@ -172,6 +172,11 @@ export function renderDots(chart: Of<'dots'>, width: Width): Markup {
         // The axis already names the scale. Repeating it pushes the labels away from their dots.
         const format = s.format ?? chart.format
         const value = show(chart, p, format?.suffix === ' billion' ? { format: { ...format, unit: '', suffix: '' } } : s)
+        // The national dots almost coincide. Only state and UT registration levels are capped.
+        if (chart.slug === 'registration-of-births-and-deaths-by-state') {
+          if (k === INDIA) value.text = `${s.label} ${value.text}`
+          else if (p.note?.includes('exceed the estimate')) value.text += ' (capped)'
+        }
         // When the ring and dot overlap, their order no longer identifies the survey round.
         const date = xs.length === 2 && Math.abs(xs[0]! - xs[1]!) < 12 && s.label.match(/\b\d{4}(?:[-–]\d{2})?$/)?.[0]
         const v = date ? { text: `${date}: ${value.text}`, alt: value.alt && `${date}: ${value.alt}` } : value
@@ -191,12 +196,14 @@ export function renderDots(chart: Of<'dots'>, width: Width): Markup {
         const dot = svg`<circle cx="${cx}" cy="${y}" r="${ring ? 6.5 : 4}" fill="${ring ? 'var(--paper)' : colorVar(s.color)}" stroke="${ring ? colorVar(s.color) : 'var(--paper)'}" stroke-width="1.5"/>`
         if (!exclusive && !split) return dot
         const v = show(chart, p, s)
-        const at = exclusive ? cx + (cx > W / 2 ? -10 : 10) : W - 2 - (paired && ring ? numberW : 0)
+        const at = exclusive ? cx + (cx > W / 2 ? -10 : 10) : W - 2 - (paired && ring === rounds[0]!.ring ? numberW : 0)
         const prefix = exclusive ? `${s.label.split(':')[0]} ` : ''
         return svg`${dot}<text x="${at}" y="${y + 4}" text-anchor="${exclusive && cx <= W / 2 ? 'start' : 'end'}" font-size="14" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3"${attr('data-alt', v.alt && prefix + v.alt)}>${prefix}${v.text}</text>`
       })
       const lane = subject ? svg`<text x="${names + laneW - 8}" y="${y + 4}" text-anchor="end" font-size="14" fill="var(--slate)">${subject}</text>` : null
-      return svg`${lane}${xs.length > 1 ? svg`<line x1="${Math.min(...xs)}" x2="${Math.max(...xs)}" y1="${y}" y2="${y}" stroke="var(--other-line)"/>` : null}
+      // A connector would suggest a measured change across incompatible methods.
+      const connect = xs.length > 1 && !chart.status?.includes('Method break')
+      return svg`${lane}${connect ? svg`<line x1="${Math.min(...xs)}" x2="${Math.max(...xs)}" y1="${y}" y2="${y}" stroke="var(--other-line)"/>` : null}
 ${dots}${labels}`
     })
     return svg`<g class="row" data-geo="${k}" ${tipAttr(tip)}>${highlighted ? svg`<rect x="0" y="${top}" width="${W}" height="${height}" fill="var(--band)"/>` : null}
@@ -205,8 +212,8 @@ ${isPlace(k) ? svg`<a href="/states/${k}/">${name}</a>` : name}
 ${marks}</g>`
   })
   const rankText = ranked ? svg`<text x="${ownLine ? 0 : W}" y="${ownLine ? 12 + keyRows * KEY_ROW - 2 : 12}" text-anchor="${ownLine ? 'start' : 'end'}" font-size="14" fill="var(--slate)">${ranked}</text>` : null
-  const heads = paired ? rounds.map(({ ring, date }) => {
-    const at = W - 2 - (ring ? numberW : 0)
+  const heads = paired ? rounds.map(({ ring, date }, i) => {
+    const at = W - 2 - (i === 0 ? numberW : 0)
     return svg`<circle cx="${at - 58}" cy="${m.top - 12}" r="4" stroke="var(--ink)" fill="${ring ? 'var(--paper)' : 'var(--ink)'}"/>
 <text x="${at}" y="${m.top - 8}" text-anchor="end" font-size="14" fill="var(--ink)">${date}</text>`
   }) : null

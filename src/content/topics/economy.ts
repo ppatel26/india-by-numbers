@@ -1,5 +1,6 @@
 import type { Source, Topic } from '../types'
-import { WDI, WDI_ABOUT, comparison } from '../international'
+import { WDI, WDI_ABOUT } from '../international'
+import { annualComparison } from '~/lib/charts/chronology'
 
 // Data: research/data/economy. tests/unit/prose.test.ts checks every number in the prose.
 
@@ -46,7 +47,7 @@ const GDP_PRESS_NOTE: Source = {
 const ESANKHYIKI: Source = {
   publisher: 'MoSPI (NSO)',
   release: 'eSankhyiki API: National Accounts (base 2011-12 and base 2022-23), state accounts, IIP',
-  released: '2026-11-30',
+  released: '2026-12-28',
   url: 'https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current',
 }
 
@@ -72,7 +73,7 @@ const STATE_API: Source = {
 const IIP_API: Source = {
   publisher: 'MoSPI (NSO)',
   release: 'eSankhyiki API, Index of Industrial Production (base 2011-12 and base 2022-23), monthly',
-  released: '2026-11-30',
+  released: '2026-12-28',
   url: 'https://api.mospi.gov.in/api/iip/getIIPData',
 }
 
@@ -84,10 +85,10 @@ const IIP_2004_API: Source = {
 }
 
 const IIP_RELEASE: Source = {
-  publisher: 'PIB for MoSPI',
-  release: 'Quick Estimates of IIP and Use-Based Index for October 2026 (base 2022-23=100)',
-  released: '2026-11-30',
-  url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2343772',
+  publisher: 'MoSPI (NSO)',
+  release: 'Quick Estimates of Index of Industrial Production and Use-Based Index for November 2026, Statement I (base 2022-23=100)',
+  released: '2026-12-28',
+  url: 'https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf',
 }
 
 // The board row covers Tables 9, 10 and 133. Its link is the Handbook page named
@@ -139,8 +140,8 @@ const IMF_IFS: Source = {
 
 const FBIL_ARCHIVE: Source = {
   publisher: 'RBI (FBIL)',
-  release: 'Reference Rate Archive, US dollar, working days 1 Jan to 24 Dec 2026',
-  released: '2026-12-24',
+  release: 'Reference Rate Archive, US dollar, working days 1 Jan to 29 Dec 2026',
+  released: '2026-12-29',
   url: 'https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx',
 }
 
@@ -203,26 +204,27 @@ const ASUSE_API: Source = {
   url: 'https://api.mospi.gov.in/api/asuse/getAsuseRecords?Format=JSON&indicator_code=27&sector_code=3&gender_code=4&broad_activity_category_code=4&establishment_type_code=3',
 }
 
-// The 65 monthly releases, June 2021 (Id 1) to October 2026 (Id 65), are PSIUserView.aspx?Id=N.
+// The monthly releases start in June 2021 (Id 1).
 // Each month comes from the latest release that prints it; the board row names the latest.
 // RBI gives no release date on these pages.
 const RBI_PSI: Source = {
   publisher: 'RBI',
-  release: 'Payment System Indicators, October 2026 (latest of 65 monthly releases from June 2021)',
+  release: 'Payment System Indicators, November 2026 (latest of 66 monthly releases from June 2021)',
   released: 'not stated',
-  url: 'https://www.rbi.org.in/Scripts/PSIUserView.aspx?Id=65',
+  url: 'https://www.rbi.org.in/Scripts/PSIUserView.aspx?Id=66',
 }
 
 const PSI_MONTHLY = 'trade-payments/payments-monthly.csv'
 const PSI_ANNUAL = 'trade-payments/payments-annual.csv'
 /** The systems the by-system chart compares, in its row order. */
 const SYSTEMS = ['upi', 'neft', 'imps', 'rtgs', 'credit-cards', 'debit-cards']
+const PAYMENT_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26']
 /** Payment counts: RBI publishes lakh transactions; the site reads them in crore. */
 const LAKH_COUNT = { multiply: 1e5, scale: 'crore', decimals: 2 } as const
-/** Payment values: RBI publishes ₹ crore; the site reads them in ₹ lakh crore. */
-const CRORE_VALUE = { unit: '₹', multiply: 1e-5, suffix: ' lakh crore', decimals: 2 } as const
+/** Convert RBI's ₹ crore to rupees before formatting in either number system. */
+const CRORE_VALUE = { unit: '₹', multiply: 1e7, scale: 'lakh crore', decimals: 2 } as const
 const PSI_PROCESSING = [
-  'Read Parts I and II of each monthly RBI Payment System Indicators release, June 2021 to October 2026, from the HTML tables on rbi.org.in.',
+  'Read Parts I and II of each monthly RBI Payment System Indicators release, June 2021 to November 2026, from the HTML tables on rbi.org.in.',
   'Each release prints the last financial year, the same month a year earlier, the month before and the release month. Take each month and year from the latest release that prints it.',
   'Compare the first and the latest print of each month. RBI revised some rows. Internet-payment values changed the most, and card values by up to 3.01%. UPI, NEFT, RTGS and IMPS do not change.',
 ] as const
@@ -236,7 +238,7 @@ const QUARTERLY = 'economy/gdp-growth-quarterly.csv'
 const ANNUAL = 'economy/gdp-growth-annual.csv'
 const SHARES = 'economy/gva-sector-shares.csv'
 const IIP = 'economy/iip-growth-monthly.csv'
-const IIP_NEXT = '2026-12-28'
+const IIP_NEXT = '2027-01-28'
 const USD_ANNUAL = 'economy/usd-inr-annual.csv'
 
 /** Financial years 1950-51 to 2021-22: the 2011-12 base rows before the 2022-23 base starts. */
@@ -256,7 +258,7 @@ const topic: Topic = {
     // LATER: the board's figure punch reads "FBIL via RBI"; a Figure has no office of its own.
     { chart: 'usd-inr-daily', label: 'Rupees per US dollar' },
   ],
-  nextRelease: 'IIP for November 2026, 28 Dec 2026',
+  nextRelease: 'First advance estimates of GDP for 2026-27, 7 Jan 2027',
   parts: [
     {
       title: 'How much has growth varied over time?',
@@ -276,7 +278,6 @@ const topic: Topic = {
               { series: 'base-2011-12', x: '2020-21 Q1' },
               { series: 'base-2011-12', x: '2021-22 Q1' },
             ],
-            // LATER: the board also labels 8.6% (Q4 2025-26) and 7.9% (Q2 2026-27); callouts at the right edge are cut off.
             series: [
               {
                 key: 'base-2011-12',
@@ -313,7 +314,7 @@ const topic: Topic = {
             title: 'Annual GDP growth in India, 1951-52 to 2025-26',
             subtitle: 'Real GDP, all India, by financial year.',
             punches: { office: 'MoSPI', unit: '% y/y', period: '2025-26' },
-            status: ['Method break'],
+            status: ['Provisional', 'Method break'],
             note: 'We derive growth to 2022-23 from published GDP levels. 2025-26 is a Provisional Estimate.',
             sources: [NAS_API],
             format: { unit: '%' },
@@ -357,8 +358,9 @@ const topic: Topic = {
             title: 'Shares of the economy by sector, India, 1950-51 to 2025-26',
             subtitle: 'Share of gross value added (GVA) at current prices, all India.',
             punches: { office: 'MoSPI', unit: '% of GVA', period: '2025-26' },
-            status: ['Method break'],
-            note: 'Primary is farming, forestry, fishing and mining. Industry is manufacturing, utilities and construction. Services is the rest.',
+            status: ['Provisional', 'Method break'],
+            provisionalPeriod: '2025-26',
+            note: 'Primary includes farming, forestry, fishing and mining. Industry includes manufacturing, utilities and construction. The 2025–26 shares are provisional.',
             sources: [NAS_API],
             format: { unit: '%', decimals: 1 },
             // Each sector is two series, one per base; both bases have a 2022-23 row, so the
@@ -436,8 +438,9 @@ const topic: Topic = {
             title: 'Economic growth by state and UT, 2024-25',
             subtitle: 'Annual change in gross state domestic product at 2011-12 prices.',
             punches: { office: 'MoSPI', unit: '% y/y', period: '2024-25' },
-            note: 'Using the same base year as the states gives India 6.4% growth rather than the headline 7.2%.',
-            sources: [STATE_API],
+            note: 'India’s provisional 6.4% uses the same 2011–12 prices as the states. The 7.2% headline uses 2022–23 prices.',
+            status: ['Provisional'],
+            sources: [{ ...STATE_API, url: STATE_API.url.replace('indicator_code=25', 'indicator_code=26') }],
             format: { unit: '%', decimals: 1 },
             data: { file: 'economy/gsdp-growth-by-state.csv' },
             open: 'chart',
@@ -464,17 +467,18 @@ const topic: Topic = {
     },
     {
       title: 'How fast is industrial output growing?',
-      lede: 'The quick estimate for October 2026 puts industrial output 13.2% above a year earlier. This is the fastest growth on the 2022-23 base, which starts in April 2024. In October 2025 output fell 0.9% year on year.',
+      lede: 'Industrial output grew an estimated 2.8% year on year in November 2026. In October it grew 14.2%, the fastest rise since the current series began in April 2024.',
       blocks: [
         {
           chart: {
             kind: 'line',
             slug: 'iip-growth',
-            title: 'Industrial production growth in India, April 2006 to October 2026',
+            title: 'Industrial production growth in India, April 2006 to November 2026',
             subtitle: 'Year-on-year change in the Index of Industrial Production by base year.',
-            punches: { office: 'MoSPI', unit: '% y/y', period: 'OCT 2026' },
+            punches: { office: 'NSO', unit: '% y/y', period: 'NOV 2026' },
             status: ['Provisional', 'Method break'],
-            note: 'October 2026 is a quick estimate. MoSPI revised September to 6.3% and gives no rate for April 2021.',
+            provisionalPeriod: '2026-11',
+            note: 'The NSO published no rate for April 2021. It revised October 2026 from 13.2% to 14.2%.',
             sources: [IIP_2004_API, IIP_API, IIP_RELEASE],
             format: { unit: '%', decimals: 1 },
             // The CSV has no row for April 2021, so the line breaks there (a two-month step).
@@ -507,57 +511,56 @@ const topic: Topic = {
               { series: 'base-2022-23', x: '2026-10' },
             ],
             know: [
-              'The IIP measures output volume in mining, manufacturing, and electricity and gas. Each point compares a month with the same month a year earlier.',
-              'October 2026 is a quick estimate. MoSPI revises it with the next release: September 2026 went from 6.7% to 6.3%.',
+              'The current index covers mining, manufacturing, electricity and gas, and water, sewerage and waste management. Each point compares a month with the same month a year earlier.',
+              'The NSO revises the latest month with the next release. The November 2026 quick estimate covers a weighted response rate of 86.8%.',
               'The published year-on-year rates on base 2004-05 and base 2011-12 differ in all 48 months that overlap.',
               'The 2011-12 and 2022-23 bases overlap from April 2024 to March 2026 and give different rates.',
-              'Output fell 57.3% in April 2020 during the COVID-19 lockdown. It grew 27.6% in May 2021 from a low level.',
+              'Output fell 33.4% in May 2020. The 27.6% rebound in May 2021 still left output about 15% below May 2019.',
             ],
             processing: [
               'Read the monthly general index and growth rate for each base from the MoSPI eSankhyiki API.',
-              'Check October 2026 against the PIB release of 30 Nov 2026.',
+              'Check the final October and provisional November 2026 rates against Statement I of the NSO release of 28 December 2026.',
               'Omit the first year of rates on each base because the API compares those months with the base-year average.',
               'Compare the rates where the bases overlap. Use the latest base that has a year-on-year rate and mark each switch.',
             ],
-            checked: '2026-12-01',
+            checked: '2026-12-28',
             nextRelease: IIP_NEXT,
           },
         },
-        { text: 'In October, electricity and gas output rose 21.0% and manufacturing rose 14.3% from a year earlier. Mining fell 0.6%. For September, MoSPI revised growth for all industry from 6.7% to 6.3%.' },
+        { text: 'Mining grew fastest of the four sectors from July to September 2025. Its growth rate was the lowest in every month from December 2025 to November 2026.' },
         {
           chart: {
-            kind: 'bars',
+            kind: 'line',
             slug: 'iip-growth-by-sector',
-            title: 'Industrial production growth by sector, September and October 2026',
-            subtitle: 'Index of Industrial Production (IIP), all India, base 2022-23.',
-            punches: { office: 'MoSPI', unit: '% y/y', period: 'OCT 2026' },
+            title: 'Industrial production growth by sector, April 2024 to November 2026',
+            subtitle: 'Year-on-year growth in India’s Index of Industrial Production, base 2022–23.',
+            punches: { office: 'NSO', unit: '% y/y', period: 'NOV 2026' },
             status: ['Provisional'],
-            note: 'The general index comes first. The three sectors are not ranked.',
-            sources: [IIP_RELEASE],
+            provisionalPeriod: '2026-11',
+            sources: [IIP_API, IIP_RELEASE],
             format: { unit: '%', decimals: 1 },
-            by: 'category',
             series: [
-              { key: 'oct-2026', label: 'Oct 2026 (quick estimate)', color: 'ink', file: IIP, where: { base: '2022-23', period: '2026-10' } },
-              { key: 'sep-2026', label: 'Sep 2026 (final)', color: 'other', file: IIP, where: { base: '2022-23', period: '2026-09' } },
+              { key: 'general', label: 'All industry', color: 'ink', hidden: true, file: IIP, where: { base: '2022-23', category: 'General' } },
+              { key: 'mining', label: 'Mining and quarrying', color: 's1', file: IIP, where: { base: '2022-23', category: 'Mining & Quarrying' } },
+              { key: 'manufacturing', label: 'Manufacturing', color: 'ink', file: IIP, where: { base: '2022-23', category: 'Manufacturing' } },
+              { key: 'electricity', label: 'Electricity and gas', color: 'ink', file: IIP, where: { base: '2022-23', category: 'Electricity & Gas Supply' } },
+              { key: 'water', label: 'Water, sewerage and waste', color: 'ink', file: IIP, where: { base: '2022-23', category: 'Water Supply, Sewerage & Waste Management' } },
             ],
-            order: ['General', 'Manufacturing', 'Electricity & Gas Supply', 'Mining & Quarrying'],
-            labels: {
-              General: 'All industry (general index)',
-              Manufacturing: 'Manufacturing',
-              'Electricity & Gas Supply': 'Electricity and gas',
-              'Mining & Quarrying': 'Mining and quarrying',
-            },
+            panels: [
+              { label: 'Mining and quarrying', series: ['mining'] },
+              { label: 'Manufacturing', series: ['manufacturing'] },
+              { label: 'Electricity and gas', series: ['electricity'] },
+              { label: 'Water, sewerage and waste', series: ['water'] },
+            ],
             know: [
-              'Each bar compares a month with the same month a year earlier, on base 2022-23.',
-              'October 2026 is a quick estimate and will be revised with the November release. September 2026 is final.',
-              'The new base, 2022-23, gives valid growth rates from April 2024. Older months are on base 2011-12.',
+              'Each rate compares output with the same month a year earlier. The general index weights the sectors, so its growth rate is not their simple average.',
+              'The NSO revised October’s mining growth from a 0.6% fall to no change. November 2026 is a quick estimate.',
             ],
             processing: [
-              'Fetch the sector indices and growth rates for September and October 2026 from the MoSPI eSankhyiki API (getIIPData, base 2022-23).',
-              'Check them against the PIB release of 30 Nov 2026.',
-              'Show October and September side by side for each sector, with the general index first.',
+              'Read all four sectors and the general index from MoSPI’s eSankhyiki API. Exclude subcategories and months before April 2024, when comparisons used the base-year average.',
+              'Check the last two months against Statement I of the NSO release of 28 December 2026. Keep the general index in the table for comparison.',
             ],
-            checked: '2026-12-01',
+            checked: '2026-12-28',
             nextRelease: IIP_NEXT,
           },
         },
@@ -749,7 +752,7 @@ const topic: Topic = {
             slug: 'central-government-money',
             checked: '2026-11-27',
             title: 'How India’s central government funded its spending, 2024-25',
-            subtitle: 'Receipts and borrowing flow into a single fund. Amounts are at current prices.',
+            subtitle: 'FY 2024–25 accounts. Taxes exclude the states’ share. All receipts go into one fund.',
             tableCopy: { unit: '₹ crore' },
             punches: { office: 'RBI', unit: '₹', period: '2024-25' },
             note: 'Other revenue spending includes defence pensions.',
@@ -760,10 +763,6 @@ const topic: Topic = {
             to: 'to',
             tolerance: 2,
             colors: {
-              'Direct taxes': 's2',
-              'Indirect taxes, with GST': 's5',
-              'Non-tax revenue': 's4',
-              'Loan recoveries and disinvestment': 's6',
               'Borrowing and other liabilities': 's8',
             },
             know: [
@@ -791,7 +790,7 @@ const topic: Topic = {
       title: 'How many rupees does a US dollar cost?',
       lede: 'A dollar cost ₹88.31 on average in FY 2025-26 and ₹94.65 at the end of March 2026. The estimated average for the calendar year 1950 was ₹4.76.',
       blocks: [
-        { text: 'A lower daily rate means a stronger rupee. A dollar cost ₹92.8311 on 24 December 2026, down from ₹92.9061 on 23 December. At ₹91.9857 per dollar on 16 December, the rupee was at its strongest since 11 March (₹91.9257).' },
+        { text: 'A dollar cost ₹93.6424 on 29 December 2026, up from ₹93.3745 on 28 December. It cost ₹96.8441 on 20 May and nearly as much on 8 October (₹96.7733).' },
         {
           periods: [
             {
@@ -803,7 +802,7 @@ const topic: Topic = {
                 title: 'The rupee in 2026, day by day',
                 subtitle: 'FBIL reference rate on each working day. A higher line means a weaker rupee.',
                 tableCopy: { subtitle: 'FBIL reference rate on each working day. A higher rate means a weaker rupee.' },
-                punches: { office: 'FBIL', unit: '₹ per US$', period: '24 DEC 2026' },
+                punches: { office: 'FBIL', unit: '₹ per US$', period: '29 DEC 2026' },
                 sources: [FBIL_ARCHIVE, RBI_HOME],
                 format: { unit: '₹', decimals: 2 },
                 series: [
@@ -820,12 +819,12 @@ const topic: Topic = {
                   'Weekends and market holidays have no rate.',
                 ],
                 processing: [
-                  'Read the US dollar rate for each working day from 1 January to 24 December 2026 in the RBI Reference Rate Archive (source FBIL). pipeline/refresh/refresh.py reads the archive each weekday.',
+                  'Read the US dollar rate for each working day from 1 January to 29 December 2026 in the RBI Reference Rate Archive (source FBIL). pipeline/refresh/refresh.py reads the archive each weekday.',
                   'Check 15 December 2026 against the "Current Rates" box on the RBI home page, and 10 to 24 December 2026 against a second read of the archive on 25 December 2026.',
                   "Keep the publisher's four decimals in the data. Days with no rate have no row.",
                 ],
-                checked: '2026-12-25',
-                nextRelease: '2026-12-28 (estimated)',
+                checked: '2026-12-29',
+                nextRelease: '2026-12-30 (estimated)',
               },
             },
 
@@ -840,7 +839,8 @@ const topic: Topic = {
                 tableCopy: { subtitle: 'Monthly average of the daily reference rate. A higher rate means a weaker rupee.' },
                 punches: { office: 'RBI', unit: '₹ per US$', period: 'DEC 2026' },
                 status: ['Provisional'],
-                note: 'December 2026 covers 1 to 24 December and can change. February 2021 averages only 8 days.',
+                note: 'December 2026 covers 20 working days through 29 December. February 2021 averages only 8 days.',
+                markers: [{ x: '2018-07', label: 'FBIL from Jul 2018' }],
                 sources: [RBI_ARCHIVE_LONG, FBIL_RATES, FBIL_ARCHIVE],
                 format: { unit: '₹', decimals: 2 },
                 series: [{ key: 'monthly', label: 'Rupees per US dollar', color: 'ink', file: 'economy/usd-inr-monthly.csv' }],
@@ -862,8 +862,8 @@ const topic: Topic = {
                   'Take RBI rates to 9 July 2018 and FBIL rates after. Average the days of each month. Start in September 1998, the first full month.',
                   'Check the financial-year average of the daily rates, 1999-00 to 2025-26, against RBI Handbook Table 133. All are within ₹0.08.',
                 ],
-                checked: '2026-12-25',
-                nextRelease: '2026-12-28 (estimated)',
+                checked: '2026-12-29',
+                nextRelease: '2026-12-30 (estimated)',
               },
             },
             {
@@ -878,7 +878,7 @@ const topic: Topic = {
                 subtitle: 'IMF calendar years to 1969. RBI financial years from 1970-71.',
                 punches: { office: 'RBI · IMF', unit: '₹ per US$', period: '2025-26' },
                 status: ['Method break'],
-                note: 'The dashed line shows IMF estimates.',
+                note: 'The dashed line shows IMF estimates. RBI switched from official to FEDAI rates in 1992–93.',
                 tableCopy: { note: '' },
                 sources: [RBI_TABLE_133, RBI_TABLE_133_2002, IMF_IFS],
                 format: { unit: '₹', decimals: 2 },
@@ -906,6 +906,7 @@ const topic: Topic = {
                 callouts: [
                   { series: 'imf', x: '1950', label: 'After 1949 devaluation' },
                   { series: 'average', x: '1991-92', label: '1991 rate reform' },
+                  { series: 'average', x: '1992-93', label: '1992–93: FEDAI rates' },
                 ],
                 know: [
                   'The IMF averages use January to December. The RBI averages use April to March.',
@@ -930,18 +931,64 @@ const topic: Topic = {
     },
     {
       title: 'Which systems handle the most payments and move the most money?',
-      lede: 'In October 2026 the Unified Payments Interface (UPI) handled {{25466692000 crore 2}} domestic payments worth {{₹31529290000000 lakh-crore 2}}. The monthly figures start in June 2020 with {{1336931000 crore 2}} payments worth {{₹2618350000000 lakh-crore 2}}. The comparison uses October 2020 as its starting point.',
+      lede: 'Of the six systems compared in FY 2025-26, the Unified Payments Interface (UPI) handled the most payments. Real Time Gross Settlement (RTGS), used for large transfers, moved the most money.',
       blocks: [
+        {
+          chart: {
+            kind: 'bars',
+            slug: 'digital-payments-by-system',
+            checked: '2026-12-29',
+            title: 'Digital payments by system, India, 2020-21 to 2025-26',
+            subtitle: 'Domestic payment counts and values at current prices, April to March.',
+            punches: { office: 'RBI', unit: 'crore · ₹ lakh crore', period: '2025-26' },
+            status: ['Provisional'],
+            note: 'Each panel has its own scale.',
+            tableCopy: { unit: 'payments · ₹', note: '' },
+            sources: [RBI_PSI],
+            by: 'item',
+            rowHead: 'Payment system',
+            order: SYSTEMS,
+            labels: {
+              upi: 'UPI',
+              neft: 'NEFT',
+              imps: 'IMPS',
+              rtgs: 'RTGS',
+              'credit-cards': 'Credit cards',
+              'debit-cards': 'Debit cards',
+            },
+            series: ['volume', 'value'].flatMap(measure => PAYMENT_YEARS.map(period => ({
+              key: `${measure}-${period}`, label: period, color: period === '2025-26' ? 'ink' as const : 'other' as const,
+              hidden: period !== '2020-21' && period !== '2025-26', file: PSI_ANNUAL, where: { item: SYSTEMS, measure, period },
+              format: measure === 'volume' ? LAKH_COUNT : CRORE_VALUE,
+            }))),
+            panels: [
+              { label: 'Number of payments', tableLabel: 'Payments', series: PAYMENT_YEARS.map(year => `volume-${year}`), own: true },
+              { label: 'Value of payments', tableLabel: 'Value', series: PAYMENT_YEARS.map(year => `value-${year}`), own: true },
+            ],
+            know: [
+              'UPI and IMPS are instant transfers between bank accounts. NEFT settles transfers in batches through the day. RTGS settles each transfer at once, one by one, and carries large sums.',
+              'Card payments cover cards issued by scheduled commercial banks (without regional rural banks) and payments banks.',
+              'The financial year runs April to March. RBI marks every Payment System Indicators release as provisional.',
+              'RBI counts only domestic financial transactions.',
+            ],
+            processing: [
+              ...PSI_PROCESSING,
+              'Check UPI volume and RTGS value for 2025-26 against the November 2026 release.',
+              'Show the number in crore and the value in ₹ lakh crore. RBI publishes lakh transactions and ₹ crore.',
+            ],
+            nextRelease: 'not announced',
+          },
+        },
         {
           chart: {
             kind: 'line',
             slug: 'upi-transactions',
             editorial: { form: 'payments', reason: 'Index both series to the same month and keep rupee amounts for context.' },
-            checked: '2026-11-25',
-            title: 'UPI payments in India, June 2020 to October 2026',
+            checked: '2026-12-29',
+            title: 'UPI payments in India, June 2020 to November 2026',
             subtitle: 'Number and value of Unified Payments Interface (UPI) transactions each month, all India. Value at current prices.',
-            tableCopy: { unit: 'payments · ₹ lakh crore', subtitle: 'Monthly domestic UPI payments at current prices, June 2020 to October 2026.' },
-            punches: { office: 'RBI', unit: 'crore · ₹ lakh crore', period: 'OCT 2026' },
+            tableCopy: { unit: 'payments · ₹', subtitle: 'Monthly domestic UPI payments at current prices, June 2020 to November 2026.' },
+            punches: { office: 'RBI', unit: 'crore · ₹ lakh crore', period: 'NOV 2026' },
             status: ['Provisional'],
             note: 'Value is not adjusted for inflation.',
             sources: [RBI_PSI],
@@ -961,70 +1008,22 @@ const topic: Topic = {
             ],
             processing: [
               ...PSI_PROCESSING,
-              'Check UPI volume for October 2026 and UPI value for October 2025 against the October 2026 release.',
+              'Check both November totals against the November 2026 release. Compare each month with November 2020, six years before the latest reading.',
               'Show the number in crore and the value in ₹ lakh crore. RBI publishes lakh transactions and ₹ crore.',
             ],
             nextRelease: 'not announced',
           },
         },
-        { text: 'Among the six systems compared, UPI handled the most domestic payments in FY 2025-26: {{241616886000 crore 0}}. RTGS, the system for large transfers, moved the most money: {{₹2273726480000000 lakh-crore 1}}.' },
-        {
-          chart: {
-            kind: 'bars',
-            slug: 'digital-payments-by-system',
-            checked: '2026-11-25',
-            title: 'Digital payments by system, India, 2020-21 and 2025-26',
-            subtitle: 'Domestic payment counts and values at current prices, April to March.',
-            punches: { office: 'RBI', unit: 'crore · ₹ lakh crore', period: '2025-26' },
-            status: ['Provisional'],
-            note: 'Each panel has its own scale.',
-            tableCopy: { unit: 'payments · ₹ lakh crore', note: '' },
-            sources: [RBI_PSI],
-            by: 'item',
-            rowHead: 'Payment system',
-            order: SYSTEMS,
-            labels: {
-              upi: 'UPI',
-              neft: 'NEFT',
-              imps: 'IMPS',
-              rtgs: 'RTGS',
-              'credit-cards': 'Credit cards',
-              'debit-cards': 'Debit cards',
-            },
-            series: [
-              { key: 'volume-2020-21', label: '2020-21', color: 'other', file: PSI_ANNUAL, where: { item: SYSTEMS, measure: 'volume', period: '2020-21' }, format: { ...LAKH_COUNT, decimals: 0 } },
-              { key: 'volume-2025-26', label: '2025-26', color: 'ink', file: PSI_ANNUAL, where: { item: SYSTEMS, measure: 'volume', period: '2025-26' }, format: { ...LAKH_COUNT, decimals: 0 } },
-              { key: 'value-2020-21', label: '2020-21', color: 'other', file: PSI_ANNUAL, where: { item: SYSTEMS, measure: 'value', period: '2020-21' }, format: { ...CRORE_VALUE, decimals: 1 } },
-              { key: 'value-2025-26', label: '2025-26', color: 'ink', file: PSI_ANNUAL, where: { item: SYSTEMS, measure: 'value', period: '2025-26' }, format: { ...CRORE_VALUE, decimals: 1 } },
-            ],
-            panels: [
-              { label: 'Number of payments, crore', tableLabel: 'Payments', series: ['volume-2020-21', 'volume-2025-26'], own: true },
-              { label: 'Value of payments, ₹ lakh crore', tableLabel: 'Value', series: ['value-2020-21', 'value-2025-26'], own: true },
-            ],
-            know: [
-              'UPI and IMPS are instant transfers between bank accounts. NEFT settles transfers in batches through the day. RTGS settles each transfer at once, one by one, and carries large sums.',
-              'Card payments cover cards issued by scheduled commercial banks (without regional rural banks) and payments banks.',
-              'The financial year runs April to March. RBI marks every Payment System Indicators release as provisional.',
-              'RBI counts only domestic financial transactions.',
-            ],
-            processing: [
-              ...PSI_PROCESSING,
-              'Check UPI volume and RTGS value for 2025-26 against the October 2026 release.',
-              'Show the number in crore and the value in ₹ lakh crore. RBI publishes lakh transactions and ₹ crore.',
-            ],
-            nextRelease: 'not announced',
-          },
-        },
-        { text: 'Monthly domestic credit card payments rose from {{124855000 crore 2}} in June 2020 to {{683320000 crore 2}} in October 2026. Debit card payments fell from {{300234000 crore 2}} to {{105041000 crore 2}} over the same period.' },
+        { text: 'Credit cards accounted for more payments and more money in November 2026. The average debit card payment was larger, though: ₹4,065 against ₹3,399 for credit cards. Debit led on average size in ten of the first eleven months of 2026.' },
         {
           chart: {
             kind: 'line',
             slug: 'card-payments',
-            checked: '2026-11-25',
-            title: 'Credit and debit card payments in India, June 2020 to October 2026',
+            checked: '2026-12-29',
+            title: 'Credit and debit card payments in India, June 2020 to November 2026',
             subtitle: 'Number and value of credit and debit card payments each month, all India. Value at current prices.',
-            tableCopy: { unit: 'payments · ₹ lakh crore' },
-            punches: { office: 'RBI', unit: 'crore · ₹ lakh crore', period: 'OCT 2026' },
+            tableCopy: { unit: 'payments · ₹' },
+            punches: { office: 'RBI', unit: 'crore · ₹ lakh crore', period: 'NOV 2026' },
             status: ['Provisional'],
             note: 'Cash withdrawals at ATMs are not payments and are not included.',
             sources: [RBI_PSI],
@@ -1046,7 +1045,7 @@ const topic: Topic = {
             ],
             processing: [
               ...PSI_PROCESSING,
-              'Check credit card and debit card volume for October 2026 against the October 2026 release.',
+              'Check credit and debit card volumes against the November 2026 release.',
               'Show the number in crore and the value in ₹ lakh crore. RBI publishes lakh transactions and ₹ crore.',
             ],
             nextRelease: 'not announced',
@@ -1059,10 +1058,10 @@ const topic: Topic = {
       lede: 'At equal purchasing power, India’s GDP per person rose from 2,140 international dollars in 1990 to 10,039 in 2025. China’s was 25,067 in 2025 and the world average was 21,914. These figures compare output, not the income households receive.',
       blocks: [
         {
-          chart: comparison({
+          chart: annualComparison({
             slug: 'gdp-per-person-comparison',
             file: 'wdi-gdp-per-person-ppp.csv',
-            title: 'GDP per person at purchasing power parity, India and other countries, 1990 and 2025',
+            title: 'GDP per person at purchasing power parity in India and other countries',
             subtitle: 'GDP per person in constant 2021 international dollars, seven countries and the world.',
             unit: 'intl $, 2021 prices',
             latest: '2025',
@@ -1074,7 +1073,7 @@ const topic: Topic = {
               'WDI carries the 2021 PPPs forward to later years and the 2011 PPPs back to earlier years.',
               'MoSPI publishes no figure at PPP, so no Indian figure compares directly. The income per person chart by state on this page is in rupees at current prices.',
             ],
-            processing: ['Show each value to the nearest international dollar.', 'Rank the rows by the 2025 value.'],
+            processing: ['Calculate India’s percentage of the world average and the difference in international dollars before rounding.', 'Show each value to the nearest international dollar.', 'Rank the rows by the 2025 value.'],
           }),
         },
       ],
@@ -1090,7 +1089,7 @@ const topic: Topic = {
     ],
     frequency: [
       ['GDP', 'Quarterly. Latest 30 November 2026.'],
-      ['IIP', 'Monthly. November 2026 is due on 28 December 2026.'],
+      ['IIP', 'Monthly. December 2026 is due on 28 January 2027.'],
       ['State accounts', 'As states report.'],
       ['ASI and ASUSE', 'Yearly.'],
       ['RBI Handbook', 'Yearly.'],

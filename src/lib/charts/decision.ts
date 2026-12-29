@@ -17,5 +17,5 @@ export interface Decision {
   focus?: readonly string[]
   /** Replace category colours on bars, or recolour named series on columns. */
   colors?: Readonly<Record<string, Color>>
-  plot?: (chart: Chart, width: 'wide' | 'narrow') => Markup
+  plot?: (chart: Chart, width: 'wide' | 'narrow', social?: boolean) => Markup
 }

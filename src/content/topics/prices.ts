@@ -11,14 +11,6 @@ const CPI_RELEASE: Source = {
   url: 'https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf',
 }
 
-// The division charts still show October 2026, and the weights come from this release.
-const CPI_RELEASE_OCT: Source = {
-  publisher: 'MoSPI (NSO)',
-  release: 'Press Release of Consumer Price Index on base 2024=100 for October 2026',
-  released: '2026-11-12',
-  url: 'https://www.mospi.gov.in/uploads/latestReleases/latest_release_1794478693814_7c90e80f-9e64-4aa4-b44a-1dc727b0fed9_Press_Release_of_CPI_for_October_2026_.pdf',
-}
-
 // One board row covers both endpoints. The base 2012=100 series is read from
 // https://api.mospi.gov.in/api/cpi/getCPIIndex (final series, last month December 2025).
 const CPI_API: Source = {
@@ -159,12 +151,10 @@ const RBI_TARGET: Source = {
   url: 'https://www.rbi.org.in/scripts/fs_overview.aspx?fn=2752',
 }
 
-// One row for the ten monthly releases that give the CFPI (each month's final value is in the next release).
+// Each month's final value is in the next release.
 const CFPI_RELEASES: Source = {
-  publisher: 'MoSPI (NSO)',
-  release: 'Press Releases of Consumer Price Index on base 2024=100, January to October 2026: Consumer Food Price Index (CFPI)',
-  released: '2026-11-12',
-  url: 'https://www.mospi.gov.in/uploads/latestReleases/latest_release_1794478693814_7c90e80f-9e64-4aa4-b44a-1dc727b0fed9_Press_Release_of_CPI_for_October_2026_.pdf',
+  ...CPI_RELEASE,
+  release: 'Press Releases of Consumer Price Index on base 2024=100, January to November 2026: Consumer Food Price Index (CFPI)',
 }
 
 const CPI_NEXT = '2027-01-12'
@@ -206,6 +196,7 @@ const topic: Topic = {
             subtitle: 'Prices for industrial workers (CPI-IW) to 2011, then rural and urban India (CPI Combined).',
             punches: { office: 'MoSPI · Labour Bureau', unit: '% y/y', period: 'NOV 2026' },
             status: ['Provisional', 'Method break'],
+            provisionalPeriod: '2026-11',
             sources: [CPI_RELEASE, CPI_API, CPI_2010_PAPER, ...CPI_2010_LATE_RELEASES, RBI_CPI_IW_2008, RBI_CPI_IW_2011, LABOUR_CPI_IW_2011, RBI_TARGET],
             format: { unit: '%' },
             series: [
@@ -343,50 +334,43 @@ const topic: Topic = {
     },
     {
       title: 'Which spending categories carry the most weight?',
-      lede: 'The breakdown by category stops a month earlier, in October 2026. Provisional figures put annual inflation at 10.14% for personal care and miscellaneous goods and services, the fastest rise, and 8.51% for food and beverages.',
+      lede: 'Food and beverages carry over ten times the weight of restaurants and accommodation in the consumer price basket. A faster rise in restaurant prices can have a smaller effect on overall inflation.',
       blocks: [
         {
           chart: {
             kind: 'bars',
             slug: 'cpi-inflation-by-division',
-            title: 'Inflation by spending division, India, October 2026',
+            title: 'Inflation by spending division, India, October and November 2026',
             subtitle: 'Year-on-year change in consumer prices, rural and urban combined.',
-            punches: { office: 'MoSPI', unit: '% y/y', period: 'OCT 2026' },
+            punches: { office: 'MoSPI', unit: '% y/y', period: 'NOV 2026' },
             status: ['Provisional'],
-            sources: [CPI_RELEASE_OCT],
-            format: { unit: '%' },
+            provisionalPeriod: '2026-11',
+            checked: '2026-12-29',
+            sources: [CPI_RELEASE, CPI_API],
+            format: { unit: '%', decimals: 2 },
             by: 'division',
-            // LATER: the board prints a "Weight" column (weight_combined) beside each bar; 'bars' has no value column.
-            refs: [{ value: 6.09, label: 'All items 6.09%' }],
+            refs: [{ value: 6.17, label: 'All items, Nov 6.17%' }],
             labels: {
               'Personal care, social protection and miscellaneous goods and services': 'Personal care and miscellaneous',
               'Furnishings, household equipment and routine household maintenance': 'Furnishings and household equipment',
               'Housing, water, electricity, gas and other fuels': 'Housing, water and fuels',
             },
-            series: [
-              {
-                key: 'oct-2026',
-                label: 'Annual change, Oct 2026',
-                color: 'ink',
-                file: DIVISIONS_LATEST,
-                where: {
-                  sector: 'combined',
-                  division_code: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '13'],
-                },
-              },
-            ],
+            series: ['2026-10', '2026-11'].map(period => ({
+              key: period, label: period === '2026-10' ? 'Oct 2026' : 'Nov 2026',
+              color: period === '2026-10' ? 'other' : 'ink', file: DIVISIONS_2026,
+              where: { sector: 'combined', period, division_code: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '13'] },
+            })),
             know: [
-              'Each bar is the change in prices for one of the 12 spending divisions from October 2025 to October 2026, for rural and urban India combined.',
+              'Each rate compares prices with the same month in 2025 for rural and urban India combined.',
               'The divisions follow COICOP 2018 and are new with base 2024=100. They do not match the six groups of the 2012 series.',
               'Food and beverages has the largest weight in the basket, 36.75%.',
               'Personal care and miscellaneous is division 13: personal care, social protection and miscellaneous goods and services. The release has no division 12.',
-              'MoSPI names gold and silver jewellery among the fastest-rising items. Silver jewellery rose 52.39%.',
-              'October 2026 is provisional. MoSPI finalises it with the November release, due on 14 December 2026.',
+              'October rates are final. November rates are provisional.',
             ],
             processing: [
-              'Fetch the all-India division indices and rates for October 2026 from the MoSPI eSankhyiki API (base 2024=100).',
-              'Check each rate against the press release of 12 Nov 2026, and take the weights from its Annexure I.',
-              'Sort the divisions by rate, highest first, and show the general index as the reference.',
+              'Fetch both months from the MoSPI eSankhyiki API (base 2024=100).',
+              'Check the November rates and weights against Annexure I of the 14 December release.',
+              'Sort by the November inflation rate, highest first.',
             ],
             nextRelease: CPI_NEXT,
           },
@@ -396,11 +380,11 @@ const topic: Topic = {
           chart: {
             kind: 'treemap',
             slug: 'cpi-weights-by-division',
-            checked: '2026-11-27',
+            checked: '2026-12-29',
             title: 'What the consumer price basket is made of, India, base 2024=100',
             subtitle: 'Weight of each COICOP 2018 spending division in the Consumer Price Index, rural and urban combined, % of the basket.',
-            punches: { office: 'MoSPI', unit: '% of basket', period: 'OCT 2026' },
-            sources: [CPI_RELEASE_OCT],
+            punches: { office: 'MoSPI', unit: '% of basket', period: '2024 base' },
+            sources: [CPI_RELEASE],
             format: { unit: '%', decimals: 2 },
             by: 'division',
             rowHead: 'Division',
@@ -420,9 +404,9 @@ const topic: Topic = {
                 color: 'other',
                 file: DIVISIONS_LATEST,
                 y: 'weight_combined',
-                where: { period: '2026-10', sector: 'combined', division_code: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '13'] },
+                where: { sector: 'combined', division_code: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '13'] },
               },
-              { key: 'all', label: 'CPI (General), as published', color: 'ink', hidden: true, file: DIVISIONS_LATEST, y: 'weight_combined', where: { period: '2026-10', sector: 'combined', division_code: '00' } },
+              { key: 'all', label: 'CPI (General), as published', color: 'ink', hidden: true, file: DIVISIONS_LATEST, y: 'weight_combined', where: { sector: 'combined', division_code: '00' } },
             ],
             know: [
               'A weight is the share of household spending that a division carries in the index. The weights come from household spending in the base period and stay fixed until the next base revision.',
@@ -431,27 +415,28 @@ const topic: Topic = {
               'The divisions follow COICOP 2018 and are new with base 2024=100. They do not match the six groups of the 2012 series.',
             ],
             processing: [
-              'Read the combined weight of each division from Annexure I of the CPI press release of 12 Nov 2026, as kept in the division CSV.',
+              'Read the combined weight of each division from Annexure I of the 14 December 2026 CPI release.',
               'Check that the 12 weights add up to the general index, 100.00. They do.',
               'Size each tile by its weight. Draw each division once: the general index is the whole, not a tile.',
             ],
             nextRelease: 'not announced',
           },
         },
-        { text: 'Overall inflation rose every month from 2.74% in January 2026 to 6.09% in October. The new basket groups housing with water and fuels. Through December 2025, the housing index covered urban areas only and fuel and light formed a separate group.' },
+        { text: 'The new basket groups housing with water and fuels. Through December 2025, the housing index covered urban areas only and fuel and light formed a separate group.' },
         {
           chart: {
             kind: 'line',
             slug: 'cpi-inflation-by-division-2026',
-            title: 'Inflation by spending division, India, January to October 2026',
+            title: 'Inflation by spending division, India, January to November 2026',
             subtitle: 'Consumer prices in the four largest divisions by weight, rural and urban combined.',
             note: 'The grey line in each panel is all items.',
             tableCopy: { note: '“All items” covers the full CPI basket. The Consumer Food Price Index (CFPI) covers food only.' },
-            punches: { office: 'MoSPI', unit: '% y/y', period: 'OCT 2026' },
+            punches: { office: 'MoSPI', unit: '% y/y', period: 'NOV 2026' },
             status: ['Provisional'],
+            checked: '2026-12-29',
+            provisionalPeriod: '2026-11',
             sources: [CPI_API, CFPI_RELEASES],
             format: { unit: '%' },
-            // LATER: each panel on the board has a sub-label with the division weight ("Weight 36.75%").
             series: [
               { key: 'food', label: 'Food and beverages', color: 'ink', file: DIVISIONS_2026, where: { sector: 'combined', division_code: '01' } },
               { key: 'cfpi', label: 'Food price index (CFPI)', color: 's8', file: 'prices/cfpi-inflation-2026.csv', where: { sector: 'combined' } },
@@ -468,23 +453,23 @@ const topic: Topic = {
               { label: 'Clothing and footwear', series: ['clothing', 'all-items'] },
             ],
             callouts: [
-              { series: 'food', x: '2026-10' },
-              { series: 'housing', x: '2026-10' },
-              { series: 'transport', x: '2026-10' },
-              { series: 'clothing', x: '2026-10' },
+              { series: 'food', x: '2026-11' },
+              { series: 'housing', x: '2026-11' },
+              { series: 'transport', x: '2026-11' },
+              { series: 'clothing', x: '2026-11' },
             ],
             know: [
               'Each line is the change in prices for one division on the same month a year earlier, for rural and urban India combined.',
               'The four divisions shown carry the largest weights: food and beverages (36.75%), housing, water and fuels (17.66%), transport (8.80%), and clothing and footwear (6.38%).',
-              'The series starts in January 2026, the first month on base 2024=100. January to September are final, and October is provisional.',
-              'All items is the general index, 6.09% in October 2026.',
-              'The Consumer Food Price Index (CFPI) covers food items only, with its own weights. In October 2026 it was 8.94%, against 8.51% for the division.',
+              'The series starts in January 2026, the first month on base 2024=100. January to October are final. November is provisional.',
+              'All items is the general index, 6.17% in November 2026.',
+              'The Consumer Food Price Index (CFPI) covers food items only, with its own weights. In November 2026 it was 9.04%, against 8.64% for the division.',
             ],
             processing: [
               'Fetch the all-India division indices and rates from the MoSPI eSankhyiki API, one request per month and sector (base 2024=100).',
               'Pick the four divisions with the largest weights in Annexure I of the press release.',
               'Draw each division with the general index in the same panel, on one shared scale.',
-              'Read the CFPI from the monthly press releases: each final value from the next release, and October 2026 from the release of 12 Nov 2026.',
+              'Read each final CFPI value from the next release and November 2026 from the release of 14 December.',
             ],
             nextRelease: CPI_NEXT,
           },
@@ -562,6 +547,7 @@ const topic: Topic = {
             subtitle: 'Consumer prices in rural and urban India, each with its own index.',
             punches: { office: 'MoSPI', unit: '% y/y', period: 'NOV 2026' },
             status: ['Provisional', 'Method break'],
+            provisionalPeriod: '2026-11',
             note: 'In the 2013 band, base 2010=100 rates fill gaps in the 2012=100 series.',
             tableCopy: { note: 'In 2013, base 2010=100 rates fill gaps in the 2012=100 series.' },
             sources: [CPI_RELEASE, CPI_2012_API, CPI_API, CPI_2010_PAPER, ...CPI_2010_RURAL_RELEASES, ...CPI_2010_LATE_RELEASES],
@@ -677,10 +663,10 @@ const topic: Topic = {
       'The RBI Handbook first records a repo rate for April 2001.',
     ],
   },
-  sources: [CPI_RELEASE, CPI_RELEASE_OCT, CFPI_RELEASES, CPI_API, CPI_2010_PAPER, RBI_CPI_IW_2008, RBI_CPI_IW_2011, LABOUR_CPI_IW_2011, RBI_HANDBOOK, RBI_HIKE, RBI_HIKE_DEC, RBI_TARGET],
+  sources: [CPI_RELEASE, CFPI_RELEASES, CPI_API, CPI_2010_PAPER, RBI_CPI_IW_2008, RBI_CPI_IW_2011, LABOUR_CPI_IW_2011, RBI_HANDBOOK, RBI_HIKE, RBI_HIKE_DEC, RBI_TARGET],
   related: [
     { label: 'Economy: Industrial production, month by month', href: '/charts/iip-growth/' },
-    { label: 'Economy: Rupees per US dollar since 1986-87', href: '/charts/usd-inr-annual/' },
+    { label: 'Economy: Rupees per US dollar since 1950', href: '/charts/usd-inr-annual/' },
     { label: 'Economy: Quarterly GDP growth', href: '/charts/gdp-growth-quarterly/' },
     { label: 'States: Tamil Nadu profile', href: '/states/tamil-nadu/' },
     { label: 'How we check: method breaks', href: '/how-we-check/#part-3' },

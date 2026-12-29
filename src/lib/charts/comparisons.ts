@@ -9,7 +9,6 @@ import { FONT, WIDTH, frame, tipAttr } from './axes'
 import { wrapLines } from './line'
 import { seriesOf, statesOf } from './model'
 import { stateTip } from './states'
-import { surveyGuide } from './survey'
 
 type Width = 'wide' | 'narrow'
 
@@ -88,7 +87,7 @@ export function patents(chart: Chart) {
   const get = lookup(chart)
   const rows = chart.order.map(key => ({
     key,
-    name: key === 'bio-medical' ? 'Biomedicine' : chart.labels?.[key] ?? key,
+    name: chart.labels?.[key] ?? key,
     a: get('filed', key), b: get('granted', key), focus: key === 'communication' || key === 'bio-medical',
   })).sort((a, b) => b.a - a.a)
   const comm = rows.find(r => r.key === 'communication')
@@ -125,11 +124,20 @@ export function justice(chart: Chart) {
   const wb = rows.find(r => r.geo === 'west-bengal')!
   review(chart, Math.abs(py.a - wb.a) <= 1, 'Expected charge-sheet rates within one percentage point.')
   review(chart, py.b - wb.b >= 50, 'Expected Puducherry’s conviction rate to exceed West Bengal’s by at least 50 percentage points.')
+  const file = chart.series.find(s => s.key === 'conviction')!.file
+  const trials = ({ geo, b }: typeof py) => {
+    const rows = select({ file, where: { geography: geo, period: chart.punches.period, stage: 'courts' } })
+    const count = (indicator: string) => Number(rows.find(r => r.indicator === indicator)?.value)
+    const convictions = count('cases-convicted')
+    const completed = count('trials-completed')
+    review(chart, Math.round(1000 * convictions / completed) === 10 * b, `Check the trial counts for ${geo}.`)
+    return `${convictions.toLocaleString('en-US')} of ${completed.toLocaleString('en-US')}`
+  }
   const title = `Conviction rates: ${Math.round(py.b)}% in Puducherry, ${Math.round(wb.b)}% in West Bengal`
   return {
     title,
-    subtitle: `Both had similar charge-sheet rates for IPC and BNS cases in ${chart.punches.period}.`,
-    note: 'Completed trials include cases from earlier years.',
+    subtitle: `In ${chart.punches.period}, ${trials(py)} completed IPC and BNS trials in Puducherry ended in conviction, compared with ${trials(wb)} in West Bengal.`,
+    note: chart.note,
     plot: (width: Width) => paired(chart, title, rows, width),
   }
 }
@@ -147,11 +155,11 @@ export function coaching(chart: Chart) {
   const above = rows.filter(r => r.share > 50)
   review(chart, above.length === 4 && above.every(r => r.place?.type === 'state'),
     'Expected four states and no territories above 50% in the coaching survey.')
-  const title = 'The survey put private coaching above 50% in four states'
+  const title = 'Four state survey estimates for private coaching exceeded 50%'
   return {
     title,
-    subtitle: `Students from pre-primary to class 12 who took private tuition in the current academic year, India, ${chart.punches.period}.`,
-    note: surveyGuide(chart)!.note,
+    subtitle: `Share of pupils from pre-primary to class 12 taking private tuition in the current academic year, India, ${chart.punches.period}.`,
+    note: chart.note,
     plot(width: Width) {
       const narrow = width === 'narrow'
       const right = WIDTH[width] - 2

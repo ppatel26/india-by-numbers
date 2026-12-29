@@ -416,7 +416,7 @@ Parsing: `pdftotext -layout` (`pipeline/health/extract_text.sh`), then `pipeline
 - NFHS-6 results are provisional, as the fact sheets say.
 - NFHS-6 fact sheets leave out anaemia. PIB (4 Aug 2026) says MoHFW will use anaemia figures from a separate ICMR survey that uses venous blood. That survey has not been found. The anaemia values in H7 are NFHS-5 (2019-21) only. Do not compare them with a future ICMR figure, because the test method is different.
 - NFHS-6 fact sheets also leave out IMR, NMR and U5MR. Use SRS for child mortality.
-- The NFHS-5 values in `nfhs-key-indicators-by-state.csv` (except anaemia) are as printed in the NFHS-6 fact sheets. They were not checked against the NFHS-5 fact sheets, because those sheets could not be reached (see below). A few may differ if IIPS recalculated them.
+- The NFHS-5 values in `nfhs-key-indicators-by-state.csv` come from the NFHS-6 fact sheets except for anaemia and Manipur’s facility births. For Manipur, NFHS-5 India report Table 8.31 (page 320, checked 28 Dec 2026) gives 79.9% of live births in a health facility in the previous five years. NFHS-6 did not survey Manipur. Leave the later share and the change blank.
 - Two immunisation measures exist. The PIB headline (87.1%) uses vaccination cards only. The card-or-recall measure is lower (82.6%). Name the measure on the chart.
 - Values in brackets in the fact sheets (25 to 49 unweighted cases) are kept and marked in the `note` column (Chandigarh and Lakshadweep immunisation). Values shown as "*" (fewer than 25 cases) would be blank; none of the chosen indicators had one.
 - Stunting rose in Andaman and Nicobar Islands (22.5% to 26.7%) and Lakshadweep (32.0% to 34.1%). Samples there are small.

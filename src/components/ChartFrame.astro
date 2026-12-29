@@ -12,7 +12,7 @@ import { renderPlot, viewsOf, type View } from '~/lib/charts'
 import { presentation } from '~/lib/charts/editorial'
 import { timelineOf } from '~/lib/charts/model'
 import { surveyGuide } from '~/lib/charts/survey'
-import { statusMark } from '~/lib/status'
+import { statusLabel, statusMark } from '~/lib/status'
 
 interface Props {
   chart: Chart
@@ -27,7 +27,7 @@ interface Props {
 }
 const { chart, number, page = false, periods = [], hidden = false } = Astro.props
 const { title, subtitle, note, tableCopy, source, sourceLabel, checked, open, plot, alternative,
-  unit, originalUnit, tableUnit, period, fullPeriod, mapPeriod } = presentation(chart)
+  unit, originalUnit, tableUnit, period, originalPeriod, fullPeriod, mapPeriod } = presentation(chart)
 const views = viewsOf(chart, alternative)
 const names: Record<View, string> = { chart: 'Chart', table: 'Table', map: 'Map', original: alternative ?? 'Original' }
 const id = `c-${chart.slug}`
@@ -46,12 +46,20 @@ function footnote(text?: string, warning = survey?.note) {
 const plotNote = footnote(note)
 const sourceNote = footnote(chart.note)
 const tableNote = footnote(tableCopy?.note, survey?.tableNote)
+const Title = page ? 'span' : 'a'
 ---
 
 <figure class="chart" id={chart.slug} data-chart={chart.slug} aria-labelledby={`${id}-title`} hidden={hidden}>
   {number && <p class="label muted number">{number}</p>}
-  <Heading class="chart-title" id={`${id}-title`}>{page ? title : <a href={href}>{title}</a>}</Heading>
-  <p class:list={['subtitle', { 'plot-copy': tableCopy?.subtitle !== undefined, 'finding-copy': hasSourceView }]}>{subtitle}</p>
+  <Heading class="chart-title" id={`${id}-title`}>
+    <Title href={page ? undefined : href}>
+      {/* Endpoints and maps cannot show what happened in the intervening years. */}
+      {originalPeriod === fullPeriod ? title : (
+        <Fragment><span class="finding-copy">{title}</span><span class="source-copy">{chart.title}</span></Fragment>
+      )}
+    </Title>
+  </Heading>
+  <p class:list={['subtitle', { 'plot-copy': tableCopy?.subtitle !== undefined, 'finding-copy': hasSourceView }]}>{footnote(subtitle)}</p>
   {hasSourceView && <p class="subtitle source-copy">{chart.subtitle}</p>}
   {tableCopy?.subtitle && <p class="subtitle table-copy">{tableCopy.subtitle}</p>}
   {(periods.length > 1 || views.length > 1) && (
@@ -113,7 +121,7 @@ const tableNote = footnote(tableCopy?.note, survey?.tableNote)
         ) : v === 'map' && steps.length > 0 ? (
           <div class="timeline" data-timeline>
             {steps.map((s, i) => (
-              <div data-step={i} data-title={i === steps.length - 1 ? title : s.chart.title} data-period-label={s.label} hidden={i !== steps.length - 1}>
+              <div data-step={i} data-title={i === steps.length - 1 && originalPeriod === fullPeriod ? title : s.chart.title} data-period-label={s.label} hidden={i !== steps.length - 1}>
                 {i !== steps.length - 1 ? (
                   <template data-lazy>
                     <div class="w-wide" set:html={renderPlot(s.chart, 'map', 'wide').html} />
@@ -155,6 +163,7 @@ const tableNote = footnote(tableCopy?.note, survey?.tableNote)
       <dl class="details">
         <div><dt class="visually-hidden">Period</dt><dd>
           <span class="chart-detail">{period}</span>
+          {views.includes('original') && <span class="original-detail">{originalPeriod}</span>}
           <span class="history-detail">{fullPeriod}</span>
           {views.includes('map') && <span data-hallmark-period>{mapPeriod}</span>}
         </dd></div>
@@ -164,12 +173,12 @@ const tableNote = footnote(tableCopy?.note, survey?.tableNote)
           <span class="table-copy">{tableUnit}</span>
         </dd></div>
         {!!chart.status?.length && <div class="statuses"><dt class="visually-hidden">Status</dt><dd>
-          {chart.status.map(s => <span class:list={{ provisional: s === 'Provisional' }}><Fragment set:html={statusMark(s).html} />{s}</span>)}
+          {chart.status.map(s => <span class:list={{ provisional: s === 'Provisional' }}><Fragment set:html={statusMark(s).html} />{statusLabel(chart, s)}</span>)}
         </dd></div>}
       </dl>
     </div>
     <p class="files">
-      <span class="muted">Download{steps.length ? ` (${mapPeriod})` : ''}</span>
+      <span class="muted">Download{steps.length ? ` (${fullPeriod})` : ''}</span>
       {!chart.licence && <a href={`/charts/${chart.slug}.csv`} download title="The values in this chart, with unit and source on every row">CSV</a>}
       {chart.kind !== 'table' && (
         <>
@@ -211,7 +220,8 @@ const tableNote = footnote(tableCopy?.note, survey?.tableNote)
   figure:has(> :is(.original, .map):not([hidden])) .finding-copy,
   figure:not(:has(> :is(.original, .map):not([hidden]))) .source-copy,
   figure:not(:has(> .view.chart:not([hidden]))) .chart-detail,
-  figure:not(:has(> :is(.original, .table):not([hidden]))) .history-detail,
+  figure:not(:has(> .original:not([hidden]))) .original-detail,
+  figure:not(:has(> .table:not([hidden]))) .history-detail,
   figure:not(:has(> .map:not([hidden]))) [data-hallmark-period],
   .statuses:not(:has(dd span:not([hidden]))),
   figure:has(> .table:not([hidden])) .plot-copy,

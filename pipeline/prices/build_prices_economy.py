@@ -109,7 +109,8 @@ missing = sorted(set(GEONAME) - {r[0] for r in rows if r[4] == "combined"})
 print("P2 missing geographies:", missing)
 
 # P3/P4: divisions, 2026, from per-month page files
-WEIGHTS = {  # Annexure I, CPI press release for October 2026 (combined weights, base 2024)
+LATEST_DIVISION_MONTH = 11
+WEIGHTS = {  # Annexure I, CPI press release for November 2026 (combined weights, base 2024)
     "Food and beverages": ("01", "36.75"), "Paan, tobacco and intoxicants": ("02", "2.99"),
     "Clothing and footwear": ("03", "6.38"), "Housing, water, electricity, gas and other fuels": ("04", "17.66"),
     "Furnishings, household equipment and routine household maintenance": ("05", "4.47"), "Health": ("06", "6.10"),
@@ -123,12 +124,16 @@ for f in sorted(glob.glob(f"{RAWP}/api/cpi24_groups_2026_m*_s*.json")):
     for r in json.load(open(f))["data"]:
         if r["group"] is None:
             code, w = WEIGHTS[r["division"]]
-            st = "provisional" if r["month"] == "October" else "final"
+            st = "provisional" if MONTHS[r["month"]] == LATEST_DIVISION_MONTH else "final"
             div.append(["india", ym(r["year"], r["month"]), r["inflation"], "percent", r["sector"].lower(), code, r["division"], w, r["index"], "2024=100", st])
+expected = {(f"2026-{month:02d}", sector, code) for month in range(1, LATEST_DIVISION_MONTH + 1)
+            for sector in ("combined", "rural", "urban") for code, _ in WEIGHTS.values()}
+if len(div) != len(expected) or {(r[1], r[4], r[5]) for r in div} != expected:
+    sys.exit("Missing, duplicate or unexpected CPI division rows; check the month and sector extracts")
 div.sort(key=lambda r: (r[1], r[4], r[5]))
 hdr_div = ["geography", "period", "value", "unit", "sector", "division_code", "division", "weight_combined", "index", "base", "status"]
 write(f"{OUTP}/cpi-inflation-by-division-2026.csv", hdr_div, div)
-write(f"{OUTP}/cpi-inflation-by-division-latest.csv", hdr_div, [r for r in div if r[1] == "2026-10"])
+write(f"{OUTP}/cpi-inflation-by-division-latest.csv", hdr_div, [r for r in div if r[1] == f"2026-{LATEST_DIVISION_MONTH:02d}"])
 
 # P5: groups on base 2012, 2014-2025, combined
 GROUPS = ["General-Overall", "Food and Beverages-Overall", "Consumer Food Price-Overall", "Pan, Tobacco and Intoxicants-Overall",

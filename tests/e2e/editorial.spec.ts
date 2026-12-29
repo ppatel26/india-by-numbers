@@ -171,6 +171,20 @@ test('the sample warning appears once per view and stays in the download', async
   expect(await svg.text()).toContain('130 SRS sample units')
 })
 
+test('school survey limits appear once, before each comparison @mobile', async ({ page }) => {
+  for (const slug of ['school-spending-by-state', 'government-school-share-by-state', 'private-coaching-by-state']) {
+    await page.goto(`/charts/${slug}/`)
+    const chart = page.locator('figure.chart')
+    for (const name of ['Chart', 'Map', 'Table']) {
+      await chart.getByRole('tab', { name }).click()
+      const text = await chart.innerText()
+      expect(text.match(/did not design this survey for state estimates/g)).toHaveLength(1)
+      expect(text.match(/no rural sample/gi)).toHaveLength(1)
+      await expect(chart.locator('.survey ~ [role="tabpanel"]:visible')).toHaveCount(1)
+    }
+  }
+})
+
 test('the current account keeps its yearly history and source table @mobile', async ({ page }) => {
   await page.goto('/charts/current-account-parts/')
   const panel = page.getByRole('tabpanel')
