@@ -119,7 +119,10 @@ function changes({ columns, focus, fallsFirst, gap, bySex }: Comparison): Decisi
 function industry(chart: Chart, width: Width) {
   if (chart.kind !== 'bars' || !chart.order) throw new Error(`${chart.slug}: expected sectors`)
   const { name, value } = observations(chart)
-  const rows = chart.order.map(key => ({ key, a: value(key, 'sep-2026')!, b: value(key, 'oct-2026')! }))
+  // The chart lists the latest month first.
+  const [latest, before] = chart.series
+  if (!latest || !before) throw new Error(`${chart.slug}: expected two months`)
+  const rows = chart.order.map(key => ({ key, a: value(key, before.key)!, b: value(key, latest.key)! }))
   const narrow = width === 'narrow'
   const w = WIDTH[width]
   const step = narrow ? 76 : 56
@@ -127,10 +130,10 @@ function industry(chart: Chart, width: Width) {
   const levels = rows.flatMap(r => [r.a, r.b])
   const x = scaleLinear([Math.min(0, ...levels), Math.max(0, ...levels)], [narrow ? 58 : 296, w - (narrow ? 58 : 172)])
   return frame(width, bottom + 18, chart.title, svg`<g font-size="${narrow ? 14 : 16}" fill="var(--ink)">
-    <circle cx="6" cy="12" r="5" stroke="var(--slate)" stroke-width="2" fill="var(--paper)"/>
-    <text x="18" y="17">Sep 2026 (final)</text>
-    <circle cx="${narrow ? 140 : 210}" cy="12" r="5" fill="var(--ink)"/>
-    <text x="${narrow ? 152 : 222}" y="17">Oct 2026 (quick estimate)</text>
+    <circle cx="6" cy="12" r="5" fill="var(--ink)"/>
+    <text x="18" y="17">${before.label}</text>
+    <circle cx="${narrow ? 140 : 210}" cy="12" r="5" stroke="var(--slate)" stroke-width="2" fill="var(--paper)"/>
+    <text x="${narrow ? 152 : 222}" y="17">${latest.label}</text>
     ${!narrow && svg`<text x="${w - 2}" text-anchor="end" y="17">Change (percentage points)</text>`}
     <text x="${x(0)}" text-anchor="middle" y="${bottom + 10}" fill="var(--slate)">0%</text>
     <path d="M0 30H${w}" stroke="var(--rule)"/>
@@ -144,14 +147,19 @@ function industry(chart: Chart, width: Width) {
         <text x="${w - 2}" y="${label}" text-anchor="end">${change}${narrow ? ' percentage points' : ''}</text>
         <path d="M${x(0)} ${y - 16}v32" stroke="var(--slate)"/>
         <path d="M${x(a)} ${y}H${x(b)}" stroke="${focus ? 'var(--year3)' : 'var(--other)'}" stroke-width="3"/>
-        <circle cx="${x(a)}" cy="${y}" r="5" stroke="var(--slate)" stroke-width="2" fill="var(--paper)"/>
-        <circle cx="${x(b)}" cy="${y}" r="5" fill="var(--ink)"/>
+        <circle cx="${x(a)}" cy="${y}" r="5" fill="var(--ink)"/>
+        <circle cx="${x(b)}" cy="${y}" r="5" stroke="var(--slate)" stroke-width="2" fill="var(--paper)"/>
         ${[a, b].map(n => {
-          const before = n === Math.min(a, b)
-          const offset = before ? -10 : 10
+          const lower = n === Math.min(a, b)
+          const offset = lower ? -10 : 10
+          const text = fmt(n, chart.format).replace('-', '−')
+          // A small rise labelled on its left would cross the zero line, so label it above the dot.
+          const reach = text.length * (narrow ? 14 : 16) * 0.6
+          if (lower && n > 0 && x(n) + offset - reach < x(0) + 4)
+            return svg`<text x="${x(n)}" y="${y - 12}" text-anchor="middle">${text}</text>`
           // Keep the label for a small contraction clear of the zero line.
-          const tx = !before && n < 0 ? Math.max(x(n) + offset, x(0) + 6) : x(n) + offset
-          return svg`<text x="${tx}" y="${y + 5}" text-anchor="${before ? 'end' : 'start'}">${fmt(n, chart.format).replace('-', '−')}</text>`
+          const tx = !lower && n < 0 ? Math.max(x(n) + offset, x(0) + 6) : x(n) + offset
+          return svg`<text x="${tx}" y="${y + 5}" text-anchor="${lower ? 'end' : 'start'}">${text}</text>`
         })}
       </g>`
     })}</g>`)
@@ -216,11 +224,11 @@ export const paired: Record<string, Decision> = {
     plot: changes({ columns: ['2018-20', '2022-24'], focus: ['gujarat', 'uttarakhand'] }),
   },
   '041': {
-    question: 'Did the smaller fall in mining output in October mean growth had turned positive?',
-    decision: 'Paired dots show both rates relative to zero. A bar for the 5.6-point improvement alone could suggest output grew.',
-    lookup: 'Electricity and gas growth rose from 11.3% to 21.0%, up 9.7 percentage points.',
-    title: 'The annual fall in mining output eased from 6.2% to 0.6%',
-    subtitle: 'Year-on-year growth in India’s Index of Industrial Production, September and October 2026, base 2022–23.',
+    question: 'Did every sector slow in November, and did any shrink?',
+    decision: 'Paired dots show both rates relative to zero. Manufacturing slowed most, by 12.7 points, but only mining fell below its level a year earlier.',
+    lookup: 'Electricity and gas growth fell from 21.0% to 9.8%, down 11.2 percentage points.',
+    title: 'Growth slowed in all three sectors in November, and only mining output fell',
+    subtitle: 'Year-on-year growth in India’s Index of Industrial Production, October and November 2026, base 2022–23.',
     note: '',
     plot: industry,
   },

@@ -34,8 +34,8 @@ FBIL,USD/INR reference rate,2026-12-21,2026-12-21,released,https://www.rbi.org.i
 FBIL,USD/INR reference rate,2026-12-22,2026-12-22,released,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
 FBIL,USD/INR reference rate,2026-12-23,2026-12-23,released,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
 FBIL,USD/INR reference rate,2026-12-24,2026-12-24,released,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
-FBIL,USD/INR reference rate,2026-12-28,2026-12-28,estimated,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
-MoSPI,Index of Industrial Production,2026-11,2026-12-28,announced,https://www.mospi.gov.in/uploads/documents/releaseCalender/1793948871564-ARC%202026-27%20updated%20till%20October%202026.pdf,economy
+FBIL,USD/INR reference rate,2026-12-28,2026-12-28,released,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
+MoSPI,Index of Industrial Production,2026-11,2026-12-28,released,https://www.mospi.gov.in/uploads/documents/releaseCalender/1793948871564-ARC%202026-27%20updated%20till%20October%202026.pdf,economy
 FBIL,USD/INR reference rate,2026-12-29,2026-12-29,estimated,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
 FBIL,USD/INR reference rate,2026-12-30,2026-12-30,estimated,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
 FBIL,USD/INR reference rate,2026-12-31,2026-12-31,estimated,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
@@ -57,5 +57,6 @@ FBIL,USD/INR reference rate,2027-01-14,2027-01-14,estimated,https://www.rbi.org.
 CEA,Installed power capacity,2026-12-31,2027-01-15,estimated,https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003&subSubHeadingId=10014&lang=en,climate
 FBIL,USD/INR reference rate,2027-01-15,2027-01-15,estimated,https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx,economy
 MoSPI,PLFS monthly bulletin,2026-12,2027-01-15,announced,https://www.mospi.gov.in/uploads/documents/releaseCalender/1793948871564-ARC%202026-27%20updated%20till%20October%202026.pdf,jobs
+MoSPI,Index of Industrial Production,2026-12,2027-01-28,announced,https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355902,economy
 RBI,Monetary Policy Committee meeting (final day),2027-02-03/2027-02-05,2027-02-05,announced,https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116,prices
 MoSPI,Quarterly GDP estimates,2026-27 Q3,2027-02-26,announced,https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf,economy

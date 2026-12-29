@@ -147,8 +147,8 @@ export const history: Record<string, Decision> = {
     question: 'How much did the rupee recover from its weakest day in 2026?',
     decision: 'Compare the labelled May peak with the last working-day rate. The October rise rules out a steady recovery.',
     lookup: 'A dollar cost ₹89.98 on 1 January.',
-    title: 'A dollar cost ₹4.01 less on 24 December than at its peak on 20 May',
-    subtitle: 'FBIL reference rate in rupees per US dollar on working days, 1 January to 24 December 2026.',
+    title: 'A dollar cost ₹3.47 less on 28 December than at its peak on 20 May',
+    subtitle: 'FBIL reference rate in rupees per US dollar on working days, 1 January to 28 December 2026.',
   },
   '048': {
     question: 'How much did the rupee cost of a dollar change between the first and last full months?',

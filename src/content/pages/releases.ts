@@ -55,21 +55,13 @@ const releases: ReleasesPage = {
   hindi: 'रिलीज़ और सुधार',
   description: 'New publisher releases, the releases due next, and our corrections, for India by Numbers.',
   feed: 'Feed (RSS)',
-  checked: 'Page checked 18 Dec 2026',
+  checked: 'Page checked 29 Dec 2026',
   dueNext: {
     eyebrow: 'Upcoming',
     heading: 'Due next',
     key: "Announced: the publisher gave the date. Expected: the publisher has a fixed monthly day but hasn't announced this date.",
     heads: { date: 'Date', release: 'Release', charts: 'Charts it will update' },
     rows: [
-      {
-        date: '28 Dec 2026',
-        certainty: 'Announced',
-        release: 'MoSPI · IIP for November 2026',
-        detail: 'This release also makes October 2026 (13.2%) final.',
-        charts: 'Industrial production growth · Industrial production by sector',
-        topics: ['economy'],
-      },
       {
         date: '12 Jan 2027',
         certainty: 'Announced',
@@ -87,6 +79,14 @@ const releases: ReleasesPage = {
         charts: 'Unemployment rate, month by month',
         topics: ['jobs'],
       },
+      {
+        date: '28 Jan 2027',
+        certainty: 'Announced',
+        release: 'MoSPI · IIP for December 2026',
+        detail: 'This release also makes November 2026 (2.8%) final.',
+        charts: 'Industrial production growth · Industrial production by sector',
+        topics: ['economy'],
+      },
     ],
   },
   changeLog: {
@@ -102,6 +102,14 @@ const releases: ReleasesPage = {
     count: (n, from, to) => `${n} releases, ${from} to ${to}`,
     heads: { released: 'Released', release: 'Publisher and release', kind: 'Kind', charts: 'Charts updated' },
     rows: [
+      {
+        released: '28 Dec 2026',
+        release: 'MoSPI · IIP for November 2026',
+        detail: 'Growth 2.8% in Nov 2026 (quick estimate). October 2026 now final at 14.2%, from 13.2%.',
+        kind: 'New period',
+        charts: 'Industrial production growth · Industrial production by sector',
+        topics: ['economy'],
+      },
       {
         released: '15 Dec 2026',
         release: 'MoSPI · PLFS Monthly Bulletin, November 2026',

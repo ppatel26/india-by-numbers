@@ -563,27 +563,31 @@
   {
     "id": "040",
     "slug": "iip-growth",
-    "sha256": "27022bc4d7cfed8deff4dddb7159a7d7e253f2f235ed511f98767ba33931994c",
+    "sha256": "36f65e2f72cd6380754f91577acf5c7dd622f04409fdb49e93f58ed68ab87234",
     "verdict": "keep",
-    "finding": "India’s industrial output rose an estimated 13.2% year on year in October 2026, after a 0.9% fall in October 2025.",
-    "evidence": "The October growth rate rose 14.1 percentage points, from −0.9% to a provisional 13.2%. Both use the 2022–23 base.",
-    "reason": "The line shows how much deeper the April 2020 fall was than other declines and marks both base changes. The heatmap aligns the two Octobers, but gives −57.3% and −10.5% the same shade.",
+    "finding": "India’s industrial output growth fell from 14.2% in October 2026 to an estimated 2.8% in November, the largest October-to-November slowdown in 21 years of data.",
+    "evidence": "The 11.4-point fall exceeds the 9.6-point fall in 2007, from 19.5% to 9.9%. Eight earlier Novembers grew more slowly than 2.8%, including −1.0% in 2012 and −1.6% in 2020. Each pair uses one base.",
+    "reason": "The record is the size of a one-month change that follows the festival calendar: MoSPI attributes part of the November slowdown to fewer working days. The line keeps the October high, the April 2020 fall and both base changes in view, so the original stays.",
     "rows": [
-      234,
-      246
+      19,
+      20,
+      246,
+      247
     ]
   },
   {
     "id": "041",
     "slug": "iip-growth-by-sector",
-    "sha256": "c816ec3cd4057de64431fab1236f63f358ef519d1f6e5b765d926b7b83396ce9",
+    "sha256": "1db225f63c338956b51582cb0166d3ab93ef1c0953bbd5c88b7d13553abc9ad6",
     "verdict": "rethink",
-    "finding": "India’s mining and quarrying output fell an estimated 0.6% year on year in October 2026, after a 6.2% fall in September.",
-    "evidence": "October’s quick estimate of −0.6% was 5.6 percentage points above September’s final −6.2%. Both rates were below zero.",
-    "reason": "The original bars lead with the overall index, but the −6.2% label crowds the mining row. Paired dots separate the two rates and show the 5.6-point improvement while both remain below zero.",
+    "finding": "Growth slowed in all three sectors from October to November 2026, and only mining output fell below its level a year earlier.",
+    "evidence": "Manufacturing fell 12.7 points, from 15.5% to 2.8%, its largest one-month fall on base 2022–23. Electricity and gas fell 11.2 points to 9.8%. Mining went from 0.0% to −4.7%. All three sectors also slowed together in six earlier months since May 2024.",
+    "reason": "Paired dots keep both months against zero. They show at once that manufacturing slowed most and that only mining contracted, which side-by-side bars leave the reader to work out.",
     "rows": [
-      8,
-      4
+      3,
+      4,
+      7,
+      8
     ]
   },
   {
@@ -664,35 +668,33 @@
   {
     "id": "047",
     "slug": "usd-inr-daily",
-    "sha256": "53d11bf5bdb0e15cb7ed6aa29fed2daba9ea975db8ff020aa72d15f528fc50f0",
+    "sha256": "816d152bd47e6f7c5316c726b9cccf0edbb38d69d6266593e9bc17d01ee77a11",
     "verdict": "annotate",
-    "finding": "After 50 working-day readings, the dollar cost ₹1.47 less than at its May peak and ₹4.12 less than at its October peak.",
-    "evidence": "The first 20 readings saw similar declines of ₹2.56 and ₹2.63. At 50 readings, ₹96.8441 had fallen to ₹95.3706 and ₹96.7733 to ₹92.6505. The 24 December rate of ₹92.8311 was ₹4.013 below the May peak.",
-    "reason": "The matched windows show when the paths diverged. Keep the calendar axis for the full year so the reader can also find January and the latest working day.",
+    "finding": "By 28 December 2026 a dollar cost ₹93.3745, after giving back 50.54% of its rise from ₹89.9792 on 1 January to ₹96.8441 on 20 May.",
+    "evidence": "The halfway mark is ₹93.41165. All 27 rates from 18 November to 28 December were below it. The 8 October rate of ₹96.7733 was 7.08 paise below the May peak. On 28 December the gap to the May peak was ₹3.4696.",
+    "reason": "The halfway claim rests on a margin of 3.7 paise, so one weaker day reverses it. Keep the gap to the May peak, which each new rate updates, and keep the calendar axis so the reader can find January, May, October and the latest working day.",
     "rows": [
+      1,
       89,
-      109,
-      139,
       185,
-      205,
-      235,
-      237
+      212,
+      238
     ]
   },
   {
     "id": "048",
     "slug": "usd-inr-monthly",
-    "sha256": "679d968c730b8f3ada8e57897e75724573f78c51e6062e4a682d813577239c2f",
+    "sha256": "4753fe347efc11ce162c06323a9f3b77aa44dc01be4df3907ca98808b9fe99a1",
     "verdict": "annotate",
-    "finding": "The monthly cost of a dollar exceeded its year-earlier value for 63 consecutive months to November 2026.",
-    "evidence": "The September 2021 to November 2026 run included 24 month-on-month falls. November was 1.94% below October and 5.43% above November 2025. The first and last full months averaged ₹42.5178 and ₹93.6503.",
+    "finding": "The monthly cost of a dollar exceeded its year-earlier value for 63 consecutive months, September 2021 to November 2026, against a previous longest run of 40 months.",
+    "evidence": "The run started at +0.11% in September 2021 and peaked at +12.22% in May 2026. The 40-month run lasted from September 1999 to December 2002. Without the comparisons that use February 2021, which averages 8 days, the run is 57 months. Provisional December 2026 (19 days) was 2.76% above December 2025.",
     "reason": "A year-on-year comparison shows persistence but loses the price of a dollar. Keep the levels for lookup and label the last full month separately from provisional December.",
     "rows": [
       1,
-      265,
+      13,
+      52,
       277,
-      327,
-      338,
+      333,
       339,
       340
     ]
