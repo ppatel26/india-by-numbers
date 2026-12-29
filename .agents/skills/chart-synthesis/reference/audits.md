@@ -9,6 +9,12 @@ Save the current images, text and data before changing a batch. Run these passes
 5. **Topic narrative.** Read the introduction, headings, paragraphs and charts in page order at both widths. What do the opening figures and first screen establish, and how soon can the reader see the strongest change and its counterexample? State the distinct question each chart answers. Compare the sequence with a shorter one. Combine repeated evidence or move detailed lookups to a named reference section. A second cut of the same rows does not independently confirm a claim. Put context before a comparison that needs it. Cut prose that narrates the marks. Check adjacent links, summaries and alternate periods for claims the revised chart no longer supports.
 6. **Blind comprehension.** Test the finished images as described below. Keep this separate from the data-only Iris pass and the designer’s own review.
 
+## Comparing paths
+
+In audit 2, count the original peers and find each one in both default images. Trace an unhighlighted peer through an interior date. A table, tooltip or alternate tab cannot stand in for a missing place. For crowded panels, check that the same change over the same time occupies the same distance in each panel.
+
+For a crossing, subtract the two unrounded series on each side. Check that the reader can tell which led before and after. If the gap vanishes at print size, label the signed differences and their units. Report the first observed change in order only as precisely as the dates allow. Check for a later reversal and for gaps in coverage.
+
 ## Blind comprehension
 
 Before testing, save the intended finding or lookup purpose, supporting rows, acceptable reading precision, colour meanings, limits and the answer to a neutral secondary lookup. Include an interior date or an unhighlighted series in the sample, not just labelled endpoints. For a collection audit, reconcile every public ID against the gallery manifests and test both widths of each, including tables. Exclude restricted material from blind packets.
