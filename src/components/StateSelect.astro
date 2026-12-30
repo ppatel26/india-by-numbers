@@ -1,28 +1,30 @@
 ---
 /**
- * Pick a state or UT: a button that opens a filterable list of all 36.
+ * Pick a state or UT. Navigation offers all 36, comparisons only those with data.
  * src/scripts/picker.ts runs the list; src/scripts/state.ts applies the choice to the page.
  */
 import { places } from '~/lib/geography'
 
 interface Props {
   label: string
+  available?: ReadonlySet<string>
   /** Go to the chosen state's page instead of marking it on this page. */
   navigate?: boolean
   /** The state shown as chosen. */
   value?: string
 }
-const { label, navigate = false, value } = Astro.props
+const { label, navigate = false, value, available } = Astro.props
 const chosen = places.find((p) => p.slug === value)
+const options = available ? places.filter(p => available.has(p.slug)) : places
 const groups = [
-  { heading: 'States', list: places.filter((p) => p.type === 'state') },
-  { heading: 'Union territories', list: places.filter((p) => p.type === 'ut') },
-]
+  { heading: 'States', list: options.filter((p) => p.type === 'state') },
+  { heading: 'Union territories', list: options.filter((p) => p.type === 'ut') },
+].filter(g => g.list.length)
 ---
 
 <div class="pick" data-pick={navigate ? 'nav' : 'select'} data-placeholder={label}>
   <button type="button" class="trigger">
-    <span class="visually-hidden">{label}: </span>
+    <span class="visually-hidden" hidden={!chosen} data-pick-label>{label}: </span>
     <span class="code" data-pick-code hidden={!chosen}>{chosen?.code}</span>
     <span class="name" data-pick-name>{chosen?.name ?? label}</span>
     <svg class="chev" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>

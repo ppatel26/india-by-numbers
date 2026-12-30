@@ -6,6 +6,7 @@
  */
 import ChartTable from './ChartTable.astro'
 import Seal from './Seal.astro'
+import StateSelect from './StateSelect.astro'
 import type { Chart } from '~/content/types'
 import type { PeriodLink } from '~/content'
 import { renderPlot, viewsOf, type View } from '~/lib/charts'
@@ -24,8 +25,11 @@ interface Props {
   periods?: readonly PeriodLink[]
   /** A period not shown first on a topic page. */
   hidden?: boolean
+  states?: readonly string[]
+  inline?: boolean
 }
-const { chart, number, page = false, periods = [], hidden = false } = Astro.props
+const { chart, number, page = false, periods = [], hidden = false, states = [], inline } = Astro.props
+const picker = inline && states.length > 0
 const { title, subtitle, note, tableCopy, source, sourceLabel, checked, open, plot, alternative,
   unit, originalUnit, tableUnit, period, originalPeriod, fullPeriod, mapPeriod } = presentation(chart)
 const views = viewsOf(chart, alternative)
@@ -49,7 +53,7 @@ const tableNote = footnote(tableCopy?.note, survey?.tableNote)
 const Title = page ? 'span' : 'a'
 ---
 
-<figure class="chart" id={chart.slug} data-chart={chart.slug} aria-labelledby={`${id}-title`} hidden={hidden}>
+<figure class="chart" id={chart.slug} data-chart={chart.slug} data-states={states.join(' ') || undefined} aria-labelledby={`${id}-title`} hidden={hidden}>
   {number && <p class="label muted number">{number}</p>}
   <Heading class="chart-title" id={`${id}-title`}>
     <Title href={page ? undefined : href}>
@@ -62,7 +66,7 @@ const Title = page ? 'span' : 'a'
   <p class:list={['subtitle', { 'plot-copy': tableCopy?.subtitle !== undefined, 'finding-copy': hasSourceView }]}>{footnote(subtitle)}</p>
   {hasSourceView && <p class="subtitle source-copy">{chart.subtitle}</p>}
   {tableCopy?.subtitle && <p class="subtitle table-copy">{tableCopy.subtitle}</p>}
-  {(periods.length > 1 || views.length > 1) && (
+  {(periods.length > 1 || views.length > 1 || picker) && (
   <div class="controls">
   {periods.length > 1 && (
     <nav class="switch periods" aria-label="Period">
@@ -82,6 +86,7 @@ const Title = page ? 'span' : 'a'
       ))}
     </div>
   )}
+  {picker && <div class="highlight"><StateSelect label="Highlight a state or UT" available={new Set(states)} /></div>}
   </div>
   )}
   {survey && (
@@ -238,10 +243,14 @@ const Title = page ? 'span' : 'a'
   .controls {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
     margin-top: 16px;
     max-width: 912px;
+  }
+  .highlight {
+    width: min(100%, 264px);
   }
   .switch {
     display: inline-flex;
@@ -437,6 +446,9 @@ const Title = page ? 'span' : 'a'
     color: var(--lac);
   }
   @media (max-width: 720px) {
+    .highlight {
+      width: 100%;
+    }
     .foot {
       grid-template-columns: minmax(0, 1fr);
       padding-top: 4px;
@@ -530,6 +542,7 @@ const Title = page ? 'span' : 'a'
   .chart :global(.hit:focus) {
     outline: none;
   }
+  .chart :global(.row.is-sel .name),
   .chart :global(.row:hover .name) {
     text-decoration: underline;
   }

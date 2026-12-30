@@ -2,9 +2,10 @@
 import type { Placed } from '~/content'
 import type { Chart, Pick, Source } from '~/content/types'
 import { byState, drawn, ranked, show, statesOf } from './charts/model'
-import { stateTableTimeline } from './charts/table'
+import { scatterData } from './charts/scatter'
+import { stateTableTimeline, tableOf } from './charts/table'
 import { latest, select, type Point } from './data'
-import { INDIA, places, type Place } from './geography'
+import { INDIA, isPlace, places, type Place } from './geography'
 import { formatDate, parsePeriod, yyMmOf } from './period'
 import { SITE, checkedOf } from './site'
 import { newer, releasedText } from './sources'
@@ -53,6 +54,16 @@ const geosOf = (chart: Chart): Set<string> => new Set(picksOf(chart).flatMap((k)
 export const placesOf = (chart: Chart): Place[] => {
   const geos = geosOf(chart)
   return places.filter((pl) => geos.has(pl.slug))
+}
+
+/** A map can include blank tiles, and a source row can describe a subdivision rather than a state. */
+export function comparisonStates(chart: Chart): string[] {
+  if (chart.kind === 'states') return statesOf(chart).values.filter(v => v.pt?.y != null).map(v => v.place.slug)
+  if (chart.kind === 'scatter') return scatterData(chart).pts.map(p => p.place.slug)
+  if (chart.kind === 'bars' && chart.by === 'name') return placesOf(chart).map(p => p.slug)
+  if (chart.kind !== 'slope' && chart.kind !== 'dots' && chart.kind !== 'bars' && chart.kind !== 'table') return []
+  if (chart.kind !== 'slope' && (chart.by ?? 'geography') !== 'geography') return []
+  return tableOf(chart).rows.filter(r => isPlace(r.key) && r.cells.some(c => !c.empty)).map(r => r.key)
 }
 
 /** "36 states and UTs, and India": counted from the geography column of every row the chart reads. */

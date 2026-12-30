@@ -2,14 +2,13 @@
 /** The topic rail: parts on this page, the state comparison, and short notes. */
 import StateSelect from '../StateSelect.astro'
 import type { Topic } from '~/content/types'
-import { chartsIn, partId } from '~/content'
-import { placesOf } from '~/lib/metadata'
+import { partId } from '~/content'
 
 interface Props {
   topic: Topic
+  states?: ReadonlySet<string>
 }
-const { topic } = Astro.props
-const hasStates = topic.parts.some(part => part.blocks.flatMap(chartsIn).some(chart => placesOf(chart).length > 0))
+const { topic, states } = Astro.props
 ---
 
 <aside class="rail" aria-label="On this page">
@@ -20,9 +19,9 @@ const hasStates = topic.parts.some(part => part.blocks.flatMap(chartsIn).some(ch
       <li><a href="#about-the-data">About the data</a></li>
     </ol>
   </div>
-  {hasStates && <div class="block">
+  {states && <div class="block">
     <h2 class="label muted">Your state</h2>
-    <StateSelect label="Choose a state" />
+    <StateSelect label="Choose a state" available={states} />
     <p class="on" data-state-on hidden></p>
     <a class="page-link" data-state-only data-state-link hidden href="/states/">All figures for <span data-state-name></span></a>
   </div>}

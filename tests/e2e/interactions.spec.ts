@@ -89,17 +89,34 @@ test('the number switch changes million to crore and is remembered', async ({ pa
   await expect(page.getByRole('button', { name: 'Lakh · crore' }).first()).toHaveAttribute('aria-pressed', 'true')
 })
 
-test('choosing a state marks it on every chart and carries to other pages', async ({ page }) => {
+test('one comparison gets its own picker, several share the saved choice in the rail', async ({ page }) => {
   await page.goto('/prices/')
-  const picker = page.locator('[data-pick="select"]').first()
+  const picker = page.locator('#cpi-inflation-by-state [data-pick="select"]')
   await picker.locator('.trigger').click()
+  await expect(picker.locator('[data-pick-input]')).toBeFocused()
   await page.keyboard.type('kera')
   await page.keyboard.press('Enter')
   await expect(picker.locator('[data-pick-name]')).toHaveText('Kerala')
   await expect(page.locator('.row[data-geo="kerala"].is-sel').first()).toBeAttached()
-  await expect(page.locator('[data-state-name]').first()).toHaveText('Kerala')
   await page.goto('/jobs/')
+  await expect(page.locator('aside [data-state-name]')).toHaveText('Kerala')
   await expect(page.locator('[data-geo="kerala"].is-sel').first()).toBeAttached()
+})
+
+test('a topic without a matching estimate leaves the saved state alone @mobile', async ({ page }) => {
+  await page.goto('/climate/')
+  await page.locator('#renewable-capacity-by-state .trigger').click()
+  await page.getByRole('option', { name: /Lakshadweep/ }).click()
+  await page.goto('/ai-in-india/')
+  const chart = page.locator('#claude-use-by-state')
+  await expect(chart.locator('[data-pick-code]')).toBeHidden()
+  await chart.locator('.trigger').click()
+  await expect(page.getByRole('option', { name: /Lakshadweep/ })).toHaveCount(0)
+  await expect(page.getByRole('option', { name: /Kerala/ })).toBeVisible()
+  await page.goto('/trade/')
+  await expect(page.locator('[data-pick]')).toHaveCount(0)
+  await page.goto('/household-finance/')
+  await expect(page.locator('aside [data-state-name]')).toHaveText('Lakshadweep')
 })
 
 test('search suggests topics, states and charts, in Hindi too @mobile', async ({ page, isMobile }) => {

@@ -1,6 +1,7 @@
 import { scaleLinear } from 'd3-scale'
 import { svg, attr, type Markup } from '~/lib/markup'
 import { formatNumber } from '~/lib/format'
+import { isPlace } from '~/lib/geography'
 import { fillVar, textOn } from '~/lib/tokens'
 import { FONT, REF_ROW, WIDTH, frame, refRows, tipAttr, valueRefs, type Gap, type Width } from './axes'
 import { KEY_ROW, legend, legendRows, rowName } from './dots'
@@ -133,9 +134,11 @@ export function renderBars(chart: Of<'bars'>, width: Width, inPanel = false): Ma
     const tip = () => [chart.labels?.[k] ?? rowName(k, false), ...series.map((s) => tipLine(chart, s, val(s, k)))].join('\n')
     const hi = chart.highlight === k || chart.focus?.includes(k)
     const accent = rowBand ? undefined : hi ? 's1' : chart.focus ? 'other' : undefined
+    const geo = chart.by === 'geography' && isPlace(k) && series.some(s => val(s, k)?.y != null) ? k : null
+    const nameClass = attr('class', geo ? 'name' : null)
     const label = above
-      ? svg`<text x="0" y="${y + 13}" font-size="14" font-weight="${hi ? 600 : 400}" fill="var(--ink)">${name(k)}</text>`
-      : svg`<text x="${(direct ? labelW : m.left) - 8}" y="${y + rowH / 2 + 4}" text-anchor="end" font-size="14" font-weight="${hi ? 600 : 400}" fill="var(--ink)">${name(k)}</text>`
+      ? svg`<text${nameClass} x="0" y="${y + 13}" font-size="14" font-weight="${hi ? 600 : 400}" fill="var(--ink)">${name(k)}</text>`
+      : svg`<text${nameClass} x="${(direct ? labelW : m.left) - 8}" y="${y + rowH / 2 + 4}" text-anchor="end" font-size="14" font-weight="${hi ? 600 : 400}" fill="var(--ink)">${name(k)}</text>`
     const bandTop = y + above
     const bandH = rowH - above
     let base = 0
@@ -181,7 +184,7 @@ ${text ? svg`<text x="${x0 + 4}" y="${bandTop + bandH / 2 + 4}" font-size="14" f
       : null
     // Don't obscure the majority line on the very row it explains.
     const band = chart.focus?.includes(k) && rowBand && !refs?.length ? svg`<rect y="${y}" width="${W}" height="${rowH}" fill="var(--band)"/>` : null
-    return svg`<g class="row"${attr('font-weight', hi ? 600 : null)}${tipAttr(tip)}>${band}${label}${marks}${end}</g>`
+    return svg`<g class="row"${attr('data-geo', geo)}${attr('font-weight', hi ? 600 : null)}${tipAttr(tip)}>${band}${label}${marks}${end}</g>`
   })
   // Negative values hang from a zero line.
   const zero =

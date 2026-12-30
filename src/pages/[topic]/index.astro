@@ -7,6 +7,7 @@ import Rail from '~/components/topic/Rail.astro'
 import AboutData from '~/components/topic/AboutData.astro'
 import { charts, partId, placed, topics } from '~/content'
 import type { Topic } from '~/content/types'
+import { comparisonStates } from '~/lib/metadata'
 import { proseHtml, prosePlain } from '~/lib/prose'
 
 export function getStaticPaths() {
@@ -17,14 +18,18 @@ interface Props {
   topic: Topic
 }
 const { topic } = Astro.props
-const numbered = new Map(charts.filter((c) => c.topic.slug === topic.slug).map((c) => [c.chart.slug, c.number]))
+const entries = charts.filter(c => c.topic.slug === topic.slug)
+const states = new Map(entries.map(({ chart }) => [chart.slug, comparisonStates(chart)]))
+// Periods of one chart share a number. Only distinct comparisons need a shared picker.
+const comparisons = new Set(entries.filter(c => states.get(c.chart.slug)?.length).map(c => c.number))
+const shared = comparisons.size > 1 ? new Set([...states.values()].flat()) : undefined
 ---
 
 <Base title={topic.seoTitle ?? `${topic.name}: charts and data`} description={prosePlain(topic.seoDescription ?? topic.standfirst)} imageAlt={`${topic.name}: headline figures`}>
   <TopicHero topic={topic} />
   <MetaStrip topic={topic} />
   <div class="wrap layout">
-    <Rail topic={topic} />
+    <Rail topic={topic} states={shared} />
     <div class="main">
       {topic.parts.map((part, i) => (
         <section class="part" id={partId(i + 1)} aria-labelledby={`${partId(i + 1)}-title`}>
@@ -33,10 +38,10 @@ const numbered = new Map(charts.filter((c) => c.topic.slug === topic.slug).map((
           <p class="lede" set:html={proseHtml(part.lede)} />
           {part.blocks.map((b) =>
             'chart' in b ? (
-              <ChartFrame chart={b.chart} number={numbered.get(b.chart.slug)} />
+              <ChartFrame chart={b.chart} number={placed(b.chart.slug).number} states={states.get(b.chart.slug)} inline={!shared} />
             ) : 'periods' in b ? (
               b.periods.map((p, k) => (
-                <ChartFrame chart={p.chart} number={numbered.get(p.chart.slug)} periods={placed(p.chart.slug).periods} hidden={k > 0} />
+                <ChartFrame chart={p.chart} number={placed(p.chart.slug).number} periods={placed(p.chart.slug).periods} hidden={k > 0} states={states.get(p.chart.slug)} inline={!shared} />
               ))
             ) : (
               <p class="finding" set:html={proseHtml(b.text)} />

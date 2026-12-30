@@ -18,7 +18,8 @@ const nameOf = (slug: string): string =>
 function mark(pick: HTMLElement, slug: string): void {
   const option = slug ? pick.querySelector<HTMLElement>(`[data-value="${CSS.escape(slug)}"]`) : null
   pick.querySelectorAll('[role="option"]').forEach((o) => o.setAttribute('aria-selected', String(o === option)))
-  pick.querySelector('[data-pick-name]')!.textContent = nameOf(slug) || (pick.dataset.placeholder ?? '')
+  pick.querySelector('[data-pick-name]')!.textContent = option?.querySelector('.n')?.textContent ?? pick.dataset.placeholder ?? ''
+  pick.querySelector<HTMLElement>('[data-pick-label]')!.hidden = !option
   const code = pick.querySelector<HTMLElement>('[data-pick-code]')!
   code.textContent = option?.dataset.code ?? ''
   code.hidden = !option
@@ -29,7 +30,7 @@ function mark(pick: HTMLElement, slug: string): void {
 /** Mark a state across the page. A peek leaves the pickers and the saved choice alone. */
 function apply(slug: string, peek = false): void {
   document.querySelectorAll('.is-sel').forEach((el) => el.classList.remove('is-sel'))
-  if (slug) document.querySelectorAll(`[data-geo="${CSS.escape(slug)}"]`).forEach((el) => el.classList.add('is-sel'))
+  if (slug) highlight(document, slug)
   if (!peek) {
     chosen = slug
     document.querySelectorAll<HTMLElement>('[data-pick="select"]').forEach((p) => mark(p, slug))
@@ -38,19 +39,21 @@ function apply(slug: string, peek = false): void {
   document.querySelectorAll<HTMLElement>('[data-state-name]').forEach((el) => (el.textContent = name))
   document.querySelectorAll<HTMLElement>('[data-state-only]').forEach((el) => (el.hidden = !slug))
   document.querySelectorAll<HTMLAnchorElement>('[data-state-link]').forEach((a) => (a.href = `/states/${slug}/`))
-  if (!peek) document.querySelectorAll<HTMLElement>('[data-state-on]').forEach((el) => onCharts(el, slug, name))
+  if (!peek) document.querySelectorAll<HTMLElement>('[data-state-on]').forEach((el) => onCharts(el, slug))
 }
 
 /** Say which charts on the page mark the state, each number a link to its chart. */
-function onCharts(el: HTMLElement, slug: string, name: string): void {
+function onCharts(el: HTMLElement, slug: string): void {
   el.hidden = !slug
   if (!slug) return
-  const hits = [...document.querySelectorAll<HTMLElement>('figure.chart[data-chart]')].filter((f) => f.querySelector(`[data-geo="${CSS.escape(slug)}"]`))
-  const numbers = [...new Map(hits.map((f) => [f.querySelector('.number')?.textContent?.trim() ?? '', f.id])).entries()].filter(([n]) => n)
-  if (!numbers.length) {
-    el.textContent = `${name} is not in the charts on this page.`
-    return
+  // A matching period can still be inside a lazy template. Link to the first matching period.
+  const hits = document.querySelectorAll<HTMLElement>(`figure[data-states~="${CSS.escape(slug)}"]`)
+  const links = new Map<string, string>()
+  for (const f of hits) {
+    const number = f.querySelector('.number')?.textContent?.trim()
+    if (number && (!links.has(number) || !f.hidden)) links.set(number, f.id)
   }
+  const numbers = [...links]
   el.replaceChildren(`Marked on ${numbers.length === 1 ? 'chart' : `${numbers.length} charts:`} `)
   numbers.forEach(([n, id], i) => {
     const a = document.createElement('a')
@@ -66,10 +69,16 @@ export function choose(slug: string): void {
   save(KEY, slug)
 }
 
+function highlight(root: ParentNode, slug: string): void {
+  root.querySelectorAll(`[data-geo="${CSS.escape(slug)}"]`).forEach((el) => {
+    const states = el.closest<HTMLElement>('figure[data-states]')?.dataset.states
+    if (!states || states.split(' ').includes(slug)) el.classList.add('is-sel')
+  })
+}
+
 /** Mark the active state inside a newly materialized subtree. */
 export function syncState(root: ParentNode): void {
-  if (!chosen) return
-  root.querySelectorAll(`[data-geo="${CSS.escape(chosen)}"]`).forEach((el) => el.classList.add('is-sel'))
+  if (chosen) highlight(root, chosen)
 }
 
 for (const area of document.querySelectorAll<HTMLElement>('[data-peek]')) {
@@ -82,4 +91,6 @@ for (const area of document.querySelectorAll<HTMLElement>('[data-peek]')) {
 }
 
 const main = document.querySelector<HTMLElement>('main')?.dataset
-apply(main?.pageState ?? load(KEY) ?? main?.defaultState ?? '')
+const initial = main?.pageState ?? load(KEY) ?? main?.defaultState ?? ''
+// Keep the saved choice for the next topic even if this one has no estimate for it.
+apply(document.querySelector('[data-pick="select"]') && !nameOf(initial) ? '' : initial)

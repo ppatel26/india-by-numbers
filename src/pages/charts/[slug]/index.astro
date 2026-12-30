@@ -6,7 +6,7 @@ import StateSelect from '~/components/StateSelect.astro'
 import TopicTag from '~/components/TopicTag.astro'
 import { charts, partId, type Placed } from '~/content'
 import { dataDetails } from '~/lib/charts/editorial'
-import { citation, descriptionOf, geographyOf, latestSource, nextReleaseText, picksOf, structuredData } from '~/lib/metadata'
+import { citation, comparisonStates, descriptionOf, geographyOf, latestSource, nextReleaseText, picksOf, structuredData } from '~/lib/metadata'
 import { formatDate } from '~/lib/period'
 import { SITE, checkedOf } from '~/lib/site'
 import { releasedText } from '~/lib/sources'
@@ -20,7 +20,7 @@ interface Props {
 }
 const { placed } = Astro.props
 const { chart, topic } = placed
-const byState = chart.kind === 'states' || (chart.kind === 'dots' && !!chart.map)
+const states = chart.kind === 'states' || (chart.kind === 'dots' && chart.map) ? comparisonStates(chart) : []
 const origin = (Astro.site?.origin ?? '').replace(/\/$/, '')
 const cite = citation(placed, origin)
 const { tableUnit, fullPeriod } = dataDetails(chart)
@@ -54,10 +54,10 @@ const related = [
   <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData(placed, origin)).replace(/</g, '\\u003c')} />
   <div class="wrap page">
     <p class="crumbs"><TopicTag topic={topic} /> <span class="muted">/</span> <a href={`/${topic.slug}/#${partId(placed.partNo)}`}>{placed.part.title}</a></p>
-    {byState && (
+    {states.length > 0 && (
       <div class="pick">
         <span class="label muted">Highlight</span>
-        <StateSelect label="Choose a state or UT" />
+        <StateSelect label="Choose a state or UT" available={new Set(states)} />
       </div>
     )}
     <ChartFrame chart={chart} page periods={placed.periods} />
