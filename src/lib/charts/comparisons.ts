@@ -155,7 +155,7 @@ export function coaching(chart: Chart) {
   const above = rows.filter(r => r.share > 50)
   review(chart, above.length === 4 && above.every(r => r.place?.type === 'state'),
     'Expected four states and no territories above 50% in the coaching survey.')
-  const title = 'Four state survey estimates for private coaching exceeded 50%'
+  const title = 'In four states, an estimated majority of pupils took private coaching'
   return {
     title,
     subtitle: `Share of pupils from pre-primary to class 12 taking private tuition in the current academic year, India, ${chart.punches.period}.`,
@@ -201,11 +201,11 @@ export function housework(chart: Chart) {
   }))
   review(chart, rows.filter(r => r.focus).every(r => Math.round(r.gap / 10) === 22),
     'Expected a daily housework gap of about 3 hours 40 minutes in both surveys.')
-  const title = 'Women spent about 3 hours 40 minutes more a day on housework than men in both surveys'
+  const title = 'Among people doing housework, women averaged about 3 hours 40 minutes more a day than men'
   return {
     title,
     subtitle: 'Minutes per day among people aged 15–59 who did each activity in India.',
-    note: 'Gap = women’s average minus men’s. The survey table gives no sampling errors.',
+    note: 'Gap: women minus men. Paid work includes job searches and commuting. The survey table gives no sampling errors.',
     plot(width: Width) {
       const narrow = width === 'narrow'
       const right = WIDTH[width] - 2

@@ -93,7 +93,7 @@ export function renderDots(chart: Of<'dots'>, width: Width): Markup {
   const sorts = !chart.order && keys.every((k) => pin.includes(k) || val(first, k)?.y != null)
   // "Ranked by women", but "Ranked by CPI": a leading capital stays only on an acronym.
   const by = /^[A-Z][a-z]/.test(first.label) ? first.label[0]!.toLowerCase() + first.label.slice(1) : first.label
-  const ranked = sorts && (series.length > 1 || first.hidden) ? `Ranked by ${by}` : ''
+  const ranked = sorts && (series.length > 1 || first.hidden) ? `Ranked by ${chart.slug === 'internet-use-women-and-men' ? 'overall use' : by}` : ''
   // Three or more values can't share a line without hiding one another. Pair survey rounds
   // only when the labels name the same subject and the marks are a ring and a dot.
   const exclusive = series.length > 2 && keys.every(k => series.filter(s => val(s, k)?.y != null).length <= 1)

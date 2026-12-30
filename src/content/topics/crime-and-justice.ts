@@ -212,10 +212,9 @@ const topic: Topic = {
   name: 'Crime and justice',
   hindi: 'अपराध और न्याय',
   question: 'How much crime do police record, and how many cases are still in court?',
-  standfirst:
-    'The National Crime Records Bureau (NCRB) counts cases that police register, not all crimes. Its 2024 figures cover police investigations, trials and prisons. Court records extend to July 2026.',
+  standfirst: 'India’s crime figures count cases the police register, not every crime that occurs.',
   figures: [
-    { chart: 'crime-rate-by-state', label: 'Cognizable crimes recorded per lakh people' },
+    { chart: 'crime-rate-by-state', label: 'Registered cases of cognizable crime per lakh people' },
     { chart: 'undertrials-by-state', label: 'Prisoners who are undertrials' },
     { chart: 'district-court-pendency-by-state', label: 'Cases pending in district courts', format: { scale: 'crore', decimals: 2 } },
   ],
@@ -232,7 +231,7 @@ const topic: Topic = {
             noRank: true,
             checked: CHECKED,
             title: 'Recorded crime rate by state, 2024',
-            subtitle: 'Cognizable crimes registered by the police, IPC, BNS and special and local laws, per lakh people, by state and UT.',
+            subtitle: 'Cognizable crimes police registered per lakh people under the Indian Penal Code, the Bharatiya Nyaya Sanhita and special and local laws.',
             punches: { office: 'NCRB', unit: 'per lakh people', period: '2024' },
             note: 'A higher recorded rate can mean better registration, not more crime. NCRB says states should not be compared on crime figures alone.',
             sources: [cii2024v1],
@@ -262,7 +261,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The national rate fell from 448.3 cases per lakh people in 2023 to 418.9 in 2024. The law changed on 1 July 2024. From then on, the total excluded offences such as simple hurt.',
+          text: 'Police recorded 448.3 cases per lakh people in 2023 and 418.9 in 2024. The figures are not directly comparable. From 1 July 2024, the new criminal code excluded offences such as simple hurt.',
         },
         {
           chart: {
@@ -353,7 +352,7 @@ const topic: Topic = {
             noRank: true,
             checked: CHECKED,
             title: 'Recorded crimes against women by state, 2024',
-            subtitle: 'Crimes against women registered by the police, IPC, BNS and special and local laws, per lakh women, by state and UT.',
+            subtitle: 'Cases police registered under the IPC, BNS and special and local laws per lakh women.',
             punches: { office: 'NCRB', unit: 'per lakh women', period: '2024' },
             note: 'A higher recorded rate can mean that more women report crimes and the police register them. NCRB says states should not be compared on crime figures alone.',
             sources: [cii2024v1],
@@ -383,7 +382,7 @@ const topic: Topic = {
     },
     {
       title: 'How often do police file charge-sheets and courts convict?',
-      lede: 'In 2024, police filed charge-sheets in 72.1% of the cases they closed under the Indian Penal Code or the Bharatiya Nyaya Sanhita. Of the trials courts completed under those laws, 53.3% ended in conviction. The two rates cover different sets of cases.',
+      lede: 'In 2024, police filed charge-sheets in 72.1% of the cases they closed under the Indian Penal Code or the Bharatiya Nyaya Sanhita. Courts convicted defendants in 53.3% of trials completed under those laws that year. Some trials concerned cases from earlier years.',
       blocks: [
         {
           chart: {
@@ -436,7 +435,7 @@ const topic: Topic = {
             title: 'Prison occupancy and undertrials in India, 2014 to 2024',
             subtitle: 'Prisoners as a share of prison capacity, and undertrials as a share of all prisoners, on 31 December of each year.',
             punches: { office: 'NCRB', unit: '%', period: '2014-2024' },
-            note: 'Counts on 31 December. Occupancy above 100% means more prisoners than places. The undertrial share is derived from the published counts of undertrials and prisoners.',
+            note: 'Occupancy above 100% means more prisoners than places. We calculated the undertrial share from the published prisoner counts.',
             sources: [psi2024, ...PSI_SUMMARIES],
             format: { unit: '%', decimals: 1 },
             y: { min: 0, max: 140, step: 20 },
@@ -511,7 +510,7 @@ const topic: Topic = {
             title: 'Undertrials as a share of prisoners by state, 2024',
             subtitle: 'Prisoners whose case is under investigation or trial, as a share of all prisoners on 31 December 2024, by state and UT.',
             punches: { office: 'NCRB', unit: '% of prisoners', period: '31 Dec 2024' },
-            note: 'Small UTs hold few prisoners: Lakshadweep held 5, all undertrials.',
+            note: 'All five prisoners in Lakshadweep were undertrials.',
             sources: [psi2024],
             format: { unit: '%', decimals: 1 },
             data: { file: PRISONS, where: { indicator: 'undertrial-share' }, x: 'geography' },
@@ -584,7 +583,7 @@ const topic: Topic = {
             subtitle: 'Cases pending in the district and subordinate courts of each state and UT. A larger circle or a longer bar means more cases.',
             tableCopy: { subtitle: 'Cases pending in the district and subordinate courts of each state and UT.' },
             punches: { office: 'MoLJ', unit: 'cases', period: '30 Jul 2026' },
-            note: `A count, not a rate: states with more people have more cases. From a Lok Sabha answer of 7 Aug 2026, which quotes NJDG. ${DOJ_CREDIT}`,
+            note: `These are case counts, not rates per person. The Lok Sabha answer of 7 August 2026 cites the National Judicial Data Grid. ${DOJ_CREDIT}`,
             sources: [ls3371, rs597],
             format: COUNT,
             data: { file: DISTRICT, where: { period: '2026-07-30', case_type: 'all', pending_for: 'all' }, x: 'geography' },
@@ -611,8 +610,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'What does NCRB report on crimes against Scheduled Castes and Tribes, deaths in custody, trafficking and missing children?',
-      lede: 'For crimes against Scheduled Castes and Scheduled Tribes, NCRB counts cases where the accused belongs to neither group. It uses each group’s 2011 Census population, not a 2024 projection. In 2024, police recorded 55,698 crimes against Scheduled Castes, or 27.7 per lakh Scheduled Caste residents.',
+      title: 'Crimes against Scheduled Castes and Tribes, deaths in custody, trafficking and missing children',
+      lede: 'In 2024, police recorded 55,698 crimes against Scheduled Castes, or 27.7 per lakh Scheduled Caste residents. For both Scheduled Castes and Scheduled Tribes, NCRB counts cases where the accused belongs to neither group. It uses each group’s 2011 Census population, not a 2024 projection.',
       blocks: [
         {
           chart: {
@@ -623,7 +622,7 @@ const topic: Topic = {
             title: 'Recorded crimes against Scheduled Castes by state, 2024',
             subtitle: 'Crimes against Scheduled Caste people registered by the police, per lakh Scheduled Caste people (Census 2011), by state and UT.',
             punches: { office: 'NCRB', unit: 'per lakh SC people', period: '2024' },
-            note: 'NCRB counts cases where the accused belongs to neither a Scheduled Caste nor a Scheduled Tribe. Mizoram recorded just two cases. Reporting and registration vary by state.',
+            note: 'NCRB counts cases where the accused belongs to neither a Scheduled Caste nor a Scheduled Tribe. Mizoram’s rate of 164.2 per lakh is based on two cases. Reporting and registration vary by state.',
             sources: [cii2024v2],
             format: { decimals: 1 },
             data: { file: SC_ST, where: { period: '2024', group: 'scheduled-castes', indicator: 'crime-rate' }, x: 'geography' },
@@ -746,7 +745,7 @@ const topic: Topic = {
             slug: 'prison-deaths-by-cause',
             checked: CHECKED_PART6,
             title: 'Deaths in prisons by cause, India, 2024',
-            subtitle: 'Deaths of prison inmates during 2024, by cause, India. Illness and ageing are natural deaths, and the others are unnatural.',
+            subtitle: 'In 2024, prisons reported 1,727 natural deaths from illness or ageing, 169 unnatural deaths and 57 deaths with no known cause.',
             punches: { office: 'NCRB', unit: 'deaths', period: '2024' },
             note: 'These are deaths in prisons, not in police custody. NCRB counts the two separately.',
             sources: [psi2024],
@@ -792,9 +791,9 @@ const topic: Topic = {
             slug: 'cases-against-police-human-right-violation',
             checked: CHECKED_PART6,
             title: 'Cases against police personnel for "Human Right Violation", India, 2024',
-            subtitle: 'Cases that NCRB lists as "Cases Registered against State Police Personnel for Human Right Violation", by type of incident, India.',
+            subtitle: 'Human rights cases registered against state police personnel in India in 2024, by type of incident.',
             punches: { office: 'NCRB', unit: 'cases', period: '2024' },
-            note: '13 cases in all. NCRB gives this table for India only, not by state.',
+            note: 'NCRB counts cases, not deaths or convictions. It gives no state breakdown.',
             sources: [cii2024v3],
             format: COUNT,
             by: 'incidence',
@@ -865,7 +864,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'NCRB counts missing children separately from trafficking victims. In 2024, police traced 98,826 of {{147175 plain 0}} missing children (67.1%). The total includes 48,800 children still missing from earlier years.',
+          text: 'NCRB counts missing children separately from trafficking victims. In 2024, police traced 98,826 of {{147175 plain 0}} missing children (67.1%). The total includes 48,800 children who were already missing at the start of 2024.',
         },
         {
           chart: {
@@ -876,7 +875,7 @@ const topic: Topic = {
             title: 'Missing children traced by state, 2024',
             subtitle: 'Children below 18 traced during 2024, as a share of all missing children: those reported missing in 2024 and those still untraced from earlier years, by state and UT.',
             punches: { office: 'NCRB', unit: '% traced', period: '2024' },
-            note: 'Children traced in 2024 include children who went missing in earlier years.',
+            note: 'NCRB cautions against comparing states on crime figures alone.',
             sources: [cii2024v3],
             format: { unit: '%', decimals: 1 },
             data: { file: MISSING, where: { period: '2024', indicator: 'recovery-percentage', sex: 'total' }, x: 'geography' },

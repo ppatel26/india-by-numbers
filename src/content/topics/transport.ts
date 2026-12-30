@@ -246,12 +246,11 @@ const topic: Topic = {
   name: 'Transport',
   hindi: 'परिवहन',
   question: 'How many people die on the roads, and how do people travel?',
-  standfirst:
-    'In 2024, the police recorded {{177175 plain 0}} road deaths, or 12.6 for every lakh people. Of those killed, 46.2% were on two-wheelers.',
+  standfirst: 'India recorded 4% fewer road crashes in 2024 than in 2015, but 21% more deaths.',
   figures: [
-    { chart: 'road-deaths-india', series: 'deaths', label: 'Road deaths recorded by the police', period: '2024', format: { scale: 'none', decimals: 0 } },
+    { chart: 'road-deaths-india', series: 'accidents', label: 'Recorded crashes', period: '2024', format: { scale: 'none', decimals: 0 } },
+    { chart: 'road-deaths-india', series: 'deaths', label: 'Road deaths', period: '2024', format: { scale: 'none', decimals: 0 } },
     { chart: 'road-deaths-per-lakh-by-state', label: 'Road deaths per lakh people' },
-    { chart: 'two-wheeler-commute-by-state', label: 'Two-wheeler use among workers aged 15+ commuting at least 1 km' },
   ],
   nextRelease: 'not announced',
   parts: [
@@ -294,7 +293,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Counting deaths per 100 accidents asks a different question: how severe were the crashes that police recorded? One crash can kill several people.',
+          text: 'Deaths per 100 recorded crashes measure how severe those crashes were, not how many people died per lakh residents.',
         },
         {
           chart: {
@@ -333,7 +332,7 @@ const topic: Topic = {
     },
     {
       title: 'Have road deaths risen over time?',
-      lede: 'Both counts fell in 2020. By 2024, deaths had passed their 2015 level, but recorded accidents had not.',
+      lede: 'Police recorded fewer crashes and road deaths in 2020 than in 2019. Both counts then rose every year through 2024.',
       blocks: [
         {
           chart: {
@@ -382,7 +381,7 @@ const topic: Topic = {
             slug: 'road-deaths-per-lakh-india',
             checked: CHECKED,
             title: 'Road deaths per lakh people in India, 1970 to 2024',
-            subtitle: 'Police counts of people who died within 30 days of a crash.',
+            subtitle: 'Deaths recorded by police within 30 days of a crash per lakh residents, not per journey.',
             punches: { office: 'MoRTH', unit: 'per lakh people', period: '1970-2024' },
             note: 'Before 1995, MoRTH reports only 1970, 1980 and 1990. From 2021 it uses the Registrar General’s population projections. It does not specify earlier population sources by year.',
             status: ['Method break'],
@@ -417,7 +416,7 @@ const topic: Topic = {
             slug: 'road-deaths-by-road-user',
             checked: CHECKED,
             title: 'Road deaths by road user in India, 2023 and 2024',
-            subtitle: 'Share of people killed in road accidents, by the kind of road user they were, India.',
+            subtitle: 'Share of road deaths in India by how the person was travelling, 2023 and 2024.',
             punches: { office: 'MoRTH', unit: '% of road deaths', period: '2024' },
             note: 'Police count deaths within 30 days, by the victim’s mode of travel. MoRTH used West Bengal’s 2023 breakdown to divide its 2024 total among road users.',
             status: ['Method break'],
@@ -447,7 +446,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The police also recorded whether those who died wore protective gear. These counts alone cannot tell us how much a helmet or seat belt reduced the risk of death.',
+          text: 'Police reported how many drivers and passengers died without a helmet or seat belt, but not how many died wearing one.',
         },
         {
           chart: {
@@ -488,7 +487,7 @@ const topic: Topic = {
     },
     {
       title: 'How do people travel to work and to school?',
-      lede: 'In 2025-26, 57.6% of workers aged 15 and over travelled 1 km or more to work, and 66.4% of students aged 6 and over travelled 1 km or more to school or college.',
+      lede: 'In 2025–26, the National Household Travel Survey estimated that 57.6% of workers aged 15 and over travelled at least 1 km to work. Among students aged 6 and over, 66.4% travelled that far to school or college.',
       blocks: [
         {
           chart: {
@@ -533,7 +532,7 @@ const topic: Topic = {
             subtitle: 'Share using a two-wheeler as their main mode among workers aged 15 and over commuting at least 1 km.',
             punches: { office: 'MoSPI', unit: '% of workers', period: '2025-26' },
             status: ['Survey estimate'],
-            note: 'Some estimates have wide margins of error.',
+            note: 'The main mode is the one that covered the longest distance.',
             sources: [nhtsFactSheet, nhtsA5, nhtsB4],
             format: { unit: '%', decimals: 1 },
             data: { file: MODE, where: { purpose: 'work', sector: 'rural+urban', sex: 'person', mode: 'two-wheeler' }, x: 'geography' },
@@ -557,7 +556,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Nationally, more students walked than took a bus. In cities, the estimates point the other way, but the difference is small relative to the sampling errors.',
+          text: 'Of students travelling at least 1 km to class, an estimated 37% usually walked and 29.5% took a bus. Urban estimates were too close to distinguish.',
         },
         {
           chart: {
@@ -568,7 +567,7 @@ const topic: Topic = {
             subtitle: 'Main mode of travel of students aged 6 and over who travelled 1 km or more to an educational institution, India.',
             punches: { office: 'MoSPI', unit: '% of students', period: '2025-26' },
             status: ['Survey estimate'],
-            note: 'The main mode is the one that covered the longest distance. Water and air are left out: 0.0% or no value.',
+            note: 'The main mode covered the longest distance. The urban gap between bus use and walking is smaller than either estimate’s standard error. Water and air are left out: 0.0% or no value.',
             sources: [nhtsFactSheet, nhtsA3],
             format: { unit: '%', decimals: 1 },
             by: 'mode',
@@ -594,7 +593,7 @@ const topic: Topic = {
     },
     {
       title: 'How do households travel on overnight trips?',
-      lede: 'The National Household Travel Survey assigns each trip to the mode that covered the longest distance. A household can count under both bus and rail if they were the main modes on different trips, not just two legs of one trip.',
+      lede: 'The 2025–26 travel survey asked about domestic overnight trips completed in the previous 28 travel days. Of the households that made such a trip, 17.7% used inter-city rail as their main mode on at least one trip.',
       blocks: [
         {
           chart: {
@@ -646,7 +645,7 @@ const topic: Topic = {
     },
     {
       title: 'Why do households travel overnight, and what do they spend?',
-      lede: 'The Domestic Tourism Expenditure Survey uses a different definition of a trip. It asks about the past year or the past month, depending on the purpose, rather than the last 28 travel days.',
+      lede: 'In 2025–26, an estimated 36.1% of households reported an overnight trip. This survey counts round trips over 30 or 365 days, depending on purpose. The travel survey counts separate journeys over 28 travel days.',
       blocks: [
         {
           chart: {
@@ -684,7 +683,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Rural households made more overnight trips for health care per 100 households. For holidays the pattern reversed: 4.0 rural trips against 13.5 urban trips in the same 365-day window.',
+          text: 'Over the previous 365 days, the survey estimated 4.0 overnight holiday trips per 100 rural households and 13.5 per 100 urban households. For health care, the rural rate was higher.',
         },
         {
           chart: {
@@ -695,7 +694,7 @@ const topic: Topic = {
             subtitle: 'Overnight trips for every 100 households, by the leading purpose of the trip, India. Holiday, pilgrimage, health and shopping trips are over the last 365 days, and the others over the last 30 days.',
             punches: { office: 'MoSPI', unit: 'trips per 100 households', period: '2025-26' },
             status: ['Survey estimate'],
-            note: 'Denominator: all households, with or without a trip. Do not compare a 365-day count with a 30-day count.',
+            note: 'Rates include households that took no trips. The 365-day and 30-day counts are not comparable.',
             sources: [dtesReport, dtesT1, dtesT15],
             format: { decimals: 1 },
             by: 'purpose_period',
@@ -719,7 +718,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Health care was the costliest reason to travel. The average includes treatment as well as transport and accommodation.',
+          text: 'Overnight trips for health care cost the most on average. Of the ₹32,167 per trip, ₹23,361 went on medical care.',
         },
         {
           chart: {
@@ -730,7 +729,7 @@ const topic: Topic = {
             subtitle: 'Average spending on one overnight trip, in rupees, by the leading purpose of the trip, India.',
             punches: { office: 'MoSPI', unit: '₹ per trip', period: '2025-26' },
             status: ['Survey estimate'],
-            note: 'Denominator: overnight trips. Spending for the whole trip, not per person. Holiday, pilgrimage, health and shopping trips are over the last 365 days, and the others over the last 30 days.',
+            note: 'Amounts are for the whole trip, not per person. They include costs paid by others. Holiday, pilgrimage, health and shopping trips are over the last 365 days, and the others over the last 30 days.',
             sources: [dtesReport, dtesT15],
             format: { unit: '₹', decimals: 0 },
             by: 'purpose_period',
@@ -763,7 +762,7 @@ const topic: Topic = {
             subtitle: 'Average spending on one overnight trip, in rupees, by item and by the leading purpose of the trip, rural and urban India.',
             punches: { office: 'MoSPI', unit: '₹ per trip', period: '2025-26' },
             status: ['Survey estimate'],
-            note: 'Denominator: overnight trips. Each item is rounded, so the items can differ from the total by a few rupees.',
+            note: 'Package tours count as one item. Recreation includes religious, cultural and sporting activities. Rounded amounts may not add up to the total.',
             sources: [dtesReport, dtesT15],
             format: { unit: '₹', decimals: 0 },
             by: 'purpose_period',

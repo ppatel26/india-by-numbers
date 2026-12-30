@@ -68,9 +68,8 @@ function comparison(guide?: 'india' | [number, string]): NonNullable<Decision['p
       const f = { ...chart.format, scale: 'none' as const, decimals: 0 }
       if (patents) return `${selected.map(r => r.label).join(' + ')}: ${fmt(sum, f)}`
       const total = data.india!.y!
+      if (chart.slug === 'renewable-capacity-by-state') return `India: ${fmt(total, f)}`
       const share = fmt(100 * sum / total, { decimals: 1, unit: '%' })
-      // A rounded subtotal can disagree with the sum of the printed MW figures.
-      if (chart.slug === 'renewable-capacity-by-state') return `Top ${selected.length}: ${share} of India’s ${fmt(total, f)}`
       return `Top ${selected.length}: ${fmt(sum, f)} of ${fmt(total, f)} in India (${share})`
     }) : guide !== 'india' && national
     let top = key ? 34 : 8
@@ -193,7 +192,7 @@ export const placesReview: Record<string, Decision> = {
     lookup: 'Nagaland fell 0.58%. Bihar grew 25.42% and Kerala 4.91%.',
   },
   '020': {
-    title: 'Four states have projected urban shares within a percentage point of 50%',
+    title: 'About half the people in Gujarat, Maharashtra, Nagaland and Telangana are projected to live in urban areas',
     subtitle: 'Projected share of people living in urban areas on 1 March 2026.',
     note: 'The 2020 projections assume that the difference between urban and rural growth rates stayed the same as in 2001–11.',
     question: 'Which states are close to half urban?', decision: 'Mark all four projections near half rather than treating a fraction of a point as a clear urban majority.',
@@ -324,7 +323,7 @@ export const placesReview: Record<string, Decision> = {
   '164': {
     question: 'Where does MoPR report women’s shares of elected panchayat seats?',
     decision: 'Use a reference map, not a comparison led by Assam. Its election date conflicts with the table date and its counts enter the national totals.', lookup: 'Punjab: 44.37%.',
-    note: 'The India share uses totals for 23 places, including Assam, which voted in May despite the table date of 31 March 2025. Of the other 13, seven had dissolved panchayats, one voted later, three fall outside Part IX of the Constitution and two are unlisted.',
+    note: 'India’s figure covers 23 states and UTs. The table is dated 31 March 2025. It may not reflect Assam’s May election. Of the other 13, seven had dissolved panchayats, one voted later, three fall outside Part IX of the Constitution and two are unlisted.',
   },
   '165': {
     title: 'Women won 21% of assembly seats in Chhattisgarh and 3% in Nagaland in 2023',
@@ -332,7 +331,7 @@ export const placesReview: Record<string, Decision> = {
     focus: ['chhattisgarh', 'nagaland'], plot: comparison(), lookup: 'Tripura: 15% in 2023.',
   },
   '166': {
-    subtitle: 'Cognizable crimes registered under the IPC, BNS and special and local laws, per lakh people.',
+    subtitle: 'Cognizable crimes registered per lakh people under the Indian Penal Code, the Bharatiya Nyaya Sanhita and special and local laws.',
     question: 'Where are registered crime rates available?', decision: 'Keep the map and neutral title. Police registration practices differ and NCRB cautions against state rankings.', lookup: 'Punjab recorded 222.5 cases per lakh.',
   },
   '169': {
@@ -345,7 +344,7 @@ export const placesReview: Record<string, Decision> = {
     focus: ['delhi'], plot: comparison([100, 'Full 100%']), lookup: 'Punjab: 115.5% occupancy.',
   },
   '173': {
-    title: 'Undertrials made up a majority of prisoners in 34 states and UTs', subtitle: 'Share of prisoners under investigation or on trial, 31 December 2024.',
+    title: 'Undertrials were the majority of prisoners in 34 of 36 states and UTs', subtitle: 'Share of prisoners under investigation or on trial, 31 December 2024.',
     question: 'Where did undertrials make up half or less?', decision: 'Mark half explicitly to distinguish Sikkim from a majority.',
     focus: ['sikkim', 'andaman-nicobar'], plot: comparison([50, '50%']), lookup: 'Madhya Pradesh: 51.3%.',
   },

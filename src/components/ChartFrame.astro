@@ -40,6 +40,8 @@ const href = `/charts/${chart.slug}/`
 // The month-by-month map shows on the chart's own page only, to keep topic pages light.
 const steps = page && chart.kind === 'states' ? timelineOf(chart) : []
 const hasSourceView = !!alternative || steps.length > 0
+const { mapCopy } = chart
+const sourceTitle = originalPeriod !== fullPeriod ? chart.title : tableCopy?.title ?? title
 const survey = surveyGuide(chart)
 // Standalone images need the warning. Here the survey panel already carries it.
 function footnote(text?: string, warning = survey?.note) {
@@ -58,13 +60,15 @@ const Title = page ? 'span' : 'a'
   <Heading class="chart-title" id={`${id}-title`}>
     <Title href={page ? undefined : href}>
       {/* Endpoints and maps cannot show what happened in the intervening years. */}
-      {originalPeriod === fullPeriod ? title : (
-        <Fragment><span class="finding-copy">{title}</span><span class="source-copy">{chart.title}</span></Fragment>
-      )}
+      <span class:list={{ 'finding-copy': hasSourceView, 'plot-copy': tableCopy?.title, 'not-map': mapCopy?.title }}>{title}</span>
+      {hasSourceView && <span class:list={['source-copy', { 'not-map': mapCopy?.title }]}>{sourceTitle}</span>}
+      {mapCopy?.title && <span class="map-copy">{mapCopy.title}</span>}
+      {tableCopy?.title && <span class="table-copy">{tableCopy.title}</span>}
     </Title>
   </Heading>
-  <p class:list={['subtitle', { 'plot-copy': tableCopy?.subtitle !== undefined, 'finding-copy': hasSourceView }]}>{footnote(subtitle)}</p>
-  {hasSourceView && <p class="subtitle source-copy">{chart.subtitle}</p>}
+  <p class:list={['subtitle', { 'plot-copy': tableCopy?.subtitle !== undefined, 'finding-copy': hasSourceView, 'not-map': mapCopy?.subtitle !== undefined }]}>{footnote(subtitle)}</p>
+  {hasSourceView && <p class:list={['subtitle source-copy', { 'not-map': mapCopy?.subtitle !== undefined }]}>{chart.subtitle}</p>}
+  {mapCopy?.subtitle && <p class="subtitle map-copy">{mapCopy.subtitle}</p>}
   {tableCopy?.subtitle && <p class="subtitle table-copy">{tableCopy.subtitle}</p>}
   {(periods.length > 1 || views.length > 1 || picker) && (
   <div class="controls">
@@ -126,7 +130,7 @@ const Title = page ? 'span' : 'a'
         ) : v === 'map' && steps.length > 0 ? (
           <div class="timeline" data-timeline>
             {steps.map((s, i) => (
-              <div data-step={i} data-title={i === steps.length - 1 && originalPeriod === fullPeriod ? title : s.chart.title} data-period-label={s.label} hidden={i !== steps.length - 1}>
+              <div data-step={i} data-title={i === steps.length - 1 ? sourceTitle : s.chart.title} data-period-label={s.label} hidden={i !== steps.length - 1}>
                 {i !== steps.length - 1 ? (
                   <template data-lazy>
                     <div class="w-wide" set:html={renderPlot(s.chart, 'map', 'wide').html} />
@@ -156,8 +160,9 @@ const Title = page ? 'span' : 'a'
       </div>
     )
   })}
-  {plotNote && <p class:list={['note', { 'plot-copy': tableCopy?.note !== undefined, 'finding-copy': hasSourceView }]}>Note: {plotNote}</p>}
-  {hasSourceView && sourceNote && <p class="note source-copy">Note: {sourceNote}</p>}
+  {plotNote && <p class:list={['note', { 'plot-copy': tableCopy?.note !== undefined, 'finding-copy': hasSourceView, 'not-map': mapCopy?.note !== undefined }]}>Note: {plotNote}</p>}
+  {hasSourceView && sourceNote && <p class:list={['note source-copy', { 'not-map': mapCopy?.note !== undefined }]}>Note: {sourceNote}</p>}
+  {mapCopy?.note && <p class="note map-copy">Note: {mapCopy.note}</p>}
   {tableNote && <p class="note table-copy">Note: {tableNote}</p>}
   <figcaption class="foot">
     <div class="hallmark">
@@ -228,6 +233,8 @@ const Title = page ? 'span' : 'a'
   figure:not(:has(> .original:not([hidden]))) .original-detail,
   figure:not(:has(> .table:not([hidden]))) .history-detail,
   figure:not(:has(> .map:not([hidden]))) [data-hallmark-period],
+  figure:has(> .map:not([hidden])) .not-map,
+  figure:not(:has(> .map:not([hidden]))) .map-copy,
   .statuses:not(:has(dd span:not([hidden]))),
   figure:has(> .table:not([hidden])) .plot-copy,
   figure:not(:has(> .table:not([hidden]))) .table-copy {

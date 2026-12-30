@@ -1,9 +1,11 @@
 ---
 name: editorial-direction
-description: Tests a finding against India by Numbers data and chooses a chart form. Use when deciding what a chart should say, writing a chart title, comparing chart types or keeping a reference view.
+description: Tests a finding against India by Numbers data and chooses a chart form. Use for topic introductions and hero copy, chart titles, chart comparisons and reference views.
 ---
 
 # Choose the reader’s question
+
+When writing or revising a topic, [edit the hero and the opening figures together](../chart-synthesis/reference/copy.md#write-the-topic-opening). For an introduction alone, stop after that check.
 
 After the blind pass, run the [newsworthiness and significance challenge](../chart-synthesis/reference/audits.md) before selecting a finding. For a topic review, use audits 4 and 5 to check related measures and sequence. Set the lookup and its answer before a reader sees the final image.
 

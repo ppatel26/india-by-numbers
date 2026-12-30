@@ -122,13 +122,13 @@ export function farmDebt(chart: Chart) {
     </g>`)
   }
   const tableCopy = {
-    subtitle: 'Income is for 2018–19 and debt for 2019.',
+    subtitle: 'Average monthly income per rural farm household in 2018–19 and the share in debt at the first interview, January–August 2019.',
     note: 'Income deducts only expenses households paid. State averages cannot tell us why a household borrowed.',
   }
   return {
     title, plot, tableCopy,
     subtitle: 'Each dot shows rural farm households in one state or territory. Income in 2018–19 deducts only paid expenses. Debt is from the first interview, January–August 2019.',
-    note: 'The lines mark India. Counting unpaid family labour and other imputed costs widens the income gap. State averages cannot tell us why a household borrowed.',
+    note: 'Deducting the estimated cost of unpaid family labour and other inputs such as home-grown seed widens the income gap between Kerala and Mizoram. State averages cannot tell us why a household borrowed.',
   }
 }
 

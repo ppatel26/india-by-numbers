@@ -81,7 +81,7 @@ const groupPairs: Decision['plot'] = (chart, width, social) => {
 export const money: Record<string, Decision> = {
   '267': {
     question: 'Did fewer withdrawals accompany the rise in UPI transactions?',
-    title: 'UPI transactions rose and ATM withdrawals fell year on year for 45 months in a row',
+    title: 'For 45 straight months, UPI payments rose and ATM withdrawals fell year on year',
     subtitle: 'Monthly transaction counts compared with the same month a year earlier.',
     note: 'UPI includes transfers between people. Withdrawals do not measure cash spending.',
     period: 'Jun 2021–Nov 2026', unit: 'year-on-year % change', alternative: 'Monthly counts',
@@ -119,7 +119,7 @@ export const money: Record<string, Decision> = {
   },
   '268': {
     question: 'When did the average debit card payment overtake credit?',
-    title: 'Debit card payments averaged more than credit card payments in 10 of 11 months in 2026',
+    title: 'Debit card payments averaged more than credit card payments in 10 of the first 11 months of 2026',
     subtitle: 'Debit and credit card payments, UPI transfers and ATM withdrawals in current rupees.',
     decision: 'Keep all four means on a common scale. Show the small debit lead separately, with the credit colour below zero for March. A line alone hides the brief reversal.',
     lookup: 'In March the average credit card payment was ₹55 higher. The average ATM withdrawal exceeded ₹5,600 in November.',
@@ -150,8 +150,8 @@ export const money: Record<string, Decision> = {
   },
   '269': {
     question: 'Does the more common card get more use?',
-    title: 'India had eight debit cards per credit card, but credit cards averaged 52 times as many payments',
-    subtitle: 'November 2026. Monthly payments per card include inactive cards in the denominator.',
+    title: 'Credit cards averaged 52 times as many payments per card as debit cards',
+    subtitle: 'The November 2026 average includes inactive cards.',
     note: 'Card payments exclude ATM withdrawals. A person can hold several cards.',
     decision: 'Keep the same credit and debit colours in both panels. Compare counts and rates directly instead of estimating payment shares from rounded rates.',
     lookup: 'The November average was about 5 payments per credit card and 0.1 per debit card.',
@@ -201,7 +201,7 @@ export const money: Record<string, Decision> = {
   },
   '272': {
     question: 'Has digital payment use caught up with account ownership?',
-    title: 'Nearly nine in ten adults had an account, but only about half used digital payments',
+    title: 'Nearly nine in ten adults had an account. About half made or received a digital payment.',
     subtitle: 'Accounts at banks or similar institutions. Digital payments include money sent or received in the past year.',
     note: 'The first digital payment estimate is for 2014. In 2024: 3,086 interviews, margin ±2.1 percentage points.',
     decision: 'Keep the account line neutral and mark every payment survey. An account-holder funnel would imply that the second rate uses a smaller denominator.',
@@ -211,7 +211,7 @@ export const money: Record<string, Decision> = {
   '273': {
     question: 'Were more people sending money digitally or receiving it?',
     title: 'More adults received digital payments than made them in 2024',
-    subtitle: 'Share of adults in the past year. The same person can appear on all three lines.',
+    subtitle: 'In the past year, people could both make and receive payments. Payments made include those to merchants.',
     decision: 'Use rings for recipients so the change in order is visible without colour. Keep merchant payments in teal across both charts. Stacking would count people twice.',
     lookup: 'In 2021 the estimate for making payments was 24.3%, compared with 19.4% for receiving them.',
     plot: rounds,
@@ -226,21 +226,21 @@ export const money: Record<string, Decision> = {
   },
   '275': {
     question: 'Did saving at a financial institution follow the same path as saving anywhere?',
-    title: 'The share of adults who saved was close to its 2014 level, but more saved at financial institutions',
+    title: 'The share of adults saving at a financial institution rose from 14% in 2014 to 24% in 2024',
     subtitle: 'Share of adults who set money aside in the past year. Saving at a bank counts in both measures.',
     decision: 'Keep the institution estimate back to 2011 and use teal for all savers. The shared lines show the 2021 dip that a pair of endpoint bars would hide.',
     lookup: 'In 2021, 23.5% saved by any method and 12.8% saved at a financial institution.', plot: rounds,
   },
   '276': {
     question: 'How much did borrowing rise across different sources?',
-    title: 'The share of adults who borrowed rose from 45% to 63% in three years',
+    title: 'The share of adults who borrowed rose from 45% in 2021 to 63% in 2024',
     subtitle: 'Borrowing in the past year from any source, compared with borrowing from a financial institution or using a credit card.',
     decision: 'Use red for all borrowers and grey for the narrower measure. Plot both rates instead of inferring a share for informal credit.',
     lookup: 'In 2017, 42.4% borrowed from any source and 8.1% borrowed from an institution or used a card.', plot: rounds,
   },
   '277': {
     question: 'How does the difference between saving and borrowing vary with income?',
-    title: 'Borrowing was more common than saving in every group surveyed',
+    title: 'Borrowing was more common than saving in every group shown',
     subtitle: 'Share of each group in the past year. A person could both save and borrow.',
     decision: 'Keep the paired income rows together. The distance between the teal saving dot and the red borrowing ring compares the two rates without adding them.',
     lookup: 'Among those with secondary schooling or more, 55.3% saved and 63.7% borrowed, the smallest gap.',
@@ -257,7 +257,7 @@ export const money: Record<string, Decision> = {
   },
   '279': {
     question: 'Why did net financial saving fall when households added more to financial assets?',
-    title: 'Households added more to financial assets, yet net saving fell to 6.3% of GDP',
+    title: 'Net household financial saving fell from 7.1% to 6.3% of GDP',
     subtitle: 'Annual additions as a share of GDP. Net financial saving equals new financial assets less new liabilities.',
     decision: 'Put net saving in ink on the same scale as assets and liabilities. Unlike a stack, all three lines have a common baseline and show the reversal.',
     lookup: 'In 2024–25 households added 12.0% of GDP to assets and 4.9% to liabilities, leaving 7.1% in net saving.',
@@ -318,7 +318,7 @@ export const money: Record<string, Decision> = {
   },
   '282': {
     question: 'Did the gender gap in payments close as account ownership converged?',
-    title: 'The gender gap was under one point for accounts but 14 points for digital payments to merchants in 2024',
+    title: 'In 2024, 25% of men and 11% of women paid a merchant digitally',
     subtitle: 'Payments cover the past year. Gaps show men’s rates minus women’s, in percentage points.',
     note: 'Gaps use unrounded estimates. The 2024 survey interviewed 3,086 people. Subgroup margins of error are unavailable.',
     decision: 'Show both rates and the signed gap on one scale. Filled dots mark the latest survey. Six lines would obscure the small account differences and the opposing changes in payment gaps.',

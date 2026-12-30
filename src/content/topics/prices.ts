@@ -175,17 +175,17 @@ const topic: Topic = {
   name: 'Prices',
   hindi: 'कीमतें',
   question: 'How fast are consumer prices rising across India?',
-  standfirst: 'Provisional figures put inflation at 6.17% in the year to November 2026. For the second month running, it exceeded the 6% upper limit set for the Reserve Bank of India (RBI).',
+  standfirst: 'Provisional figures put annual inflation at 6.17% in November 2026, above the Reserve Bank of India’s 6% upper limit for a second month.',
   figures: [
     { chart: 'cpi-inflation', series: 'base-2024', label: 'Consumer price inflation' },
-    { chart: 'cpi-inflation-by-division-2026', series: 'cfpi', label: 'Consumer Food Price Index (CFPI)' },
+    { chart: 'cpi-inflation-by-division-2026', series: 'cfpi', label: 'Food price inflation (CFPI)' },
     { chart: 'repo-rate', series: 'repo', label: 'RBI policy repo rate', period: 'From 4 Dec 2026' },
   ],
   nextRelease: 'CPI for December 2026, expected 12 Jan 2027',
   parts: [
     {
       title: 'When did inflation rise above the RBI’s target band?',
-      lede: 'Inflation rose above the band of 2% to 6% in October 2026. By November it was the highest since October 2024. A year earlier, in November 2025, it was just 0.71% on the old basket.',
+      lede: 'Inflation rose above the RBI’s 2% to 6% range in October 2026. The provisional November rate was the highest since October 2024. The 0.71% rate in November 2025 used a different basket of goods and services.',
       blocks: [
         {
           chart: {
@@ -193,7 +193,7 @@ const topic: Topic = {
             slug: 'cpi-inflation',
             title: 'Consumer price inflation in India, January 1994 to November 2026',
             seoTitle: 'India CPI inflation rate, 1994 to Nov 2026',
-            subtitle: 'Prices for industrial workers (CPI-IW) to 2011, then rural and urban India (CPI Combined).',
+            subtitle: 'Year-on-year price changes for industrial workers (CPI-IW) through 2011, then for rural and urban India together (CPI Combined).',
             punches: { office: 'MoSPI · Labour Bureau', unit: '% y/y', period: 'NOV 2026' },
             status: ['Provisional', 'Method break'],
             provisionalPeriod: '2026-11',
@@ -295,13 +295,13 @@ const topic: Topic = {
       title: 'Where did prices rise fastest?',
       lede: 'Among states and union territories, inflation in November 2026 ranged from 2.80% in Mizoram to 9.13% in Puducherry. Karnataka had the highest rate among states, at 7.84%.',
       blocks: [
-        { text: 'All eight north-eastern states were below the national rate of 6.17%. Seven states and UTs exceeded it by more than 0.5 percentage points.' },
+        { text: 'Inflation was below the provisional national rate of 6.17% in all eight north-eastern states.' },
         {
           chart: {
             kind: 'states',
             slug: 'cpi-inflation-by-state',
             title: 'Inflation by state and UT, November 2026',
-            subtitle: "Consumer prices, rural and urban combined, against India's rate.",
+            subtitle: 'Year-on-year change in consumer prices, rural and urban combined. Chandigarh has only an urban index.',
             punches: { office: 'MoSPI', unit: '% y/y', period: 'NOV 2026' },
             status: ['Provisional'],
             sources: [CPI_RELEASE, CPI_API],
@@ -334,7 +334,7 @@ const topic: Topic = {
     },
     {
       title: 'Which spending categories carry the most weight?',
-      lede: 'Food and beverages carry over ten times the weight of restaurants and accommodation in the consumer price basket. A faster rise in restaurant prices can have a smaller effect on overall inflation.',
+      lede: 'Food and beverages carry 36.75% of the weight in India’s Consumer Price Index (CPI). Restaurants and accommodation carry 3.35%, so even faster price rises there can matter less.',
       blocks: [
         {
           chart: {
@@ -375,14 +375,14 @@ const topic: Topic = {
             nextRelease: CPI_NEXT,
           },
         },
-        { text: 'Household spending determines each group’s weight in the Consumer Price Index (CPI). Food and beverages account for 36.75%, housing, water and fuels for 17.66%, and recreation, sport and culture for 1.52%.' },
+        { text: 'Each group’s weight reflects its share of household spending in the base period. The weights stay fixed until the next base revision.' },
         {
           chart: {
             kind: 'treemap',
             slug: 'cpi-weights-by-division',
             checked: '2026-12-29',
             title: 'What the consumer price basket is made of, India, base 2024=100',
-            subtitle: 'Weight of each COICOP 2018 spending division in the Consumer Price Index, rural and urban combined, % of the basket.',
+            subtitle: 'Each spending group’s share of India’s combined rural and urban Consumer Price Index basket, base 2024=100.',
             punches: { office: 'MoSPI', unit: '% of basket', period: '2024 base' },
             sources: [CPI_RELEASE],
             format: { unit: '%', decimals: 2 },
@@ -479,7 +479,7 @@ const topic: Topic = {
             kind: 'line',
             slug: 'cpi-inflation-by-group-2012',
             title: 'Inflation by group in India, 2012 to 2025 (base 2012)',
-            subtitle: 'Consumer prices in four groups, all India.',
+            subtitle: 'Year-on-year price changes in four groups in India. Housing covers urban areas only. April and May 2020 are missing.',
             punches: { office: 'MoSPI', unit: '% y/y', period: 'DEC 2025' },
             status: ['Method break'],
             note: 'The grey line is all items. In the 2013 band, base 2010=100 rates fill gaps in the 2012=100 series.',
@@ -537,7 +537,7 @@ const topic: Topic = {
     },
     {
       title: 'Is inflation higher in villages or in towns?',
-      lede: 'Rural inflation exceeded urban inflation every month from February to November 2026. In November it reached 6.74%, its highest since August 2023, against 5.46% in urban areas. The two indices use different spending weights.',
+      lede: 'Provisional estimates put inflation in November 2026 at 6.74% in villages and 5.46% in towns. The rural rate was the highest since August 2023. The two indices give different weights to household purchases.',
       blocks: [
         {
           chart: {
@@ -549,7 +549,7 @@ const topic: Topic = {
             status: ['Provisional', 'Method break'],
             provisionalPeriod: '2026-11',
             note: 'In the 2013 band, base 2010=100 rates fill gaps in the 2012=100 series.',
-            tableCopy: { note: 'In 2013, base 2010=100 rates fill gaps in the 2012=100 series.' },
+            tableCopy: { note: 'The 2010 base applies throughout 2013 for rural India and from June to December 2013 for urban India. Other months through 2025 use the 2012 base. April and May 2020 are missing. Both indices switched to the 2024 base in January 2026.' },
             sources: [CPI_RELEASE, CPI_2012_API, CPI_API, CPI_2010_PAPER, ...CPI_2010_RURAL_RELEASES, ...CPI_2010_LATE_RELEASES],
             format: { unit: '%' },
             series: [
@@ -590,14 +590,14 @@ const topic: Topic = {
     },
     {
       title: 'When did the RBI start raising its lending rate again?',
-      lede: 'The RBI raised its repo rate to 5.50% in October 2026, the first increase since February 2023. On 4 December 2026 it raised this lending rate for banks by 0.50 percentage points to 6.00%, the largest increase since September 2022.',
+      lede: 'The RBI raised its repo rate, the rate at which it lends to banks, to 5.50% on 7 October 2026. On 4 December it raised the rate again, by 0.50 percentage points to 6.00%. That was the largest increase since September 2022.',
       blocks: [
         {
           chart: {
             kind: 'line',
             slug: 'repo-rate',
             title: 'RBI repo rate, April 2001 to December 2026',
-            subtitle: 'RBI lending rate under the Liquidity Adjustment Facility.',
+            subtitle: 'The rate at which the RBI lends to banks under its Liquidity Adjustment Facility.',
             punches: { office: 'RBI', unit: '% a year', period: '4 DEC 2026' },
             status: ['Method break'],
             note: 'The repo rate became the RBI’s sole policy rate on 3 May 2011.',

@@ -42,9 +42,14 @@ export function figureValue(f: Figure): FigureValue {
           return { pt: pointAt(s, f.x), s }
         })()
   if (!pt || pt.y === null) throw new Error(`${f.chart}: no value for the figure "${f.label}"`)
+  let value = f.format ? formatNumber(pt.y, f.format, pt.raw) : show(chart, pt, s)
+  if (f.changeFrom) {
+    const start = s && pointAt(s, f.changeFrom)
+    if (start?.y == null || start.t >= pt.t) throw new Error(`${f.chart}: invalid baseline ${f.changeFrom}`)
+    value = formatNumber(pt.y - start.y, f.format ?? s?.format ?? chart.format)
+  }
   return {
-    // The figure takes its series' own format (enrolment in crore beside ratios), then the chart's.
-    value: f.format ? formatNumber(pt.y, f.format, pt.raw) : show(chart, pt, s),
+    value,
     label: f.label,
     // A time chart's x is the period; for states and categories, the row's own period column is.
     period: f.period ?? (chart.kind === 'line' || chart.kind === 'columns' || chart.kind === 'area' ? pt.label : rowPeriod(pt.row.period) ?? chart.punches.period),

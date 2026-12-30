@@ -198,16 +198,15 @@ const topic: Topic = {
     'In the 542 constituencies that held a poll in 2024, 66.10% of {{978000000 crore 2 1}} electors voted. The BJP won 240 Lok Sabha seats and Congress 99.',
   hindi: 'चुनाव',
   question: 'Who votes in India, and who wins seats?',
-  standfirst:
-    'In the 2024 Lok Sabha election, turnout was 66.10% including postal ballots and 65.7% without them. The Election Commission of India (ECI) counts 542 constituencies for turnout. Surat’s candidate won unopposed.',
+  standfirst: 'Two in three electors voted in the 2024 Lok Sabha election, including those who voted by post.',
   figures: [
-    { chart: 'lok-sabha-electors', series: 'total', x: '2024', label: 'Electors in the 542 constituencies polled', period: '2024 general election' },
-    { chart: 'lok-sabha-turnout-by-state', label: 'Electors who voted', period: '2024 general election' },
+    { chart: 'lok-sabha-electors', series: 'total', x: '2024', label: 'Electors in 542 constituencies. Surat had no contest.', period: '2024 general election' },
+    { chart: 'lok-sabha-turnout-by-state', label: 'Turnout including postal ballots', period: '2024 general election' },
     {
       chart: 'women-candidates-and-mps',
       series: 'elected',
       x: '2024',
-      label: 'Seats won by women, 13.63%',
+      label: 'Seats women won',
       period: '2024 general election',
       format: { decimals: 0, suffix: ' of 543' },
     },
@@ -223,7 +222,7 @@ const topic: Topic = {
             kind: 'line',
             slug: 'lok-sabha-turnout-by-sex',
             title: 'Lok Sabha turnout, women and men, 1952 to 2024',
-            subtitle: 'Women, men and all electors who voted at each general election.',
+            subtitle: 'Percentage of registered electors who voted at each general election, by sex and overall.',
             punches: { office: 'MoSPI', unit: '% of electors', period: '1952-2024' },
             status: ['Method break'],
             note: 'MoSPI gives no split by sex for 1952, 1957 or 1971. The first two totals count valid votes only. The 2024 total excludes postal ballots, unlike 2019.',
@@ -262,7 +261,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Even as turnout fell, the electoral roll grew from {{911900000 crore 2 1}} people in 2019 to {{978000000 crore 2 1}} in 2024.' },
+        { text: 'MoSPI counted {{911900000 crore 2 1}} registered electors in 2019 and {{978000000 crore 2 1}} in 2024. The 2024 count excludes Surat.' },
         {
           chart: {
             kind: 'line',
@@ -314,7 +313,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: 'people', period: '1957-2024' },
             note: 'MoSPI gives no split by sex for 1951–52. Its earlier counts differ from ECI’s election atlas, including 52 women elected in 1999 against ECI’s 49.',
             tableCopy: {
-              subtitle: 'Women who stood and women elected at each Lok Sabha election.',
+              subtitle: 'Women candidates and winners at each Lok Sabha election. The 2024 figures cover the 542 seats contested, excluding Surat.',
             },
             sources: [WMI_5_2],
             format: { decimals: 0 },
@@ -358,7 +357,7 @@ const topic: Topic = {
     },
     {
       title: 'How did the 2024 Lok Sabha election differ across states?',
-      lede: 'Across states and union territories, turnout ranged from 56.28% in Bihar to 84.98% in Lakshadweep. MoSPI’s state table puts India at 66.10%.',
+      lede: 'Including postal ballots, turnout ranged from 56.28% in Bihar to 84.98% in Lakshadweep. Across India it was 66.10%.',
       blocks: [
         {
           chart: {
@@ -471,7 +470,7 @@ const topic: Topic = {
     },
     {
       title: 'Which parties won seats in the Lok Sabha and state assemblies?',
-      lede: 'Party vote shares exclude NOTA. In 2024, the Bharatiya Janata Party (BJP) won 36.93% of valid votes and 240 Lok Sabha seats. The Indian National Congress came second with 99 seats.',
+      lede: 'In 2024, the Bharatiya Janata Party (BJP) won 240 Lok Sabha seats and the Indian National Congress came second with 99. The BJP won 36.93% of valid votes, which exclude NOTA.',
       blocks: [
         {
           chart: {
@@ -598,7 +597,7 @@ const topic: Topic = {
     },
     {
       title: 'What share of panchayat and assembly seats did women win?',
-      lede: 'The Ministry of Panchayati Raj (MoPR) reports women’s shares for 23 states and union territories. Its table is dated 31 March 2025, but it lists Assam’s panchayat elections in May.',
+      lede: 'Women held 48.44% of elected panchayat seats across the 23 states and UTs in the ministry’s 2025 report.',
       blocks: [
         {
           chart: {
@@ -608,7 +607,7 @@ const topic: Topic = {
             title: 'Women in elected panchayat seats by state, 2025 report',
             subtitle: 'Women’s share of elected representatives in village, block and district panchayats.',
             punches: { office: 'MoPR', unit: '% of seats', period: '2025 report' },
-            note: 'The table is dated 31 March 2025 but includes Assam, where elections took place in May. The India share uses totals for the 23 reporting states and UTs, including Assam.',
+            note: 'The India share covers 23 states and UTs, including Assam. The table is dated 31 March 2025, but it is unclear whether Assam’s figures reflect its May election.',
             tableCopy: {
               footnotes: {
                 ...Object.fromEntries(Object.values(NO_PANCHAYAT).filter(reason => reason.startsWith('Panchayats dissolved')).map(reason => [reason, 'Panchayats dissolved, elections pending'])),

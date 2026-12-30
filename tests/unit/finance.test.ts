@@ -101,7 +101,8 @@ describe('UPI growth', () => {
 describe('current account', () => {
   it.each(['wide', 'narrow'] as const)('shows the crossing and a zero-based published balance on %s', (width) => {
     const view = currentAccount(account)
-    expect(view.subtitle).toContain('2025–26')
+    expect(view.title).toContain('2025–26')
+    expect(view.subtitle).toContain('Preliminary')
     const html = view.plot(width).html
     expect(html.match(/data-tip="/g)).toHaveLength(6)
     expect(html).toContain('>+24.1 after private transfers<')

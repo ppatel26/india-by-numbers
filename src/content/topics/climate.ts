@@ -109,24 +109,24 @@ const topic: Topic = {
   hindi: 'जलवायु',
   question: 'How unusual was India’s 2026 monsoon?',
   standfirst:
-    'Only 12 monsoons since 1901 were drier. July was the one month in 2026 when India got more monsoon rain than usual.',
+    'Only 12 monsoons since 1901 brought India less rain than the 2026 monsoon, according to provisional figures.',
   figures: [
     {
       chart: 'monsoon-rainfall',
       series: 'rain-mm',
       x: '2026',
       format: { decimals: 1, suffix: ' mm' },
-      label: 'Monsoon rain, 87% of IMD’s normal',
+      label: 'Monsoon rain, 87% of the 1971–2020 average',
       period: 'Jun to Sep 2026',
     },
-    { chart: 'annual-temperature-anomaly', series: 'anomaly', x: '2025', label: '2025 temperature above the 1991 to 2020 average' },
+    { chart: 'annual-temperature-anomaly', series: 'anomaly', x: '2025', label: 'Temperature above the 1991–2020 average' },
     { chart: 'non-fossil-capacity-share', series: 'non-fossil', x: '2026-11-30', label: 'Non-fossil share of installed power capacity', period: '30 Nov 2026' },
   ],
   nextRelease: 'MNRE and CEA capacity for December 2026, estimated mid-January 2027',
   parts: [
     {
       title: 'How large was the rainfall shortfall?',
-      lede: 'India received 759.4 mm from June to September 2026. The India Meteorological Department (IMD) sets the 1971 to 2020 normal for those months at 868.6 mm.',
+      lede: 'India received 109.2 mm less monsoon rain than usual in 2026. The India Meteorological Department (IMD) puts the June–September average for 1971–2020 at 868.6 mm.',
       blocks: [
         {
           chart: {
@@ -167,7 +167,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Central India received 85.7 mm less than normal in June and 105.5 mm more in July. The South Peninsula and the East and Northeast region fell short in all four months.' },
+        { text: 'The South Peninsula and the East and Northeast region fell short in all four months.' },
         {
           chart: {
             kind: 'columns',
@@ -219,7 +219,7 @@ const topic: Topic = {
     },
     {
       title: 'Which parts of India were short of rain?',
-      lede: 'IMD divides the four regions into 36 subdivisions. Those it classed as deficient covered 42% of India’s area.',
+      lede: 'In the 2026 monsoon, the subdivisions where IMD classified rainfall as deficient covered 42% of India’s area.',
       blocks: [
         {
           chart: {
@@ -232,7 +232,7 @@ const topic: Topic = {
             note: "Subdivisions do not follow state lines. IMD rounds these values, so India's -12.6% shows here as -13%.",
             tableCopy: {
               subtitle: 'Rainfall above or below normal for each of IMD’s 36 meteorological subdivisions, by rainfall category.',
-              note: 'Subdivisions do not follow state boundaries. IMD rounds departures to whole percentages: −12.6% for India rounds to −13%.',
+              note: 'Deficient means 20–59% below normal. Subdivisions do not follow state boundaries. IMD rounds departures to whole percentages: −12.6% for India rounds to −13%.',
             },
             sources: [IMD_SDWR_2026_09_30, IMD_SEASON_2026],
             format: { decimals: 0, unit: '%' },
@@ -267,7 +267,7 @@ const topic: Topic = {
     },
     {
       title: 'How warm was 2025 by historical standards?',
-      lede: 'IMD uses a more recent baseline for temperature than for rain. Against the 1991 to 2020 average, 2024 was India’s warmest year on record and 2025 ranked eighth.',
+      lede: '2025 was India’s eighth warmest year since 1901. The warmest was 2024. IMD compares temperatures with the 1991–2020 average, a more recent period than it uses for rain.',
       blocks: [
         {
           chart: {
@@ -305,7 +305,7 @@ const topic: Topic = {
             kind: 'columns',
             slug: 'temperature-2025-by-season',
             title: 'Temperature in India by season, 2025',
-            subtitle: 'Air temperature over land in °C above or below each season’s 1991–2020 average.',
+            subtitle: 'Air temperature over land in °C above or below the 1991–2020 average for each season and the year.',
             punches: { office: 'IMD', unit: '°C vs 1991-2020', period: '2025' },
             sources: [IMD_CLIMATE_2025],
             format: { decimals: 2, unit: '°C', signed: true },
@@ -332,14 +332,15 @@ const topic: Topic = {
     },
     {
       title: 'How has India’s mix of power plants changed?',
-      lede: 'India now has more solar capacity than wind and large hydro combined. Installed capacity measures how much power plants can supply at once. Electricity generation also depends on how often they run.',
+      lede: 'On 30 November 2026, India had 181 GW of solar capacity against 112 GW of wind and large hydro combined. Installed capacity measures how much power plants can supply at once. Electricity generation also depends on how often they run.',
       blocks: [
         {
           chart: {
             kind: 'area',
             slug: 'power-capacity-by-source',
             title: 'Installed power capacity in India by source, 1947 to 2026',
-            subtitle: 'Utility capacity by source. Before 2014: thermal, nuclear, and hydro with renewables.',
+            subtitle: 'Before 2014, the figures group hydro with other renewables and list thermal and nuclear power separately.',
+            tableCopy: { title: 'Installed power capacity in India by source, 1947–2026' },
             punches: { office: 'CEA', unit: 'MW', period: '30 NOV 2026' },
             status: ['Method break'],
             note: 'Dates are uneven before 1997. CEA changed sources in 1998 and 2006, revised renewables in 2014 and included off-grid capacity by March 2022. Long outages led to exclusions in April 2025 and August 2026.',
@@ -390,7 +391,10 @@ const topic: Topic = {
             punches: { office: 'CEA', unit: '%', period: '30 NOV 2026' },
             status: ['Method break'],
             note: 'Non-fossil is nuclear, hydro and other renewables. The other renewables line starts in March 2008.',
-            tableCopy: { note: 'Non-fossil includes nuclear, large hydro and the other renewables shown from 2008. CEA changed sources in 1998 and 2006, revised renewables in 2014 and included off-grid capacity by March 2022. Long outages led to exclusions in April 2025 and August 2026.' },
+            tableCopy: {
+              title: 'Non-fossil sources accounted for 48% of India’s installed capacity in March 2025 and 53% in March 2026',
+              note: 'Non-fossil includes nuclear, large hydro and the other renewables shown from 2008. CEA changed sources in 1998 and 2006, revised renewables in 2014 and included off-grid capacity by March 2022. Long outages led to exclusions in April 2025 and August 2026.',
+            },
             sources: [CEA_GROWTH, CEA_EXECUTIVE, CEA_CAPACITY],
             format: { decimals: 1, unit: '%' },
             y: { min: 0, max: 60, step: 10 },
@@ -427,7 +431,7 @@ const topic: Topic = {
     },
     {
       title: 'Where is renewable capacity concentrated?',
-      lede: 'The state figures include large hydro plants but exclude nuclear power. They use megawatts: 1,000 MW equals 1 GW.',
+      lede: 'Five states held about two-thirds of India’s renewable power capacity on 30 November 2026: Gujarat, Rajasthan, Maharashtra, Tamil Nadu and Karnataka. The total includes large hydro and excludes nuclear power.',
       blocks: [
         {
           chart: {
@@ -436,7 +440,7 @@ const topic: Topic = {
             title: 'Renewable power capacity by state and UT, 30 Nov 2026',
             subtitle: 'Solar, wind, bio-power, small hydro and large hydro, 36 states and UTs.',
             punches: { office: 'MNRE', unit: 'MW', period: '30 NOV 2026' },
-            note: 'MNRE places each plant in the state where it stands, so its figures differ from CEA state tables.',
+            note: 'MNRE counts plants where they stand, unlike CEA’s state tables. India’s total includes 49.31 MW not assigned to a state or UT.',
             sources: [MNRE_STATES_2026_11],
             format: { scale: 'none', decimals: 0, suffix: ' MW' },
             bins: [500, 2000, 5000, 10000, 30000],
@@ -462,8 +466,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: "How do India's CO2 emissions compare?",
-      lede: 'These emissions cover more than electricity generation. In 2024, India emitted less than half the world average of 4.69 tonnes of carbon dioxide per person.',
+      title: 'How do India’s CO₂ emissions per person compare?',
+      lede: 'In 2024, India emitted 2.17 tonnes of carbon dioxide per person, compared with 4.69 tonnes worldwide. These figures cover more than electricity generation.',
       blocks: [
         {
           chart: annualComparison({

@@ -38,13 +38,13 @@ export const decisions: Record<string, Decision> = {
   '162': {
     question: 'Did similar national vote shares yield similar seat counts?',
     title: 'The DMK won 22 seats with fewer votes than the BSP, which won none',
-    subtitle: '2024 Lok Sabha election. Parties with at least 1% of valid votes or five seats appear separately.',
+    subtitle: 'The 2024 Lok Sabha results list parties separately if they won at least 1% of valid votes or at least five seats.',
     note: 'Vote shares use 638,990,692 valid votes in 542 constituencies, excluding NOTA. The 543 seats include Surat, won unopposed. “Derived” shares use ECI counts. ECI published the rest.',
     decision: 'Keep seats and votes side by side. A national seat bonus would obscure constituency results and the two sources for vote shares.', lookup: 'Telugu Desam won 16 seats with 2% of valid votes.',
   },
   '224': {
     question: 'What share of each state’s residents fall into its three largest Census language groups?',
-    title: 'Top three Census language groups: 33% of residents in Nagaland, nearly 100% in Uttar Pradesh',
+    title: 'Combined share of each state’s three largest Census language groups: 33% in Nagaland, nearly 100% in Uttar Pradesh',
     subtitle: 'Share of residents by reported mother tongue (%), 2011. Combined shares use counts before rounding.',
     note: 'The ranking excludes “Others”. Hindi includes Bhojpuri. The Census counted Telangana with Andhra Pradesh and Ladakh with Jammu and Kashmir. We combined Dadra and Nagar Haveli with Daman and Diu.',
     decision: 'Print the combined share beside each name, including Nagaland (32.99%) and Uttar Pradesh (99.75%). Keep all three groups and shares. Stacking by rank would give different languages the same colour.', lookup: 'Goa: Konkani 66.11%, Marathi 10.89%, Hindi 10.29%.',
@@ -61,7 +61,7 @@ export const decisions: Record<string, Decision> = {
   },
   '188': {
     question: 'When did military spending peak as a share of GDP?',
-    title: 'India’s military spending fell from 4.2% of GDP in 1987 to 2.3% in 2025',
+    title: 'The military’s share of India’s GDP fell from 4.2% in 1987 to 2.3% in 2025',
     subtitle: 'Annual spending including military pensions, 1960 to 2025.',
     decision: 'Label both peaks on the full series rather than joining two selected years.', lookup: 'The earlier peak came in 1963.',
     callouts: [{ series: 'india', x: '1963' }, { series: 'india', x: '1987' }],
@@ -70,7 +70,7 @@ export const decisions: Record<string, Decision> = {
     question: 'Did export volumes ever reach the lowest annual import volume?',
     title: 'Even India’s lowest annual arms imports exceeded its peak exports',
     subtitle: 'Major arms deliveries in millions of SIPRI trend-indicator values, 1960 to 2025.',
-    note: 'Values measure volume, not price. Gaps mean no recorded exports.',
+    note: 'Values measure volume, not price.',
     decision: 'Put the two extremes on the same scale and keep the annual columns available.', lookup: 'Imports reached their low in 1962.',
     alternative: 'Annual totals',
     plot(chart, width) {

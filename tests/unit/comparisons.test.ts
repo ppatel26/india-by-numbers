@@ -84,7 +84,7 @@ it('marks the halfway point and counts only estimates above 50%', () => {
   const { chart } = placed('private-coaching-by-state')
   if (chart.kind !== 'states') throw new Error(chart.slug)
   const result = coaching(chart)
-  expect(result.title).toContain('survey estimates')
+  expect(result.title).toContain('an estimated majority')
   expect(result.note).toContain('exclude private coaching')
   for (const width of widths) {
     const html = result.plot(width).html

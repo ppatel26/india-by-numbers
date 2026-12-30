@@ -134,17 +134,18 @@ const topic: Topic = {
   slug: 'household-finance', name: 'Household finance', hindi: 'घरेलू वित्त',
   inspiration: { label: 'India Dispatch Research', href: 'https://data.indiadispatch.com/' },
   question: 'How do people in India pay, save and borrow?',
-  standfirst: 'In 2024, nearly nine in ten people aged 15 and over in India had an account at a financial institution. About half made or received a digital payment. More people borrowed money than set any aside.',
+  standfirst: 'More people in India borrowed money than saved it. The 2024 survey asked people aged 15 and over about the previous 12 months.',
+  shareCaption: 'Share of people aged 15 and over in India, past 12 months',
   figures: [
+    { chart: 'borrowing-money-in-india', series: 'borrow_any_t_d', label: 'Borrowed money' },
+    { chart: 'saving-money-in-india', series: 'save_any_t_d', label: 'Saved money' },
     { chart: 'accounts-and-digital-payments', series: 'g20_any', label: 'Made or received a digital payment' },
-    { chart: 'saving-money-in-india', series: 'save_any_t_d', label: 'Saved money in the past year' },
-    { chart: 'borrowing-money-in-india', series: 'borrow_any_t_d', label: 'Borrowed money in the past year' },
   ],
   nextRelease: 'RBI publishes payment figures monthly. BIS plans to release debt figures on 15 March 2027.',
   parts: [
     {
       title: 'Who uses an account to pay or get paid?',
-      lede: 'A salary paid into an account counts as a digital payment, even if the worker takes it all out in cash. The World Bank asks about the previous 12 months.',
+      lede: 'The World Bank counts a salary paid into an account as a digital payment, even if the worker withdraws it all in cash.',
       blocks: [
         { chart: {
           ...survey, kind: 'line', joined: true, slug: 'accounts-and-digital-payments', title: 'Account ownership and digital payments in India',
@@ -188,7 +189,7 @@ const topic: Topic = {
     },
     {
       title: 'How does account ownership vary by state?',
-      lede: 'India’s 2022–23 survey starts at age 18 and includes mobile money accounts. Its figures cannot be compared directly with the World Bank estimates above.',
+      lede: 'India’s 2022–23 survey includes mobile money accounts and starts at age 18. Its estimates are not directly comparable with the World Bank’s.',
       blocks: [
         { chart: {
           kind: 'dots', slug: 'rural-urban-accounts-by-state', title: 'Rural and urban account ownership by state, 2022-23',
@@ -239,7 +240,7 @@ const topic: Topic = {
     },
     {
       title: 'How does UPI compare with other ways to pay?',
-      lede: 'The Reserve Bank of India (RBI) counts transactions, including business payments. One person can make many transfers on the Unified Payments Interface (UPI). Real Time Gross Settlement (RTGS) handles large transfers.',
+      lede: 'The Reserve Bank of India (RBI) counts payments, including business transfers. One person can make many payments. RTGS handles large transfers.',
       blocks: [
         {
           chart: {
@@ -274,7 +275,7 @@ const topic: Topic = {
               { label: 'Value of payments', tableLabel: 'Value', series: PAYMENT_YEARS.map(year => `value-${year}`), own: true },
             ],
             know: [
-              'UPI and IMPS are instant transfers between bank accounts. NEFT settles transfers in batches through the day. RTGS settles each transfer at once, one by one, and carries large sums.',
+              'The Unified Payments Interface (UPI) and IMPS transfer money instantly between bank accounts. NEFT settles transfers in batches through the day. Real Time Gross Settlement (RTGS) settles large transfers one at a time.',
               'Card payments cover cards issued by scheduled commercial banks (without regional rural banks) and payments banks.',
               'The financial year runs April to March. RBI marks every Payment System Indicators release as provisional.',
               'RBI counts only domestic financial transactions.',
@@ -346,7 +347,7 @@ const topic: Topic = {
     },
     {
       title: 'How do credit and debit card payments differ?',
-      lede: 'People can hold several cards and leave some unused. The average per card includes those unused cards. The average per payment counts only transactions.',
+      lede: 'Payments per card include unused cards. Average payment size counts only completed payments.',
       blocks: [
         {
           chart: {
@@ -408,7 +409,7 @@ const topic: Topic = {
     },
     {
       title: 'Who saves and who borrows?',
-      lede: 'The same person can do both in a year. In the World Bank survey, putting cash aside at home counts as saving. A loan from a relative counts as borrowing.',
+      lede: 'Saving includes cash set aside at home. Borrowing includes loans from relatives. The same person can do both.',
       blocks: [
         { chart: {
           ...survey, kind: 'line', joined: true, slug: 'saving-money-in-india', title: 'Saving money in India, by method',
@@ -433,7 +434,7 @@ const topic: Topic = {
     },
     {
       title: 'Where do households invest their savings?',
-      lede: 'RBI measures how much money households put into financial assets each year. These totals exclude land and housing. They do not tell us how many people invested.',
+      lede: 'These figures count money invested in financial assets, not investors. They exclude land and housing.',
       blocks: [
         { chart: {
           ...annual, kind: 'line', slug: 'household-financial-saving', title: 'Household financial saving in India',
@@ -461,7 +462,7 @@ const topic: Topic = {
     },
     {
       title: 'How much do households owe?',
-      lede: 'A loan can stay on the books for years. The Bank for International Settlements (BIS) compares the amount still owed at the end of each quarter with India’s output over the previous four quarters.',
+      lede: 'The Bank for International Settlements (BIS) compares debt at the end of each quarter with GDP over the four quarters ending then.',
       blocks: [
         { chart: {
           kind: 'line', slug: 'household-and-company-debt', title: 'Household and non-financial company debt in India',
@@ -477,7 +478,7 @@ const topic: Topic = {
           processing: ['Use BIS total credit statistics for India, all lenders, at market value, adjusted for breaks. Start in the last quarter of 2011, when financial accounts replaced personal loans as the basis for household debt.'],
           related: ['household-debt-by-state', 'household-financial-saving'],
         } },
-        { text: 'For a state breakdown, India’s debt survey takes us back to 30 June 2018. It counted households with unpaid loans on that date. A family that borrowed and repaid a loan before then would not count as being in debt.' },
+        { text: 'The state survey counted households that still owed money on 30 June 2018. It excluded loans already repaid.' },
         {
           chart: {
             kind: 'dots',
@@ -608,7 +609,7 @@ const topic: Topic = {
             subtitle: 'Share of outstanding cash debt in each band of annual interest on 30 June 2018, by type of lender, rural and urban.',
             punches: { office: 'MoSPI', unit: '% of debt', period: '30 Jun 2018' },
             status: ['Survey estimate'],
-            note: 'Each lender type has separate rural and urban totals. NSO does not say which band includes a rate of exactly 20% or 25%. A share of 0.0% means a negligible amount.',
+            note: 'Each lender type has separate rural and urban totals. NSO does not specify where rates of exactly 20% or 25% fall. A share of 0.0% can mean a negligible amount.',
             sources: [aidis2019, aidisPress],
             format: { unit: '%', decimals: 1 },
             by: 'interest_rate_band',
@@ -637,7 +638,7 @@ const topic: Topic = {
     },
     {
       title: 'Who could raise money in an emergency?',
-      lede: 'In 2024, three in ten people told the World Bank they could raise the money within a month with some or no difficulty. They could draw on savings, ask for help or take a loan.',
+      lede: 'In 2024, three in ten adults said they could raise emergency money within 30 days with some or no difficulty.',
       blocks: [{ chart: {
         ...groups, slug: 'emergency-money', title: 'Access to emergency money in India by group',
         subtitle: 'People aged 15 and over who could raise the money in 30 days with some or no difficulty.',

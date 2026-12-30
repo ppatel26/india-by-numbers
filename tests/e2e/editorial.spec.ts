@@ -53,6 +53,7 @@ test('the period and unit follow the capacity view and its download @mobile', as
   for (const [view, label] of [['chart', 'GW'], ['original', 'MW'], ['table', 'MW'], ['chart', 'GW']] as const) {
     await chart.locator(`[data-view="${view}"]`).click()
     const period = view === 'chart' ? 'Mar 2022 to Nov 2026' : '31 Dec 1947 to 30 Nov 2026'
+    await expect(chart.getByRole('heading')).toContainText(view === 'chart' ? 'December 2024' : '1947', { useInnerText: true })
     await expect(details).toHaveText([period, label, 'Method break'], { useInnerText: true })
   }
   const svg = await (await page.request.get('/charts/power-capacity-by-source.svg')).text()
@@ -148,14 +149,25 @@ test('farm table explains each missing estimate once, even after sorting @mobile
   await expect(panel.locator('td[aria-label="No data"]')).toHaveText(Array(16).fill('–'))
   await expect(panel.getByText(/Grouped with other UTs/)).toHaveCount(1)
   await expect(panel.getByRole('rowheader', { name: 'Chandigarh' })).toHaveAccessibleDescription(/Grouped with other UTs/)
-  await expect(page.locator('figure .subtitle:visible')).toHaveText('Income is for 2018–19 and debt for 2019.')
+  await expect(page.locator('figure .subtitle:visible')).toContainText(/2018–19.*first interview, January–August 2019/)
   await panel.getByRole('button', { name: /Income a month/i }).click()
   await expect(panel.locator('tbody tr').nth(1)).toContainText('Meghalaya')
   await expect(panel.getByRole('rowheader', { name: 'Delhi' })).toHaveAccessibleDescription(/No estimate in NSS round 77/)
   await expect(panel.getByRole('rowheader', { name: 'Ladakh' })).toHaveAccessibleDescription(/Counted with Jammu and Kashmir/)
   await page.getByRole('tab', { name: 'Chart' }).click()
   await expect(page.locator('figure .subtitle:visible')).toContainText('Each dot')
-  await expect(page.locator('figure .note:visible')).toContainText('The lines mark India')
+  await expect(page.locator('figure .note:visible')).toContainText('unpaid family labour')
+})
+
+test('a deaths-only map drops the comparison with registered births @mobile', async ({ page }) => {
+  await page.goto('/charts/registration-of-births-and-deaths-by-state/')
+  const chart = page.locator('figure.chart')
+  await chart.getByRole('tab', { name: 'Map' }).click()
+  await expect(chart.getByRole('heading')).toHaveAccessibleName(/Death registrations by state and UT/)
+  await expect(chart.locator('.subtitle:visible')).toHaveText('Registered deaths as a share of estimated deaths.')
+  await expect(chart.locator('.note:visible')).not.toContainText('birth')
+  await chart.getByRole('tab', { name: 'Chart' }).click()
+  await expect(chart.getByRole('heading')).toHaveAccessibleName(/Nagaland.*births/)
 })
 
 test('the sample warning appears once per view and stays in the download', async ({ page, request }) => {

@@ -107,13 +107,16 @@ export function renderLine(chart: Of<'line'>, width: Width): Markup {
   // Survey panels reserve dashes for calendar years. Use rings for the
   // men's series instead, including the key and annotated observations.
   const hollow = panels.length > 1 && !patterns.size && all.some((s) => s.dash) ? 's2' : undefined
+  // Explain the same break once across all eight census panels.
+  const censusBreak = chart.slug === 'religion-change' && chart.breaks?.[0]
+  const breaks = censusBreak ? [{ ...censusBreak, label: '' }] : chart.breaks
   const body = panels.map((panel, i) => {
     const ox = (i % perRow) * (panelW + 24)
     const oy = Math.floor(i / perRow) * (panelH + 24)
     const own = chart.panels?.[i]?.own
     const refs = chart.panels?.[i]?.refs?.map(r => ({ y: r.value, label: r.label, below: true })) ?? chart.refs
     const scaleOn = own ? [...panel.series.flatMap(s => s.points.flatMap(p => p.y ?? [])), ...(refs ?? []).map(r => r.y)] : [...values, ...extra]
-    return svg`<g transform="translate(${ox},${oy})">${linePanel({ ...chart, refs }, panel, panelW, panelH, scaleOn, domain, narrow, panels.length > 1, patterns, hollow, own)}</g>`
+    return svg`<g transform="translate(${ox},${oy})">${linePanel({ ...chart, refs, breaks }, panel, panelW, panelH, scaleOn, domain, narrow, panels.length > 1, patterns, hollow, own)}</g>`
   })
   // Small multiples without end labels need a key above the panels.
   // One entry per name and colour. A colour worn by several names is each panel's own series,
@@ -140,7 +143,6 @@ export function renderLine(chart: Of<'line'>, width: Width): Markup {
       used += width
     }
   }
-  const keyH = keyRows.length * 26
   const key = keyRows.map((row, i) => {
     const y = 12 + i * 26
     if (!patterns.size) return legend(row, row.filter((s) => s.color === hollow).map((s) => s.key), y)
@@ -151,6 +153,12 @@ export function renderLine(chart: Of<'line'>, width: Width): Markup {
       return svg`${sample(s, at, y - 4, patterns.get(s.color))}<text x="${at + 28}" y="${y}" font-size="14" fill="var(--ink)">${s.label}</text>`
     })}</g>`
   })
+  if (censusBreak) key.push(svg`<path d="M5 0v18" stroke="var(--ink)" stroke-dasharray="2 3"/>${note(16, 13, censusBreak.label)}`)
+  if (chart.slug === 'arms-imports-exports') {
+    const exports = all.find(s => s.key === 'exports')!
+    key.push(svg`<path d="M0 9h12m12 0h12" stroke="${colorVar(exports.color)}" stroke-width="2"/>${note(44, 13, 'No recorded exports')}`)
+  }
+  const keyH = key.length * 26
   return frame(
     width,
     keyH + rows * panelH + (rows - 1) * 24,
@@ -323,19 +331,21 @@ ${note(r.align === 'start' ? start + 4 : right - 4, y(r.y) + (r.below ? 18 : -5)
   const taken: [number, number][] = []
   const noData = segs.flatMap((sg, i) => {
     const s = panel.series[i]!
+    if (chart.slug === 'arms-imports-exports' && s.key === 'exports') return []
     return holes(sg).flatMap(([a, b]) => {
       const x0 = x(a.t)
       const x1 = x(b.t)
       const missing = s.points.some((p) => p.y === null && p.t > a.t && p.t < b.t)
       // The label claims its own width too: two holes side by side must not print on each other.
-      const half = noteWidth('No data') / 2 + 4
+      const label = 'No data'
+      const half = noteWidth(label) / 2 + 4
       const a0 = Math.min(x0, (x0 + x1) / 2 - half)
       const a1 = Math.max(x1, (x0 + x1) / 2 + half)
       const explained = chart.spans?.some((span) => (tOf.get(span.from) ?? -Infinity) > a.t && (tOf.get(span.to) ?? Infinity) < b.t)
       if (!missing || explained || x1 - x0 < half * 2 || taken.some(([p, q]) => a0 < q && a1 > p)) return []
       taken.push([a0, a1])
       const ly = Math.max(m.top + 12, (y(a.y!) + y(b.y!)) / 2 - 8)
-      return [note((x0 + x1) / 2, ly, 'No data', 'middle', colorVar(s.color))]
+      return [note((x0 + x1) / 2, ly, label, 'middle', colorVar(s.color))]
     })
   })
 

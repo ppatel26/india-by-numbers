@@ -174,10 +174,10 @@ const usage: Part = {
     y: { min: 0, max: 70, step: 10 },
     know: [claude.know[0], 'Claude classifies chats by purpose. Anthropic estimates country from IP addresses. Shares measure the mix of activity, not how many people used Claude.'],
     processing: ['Use the Indian monthly sample from June 2024, after early location gaps, through March 2026. Anthropic changed sampling and classification inputs in April 2026.'],
-  } }, { text: 'In October 2026 Anthropic began sampling chat and Cowork together. We can compare countries within this new sample.' }, { chart: {
+  } }, { text: 'In October 2026, Anthropic began sampling Claude chat and Cowork together. The earlier sample covered chat alone.' }, { chart: {
     ...claude, kind: 'bars', slug: 'claude-use-by-purpose', geography: comparison,
     title: 'Claude conversations by purpose in India and the US',
-    subtitle: 'Share of sampled Claude conversations on individual plans in each country.',
+    subtitle: 'Share of sampled Claude chat and Cowork conversations on individual plans in each country, excluding Claude Code and API calls.',
     by: 'purpose', rowHead: 'Purpose', series: countryPair('claude-purpose'),
     processing: ['Use the three overall purpose shares for each country. Check that each set adds to 100%.'],
   } }, { chart: {
@@ -209,7 +209,7 @@ const usage: Part = {
 
 const opening: Part = {
       title: 'Where did India gain ground on GitHub?',
-      lede: 'GitHub projects carry tags that describe what developers build. Of the 17 tags in Paras Chopra’s index, eight have counts for India and the US in every quarter since 2020. We compared those eight with the other 90 tags with equally long records.',
+      lede: 'GitHub tags describe projects. Eight of the 17 tags in Paras Chopra’s index have quarterly counts for India and the US since 2020. We compare them with 90 other tags with equally long records.',
       blocks: [
         { chart: {
           kind: 'line', slug: 'github-long-term-benchmark', checked: '2026-12-28', sources: [github], geography: comparison,
@@ -222,7 +222,7 @@ const opening: Part = {
           know: [...activity.know, 'The eight are machine learning, deep learning, computer vision, natural language processing, TensorFlow, PyTorch, Docker and automation. Neither group separates AI from other projects.'],
           processing: ['Keep tags with both counts in all 26 quarters. Divide the Indian count by the US count and multiply by 100 for each tag. Take the median within each group each quarter.'],
         } },
-        { text: 'What changes if we include newer tags such as AI agents? Starting in April 2025 expands the comparison from 8 to 17 selected tags and from 90 to 311 others. In that larger group of other tags, India still trails the US.' },
+        { text: 'Starting in April 2025 lets us include newer tags such as AI agents. Both countries then have counts for all 17 selected tags and 311 others.' },
         { chart: {
           kind: 'line', slug: 'github-tag-benchmark', checked, sources: [github], geography: comparison,
           title: 'GitHub contributors in India relative to the US by group of tags',
@@ -234,7 +234,7 @@ const opening: Part = {
           know: [...activity.know, 'The selected tags include Docker and automation. Other tags can also involve AI. A developer can contribute under several tags.'],
           processing: ['Keep tags with published counts in both countries in all five quarters. For each tag divide the Indian count by the US count and multiply by 100. Take the median within each group each quarter, weighting each tag equally.'],
         } },
-        { text: 'A project can carry several tags. A developer who fixes a typo counts as much as one who writes a model. Here is where the balance shifted.' },
+        { text: 'A developer who fixes a typo counts as much as one who writes a model.' },
         { chart: {
           ...activity, kind: 'bars', slug: 'github-project-tags', geography: comparison,
           title: 'GitHub contributors in India and the US across 17 project tags',
@@ -248,7 +248,7 @@ const opening: Part = {
           }))),
           processing: [...activity.processing, 'Compare both countries in every quarter with published counts for all 17 tags. Count the tags with more contributors in India. Do not add developers across tags.'],
         } },
-        { text: 'Machine learning includes a wide range of projects. Large language models (LLMs) account for a more specific tag. The two groups overlap.' },
+        { text: 'The machine learning tag covers a broad range of projects. The large language model (LLM) tag is more specific.' },
         { chart: {
           ...activity, kind: 'line', slug: 'github-ai-contributors', coverage: 'Apr 2023–Jun 2026',
           punches: { ...activity.punches, period: 'Apr 2023–Jun 2026' },
@@ -261,7 +261,7 @@ const opening: Part = {
           ],
           series: ['machine-learning', 'llm'].flatMap(tag => countries.map(c => contributors(tag, c, ['2023-Q2', '2023-Q3', '2023-Q4', '2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4', ...recent]))),
         } },
-        { text: 'Counting contributors tells us who took part. Counting updates to all GitHub projects gives a different picture.' },
+        { text: 'One developer can send many updates to GitHub. A single update, called a push, can include many changes.' },
         { chart: {
           kind: 'line', slug: 'github-india-us-activity', checked, sources: platform, geography: comparison,
           title: 'India’s GitHub accounts, projects and activity relative to the US',
@@ -300,7 +300,7 @@ const developers: Part[] = [
       ],
     },
     {
-      title: 'Does the pattern hold across programming languages?',
+      title: 'Where did India have more GitHub contributors than the US?',
       lede: 'A project can contain Python code without its owner tagging it “python”. GitHub detects the languages in a project separately. That gives us a wider view of who contributes.',
       blocks: [
         { chart: {
@@ -313,7 +313,7 @@ const developers: Part[] = [
           know: ['A developer can change documentation or another file without writing code in that language. GitHub infers location from IP addresses.'],
           processing: ['Use GitHub’s language classification. Count a developer once per language in each quarter.'],
         } },
-        { text: 'Natural language processing (NLP) deals with text and speech. Computer vision deals with images. Both can use deep learning.' },
+        { text: 'Project owners choose topic tags. Natural language processing (NLP) covers text and speech, computer vision covers images, and both can use deep learning.' },
         { chart: histories('github-language-and-vision', ['nlp', 'computer-vision', 'deep-learning'], 3200, 800) },
       ],
     },
@@ -323,17 +323,18 @@ const topic: Topic = {
   slug: 'ai-in-india', name: 'AI in India', hindi: 'भारत में एआई',
   inspiration: { label: 'Paras Chopra’s Singularity Index India', href: 'https://paraschopra.github.io/singularity-index-india/' },
   question: 'How is India’s role in AI changing?',
-  standfirst: 'In early 2026, more developers in India than in the US contributed to machine learning projects on GitHub. On large language model projects, the US lead widened. How far does India’s growth extend beyond code?',
+  standfirst: 'Nearly four times as many developers in India contributed to machine learning projects on GitHub in April–June 2026 as a year earlier.',
+  shareCaption: 'Contributors to machine learning projects on GitHub',
   figures: [
-    { chart: 'github-ai-contributors', series: 'machine-learning-india', x: '2025-Q2', label: 'Machine learning contributors in India', period: 'Apr–Jun 2025' },
-    { chart: 'github-ai-contributors', series: 'machine-learning-india', x: '2026-Q2', label: 'On the same GitHub tag a year later', period: 'Apr–Jun 2026' },
-    { chart: 'github-ai-contributors', series: 'machine-learning-US', x: '2026-Q2', label: 'US contributors on the same tag', period: 'Apr–Jun 2026' },
+    { chart: 'github-ai-contributors', series: 'machine-learning-india', x: '2025-Q2', label: 'India', period: 'Apr–Jun 2025' },
+    { chart: 'github-ai-contributors', series: 'machine-learning-india', x: '2026-Q2', label: 'India', period: 'Apr–Jun 2026' },
+    { chart: 'github-ai-contributors', series: 'machine-learning-US', x: '2026-Q2', label: 'United States', period: 'Apr–Jun 2026' },
   ],
   nextRelease: 'Next GitHub update: not announced',
   parts: [
     opening,
     {
-      title: 'How many people use generative AI?',
+      title: 'What share of working-age people use generative AI?',
       lede: 'Microsoft estimates use from activity on devices. It adjusts for internet access and the mix of devices in each country.',
       blocks: [{ chart: {
         kind: 'dots', slug: 'generative-ai-use', checked, sources: [microsoft],
@@ -343,7 +344,7 @@ const topic: Topic = {
         punches: { office: 'Microsoft', unit: '% of working-age population', period: 'Jan–Jun 2026' },
         status: ['Modelled estimate'], format: { unit: '%', decimals: 1 }, coverage: 'Jan–Jun 2026',
         by: 'country', rowHead: 'Economy', sortBy: 'q2', hollow: ['q1'],
-        tableCopy: { subtitle: 'Share of working-age people using generative AI. The median covers all 147 economies in the report.' },
+        tableCopy: { subtitle: 'The median gives each of the 147 economies in Microsoft’s report equal weight.' },
         series: [
           { key: 'q1', label: 'Jan–Mar 2026', color: 'slate', file: 'ai-in-india/use.csv', where: { period: '2026-Q1' } },
           { key: 'q2', label: 'Apr–Jun 2026', color: 'ink', file: 'ai-in-india/use.csv', where: { period: '2026-Q2' } },
@@ -351,11 +352,11 @@ const topic: Topic = {
         know: ['The comparison includes four South Asian neighbours, China, Indonesia and the US. The median covers all 147 economies in the report.', 'The estimates describe use during a quarter. They do not measure daily use, paid subscriptions or gains in productivity.'],
         processing: ['Use one release for both quarters. For each median, sort all 147 estimates and take the middle one. Each economy counts once.'],
       } },
-      { text: 'Did people turn to chatbots instead of Wikipedia? We can date the fall in Wikipedia traffic from India, but neither source follows people from one service to another.' },
+      { text: 'Wikipedia pageviews tell us when traffic from India fell. Neither dataset follows readers from one service to another.' },
       { chart: {
         kind: 'line', slug: 'wikipedia-pageviews-from-india', checked: '2026-12-28', sources: wikipedia,
         title: 'Wikipedia pageviews from India by language edition',
-        subtitle: 'Monthly pageviews from India. Wikimedia changed its bot filters in March 2025 and June 2026.',
+        subtitle: 'The ten months ran from May 2024 to February 2025. Wikimedia changed its bot filters in March 2025 and June 2026.',
         punches: { office: 'Wikimedia', unit: 'pageviews', period: 'Jan 2022–Nov 2026' },
         status: ['Method break'], format: count,
         series: lines('wikipedia', 'edition', { Hindi: 'Hindi', Tamil: 'Tamil', Marathi: 'Marathi', English: 'English' }).map(s => ({ ...s, note: 'note' })),
@@ -389,7 +390,6 @@ const topic: Topic = {
           note: 'The seven published answers do not cover every response.',
           processing: ['Match the two India rows by answer, not by column position. Keep the weighted percentage of each group without rescaling.'],
         } },
-        { text: 'What would help firms use AI more? The same survey asked about six changes, from better internet access to training for current staff.' },
         { chart: {
           ...enterprise, kind: 'dots', slug: 'ai-policy-priorities', sources: [survey(16)],
           title: 'Policies that firms say could increase AI use in India and the US',
@@ -415,7 +415,7 @@ const topic: Topic = {
       blocks: [{ chart: {
         kind: 'bars', slug: 'jobs-exposed-to-ai', checked, sources: [jobs], status: ['Modelled estimate'],
         title: 'Jobs in India by exposure to AI and need for human input',
-        subtitle: 'Share of jobs by occupation. High exposure means that more of the skills needed overlap with what AI can do.',
+        subtitle: 'Share of all jobs in India by how closely the skills overlap with what AI can do and how much human judgement or contact the work requires.',
         punches: { office: 'World Bank', unit: '% of jobs', period: '2023' }, format: { unit: '%', decimals: 2 },
         by: 'group', rowHead: 'Occupation group', labels: { Complementary: 'High exposure, more human input', Substitutable: 'High exposure, less human input' },
         series: [{ key: 'share', label: 'Share of jobs', color: 'slate', file: 'ai-in-india/exposure.csv' }],
@@ -438,7 +438,7 @@ const topic: Topic = {
         know: ['Wipro reports IT services revenue here. Exchange rates and prices can change dollar revenue even when the volume of work stays the same.', 'FastNus uses company releases and press reports. It derived revenue for HCLTech in 2022–23 and Tech Mahindra in 2019–20 and 2022–23.'],
         processing: ['Sum the five companies separately for each measure. Check against the published totals, then calculate each percentage change from the previous financial year.'],
       } },
-      { text: 'The combined figures hide a change in which companies cut staff. Compare the two years when the total fell.' },
+      { text: 'Four of the five firms had fewer staff in 2023–24. In 2025–26, only TCS and Tech Mahindra did.' },
       { chart: {
         kind: 'line', slug: 'it-staff-by-company', checked, sources: [accounts],
         title: 'Annual change in worldwide staff at five Indian IT companies',
@@ -453,7 +453,7 @@ const topic: Topic = {
     ...developers,
     {
       title: 'How much of India’s research focuses on AI?',
-      lede: 'The number of publications has grown across many fields. To see whether AI kept pace, compare its share of all works with at least one author at an Indian institution.',
+      lede: 'From 2010 to 2025, India’s AI publications grew faster in number than its publications overall. We count a publication if at least one author lists an Indian institution in OpenAlex.',
       blocks: [{ chart: {
         kind: 'line', slug: 'ai-research-share', checked, sources: openAlex,
         title: 'AI as a share of research with an Indian affiliation',
@@ -464,7 +464,7 @@ const topic: Topic = {
         know: ['OpenAlex includes conference papers, preprints and other works as well as journal articles. A work can have affiliations in several countries.'],
         processing: ['For each publication year, divide the count with AI as the primary subfield by all works with an Indian affiliation. Multiply by 100 and round to two decimal places. Exclude the incomplete year 2026.'],
       } },
-      { text: 'Now reverse the question. Of all the AI research in the world with a known country, how much has an Indian affiliation?' },
+      { text: 'For India’s share of global AI research, the total is all AI publications worldwide for which OpenAlex records a country.' },
       { chart: {
         kind: 'line', slug: 'india-share-of-world-ai-research', checked, sources: [...openAlex, ...worldwide],
         title: 'India’s share of worldwide research in AI and across all fields',
@@ -491,7 +491,7 @@ const topic: Topic = {
       { chart: {
         ...papers, kind: 'line', slug: 'ai-research-title-searches', sources: titleSources,
         title: 'Five research terms in titles of works with an Indian affiliation',
-        subtitle: 'OpenAlex matches word variants in titles across all fields. One work can match several searches.',
+        subtitle: 'OpenAlex matches word variants in titles of works with an Indian affiliation across all fields. One work can match several searches.',
         punches: { ...papers.punches, period: '2021–2025' }, series: lines('titles', 'query', titles),
         processing: ['Search for each quoted phrase in titles of works with an Indian affiliation. Count matches by publication year. OpenAlex matches related word forms.'],
       } },
@@ -509,7 +509,7 @@ const topic: Topic = {
       blocks: [{ chart: {
         ...papers, kind: 'line', slug: 'ai-research-access-and-collaboration', sources: [openAlex[1]!, ...access],
         title: 'Open access and international collaboration in Indian AI research',
-        subtitle: 'Share of AI works with an Indian affiliation. A work can be free to read and include institutions abroad.',
+        subtitle: 'The two groups of works with an Indian affiliation can overlap. Access reflects what was free to read in December 2026.',
         punches: { ...papers.punches, unit: '% of India-affiliated AI works' }, format: { unit: '%', decimals: 2 },
         series: lines('access', 'group', { oa: 'Open access', intl: 'International' }, { oa: 's4', intl: 'slate' }),
         y: { min: 0, max: 50, step: 10 },
@@ -519,7 +519,7 @@ const topic: Topic = {
       { chart: {
         kind: 'line', slug: 'indian-language-model-repositories', checked, sources: hub, status: ['Snapshot'],
         title: 'AI4Bharat and Sarvam AI repositories on Hugging Face',
-        subtitle: 'Public repositories still listed in December 2026, grouped by the quarter they were created. Counts are cumulative.',
+        subtitle: 'Each quarter counts all repositories created by then that were public on Hugging Face in December 2026.',
         punches: { office: 'Hugging Face', unit: 'public repositories', period: 'Jan 2022–Sep 2026' },
         series: lines('hub', 'group', hubGroups, { 'models-ai4bharat': 'ink', 'datasets-ai4bharat': 'other', 'models-sarvamai': 's6' }), format: count, y: { min: 0, max: 160, step: 40 },
         know: ['Deleted and private repositories are absent. A project can become public after its creation date. Variants count separately.'],
@@ -551,7 +551,7 @@ const topic: Topic = {
         series: [{ key: 'approvals', label: 'Approved projects', color: 'other', file: 'ai-in-india/compute.csv' }],
         know: ['MSMEs are micro, small and medium enterprises. A recipient may have several projects.'],
         processing: ['Check all six categories against the 190 projects in the March reply. Keep project approvals separate from counts of end users.'],
-      } }, { text: 'A separate February reply listed the support for twelve teams building foundation models. The ministry gave a value for computing services and a separate amount for other costs. It did not say which budget lines paid for them.' }, { chart: {
+      } }, { text: 'In February 2026, the ministry listed support for twelve teams building foundation models. It did not say which parts of the five-year budget covered that support.' }, { chart: {
         kind: 'bars', slug: 'indiaai-model-support', checked, sources: [teams],
         title: 'IndiaAI support for twelve foundation model teams', subtitle: 'Value of computing support and other costs listed in February. The ministry did not report payments here.',
         punches: { office: 'PIB', unit: '₹ crore', period: '13 Feb 2026' }, format: { unit: '₹', multiply: 1e7, scale: 'crore', decimals: 2 },
@@ -563,7 +563,7 @@ const topic: Topic = {
     },
     {
       title: 'What does it take to run a data centre?',
-      lede: 'Servers run AI models alongside other services. A data centre needs power for the servers and for cooling. Neither the electricity figures nor the trade figures separate AI from other uses.',
+      lede: 'Capacity measures how much power data centres can draw. Annual electricity use counts what they consume, including cooling. Neither figure isolates AI.',
       blocks: [{ chart: {
         kind: 'bars', slug: 'data-centre-capacity', checked, sources: [capacity],
         title: 'Installed data centre capacity in India', subtitle: 'Installed power for all workloads. The ministry gave an approximate figure for August 2026.',
@@ -586,7 +586,7 @@ const topic: Topic = {
       lede: 'Customs records cover all uses of computing equipment. An imported chip can leave India inside a finished device. Customs then counts the device, so chip trade alone cannot tell us how many India uses.',
       blocks: [{ chart: {
         kind: 'bars', slug: 'computing-equipment-trade', checked, sources: [trade],
-        title: 'Indian computer equipment exports for every US$100 of imports', subtitle: 'Export value divided by import value for each product, in current US dollars.',
+        title: 'Indian computer equipment exports for every US$100 of imports', subtitle: 'Export value per US$100 of imports for each product, in current US dollars.',
         punches: { office: 'UN Comtrade', unit: 'US$ exported per US$100 imported', period: '2022–2025' }, format: { decimals: 2 },
         by: 'hs', rowHead: 'Product', labels: { '847150': 'Processing units', '847170': 'Storage units', '847950': 'Industrial robots', '848620': 'Chipmaking machinery', '851762': 'Network equipment', '854231': 'Processor and controller chips', '854232': 'Memory chips' },
         series: ['2022', '2023', '2024', '2025'].map((period, i) => ({ key: period, label: period, color: (['year1', 'year2', 'year3', 'year4'] as const)[i]!, file: 'ai-in-india/export-coverage.csv', where: { period } })),
@@ -601,7 +601,7 @@ const topic: Topic = {
         know: ['A value above 100 means processing units were worth more than network equipment in that flow. Both categories cover uses beyond AI.'],
         processing: ['India by Numbers divided HS 847150 by HS 851762 in current US dollars and multiplied by 100, separately for imports and exports.'],
       } },
-      { text: 'In 2025 India imported more than it exported in all seven equipment categories. Customs records cannot tell us how much went into AI.' }],
+      { text: 'In 2025 the value of India’s imports exceeded its exports in all seven categories.' }],
     },
     {
       title: 'GitHub reference: individual tools and project tags',

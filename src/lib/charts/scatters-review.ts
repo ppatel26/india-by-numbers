@@ -121,7 +121,7 @@ export const scatters: Record<string, Decision> = {
     question: 'How far apart were college enrolment ratios in places with similar literacy rates?',
     decision: 'Both 2025 literacy estimates are 84.6%, while the 2023–24 enrolment ratios are 48.5% and 24.6%. Keep both dates explicit until the full 2023–24 PLFS series and national guide can be replaced together.',
     lookup: 'Telangana had lower literacy than India but a higher college enrolment ratio.',
-    title: 'Similar literacy, but Uttarakhand’s college enrolment ratio was nearly twice West Bengal’s',
+    title: 'Same literacy estimate, but Uttarakhand’s college enrolment ratio was nearly twice West Bengal’s',
     subtitle: 'Each dot pairs a state or UT’s 2025 literacy estimate (ages 7 and over) with its 2023–24 college enrolment per 100 residents aged 18–23.',
     note: 'Students of any age count where they study. The two measures cover different years and populations and cannot establish cause.',
     plot: scatter,

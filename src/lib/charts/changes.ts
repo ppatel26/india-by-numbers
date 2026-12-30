@@ -101,7 +101,7 @@ export function commodityHistory(chart: Chart) {
     check(chart, third.change > 0 && third.change < -second.change && third.change > -second.change * .95,
       'the offsetting changes in electronics and petroleum exports')
   }
-  const title = imports ? chart.title : 'The rise in electronics exports nearly offset the fall in petroleum exports'
+  const title = imports ? chart.title : 'In 2025–26, rising electronics exports nearly offset the annual fall in petroleum exports'
   const names: Record<string, string> = {
     'Crude oil and petroleum products': 'Petroleum', 'Petroleum products': 'Petroleum',
     'Electronic goods': 'Electronics', 'Engineering goods': 'Engineering',

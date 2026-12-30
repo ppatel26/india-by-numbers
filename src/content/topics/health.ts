@@ -324,28 +324,31 @@ const topic: Topic = {
   hindi: 'स्वास्थ्य',
   question: 'How has health in India changed since the 1970s?',
   standfirst:
-    'India’s estimated infant mortality rate fell from 129 deaths per 1,000 live births in 1971 to 24 in 2024. Over much the same period, life expectancy rose by about 21 years.',
+    'India’s estimated infant mortality rate fell from 129 deaths per 1,000 live births in 1971 to 24 in 2024.',
   figures: [
     { chart: 'infant-mortality', series: 'total', x: '2024', label: 'Infant deaths per 1,000 live births' },
     { chart: 'maternal-mortality', series: 'india', x: '2022-24', label: 'Maternal deaths per 1,00,000 live births' },
     // The chart plots life expectancy at the middle year of each period: 2022 is 2020-24.
-    { chart: 'life-expectancy', series: 'total', x: '2022', label: 'Life expectancy at birth', period: '2020-24' },
+    { chart: 'life-expectancy', series: 'total', x: '2022', label: 'Life expectancy at birth', period: '2020–24', format: { decimals: 1, suffix: ' years' } },
   ],
   nextRelease: 'SRS Bulletin 2025, not announced',
   parts: [
     {
       title: 'Did infant mortality fall as fast in rural and urban India?',
-      lede: 'From 2009 to 2024, the rate of deaths before age one roughly halved in both areas. Rural India started at 55 deaths per 1,000 live births and urban India at 34.',
+      lede: 'From 2009 to 2024, infant deaths per 1,000 live births fell from 55 to 27 in rural India and from 34 to 17 in urban India.',
       blocks: [
         {
           chart: {
             kind: 'line',
             slug: 'infant-mortality',
             title: 'Infant mortality in India, 1971 to 2024',
-            subtitle: 'Deaths before age one, India, total, rural and urban.',
+            subtitle: 'Deaths before age one per 1,000 live births in India, overall and in rural and urban areas.',
             related: ['infant-mortality-by-state', 'birth-death-rates-by-state'],
             punches: { office: 'ORGI', unit: 'per 1,000', period: '2024' },
-            tableCopy: { unit: 'deaths per 1,000 live births' },
+            tableCopy: {
+              unit: 'deaths per 1,000 live births',
+              note: 'National rates exclude Mizoram before 1995, Jammu and Kashmir in 1991–97 and rural Nagaland in 1995–2003.',
+            },
             status: ['Survey estimate'],
             sources: [withTable(SRS_COMPENDIUM, 'Table 1'), withTable(SRS_BULLETIN_2024, 'Table 1')],
             format: { decimals: 0 },
@@ -377,7 +380,7 @@ const topic: Topic = {
       title: 'How common are deaths from pregnancy and childbirth?',
       lede: 'India’s estimated maternal mortality ratio fell from 398 deaths per {{100000 plain 0}} live births in 1997-98 to 87 in 2022-24.',
       blocks: [
-        { text: 'Maternal deaths are rare in the sample, so the survey combines years. The last two estimates share two years of data.' },
+        { text: 'Maternal deaths are rare in the sample, so the survey combines years.' },
         {
           chart: {
             kind: 'line',
@@ -387,11 +390,11 @@ const topic: Topic = {
             subtitle: 'Maternal deaths per 100,000 live births. The 2022–24 estimate was 87 (95% confidence interval: 78–95).',
             punches: { office: 'ORGI', unit: 'per 1,00,000', period: '2022-24' },
             status: ['Survey estimate'],
-            note: 'The first estimate covers two years, the rest three. We found no ORGI bulletin for 2012–14 or 2013–15. The last two periods overlap, so 88 to 87 need not mean a real fall.',
+            note: 'The first estimate covers two years, the rest three. We found no ORGI bulletin for 2012–14 or 2013–15. Both estimates include 2022 and 2023. The change from 88 to 87 may reflect sampling error.',
             sources: [withTable(SRS_COMPENDIUM, 'Table 13'), SRS_MMR_2022_24],
             format: { decimals: 0 },
             y: { min: 0, max: 400, step: 100 },
-            refs: [{ y: 70, label: 'Global SDG: below 70 by 2030', below: true, since: '2015-17' }],
+            refs: [{ y: 70, label: 'Global target: below 70 by 2030', below: true, since: '2015-17' }],
             callouts: [{ series: 'india', x: '1997-98', label: '398 in 1997–98' }],
             series: [
               { key: 'india', label: 'India', color: 'ink', file: 'health/mmr-india-1997-2024.csv', where: { geography: 'india' } },
@@ -455,7 +458,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'The estimated gap in 2020-24 ranged from 0.9 years in Bihar to 7.1 years in Himachal Pradesh.' },
+        { text: 'In 2020–24, women’s estimated life expectancy exceeded men’s by 0.9 years in Bihar and 7.1 years in Himachal Pradesh.' },
         {
           chart: {
             kind: 'dots',
@@ -495,7 +498,7 @@ const topic: Topic = {
     },
     {
       title: 'What do people die of?',
-      lede: 'To identify a cause of death, SRS staff interview the family. Two doctors review each account independently. A third resolves disagreements.',
+      lede: 'Doctors could not identify a clear cause for about one in ten deaths in the 2022–24 SRS sample. Two doctors review each interview independently. A third resolves disagreements.',
       blocks: [
         {
           chart: {
@@ -506,7 +509,7 @@ const topic: Topic = {
             subtitle: 'Share of coded deaths in each major cause group in India.',
             punches: { office: 'ORGI · SRS', unit: '% of deaths', period: '2022-24' },
             status: ['Survey estimate'],
-            note: 'Verbal autopsies covered 159,296 coded deaths in 2021–23 and 151,472 in 2022–24. Both periods include 2022 and 2023. These shares do not measure the risk of dying.',
+            note: 'Doctors classified 159,296 deaths in 2021–23 and 151,472 in 2022–24 using interviews with families. Both periods include 2022 and 2023. These shares do not measure the risk of dying.',
             sources: [withTable(SRS_COD_2021_23, 'Table 2.1A'), withTable(SRS_COD_2022_24, 'Table 2.1A')],
             format: { unit: '%', decimals: 1 },
             by: 'cause',
@@ -596,7 +599,7 @@ const topic: Topic = {
     },
     {
       title: 'What has changed for mothers and young children?',
-      lede: 'The National Family Health Survey measures children’s height and weight. A child can be both stunted (short for their age) and wasted (thin for their height). Results for 2023-24 are provisional.',
+      lede: 'A child can be both stunted and wasted, so the two percentages cannot be added. The National Family Health Survey measures children’s height and weight. Its 2023–24 results are provisional.',
       blocks: [
         {
           chart: {
@@ -608,7 +611,7 @@ const topic: Topic = {
             status: ['Survey estimate', 'Method break', 'Provisional'],
             provisionalPeriod: '2023-24',
             note: 'Solid lines cover children under 5, dashed lines children under 3. Both have a value for 2005-06.',
-            tableCopy: { note: 'Estimates cover children under 5 unless the heading says “under 3”. Both age groups have values for 2005-06.' },
+            tableCopy: { note: 'The under-three estimates cover only the last two children of women who had ever married. The survey reported both age groups in 2005–06. Wasting includes severe wasting.' },
             sources: [withTable(NFHS_3, 'Tables 10.2 and 10.3'), withTable(NFHS_4, 'Table 10.2'), NFHS_6],
             format: { decimals: 1, unit: '%' },
             y: { min: 0, max: 60, step: 10 },
@@ -642,13 +645,13 @@ const topic: Topic = {
             kind: 'line',
             slug: 'births-in-health-facilities',
             title: 'Births in health facilities in India, 1992-93 to 2023-24',
-            subtitle: 'Share of births that took place in a hospital or clinic, India. This is not the birth rate.',
+            subtitle: 'Share of births that took place in a hospital or clinic, India.',
             related: ['facility-births-by-state', 'birth-death-rates-by-state'],
             punches: { office: 'IIPS', unit: '%', period: '2023-24' },
             status: ['Survey estimate', 'Method break', 'Provisional'],
             provisionalPeriod: '2023-24',
             note: 'The dashed line counts the last two births before the survey, and the solid line counts all births. 2005-06 has both.',
-            tableCopy: { note: 'Both definitions apply in 2005-06.' },
+            tableCopy: { note: 'Earlier surveys covered the last two births in three years to ever-married women. From 2005–06, surveys covered all births in five years. Both measures exist for 2005–06.' },
             sources: [withTable(NFHS_3, 'Tables 8.12 and 8.23'), withTable(NFHS_4, 'Table 8.27'), NFHS_6],
             format: { decimals: 1, unit: '%' },
             y: { min: 0, max: 100, step: 20 },
@@ -672,7 +675,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Nagaland had the largest estimated rise in the share of births in health facilities since the 2019-21 survey. The 2023-24 survey put its share at 62.2%, against 90.6% nationally.' },
+        { text: 'From the 2019–21 survey to 2023–24, the estimated share of births in health facilities rose by 16.5 percentage points in Nagaland, compared with 2 points nationally.' },
         {
           chart: {
             kind: 'slope',
@@ -684,7 +687,6 @@ const topic: Topic = {
             status: ['Survey estimate', 'Provisional'],
             provisionalPeriod: '2023-24',
             note: 'Change is in percentage points (pp). Manipur was not surveyed in 2023–24.',
-            tableCopy: { note: 'Change is in percentage points (pp).' },
             sources: [withTable(NFHS_6, 'Indicator 35, Institutional births (%)'), withTable(NFHS_5, 'Table 8.31, Manipur')],
             format: { decimals: 1, unit: '%' },
             series: [
@@ -751,7 +753,7 @@ const topic: Topic = {
             subtitle: 'Women aged 15 to 49 with anaemia, India.',
             punches: { office: 'IIPS', unit: '%', period: '2019-21' },
             status: ['Survey estimate', 'Method break'],
-            note: 'NFHS-6 did not report anaemia. MoHFW moved the measure to a separate survey, which has not published results.',
+            note: 'Both 2005–06 estimates exclude Nagaland. The 2023–24 survey did not report anaemia. The health ministry moved testing to a separate survey.',
             sources: [withTable(NFHS_3, 'Table 10.24.1'), withTable(NFHS_4, 'Table 10.21.1'), PIB_ANAEMIA],
             format: { decimals: 1, unit: '%' },
             y: { min: 45, max: 60, step: 5 },
@@ -775,13 +777,17 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'How widespread was the fall in stunting? The 2023-24 estimate was lower than in 2019-21 in 33 of the 35 states and UTs surveyed in both rounds.' },
+        { text: 'In 33 of the 35 states and UTs surveyed both times, estimated stunting among children under five was lower in 2023–24 than in 2019–21.' },
         {
           chart: {
             kind: 'dots',
             slug: 'stunting-by-state',
             title: 'Child stunting by state and UT, 2015-16 to 2023-24',
-            subtitle: 'Share of children under 5 who are too short for their age.',
+            subtitle: 'Share of children under five who are too short for their age. The fall compares 2019–21 with 2023–24.',
+            mapCopy: {
+              title: 'Estimated child stunting by state and UT, 2023–24',
+              subtitle: 'Share of children under 5 who are too short for their age.',
+            },
             punches: { office: 'IIPS', unit: '%', period: '2023-24' },
             status: ['Survey estimate', 'Provisional'],
             provisionalPeriod: '2023-24',
@@ -821,7 +827,7 @@ const topic: Topic = {
     },
     {
       title: 'How common are tobacco use and excess weight?',
-      lede: 'Between the 2019-21 and 2023-24 surveys, estimated tobacco use fell among men in 24 of 35 states and UTs and among women in 20.',
+      lede: 'From 2019–21 to 2023–24, estimated tobacco use at ages 15+ fell in 24 of 35 states and UTs for men and 20 for women. The latest figures are provisional.',
       blocks: [
         {
           chart: {
@@ -830,6 +836,10 @@ const topic: Topic = {
             checked: '2026-11-25',
             title: 'Tobacco use by state and UT, women and men, 2019-21 and 2023-24',
             subtitle: 'Share of people aged 15 and over who use any kind of tobacco.',
+            mapCopy: {
+              title: 'Estimated tobacco use among men by state and UT, 2023–24',
+              subtitle: 'Share of men aged 15 and over who used any tobacco.',
+            },
             punches: { office: 'IIPS', unit: '%', period: '2023-24' },
             status: ['Survey estimate', 'Provisional'],
             provisionalPeriod: '2023-24',
@@ -867,7 +877,8 @@ const topic: Topic = {
             slug: 'overweight-by-state',
             checked: '2026-11-25',
             title: 'Overweight or obese adults by state and UT, women and men, 2019-21 and 2023-24',
-            subtitle: 'Share of people aged 15 to 49 with a body mass index of 25 or more.',
+            subtitle: 'Share of people aged 15–49 with a body mass index of 25 or more. The survey excluded pregnant women and women who had given birth in the previous two months.',
+            mapCopy: { title: 'Estimated share of women who were overweight or obese by state and UT, 2023–24' },
             punches: { office: 'IIPS', unit: '%', period: '2023-24' },
             status: ['Survey estimate', 'Provisional'],
             provisionalPeriod: '2023-24',
@@ -1054,14 +1065,14 @@ const topic: Topic = {
     },
     {
       title: 'Who pays for health care?',
-      lede: 'In FY 2021-22, government spending overtook what households paid directly for care. The government share stayed higher in the next two years.',
+      lede: 'In India’s National Health Accounts, government spending overtook what households paid directly for care in FY 2021–22. The government share stayed higher through FY 2023–24.',
       blocks: [
         {
           chart: {
             kind: 'line',
             slug: 'out-of-pocket-health-spending',
             title: 'Out-of-pocket and government health spending shares, India, 2000 to 2023-24',
-            subtitle: 'Shares of health spending paid by households and by government, India.',
+            subtitle: 'Shares of India’s health spending paid directly by households and by government. The Indian accounts switched household surveys in FY 2017–18 and added sources in FY 2022–23.',
             punches: { office: 'MoHFW · WHO', unit: '% of spending', period: '2000 to 2023-24' },
             status: ['Method break'],
             note: 'Solid lines and dots: Indian accounts, % of total spending. Dashed lines: WHO, % of current spending, excluding capital. WHO counts domestic government spending.',
@@ -1131,7 +1142,7 @@ const topic: Topic = {
             title: 'Out-of-pocket share of health spending by state, 2023-24',
             subtitle: 'Share of total health spending that households pay directly, 21 states.',
             punches: { office: 'NHSRC', unit: '% of total', period: '2023-24' },
-            note: 'Only 21 states have large enough samples. A high share need not mean hardship. Kerala also has high health spending per person.',
+            note: 'Only 21 states had large enough samples in the 2017–18 survey. Jammu and Kashmir includes Ladakh. A high share alone does not show financial hardship.',
             sources: [withTable(NHA_2023_24, 'Table A.6')],
             format: { decimals: 1, unit: '%' },
             // LATER: the board gives this frame Chart and Table tabs only, no Map (21 states); 'states' always has a Map tab.
@@ -1164,7 +1175,7 @@ const topic: Topic = {
             kind: 'states',
             slug: 'infant-mortality-by-state',
             title: 'Infant mortality by state and UT, 2024',
-            subtitle: 'Deaths before age one, 36 states and UTs. Smaller states and UTs: 2022-24.',
+            subtitle: 'Deaths before age one per 1,000 live births. The survey covers 2024 for 21 states and UTs and combines 2022–24 for the other 15.',
             related: ['infant-mortality', 'birth-death-rates-by-state'],
             punches: { office: 'ORGI', unit: 'per 1,000', period: '2024' },
             tableCopy: { unit: 'deaths per 1,000 live births' },
@@ -1198,7 +1209,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'For maternal deaths, every state estimate covers 2022-24. Kerala and Tamil Nadu were just one death apart per {{100000 plain 0}} live births, well within the survey’s margin of error.' },
+        { text: 'In 2022–24, Kerala’s estimated maternal mortality was 24 deaths per {{100000 plain 0}} live births and Tamil Nadu’s was 25. Sampling error could explain the difference.' },
         {
           chart: {
             kind: 'states',
@@ -1239,6 +1250,11 @@ const topic: Topic = {
             checked: '2026-11-25',
             title: 'Registration of births and deaths by state and UT, 2024',
             subtitle: 'Registered births and deaths as a share of the births and deaths ORGI estimates, 36 states and UTs.',
+            mapCopy: {
+              title: 'Death registrations by state and UT, 2024',
+              subtitle: 'Registered deaths as a share of estimated deaths.',
+              note: 'ORGI caps states and UTs at 100%, not India. Registrations count deaths where they happened. Estimates count them where people lived. Deaths registered in 2024 include some that occurred earlier.',
+            },
             punches: { office: 'ORGI · CRS', unit: '% of estimated', period: '2024' },
             note: 'ORGI caps state and UT figures at 100%. Registrations count events where they happened, estimates where people lived. Registrations in 2024 include earlier births and deaths.',
             sources: [withTable(CRS_2024, 'Statement 2')],
@@ -1297,7 +1313,7 @@ const topic: Topic = {
           }),
         },
         {
-          text: 'Why is the dip in 2021 less visible in India’s survey? The UN model estimates each year separately. The SRS combines deaths in 2021 with four other years, smoothing out sharp changes.',
+          text: 'The UN estimates life expectancy one year at a time. India’s SRS combines deaths in 2021 with four other years, so the drop is less visible.',
         },
         {
           chart: {
@@ -1312,7 +1328,7 @@ const topic: Topic = {
             note: 'SRS values are five-year periods, placed at their middle year. UN values are single years from a model, drawn dashed.',
             tableCopy: {
               subtitle: 'Life expectancy at birth in years, India. Estimates from the Sample Registration System (SRS) and the UN.',
-              note: 'Each SRS estimate covers five years and appears under the middle year, so 2022 stands for 2020-24. UN model estimates cover single years.',
+              note: 'The SRS groups several years together. For example, 2022 stands for 2020–24. Estimates from 1987–91 to 1997–2001 exclude Jammu and Kashmir. The UN model estimates each year separately.',
             },
             sources: [withTable(SRS_LIFE_TABLES, 'Statement 1'), WDI.lifeExpectancy],
             format: { decimals: 1 },

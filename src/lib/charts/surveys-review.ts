@@ -270,7 +270,7 @@ export const surveys: Record<string, Decision> = {
     question: 'How does annual spending per pupil compare across school types in India?',
     decision: 'Show all levels first. Keep all four series on one scale so ₹28,693 and ₹2,863 can be compared with the ₹12,616 overall average.',
     lookup: 'In classes 11 and 12 the estimates were ₹40,601 at recognised unaided private schools and ₹7,293 at government schools.',
-    title: 'Estimated spending per pupil was about ten times as high at recognised unaided private schools as at government schools',
+    title: 'Estimated spending per pupil: ₹28,693 at recognised unaided private schools, ₹2,863 at government schools',
     focus: ['all levels'],
   },
   '202': {

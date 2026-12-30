@@ -141,9 +141,9 @@ export function currentAccount(chart: Chart) {
 
   const year = period.replace('-', '–')
   return {
-    title: 'Services and private transfers more than covered India’s goods deficit',
+    title: 'In 2025–26, services and net private transfers more than covered India’s goods deficit',
     period: year,
-    subtitle: `Current account, ${year}. Net flows in US$ billion.`,
+    subtitle: `Preliminary current account estimates show receipts minus payments in US$ billion.`,
     note: 'Positive values are inflows. Totals use unrounded figures.',
     plot(width: Width): Markup {
       const right = WIDTH[width] - 52

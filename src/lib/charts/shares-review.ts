@@ -111,6 +111,7 @@ function ruralSpending(chart: Chart, width: Width) {
   const max = Math.max(...parts.map(p => p.value))
   const milk = parts.find(p => p.key === 'milk and milk products')!
   milk.label = 'Milk and milk products'
+  parts.find(p => p.key === 'conveyance')!.label = 'Transport'
   parts.find(p => p.key === 'pan, tobacco and intoxicants')!.label = 'Paan, tobacco and intoxicants'
   const focus = [milk, parts.find(p => p.key === 'cereal')!]
   const narrow = width === 'narrow'

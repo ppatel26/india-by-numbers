@@ -174,12 +174,11 @@ const topic: Topic = {
   name: 'Agriculture',
   hindi: 'कृषि',
   question: 'How much does India harvest, and how do farm households earn and borrow?',
-  standfirst:
-    'India harvested more rice than wheat in 2024-25, even though wheat yielded more per hectare. In 2018-19, rural farm households earned more from wages than from crops on average.',
+  standfirst: 'India harvested more rice than wheat and pulses combined in 2024–25.',
   figures: [
-    { chart: 'rice-wheat-pulses-production', series: 'rice', label: 'Rice production' },
-    { chart: 'farm-income-by-state', label: 'Income of an agricultural household, a month' },
-    { chart: 'farm-households-in-debt-by-state', label: 'Agricultural households in debt' },
+    { chart: 'rice-wheat-pulses-production', series: 'rice', label: 'Rice, million tonnes', period: '2024–25' },
+    { chart: 'rice-wheat-pulses-production', series: 'wheat', label: 'Wheat, million tonnes', period: '2024–25' },
+    { chart: 'rice-wheat-pulses-production', series: 'pulses', label: 'Pulses, million tonnes', period: '2024–25' },
   ],
   nextRelease: 'not announced',
   parts: [
@@ -195,7 +194,7 @@ const topic: Topic = {
             title: 'Production of rice, wheat and pulses in India, 1950-51 to 2024-25',
             subtitle: 'Production in each agricultural year (July to June), million tonnes, India.',
             punches: { office: 'DA&FW', unit: 'million tonnes', period: '1950-51 to 2024-25' },
-            note: `Pulses are all pulses together, such as gram, tur and lentil. ${ASG_CREDIT}`,
+            note: `Pulses include gram, tur and lentils. The 2024–25 figures may change. ${ASG_CREDIT}`,
             sources: [asg2425],
             format: { decimals: 2 },
             y: { min: 0 },
@@ -222,9 +221,9 @@ const topic: Topic = {
             slug: 'crop-yields-over-time',
             checked: CHECKED_ASG,
             title: 'Yield of rice, wheat and pulses in India, 1950-51 to 2024-25',
-            subtitle: 'Production per hectare of area sown, kilograms per hectare, India.',
+            subtitle: 'India’s crop yields in kilograms per hectare sown, through 2024–25.',
             punches: { office: 'DA&FW', unit: 'kg per hectare', period: '1950-51 to 2024-25' },
-            note: `Yield is production divided by area. ${ASG_CREDIT}`,
+            note: `The 2024–25 figures may change. ${ASG_CREDIT}`,
             sources: [asg2425],
             format: { decimals: 0 },
             y: { min: 0 },
@@ -242,7 +241,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Wheat yields did not rise everywhere. Between 2005-06 and 2024-25, the yield nearly doubled in Bihar but fell in Sikkim.',
+          text: 'Between 2005-06 and 2024-25, the yield nearly doubled in Bihar but fell in Sikkim.',
         },
         {
           chart: {
@@ -311,11 +310,11 @@ const topic: Topic = {
             slug: 'farm-income-by-source',
             checked: CHECKED,
             title: 'Income of agricultural households by source and land size, 2018-19',
-            subtitle: 'Average monthly income per agricultural household, by source and size class of land possessed, rupees at current prices, India.',
+            subtitle: 'Average monthly income per rural farm household in India, by source and land possessed, in rupees at 2018–19 prices.',
             punches: { office: 'MoSPI', unit: '₹ a month', period: '2018-19' },
             status: ['Survey estimate'],
-            note: 'All panels share one scale. Non-farm business (₹641 a month on average) and rent from land leased out (₹134) are in the table. Net receipts after paid out expenses. Rural agricultural households only.',
-            tableCopy: { note: 'Net receipts after paid out expenses. Rural agricultural households only.' },
+            note: 'All panels share one scale. Non-farm business (₹641 a month on average) and rent from land leased out (₹134) are in the table. The survey deducts only expenses households paid and excludes pensions and money sent home.',
+            tableCopy: { note: 'The survey deducts only expenses households paid and excludes pensions and money sent home.' },
             sources: [report587, nss77Api(24)],
             format: { unit: '₹', decimals: 0 },
             by: 'land_possessed',
@@ -355,7 +354,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Across all land sizes, estimated monthly income in Meghalaya, Punjab and Haryana was more than twice the national average.',
+          text: 'With all land sizes combined, the survey put average monthly income in Meghalaya, Punjab and Haryana at more than twice the national average.',
         },
         {
           chart: {
@@ -367,7 +366,6 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: '₹ a month', period: '2018-19' },
             status: ['Survey estimate'],
             note: 'The survey excludes pensions and remittances and deducts only expenses households paid. Some state samples are small. Jammu and Kashmir includes Ladakh.',
-            tableCopy: { note: 'The survey excludes pensions and remittances and deducts only expenses households paid. Some state samples are small.' },
             sources: [report587, nss77Api(24)],
             format: { unit: '₹', decimals: 0 },
             data: { file: INCOME, where: { land_possessed: 'all sizes', source: 'total', expenses: 'paid out expenses' }, x: 'geography' },
@@ -396,7 +394,7 @@ const topic: Topic = {
     },
     {
       title: 'How common is debt among farm households?',
-      lede: 'In 2019, about half of India’s farm households owed money. In Andhra Pradesh and Telangana, more than nine in ten did.',
+      lede: 'In 2019, about half of rural farm households in India reported debt. In Andhra Pradesh and Telangana, over nine in ten did.',
       blocks: [
         {
           chart: {
@@ -406,7 +404,6 @@ const topic: Topic = {
             title: 'Rural farm households in debt by state, 2019',
             subtitle: 'Share with an outstanding loan at the first interview, January–August 2019. Jammu and Kashmir includes Ladakh. Some state samples are small.',
             note: 'Do not compare these estimates with the 2018 All India Debt and Investment Survey, which covered all households, not just rural farm households.',
-            tableCopy: { subtitle: 'Share with an outstanding loan at the first interview, January–August 2019. Some state samples are small.' },
             punches: { office: 'MoSPI', unit: '% of households', period: '2019' },
             status: ['Survey estimate'],
             sources: [report587],
@@ -433,7 +430,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Despite high average incomes in both states, debt was much less common in Meghalaya than in Punjab. The shares of farm households in debt were 9.1% and 54.4%, respectively.',
+          text: 'The survey found that 9.1% of farm households in Meghalaya owed money, compared with 54.4% in Punjab. In both states, average farm household income in 2018–19 was more than twice the national average.',
         },
         {
           chart: {
@@ -547,11 +544,11 @@ const topic: Topic = {
             slug: 'farm-loans-by-source',
             checked: CHECKED,
             title: 'Loans of agricultural households by source, 2019',
-            subtitle: 'Share of the amount of loans outstanding, by source of the loan, India.',
+            subtitle: 'Each lender’s share of the amount rural farm households in India owed, including interest, at their first interview in January–August 2019.',
             punches: { office: 'MoSPI', unit: '% of amount owed', period: '2019' },
             status: ['Survey estimate'],
             note: 'The first six sources are institutional, the last four non-institutional. Rural agricultural households only.',
-            tableCopy: { note: 'Banks, co-operatives and self-help groups are institutional sources. Moneylenders, relatives and friends are non-institutional. Rural agricultural households only.' },
+            tableCopy: { note: 'Banks, co-operatives and self-help groups are institutional sources. Moneylenders, relatives and friends are non-institutional. Rounded shares may not total 100%.' },
             sources: [report587],
             format: { unit: '%', decimals: 1 },
             by: 'source',
@@ -580,10 +577,10 @@ const topic: Topic = {
             slug: 'farm-loans-banks-and-moneylenders',
             checked: CHECKED,
             title: 'Loans of agricultural households from institutions and moneylenders by state, 2019',
-            subtitle: 'Share of the amount of loans outstanding from non-institutional and from institutional sources, by state.',
+            subtitle: 'Shares of the amount rural farm households owed to each lender group, including interest, at their first interview in January–August 2019.',
             punches: { office: 'MoSPI', unit: '% of amount owed', period: '2019' },
             status: ['Survey estimate'],
-            note: 'The survey rounded each lender’s share before we added them. Andhra Pradesh’s 50.1% is about half, not a clear majority. Some state samples are small.',
+            note: 'The survey rounded each lender’s share before we added them. Andhra Pradesh’s 50.1% is about half, not a clear majority. Some state samples are small. Jammu and Kashmir includes Ladakh.',
             sources: [report587],
             format: { unit: '%', decimals: 1 },
             missing: MISSING,
@@ -617,7 +614,7 @@ const topic: Topic = {
     },
     {
       title: 'How much land do households possess, and how much do they farm?',
-      lede: 'The income and debt survey grouped households by the land they possessed, whether they farmed it or not. In the second half of 2018, just 0.4% of farm households possessed more than 10 hectares.',
+      lede: 'In the second half of 2018, the survey found that 0.4% of rural farm households possessed more than 10 hectares. This included land they did not farm.',
       blocks: [
         {
           chart: {
@@ -625,7 +622,7 @@ const topic: Topic = {
             slug: 'land-possessed-by-farm-households',
             checked: CHECKED,
             title: 'Land possessed by agricultural households and all rural households, 2018',
-            subtitle: 'Share of households in each size class of land possessed, agricultural households and all rural households, India.',
+            subtitle: 'Share of farm households and all rural households in each land size group in India, July–December 2018. Land leased in counts, but land leased out does not.',
             punches: { office: 'MoSPI', unit: '% of households', period: 'Jul to Dec 2018' },
             status: ['Survey estimate'],
             sources: [report587, nss77Api(16)],
@@ -651,7 +648,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'An operational holding covers the land a household uses for farming, whether it owns the land or not. The survey groups these holdings by size and measures how much land each group farms.',
+          text: 'An operational holding covers the land a household uses for farming, whether it owns the land or not.',
         },
         {
           chart: {
@@ -659,7 +656,7 @@ const topic: Topic = {
             slug: 'operational-holdings-by-size',
             checked: CHECKED,
             title: 'Operational holdings in rural India by size, 2002-03 to 2018-19',
-            subtitle: 'Share of operational holdings and of the area they operate, by size category, India, three NSS rounds.',
+            subtitle: 'Each size group’s share of holdings and of land farmed in rural India, from three household surveys.',
             tableCopy: { unit: '% of holdings · % of area' },
             punches: { office: 'MoSPI', unit: '% of holdings', period: '2018-19' },
             status: ['Survey estimate'],
@@ -700,7 +697,10 @@ const topic: Topic = {
             checked: CHECKED_ASG,
             title: 'Number and average size of operational holdings in India, 2005-06 to 2015-16',
             subtitle: 'Operational holdings of all sizes and their average size, Agriculture Census, India. Panels have different scales.',
-            tableCopy: { subtitle: 'Number of operational holdings of all sizes and average size in hectares, Agriculture Census, India.', note: ASG_CREDIT },
+            tableCopy: {
+              subtitle: 'Number of operational holdings of all sizes and average size in hectares, Agriculture Census, India.',
+              note: `The 2005–06 census excluded Jharkhand. The average size for 2015–16 is provisional. ${ASG_CREDIT}`,
+            },
             punches: { office: 'DA&FW', unit: 'holdings · hectares', period: '2005-06 to 2015-16' },
             status: ['Provisional'],
             note: `The 2005-06 census leaves out Jharkhand. The 2015-16 average sizes are provisional. ${ASG_CREDIT}`,

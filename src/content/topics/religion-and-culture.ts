@@ -266,7 +266,7 @@ const topic: Topic = {
   name: 'Religion and culture',
   hindi: 'धर्म और संस्कृति',
   question: 'Which religions and mother tongues do people in India report?',
-  standfirst: 'The 2011 Census is India’s latest count of religion and mother tongue. For pilgrimage, a national survey estimates household trips, while individual shrines count pilgrims.',
+  standfirst: 'The 2011 census is India’s most recent count of religion and mother tongue.',
   figures: [
     { chart: 'religion-in-india', series: 'share', x: 'Hindu', label: 'Reported their religion as Hindu' },
     { chart: 'religion-in-india', series: 'share', x: 'Muslim', label: 'Reported their religion as Muslim' },
@@ -337,7 +337,7 @@ const topic: Topic = {
             kind: 'line',
             title: 'Population share by religion in India, 1951 to 2011',
             subtitle: 'Each panel shows a trend on its own scale. Compare levels using the 2011 shares above the plots. In 1981 the Census used the household head’s religion.',
-            tableCopy: { subtitle: 'Share of people covered by each census religion table. In 1951, “Others” combined the last two categories.', note: '' },
+            tableCopy: { subtitle: 'Shares use the population covered by each census’s religion figures. In 1951, “Others” combined other religions and unstated religion.', note: '' },
             punches: { office: 'ORGI', unit: '% of people', period: '1951 to 2011' },
             status: ['Method break'],
             note: 'The 1951 figures exclude Jammu and Kashmir, Pondicherry, the North East Frontier Agency and part of Punjab. The 1961 and 1971 figures exclude Sikkim, and 1961 also excludes Arunachal Pradesh. The 1981 count omits Assam, 1991 omits Jammu and Kashmir and 33 Maharashtra villages, and 2001 omits three subdivisions of Manipur.',
@@ -346,7 +346,7 @@ const topic: Topic = {
             series: [...religionTrend, religionOthers1951],
             panels: RELIGIONS.map(trendLabel).map((label) => ({ label, series: religionTrendKeys(label), own: label !== 'Hindu' })),
             y: { min: 75, max: 90, step: 5 },
-            breaks: [{ x: '1981', label: '1981 method' }],
+            breaks: [{ x: '1981', label: '1981: Mostly household head’s religion' }],
             know: [
               '1951 shares exclude Jammu and Kashmir, Pondicherry, the North East Frontier Agency and 268,602 people in Punjab. ORGI gives one combined Others category.',
               'The 1961 and 1971 totals exclude Sikkim. The 1961 religion breakdown also excludes Arunachal Pradesh, where the Census used an abridged schedule.',
@@ -377,7 +377,7 @@ const topic: Topic = {
             subtitle: 'These language groups accounted for 95.87% of the population.',
             punches: { office: 'ORGI', unit: '% of people', period: '2011' },
             // The board gives Bhojpuri's count. No CSV holds it, so the note names it without the number.
-            note: 'The Census groups several mother tongues under one language. Hindi includes Bhojpuri. * Outside the 22 scheduled languages.',
+            note: 'The Census groups several mother tongues under one language. Hindi includes Bhojpuri. * Bhili/Bhilodi is outside the Constitution’s 22 scheduled languages.',
             sources: [c16],
             format: { unit: '%', decimals: 2 },
             by: 'language',
@@ -461,7 +461,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The rate fell in 12 of the 33 states and union territories with figures for both years. Only Tripura saw the count fall too, from 12,872 places of worship to 10,366. In the other eleven, the population grew faster than the count.',
+          text: 'From 2001 to 2011, the rate fell in 12 of the 33 states and union territories with figures for both years. Only Tripura saw the count fall too, from 12,872 places of worship to 10,366. In the other eleven, the population grew faster than the count.',
         },
         {
           chart: {
@@ -512,7 +512,7 @@ const topic: Topic = {
             slug: 'pilgrimage-trips',
             checked: CHECKED,
             title: 'Overnight trips for pilgrimage and other purposes in India, 2025-26',
-            subtitle: 'Overnight trips in the last 365 days for every 100 households, by the leading purpose of the trip, rural and urban, India.',
+            subtitle: 'Overnight trips ending in the 365 days before each interview, per 100 households by main purpose in rural and urban India.',
             punches: { office: 'MoSPI', unit: 'trips per 100 households', period: '2025-26' },
             status: ['Survey estimate'],
             note: 'The survey covered 246,113 households, including those that made no trips. Household members travelling together count as one trip, not separate pilgrims.',
@@ -538,7 +538,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The Vaishno Devi Shrine Board counts registrations, not household trips. Its 2023-24 report ends in 2023. The Board’s separate web figures fell to {{9484182 lakh 2}} in 2024 and {{6978806 lakh 2}} in 2025.',
+          text: 'The Vaishno Devi Shrine Board counts individual registrations, not household trips.',
         },
         {
           chart: {
@@ -548,7 +548,7 @@ const topic: Topic = {
             title: 'Pilgrims to the Vaishno Devi shrine, 1986 to 2023',
             subtitle: 'Pilgrims who registered for the yatra to the Vaishno Devi shrine, Jammu and Kashmir, each calendar year.',
             punches: { office: 'SMVDSB', unit: 'pilgrims', period: '1986 to 2023' },
-            note: 'The yatra was suspended from 18 March to 16 August 2020 (COVID-19).',
+            note: 'COVID-19 closed the shrine from 18 March to 16 August 2020. The Shrine Board’s 2023–24 report ends in 2023. Its separate web figures were 9.48 million registrations in 2024 and 6.98 million in 2025.',
             sources: [smvdsbReport],
             series: [{ key: 'pilgrims', label: 'Vaishno Devi', color: 'ink', file: 'religion-culture/vaishno-devi-pilgrims-1986-2023.csv' }],
             callouts: [{ series: 'pilgrims', x: '2020', label: '2020: COVID-19 closure' }],
@@ -566,7 +566,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'At Amarnath, the figure is for visits to the cave. Jammu and Kashmir’s Tourism Department recorded {{512000 lakh 2}} pilgrims in 2024.',
+          text: 'Jammu and Kashmir’s Tourism Department recorded about {{512000 lakh 2}} visits to the Amarnath cave in 2024.',
         },
         {
           chart: {
@@ -606,7 +606,7 @@ const topic: Topic = {
             slug: 'haj-pilgrims',
             checked: CHECKED,
             title: 'Haj pilgrims through the Haj Committee of India, 1990 to 2026',
-            subtitle: 'Pilgrims who went on Haj through the Haj Committee of India, each Haj. 2006 had two Hajs.',
+            subtitle: 'The committee’s quota and the number of pilgrims who travelled through it for each Haj. There were two Hajs in 2006.',
             punches: { office: 'HCoI', unit: 'pilgrims', period: '1990 to 2026' },
             status: ['Snapshot'],
             note: 'Read from the Haj Committee web page at 22:34 IST on 30 Nov 2026. It leaves out pilgrims who go with private tour operators.',

@@ -74,19 +74,20 @@ export function topicImage(t: Topic): Buffer {
   const ink = p.text === 'light' ? colors.silver : colors.ink
   const dim = p.text === 'light' ? colors['silver-dim'] : colors['on-light-dim']
   const figs = t.figures.map(figureValue)
-  // No object yet: the name and the figures take the full width of the card.
+  // The figures span the card below the object.
   const full = !hasEmblem(t.slug)
-  const step = full ? 360 : 260
+  const step = 360
   return page(
-    svg`${object(t.slug, 772, 56, 380)}
+    svg`${object(t.slug, 782, 48, 360)}
 ${wordmark(64, 56, ink)}
 <text x="64" y="196" font-family="${FONT.mono}" font-size="16" letter-spacing="2" fill="${dim}">TOPIC</text>
 <text x="64" y="292" font-family="${DISPLAY}" font-size="${fit(upper(t.name), full ? 1072 : 620, 92)}" fill="${ink}">${upper(t.name)}</text>
 ${shaped(t.hindi, 'Devanagari', 66, 350, 40, ink).el}
+${t.shareCaption ? svg`<text x="64" y="406" font-size="22" fill="${ink}">${t.shareCaption}</text>` : null}
 ${figs.map((f, i) => {
   const x = 64 + i * step
-  return svg`<line x1="${x}" x2="${x + step - 30}" y1="430" y2="430" stroke="${dim}" stroke-opacity="0.6"/>
-<text x="${x}" y="484" font-size="40" font-weight="500" fill="${ink}">${f.value.text}</text>
+  return svg`<line x1="${x}" x2="${x + step - 30}" y1="445" y2="445" stroke="${dim}" stroke-opacity="0.6"/>
+<text x="${x}" y="486" font-size="40" font-weight="500" fill="${ink}">${f.value.text}</text>
 ${textBlock(f.label, x, 494, step - 30, 18, svg` fill="${ink}"`, 23, 2).el}
 <text x="${x}" y="572" font-family="${FONT.mono}" font-size="14" letter-spacing="0.6" fill="${dim}">${upper([f.period, ...f.status].join(' · '))}</text>`
 })}`,
@@ -126,7 +127,9 @@ export function chartImage(p: Placed): Buffer {
       view.period = '2000–2020'
       break
   }
-  const head = textBlock(view.title, 64, 112, 1072, 40, svg` font-weight="600" fill="var(--ink)"`, 50, 2)
+  let size = 40
+  while (size > 30 && wrap(view.title, Math.floor(1072 / (size * 0.5))).length > 2) size -= 2
+  const head = textBlock(view.title, 64, 112, 1072, size, svg` font-weight="600" fill="var(--ink)"`, size * 1.25)
   // Social cards show the leading lines without the ten-row ledger.
   const subtitle = chart.kind === 'dots' && chart.by === 'commodity'
     ? `India’s three largest goods ${chart.slug === 'top-imports' ? 'imports' : 'exports'} in 2025–26, US$ billion.`

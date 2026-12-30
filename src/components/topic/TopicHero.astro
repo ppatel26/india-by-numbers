@@ -85,7 +85,7 @@ const parts = Array.from({ length: turns }, () => legend).flat()
   .bare .figures {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .bare .figures :global(.name) {
+  .figures :global(.name) {
     flex: 1;
   }
   .die {
@@ -206,9 +206,10 @@ const parts = Array.from({ length: turns }, () => legend).flat()
   @media (max-width: 900px) {
     /* Phones: a small object beside the title, and the three figures side by side. The rim and
        rings stay round it; the legend would be too small to read, so it goes. */
+    .die,
     .face {
-      width: 120px;
-      height: 120px;
+      width: min(26vw, 120px);
+      height: min(26vw, 120px);
     }
     .legend {
       display: none;
@@ -234,6 +235,7 @@ const parts = Array.from({ length: turns }, () => legend).flat()
     .title {
       grid-column: 1;
       grid-row: 2;
+      font-size: clamp(26px, 8.4vw, 36px);
       align-self: start;
       display: flex;
       flex-wrap: wrap;
@@ -249,17 +251,16 @@ const parts = Array.from({ length: turns }, () => legend).flat()
     }
     .standfirst {
       margin-top: 12px;
+      text-wrap: pretty;
     }
     .die {
       grid-column: 2;
       grid-row: 1 / span 2;
-      width: 120px;
-      height: 120px;
       margin: 0 -4px 0 0;
     }
     .die > :global(.emblem) {
-      width: 88px !important;
-      height: 88px !important;
+      width: min(19vw, 88px) !important;
+      height: min(19vw, 88px) !important;
     }
     .standfirst {
       font-size: 16px;
@@ -280,6 +281,25 @@ const parts = Array.from({ length: turns }, () => legend).flat()
     .figures :global(.punch) {
       font-size: 10px;
       letter-spacing: 0.04em;
+      text-wrap: balance;
+    }
+  }
+  @media (max-width: 359px) {
+    .hero .figures {
+      grid-template-columns: 1fr;
+    }
+    .figures > :global(*) {
+      display: grid;
+      grid-template-columns: 38% 1fr;
+      gap: 0 10px;
+    }
+    .figures :global(.value) {
+      grid-row: span 2;
+      font-size: 20px;
+      line-height: 24px;
+    }
+    .figures :global(.name) {
+      margin-top: 0;
     }
   }
 </style>

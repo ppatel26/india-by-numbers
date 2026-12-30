@@ -144,7 +144,7 @@ const ALL_PERSONS = { sex: 'person', sector: 'rural+urban' } as const
 const NSS_STATE_KNOW =
   'MoSPI warns against drawing conclusions about individual states or UTs from this national survey (Report 595, section 1.7). Chandigarh had no rural sample.'
 
-const SCHOOL_BREAKS = 'Schools began reporting online in 2018–19. In 2022–23 they switched to individual pupil records and the ministry revised population projections. Do not compare across either change.'
+const SCHOOL_BREAKS = 'Do not compare figures across the changes in reporting in 2018–19 and 2022–23.'
 
 const spendSeries = (key: string, label: string, color: Series['color'], schoolType: string): Series => ({
   key,
@@ -250,15 +250,15 @@ const topic: Topic = {
   standfirst:
     'India’s reported dropout rate in classes 9 and 10 fell each year from 16.4% in 2022-23 to 9.5% in 2025-26.',
   figures: [
-    { chart: 'school-enrolment-trend', series: 'enrol-total-new', label: 'Students, pre-primary to class 12' },
-    { chart: 'ger-higher-secondary-by-state', label: 'Enrolment ratio, classes 11 and 12' },
-    { chart: 'college-enrolment-ratio', series: 'all', label: 'College enrolment ratio, age 18-23' },
+    { chart: 'school-enrolment-trend', series: 'dropout-secondary-new', x: '2022-23', label: 'Dropout rate, classes 9–10', period: '2022–23', format: { unit: '%', decimals: 1 } },
+    { chart: 'school-enrolment-trend', series: 'dropout-secondary-new', x: '2025-26', label: 'Same classes', period: '2025–26', format: { unit: '%', decimals: 1 } },
+    { chart: 'school-enrolment-trend', series: 'enrol-total-new', label: 'Students, pre-primary to class 12', period: '2025–26' },
   ],
   nextRelease: 'not announced',
   parts: [
     {
       title: 'How have dropout rates and enrolment changed?',
-      lede: 'Dropout remained higher in classes 9 and 10 than in the lower classes. Meanwhile, enrolment in classes 1 to 5 fell from {{104381347 crore 2}} in 2024-25 to {{101915874 crore 2}} in 2025-26.',
+      lede: 'From 2024–25 to 2025–26, enrolment fell from {{104381347 crore 2}} to {{101915874 crore 2}} in classes 1 to 5 but rose from {{37165436 crore 2}} to {{38290413 crore 2}} in classes 9 and 10.',
       blocks: [
         {
           chart: {
@@ -268,12 +268,12 @@ const topic: Topic = {
             subtitle: SCHOOL_BREAKS,
             punches: { office: 'MoE', unit: 'crore · %', period: '2025-26' },
             status: ['Method break'],
-            note: 'The gross enrolment ratio counts pupils of any age per 100 children of the official age for that level. No dropout cohort could be verified for 2017–18.',
+            note: 'The gross enrolment ratio counts pupils of any age per 100 children of the official age for that level. No dropout rate could be verified for 2017–18. Schools began reporting online in 2018–19. In 2022–23 they switched to individual pupil records and the ministry revised population projections.',
             tableCopy: { unit: 'students · %' },
             sources: SCHOOL_TREND_SOURCES,
             series: [
               ...trendSeries,
-              // Read for the first headline figure; not drawn.
+              // Read for the total enrolment figure; not drawn.
               {
                 key: 'enrol-total-new',
                 label: 'All levels, pre-primary to 12',
@@ -314,7 +314,7 @@ const topic: Topic = {
     },
     {
       title: 'Where are secondary school dropout rates highest?',
-      lede: 'In the 2025-26 report, India’s dropout rate in classes 9 and 10 was more than twice the rate in classes 6 to 8 (3.6%).',
+      lede: 'Karnataka reported the highest dropout rate in classes 9 and 10 in 2025–26: 18.1%, against 9.5% nationally. India’s rate for classes 6–8 was 3.6%.',
       blocks: [
         {
           chart: {
@@ -352,9 +352,9 @@ const topic: Topic = {
             kind: 'states',
             slug: 'ger-higher-secondary-by-state',
             title: 'Enrolment ratio in classes 11 and 12 by state, 2025-26',
-            subtitle: 'Gross enrolment ratio in classes 11 and 12, boys and girls, by state.',
+            subtitle: 'Students of any age in classes 11 and 12 per 100 residents of the official age for those classes, by state and UT, 2025–26.',
             punches: { office: 'MoE', unit: 'GER', period: '2025-26' },
-            note: 'The ratio counts students of any age, so it can exceed 100.',
+            note: 'Students from outside the territory count towards enrolment but not the projected resident population.',
             sources: [udise2025_26],
             format: { decimals: 1 },
             data: { file: GER_SCHOOL, where: { level: 'higher secondary (11-12)', sex: 'total' }, x: 'geography' },
@@ -452,7 +452,7 @@ const topic: Topic = {
     },
     {
       title: 'What do families spend on school?',
-      lede: 'School costs include transport, books and uniforms as well as fees. The 2025 household survey covered India as a whole. Small samples make some state and territory estimates unreliable.',
+      lede: 'In 2025, families paid or owed an estimated ₹12,616 per pupil. This includes fees, transport, books and uniforms but excludes private coaching. Small samples limit some state estimates.',
       blocks: [
         {
           chart: {
@@ -500,7 +500,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The gap between the estimates for Bihar (₹5,656) and Chhattisgarh (₹5,844) was smaller than the standard error of either estimate.',
+          text: 'Estimated spending per pupil was ₹5,656 in Bihar and ₹5,844 in Chhattisgarh. The ₹188 difference was smaller than either estimate’s standard error.',
         },
         {
           chart: {
@@ -652,7 +652,7 @@ const topic: Topic = {
             kind: 'dots',
             slug: 'college-enrolment-ratio-by-state',
             title: 'College enrolment ratio by state, women and men, 2023-24',
-            subtitle: 'Gross enrolment ratio in higher education, ages 18 to 23, by state.',
+            subtitle: 'Students of any age count where they study, per 100 residents aged 18 to 23 of the same sex, 2023–24.',
             punches: { office: 'MoE', unit: 'GER 18-23', period: '2023-24' },
             sources: [aishe2023_24],
             format: { decimals: 1 },
@@ -701,7 +701,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Among Scheduled Tribe students, women’s enrolment ratio was below men’s in 2021-22 but above it in the next two years. A gender parity index of 1 means the ratios match.',
+          text: 'The gender parity index compares enrolment ratios, not student counts. At 1 the ratios match. Above 1, women’s ratio is higher.',
         },
         {
           chart: {
@@ -709,7 +709,7 @@ const topic: Topic = {
             slug: 'college-gender-parity-index',
             checked: '2026-12-10',
             title: 'College gender parity index in India, 2019-20 to 2023-24',
-            subtitle: "Often called the college sex ratio: women's college enrolment ratio divided by men's, India. Above 1, women are ahead.",
+            subtitle: 'India’s gender parity index divides women’s higher education enrolment ratio by men’s. Above 1, women’s ratio is higher.',
             punches: { office: 'MoE', unit: 'GPI 18-23', period: '2023-24' },
             note: 'The dotted line marks 1: the same enrolment ratio for women and men.',
             tableCopy: { note: 'An index of 1 means the same enrolment ratio for women and men.' },
@@ -748,7 +748,7 @@ const topic: Topic = {
             slug: 'college-gender-parity-index-by-state',
             checked: '2026-12-10',
             title: 'College gender parity index by state, 2023-24',
-            subtitle: "Often called the college sex ratio: women's college enrolment ratio divided by men's, by state and UT. Above 1, women are ahead.",
+            subtitle: 'Women’s higher education enrolment ratio divided by men’s in each state and UT. Above 1, women’s ratio is higher.',
             punches: { office: 'MoE', unit: 'GPI', period: '2023-24' },
             note: 'An index of 1 means equal enrolment ratios. A few students can shift the index in small UTs.',
             sources: [aishe2023_24],
@@ -779,7 +779,7 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'How many people can read and write?',
+      title: 'What share of people can read and write?',
       lede: 'A 2025 survey estimated that 81.1% of people aged 7 and over could read and write: 87.5% of men and 74.9% of women.',
       blocks: [
         {
@@ -885,7 +885,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'How much formal education did adults receive? In 2022-23, women aged 25 and over averaged 6.3 years of schooling and men 8.6. Repeated years do not count.',
+          text: 'For adults aged 25 and over, a 2022–23 survey put average schooling at 6.3 years for women and 8.6 for men. Repeated years do not count.',
         },
         {
           chart: {

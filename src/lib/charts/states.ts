@@ -200,8 +200,8 @@ const unitAfter = (short: string, unit: string): string => {
 function legendHeading(chart: Of<'states'>, data: StateData) {
   const label = chart.total ? 'India total' : data.india?.row.estimate_basis ? `India (${chart.punches.period})` : 'India'
   const india = both(() => data.india ? `${label}: ${show(chart, data.india).text}` : '')
-  const sub =
-    chart.scale === 'div' && !chart.total
+  const sub = chart.slug === 'missing-children-traced-by-state' ? 'Share of missing children traced (%)'
+    : chart.scale === 'div' && !chart.total
       ? `${chart.short}${unitAfter(chart.short, chart.punches.unit)}: gap from India${chart.format?.unit === '%' ? ', percentage points' : ''}`
       : `${chart.short}${unitAfter(chart.short, chart.punches.unit)}`
   return { india, sub }

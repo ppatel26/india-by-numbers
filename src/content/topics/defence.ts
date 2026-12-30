@@ -111,10 +111,9 @@ const topic: Topic = {
   name: 'Defence',
   hindi: 'रक्षा',
   question: 'What does India’s defence budget pay for?',
-  standfirst:
-    'Defence took about one rupee in ten of central spending in 2024-25. That figure leaves out pensions, which account for more than a fifth of the Ministry of Defence budget for 2026-27.',
+  standfirst: 'Excluding pensions, defence accounted for nearly one in ten rupees the central government spent in 2024–25.',
   figures: [
-    { chart: 'defence-spending', series: 'total', x: '2024-25', label: 'Defence spending, revenue and capital' },
+    { chart: 'defence-spending', series: 'total', x: '2024-25', label: 'Defence spending excluding pensions' },
     { chart: 'defence-share-of-spending', series: 'share', x: '2024-25', label: 'Share of central government spending' },
     { chart: 'defence-exports', series: 'all', label: 'Defence exports' },
   ],
@@ -122,7 +121,7 @@ const topic: Topic = {
   parts: [
     {
       title: 'How has defence spending changed?',
-      lede: 'The government spent more rupees on defence in 2024-25 than in 1987-88, but defence took a smaller share of its budget. The accounts end in 2024-25. The next two years are estimates.',
+      lede: 'From 1987–88 to 2024–25, central government spending on defence rose from {{₹119680000000 crore 0}} to {{₹4507330000000 lakh-crore 2}} before adjusting for inflation. Defence took a smaller share of total spending. The figures for 2025–26 and 2026–27 are estimates.',
       blocks: [
         {
           chart: {
@@ -168,7 +167,7 @@ const topic: Topic = {
             title: 'Defence as a share of central government spending, 1987-88 to 2026-27',
             subtitle: 'Revenue spending and capital outlay on defence as a share of total central government expenditure, each financial year.',
             punches: { office: 'RBI', unit: '% of central spending', period: '2026-27 BE' },
-            note: 'A derived share: defence spending from Table 89 divided by total expenditure from the same table. Defence pensions are not included.',
+            note: 'We used RBI Table 89 to calculate the share. Defence spending excludes pensions and the ministry’s civil spending.',
             sources: [T89],
             format: { unit: '%', decimals: 2 },
             series: [{ key: 'share', label: 'Defence share of spending', color: 'ink', file: SPEND, where: { measure: 'defence: share of total expenditure' }, note: 'status' }],
@@ -194,7 +193,7 @@ const topic: Topic = {
             slug: 'defence-budget-split-2026-27',
             checked: CHECKED,
             title: 'How the Ministry of Defence budget is split, 2026-27',
-            subtitle: 'Share of the Ministry of Defence allocation in the Union Budget 2026-27, by head, budget estimate.',
+            subtitle: 'Shares of India’s estimated Ministry of Defence budget for 2026–27 by spending category.',
             punches: { office: 'PIB', unit: '% of allocation', period: '2026-27 BE' },
             note: BUDGET_SCOPE,
             sources: [BUDGET_2026],
@@ -227,7 +226,7 @@ const topic: Topic = {
     },
     {
       title: 'How much defence equipment does India export?',
-      lede: 'Of the {{₹384240000000 crore 0}} in defence exports in 2025-26, state-owned firms sold just over half. Their share of the increase was much larger.',
+      lede: 'State-owned firms accounted for about 55% of India’s {{₹384240000000 crore 0}} in defence exports in 2025–26.',
       blocks: [
         {
           chart: {
@@ -267,7 +266,7 @@ const topic: Topic = {
     },
     {
       title: 'How does India\'s military spending compare with other countries?',
-      lede: 'For international comparisons, SIPRI includes military pensions and measures spending against GDP. India’s share was below the world figure of 2.48% in 2025.',
+      lede: 'In 2025, military spending was 2.30% of GDP in India and 2.48% worldwide. The Stockholm International Peace Research Institute (SIPRI) includes military pensions in both figures.',
       blocks: [
         {
           chart: comparison({
@@ -325,7 +324,7 @@ const topic: Topic = {
             slug: 'arms-imports-exports',
             checked: CHECKED_SIPRI,
             title: 'India\'s arms imports and exports, 1960 to 2025',
-            subtitle: 'Volume of major arms delivered to and from India each calendar year, in SIPRI trend-indicator values (TIV), million.',
+            subtitle: 'Annual deliveries of major arms to and from India, in millions of SIPRI trend-indicator values (TIV), 1960–2025.',
             punches: { office: 'SIPRI', unit: 'TIV, million', period: '2025' },
             note: 'Both panels use the same scale. A TIV measures the volume of arms transferred, not what was paid for them. A gap in exports means SIPRI records no exports that year.',
             tableCopy: { note: 'A TIV measures the volume of arms transferred, not what was paid for them. A dash under “Arms exports” means SIPRI records no exports that year.' },
@@ -355,7 +354,7 @@ const topic: Topic = {
     },
     {
       title: 'What share of the labour force serves in the military?',
-      lede: 'The World Bank counts some paramilitary personnel alongside regular forces. Its figures end in 2020, five years before the latest spending comparison.',
+      lede: 'Active military personnel made up 0.58% of India’s labour force in 2020, the last year with figures. The World Bank includes some paramilitary personnel.',
       blocks: [
         {
           chart: annualComparison({

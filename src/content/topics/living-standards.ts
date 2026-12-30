@@ -120,7 +120,7 @@ const ROUND_BREAKS: readonly Breakpoint[] = [
   { x: '2009-10', before: 'Mixed recall', label: 'New recall' },
   { x: '2022-23', before: 'NSS', label: 'HCES' },
 ]
-const ROUND_NOTE = 'The survey used mixed recall through 2004–05 and modified mixed recall from 2009–10. HCES introduced three visits in 2022–23. Spending excludes the imputed value of free welfare items.'
+const ROUND_NOTE = 'Recall periods changed in 2009–10. From 2022–23, interviewers visited three times instead of once. Spending excludes free items from welfare schemes.'
 
 export const SECTORS = [
   ['rural', 'Rural', 's4'],
@@ -143,7 +143,7 @@ export const SMALL_SAMPLE_KNOW =
 export const sexSeries = (file: string, where: Record<string, string>): Series[] => [
   { key: 'female', label: 'Women', color: 's3', file, where: { ...where, sex: 'female', sector: 'rural+urban' }, x: 'geography' },
   { key: 'male', label: 'Men', color: 's2', file, where: { ...where, sex: 'male', sector: 'rural+urban' }, x: 'geography' },
-  // The Map tab, the sort and the headline figure; not drawn.
+  // The Map tab and the sort; not drawn.
   { key: 'person', label: 'Everyone', color: 'ink', hidden: true, file, where: { ...where, sex: 'person', sector: 'rural+urban' }, x: 'geography' },
 ]
 
@@ -160,11 +160,12 @@ const topic: Topic = {
   hindi: 'जीवन स्तर',
   question: 'How do living standards differ between rural and urban India?',
   standfirst:
-    'In 2023-24, monthly spending averaged ₹4,122 per person in rural India and ₹6,996 in urban India. Food took a larger share of the smaller rural budget.',
+    'In 2023–24, estimated monthly spending per person was about 70% higher in urban India than in rural India.',
+  shareCaption: 'Monthly spending per person, 2023–24',
   figures: [
-    { chart: 'household-spending-by-state', series: 'rural', x: 'india', label: 'Rural spending per person, a month' },
+    { chart: 'household-spending-by-state', series: 'rural', x: 'india', label: 'Rural' },
+    { chart: 'household-spending-by-state', series: 'urban', x: 'india', label: 'Urban' },
     { chart: 'clean-cooking-fuel-by-state', label: 'Households that cook with clean fuel' },
-    { chart: 'internet-use-women-and-men', series: 'person', x: 'india', label: 'Used the internet in the last 3 months, ages 15+' },
   ],
   nextRelease: 'not announced',
   parts: [
@@ -181,7 +182,7 @@ const topic: Topic = {
             subtitle: 'Monthly per capita consumption expenditure (MPCE), rupees at current prices, by state and UT.',
             punches: { office: 'MoSPI', unit: '₹ a month', period: '2023-24' },
             status: ['Survey estimate'],
-            note: 'Values without imputation for free items. Small states and UTs have wide margins of error.',
+            note: 'Spending excludes the estimated value of free items from welfare schemes. Some state and UT estimates have wide margins of error.',
             sources: [hces2023_24, hcesApi(1)],
             format: { unit: '₹', decimals: 0 },
             by: 'geography',
@@ -246,7 +247,7 @@ const topic: Topic = {
     },
     {
       title: 'What share of spending goes on food?',
-      lede: 'In 2023-24, food took a larger share of a smaller budget in rural India. It accounted for 47.04% of monthly spending of ₹4,122 per person in villages and 39.68% of ₹6,996 in towns.',
+      lede: 'From 2022-23 to 2023-24, food’s share of monthly spending per person rose from 46.38% to 47.04% in villages and from 39.17% to 39.68% in towns.',
       blocks: [
         {
           chart: {
@@ -327,7 +328,7 @@ const topic: Topic = {
             subtitle: 'Food as a share of monthly per capita consumption expenditure in villages, by state and UT.',
             punches: { office: 'MoSPI', unit: '% of MPCE', period: '2023-24' },
             status: ['Survey estimate'],
-            note: 'Rural households, values without imputation. Small states and UTs have wide margins of error.',
+            note: 'Spending excludes the estimated value of free items from welfare schemes. Small states and UTs have wide margins of error.',
             sources: [hces2023_24, hcesApi(4)],
             format: { unit: '%', decimals: 2 },
             series: [{ key: 'rural', label: 'Food share, rural', color: 'ink', file: FOOD_STATE, where: { ...HCES, sector: 'rural', item_group: 'food' } }],
@@ -347,7 +348,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'A large gap between states need not mean much changed within them. Between the two surveys, the rural food share rose by at least two percentage points in five states and UTs. Only Tripura recorded a fall that large.',
+          text: 'From 2022-23 to 2023-24, food’s estimated share of rural spending rose by at least two percentage points in five states and UTs. Only Tripura recorded a fall that large.',
         },
         {
           chart: {
@@ -358,8 +359,8 @@ const topic: Topic = {
             subtitle: 'Food as a share of monthly per capita consumption expenditure in villages, by state and UT, two HCES rounds.',
             punches: { office: 'MoSPI', unit: '% of MPCE', period: '2022-23 and 2023-24' },
             status: ['Survey estimate'],
-            note: 'Rural households, values without imputation. States and UTs are ranked by change in percentage points (pp). Small states and UTs have wide margins of error.',
-            tableCopy: { note: 'Rural households, values without imputation. Change is the 2023-24 share minus the 2022-23 share, in percentage points (pp). Small states and UTs have wide margins of error.' },
+            note: 'Spending excludes the estimated value of free items from welfare schemes. States and UTs are ranked by change in percentage points (pp). Small states and UTs have wide margins of error.',
+            tableCopy: { note: 'Spending excludes the estimated value of free items from welfare schemes. Change is the 2023-24 share minus the 2022-23 share, in percentage points (pp). Small states and UTs have wide margins of error.' },
             sources: [hces2023_24, hces2022_23, hcesApi(4)],
             format: { unit: '%', decimals: 2 },
             series: [
@@ -395,7 +396,7 @@ const topic: Topic = {
             subtitle: 'Gini coefficient of monthly spending per person in rural and urban areas.',
             punches: { office: 'MoSPI', unit: 'Gini, 0 to 1', period: '2023-24' },
             status: ['Survey estimate', 'Method break'],
-            note: 'Zero means everyone spent the same amount. Higher values mean more inequality. The survey method changed after 2011–12.',
+            note: 'Zero means equal spending. Higher values mean greater inequality. Methods changed after 2011–12. Spending excludes free welfare items.',
             sources: [hces2023_24, hcesApi(9)],
             format: { decimals: 3 },
             y: { min: 0, max: 0.4, step: 0.1 },
@@ -476,7 +477,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: '% households', period: '2022-23' },
             status: ['Survey estimate'],
             note: 'Filled dots: CAMS 2022-23. Rings: NSS round 76, July to December 2018. In 2018, Jammu and Kashmir included Ladakh.',
-            tableCopy: { note: 'The 2022-23 estimates are from CAMS and the 2018 estimates from NSS round 76 (July to December). In 2018, Jammu and Kashmir included Ladakh.' },
+            tableCopy: { note: 'CAMS (July 2022 to June 2023) and NSS round 76 (July to December 2018) classify water sources, not water quality. In 2018, Jammu and Kashmir included Ladakh, and Dadra and Nagar Haveli and Daman and Diu were separate territories.' },
             sources: [cams2022_23, camsApi('indicator 28', 28), nss76, nss76Api],
             format: { unit: '%', decimals: 1 },
             by: 'geography',
@@ -568,7 +569,6 @@ const topic: Topic = {
             subtitle: 'Digital activities in the past three months and self-reported email ability among people aged 15 to 24 in India.',
             punches: { office: 'MoSPI', unit: '% aged 15-24', period: '2022-23' },
             status: ['Survey estimate'],
-            note: 'Email is a skill the person says they have. The other tasks were done in the last 3 months.',
             sources: [cams2022_23, camsApi('indicators 19, 21, 22 and 23', 19)],
             format: { unit: '%', decimals: 1 },
             by: 'measure',

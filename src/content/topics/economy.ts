@@ -226,10 +226,10 @@ const topic: Topic = {
   name: 'Economy',
   hindi: 'अर्थव्यवस्था',
   question: 'How fast is India’s economy growing?',
-  standfirst: 'India’s real GDP grew 7.9% in July to September 2026 compared with the same quarter in 2025. A year earlier, growth was 8.1%.',
+  standfirst: 'India’s real GDP grew 7.9% year on year in July–September 2026, down from 8.1% a year earlier.',
   figures: [
     { chart: 'gdp-growth-quarterly', series: 'base-2022-23', label: 'Real GDP growth' },
-    { chart: 'iip-growth', series: 'base-2022-23', label: 'Industrial output (quick estimate)' },
+    { chart: 'iip-growth', series: 'base-2022-23', label: 'Industrial output growth, year on year (quick estimate)' },
     // LATER: the board's figure punch reads "FBIL via RBI"; a Figure has no office of its own.
     { chart: 'usd-inr-daily', label: 'Rupees per US dollar' },
   ],
@@ -237,14 +237,14 @@ const topic: Topic = {
   parts: [
     {
       title: 'How much has growth varied over time?',
-      lede: 'Real GDP measures output at constant prices. Since April 2023, quarterly growth at FY 2022-23 prices peaked at 8.6% in January to March 2026. The 23.1% fall in April to June 2020, during lockdown, uses FY 2011-12 prices.',
+      lede: 'India’s real GDP fell 23.1% year on year during the April–June 2020 lockdown. Real GDP uses constant prices: 2011–12 prices through March 2023 and 2022–23 prices thereafter.',
       blocks: [
         {
           chart: {
             kind: 'columns',
             slug: 'gdp-growth-quarterly',
             title: 'Quarterly GDP growth in India, Q1 2012-13 to Q2 2026-27',
-            subtitle: 'Real GDP, all India. Financial-year quarters: Q1 is April to June.',
+            subtitle: 'Change in India’s real GDP from the same quarter a year earlier. Q1 runs from April to June.',
             punches: { office: 'MoSPI', unit: '% y/y', period: 'Q2 2026-27' },
             status: ['Method break'],
             sources: [GDP_PRESS_NOTE, NAS_API],
@@ -287,7 +287,7 @@ const topic: Topic = {
             kind: 'columns',
             slug: 'gdp-growth-annual',
             title: 'Annual GDP growth in India, 1951-52 to 2025-26',
-            subtitle: 'Real GDP, all India, by financial year.',
+            subtitle: 'Percentage change in India’s real GDP from the previous financial year.',
             punches: { office: 'MoSPI', unit: '% y/y', period: '2025-26' },
             status: ['Provisional', 'Method break'],
             note: 'We derive growth to 2022-23 from published GDP levels. 2025-26 is a Provisional Estimate.',
@@ -324,7 +324,7 @@ const topic: Topic = {
     },
     {
       title: 'How has each sector’s share of the economy changed?',
-      lede: 'Services accounted for 31% of gross value added in FY 1950-51 and 54% in FY 2025-26. The primary sector’s share fell from 54% to 20%. Unlike real GDP growth, these shares reflect changes in prices as well as production.',
+      lede: 'Services accounted for 31% of India’s gross value added in 1950–51 and the primary sector for 54%. Provisional estimates for 2025–26 put those shares at 54% and 20%. Unlike real GDP growth, these shares reflect changes in prices as well as production.',
       blocks: [
         {
           chart: {
@@ -442,7 +442,7 @@ const topic: Topic = {
     },
     {
       title: 'How fast is industrial output growing?',
-      lede: 'Industrial output grew an estimated 2.8% year on year in November 2026. In October it grew 14.2%, the fastest rise since the current series began in April 2024.',
+      lede: 'In October 2026, industrial output grew at its fastest annual rate since the current series began in April 2024.',
       blocks: [
         {
           chart: {
@@ -545,14 +545,14 @@ const topic: Topic = {
       title: 'How many people work in factories and unincorporated firms?',
       lede: 'The factory survey covers FY 2024-25. The survey of unincorporated firms covers January to December 2025. Both count unpaid workers, but their different periods and methods rule out a combined total.',
       blocks: [
-        { text: 'The registered factory workforce grew from {{11327485 crore 2}} in FY 2008-09 to {{20996913 crore 2}} in FY 2024-25. That year, factories reported gross value added of {{₹26941980600000 lakh-crore 2}} at current prices.' },
+        { text: 'Gross value added is the value of what factories produce minus the cost of the goods and services they use. At current prices, it can rise even if factories produce no more.' },
         {
           chart: {
             kind: 'line',
             slug: 'factory-jobs-and-gva',
             checked: '2026-11-25',
             title: 'Factory jobs and value added in India, 2008-09 to 2024-25',
-            subtitle: 'Persons engaged and gross value added (GVA) in registered factories, Annual Survey of Industries. GVA at current prices.',
+            subtitle: 'The Annual Survey of Industries counts paid and unpaid workers, including working owners, and measures gross value added at current prices. Coverage expanded in 2014–15. Some states later raised registration thresholds.',
             punches: { office: 'MoSPI', unit: 'crore · ₹ lakh crore', period: '2024-25' },
             status: ['Survey estimate'],
             note: 'GVA is not adjusted for inflation. Factories in operation are in the table.',
@@ -607,7 +607,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Tamil Nadu accounted for 14.99% of India’s registered factory workforce in FY 2024-25, with {{3147520 lakh 2}} people. Maharashtra had {{2747179 lakh 2}} and Gujarat {{2726813 lakh 2}}.' },
+        { text: 'In FY 2024-25, an estimated 15% of India’s registered factory workers were in Tamil Nadu.' },
         {
           chart: {
             kind: 'states',
@@ -615,7 +615,7 @@ const topic: Topic = {
             checked: '2026-11-25',
             title: 'Factory jobs by state and UT, 2024-25',
             subtitle: 'Persons engaged in registered factories, Annual Survey of Industries. Larger circles show more people on the map.',
-            tableCopy: { subtitle: 'Persons engaged in registered factories, Annual Survey of Industries.' },
+            tableCopy: { subtitle: 'The Annual Survey of Industries counts paid and unpaid workers, including working owners, in registered factories. Registration thresholds vary by state.' },
             punches: { office: 'MoSPI', unit: 'persons', period: '2024-25' },
             status: ['Survey estimate'],
             note: 'MoSPI gives no separate estimate for Lakshadweep. Its factories are in the India total.',
@@ -642,7 +642,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'The survey of unincorporated firms covers manufacturing, trade and other services outside the factory survey. In 2025, Uttar Pradesh had the most workers, at {{18562968 crore 2}}, followed by West Bengal ({{13287026 crore 2}}) and Maharashtra ({{11702261 crore 2}}).' },
+        { text: 'In 2025, the survey of unincorporated firms estimated that Uttar Pradesh had {{18562968 crore 2}} workers, more than any other state. The survey covers manufacturing, trade and other services outside the factory survey.' },
         {
           chart: {
             kind: 'states',
@@ -653,7 +653,7 @@ const topic: Topic = {
             tableCopy: { subtitle: 'Workers in unincorporated non-farm establishments, January to December 2025.' },
             punches: { office: 'MoSPI', unit: 'workers', period: '2025' },
             status: ['Survey estimate'],
-            note: 'Manufacturing, trade and other services. Construction and farming are not covered.',
+            note: 'The survey counts paid and unpaid workers in manufacturing, trade and other services. It excludes farming, construction and factories in the Annual Survey of Industries.',
             sources: [ASUSE_REPORT, ASUSE_API],
             format: { scale: 'none', decimals: 0 },
             data: { file: 'economy/asuse-by-state-2025.csv', where: { indicator: 'workers' } },
@@ -675,7 +675,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Across India, the survey estimated {{79246545 crore 2}} establishments and {{128051841 crore 2}} workers in 2025. The estimates for October 2021 to September 2022 were {{59702678 crore 2}} establishments and {{97887906 crore 2}} workers.' },
+        { text: 'The 2025 survey estimated {{79246545 crore 2}} establishments and {{128051841 crore 2}} workers. Changes in sampling and survey dates limit comparisons with earlier rounds.' },
         {
           chart: {
             kind: 'line',
@@ -686,7 +686,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: 'crore', period: '2025' },
             status: ['Survey estimate', 'Method break'],
             note: 'The first three rounds ran October to September. The 2025 round ran January to December, so its dots are not joined to the lines.',
-            tableCopy: { unit: 'counts', note: 'The first three rounds ran October to September. The 2025 round ran January to December.' },
+            tableCopy: { unit: 'counts', note: 'The survey switched from October–September to calendar years in 2025 and changed its sample. It excludes construction and counts paid and unpaid workers.' },
             sources: [ASUSE_API, ASUSE_PRESS_NOTE],
             format: { scale: 'crore', decimals: 2 },
             joined: true,
@@ -716,7 +716,7 @@ const topic: Topic = {
     },
     {
       title: 'How much did the central government spend beyond its receipts?',
-      lede: 'In FY 2024-25 the central government spent {{₹46528670000000 lakh-crore 2}}. Tax receipts after the states’ share came to {{₹25000390000000 lakh-crore 2}}. Borrowing and other liabilities covered the fiscal deficit of {{₹15744310000000 lakh-crore 2}}.',
+      lede: 'In FY 2024-25, the central government spent {{₹15744310000000 lakh-crore 2}} more than it received before borrowing. Borrowing and other liabilities covered this gap, known as the fiscal deficit.',
       blocks: [
         {
           text: 'Interest payments of {{₹11155750000000 lakh-crore 2}} exceeded spending on defence excluding pensions ({{₹4507330000000 lakh-crore 2}}) and subsidies ({{₹4226060000000 lakh-crore 2}}) combined.',
@@ -765,7 +765,7 @@ const topic: Topic = {
       title: 'How many rupees does a US dollar cost?',
       lede: 'A dollar cost ₹88.31 on average in FY 2025-26 and ₹94.65 at the end of March 2026. The estimated average for the calendar year 1950 was ₹4.76.',
       blocks: [
-        { text: 'A dollar cost ₹93.6424 on 29 December 2026, up from ₹93.3745 on 28 December. It cost ₹96.8441 on 20 May and nearly as much on 8 October (₹96.7733).' },
+        { text: 'A dollar cost ₹93.64 on 29 December 2026, up from ₹93.37 the day before. A rise in this rate means the rupee weakened.' },
         {
           periods: [
             {
@@ -850,7 +850,7 @@ const topic: Topic = {
                 title: 'Rupees per US dollar, yearly average, 1950 to 2025-26',
                 seoTitle: 'USD to INR exchange rate, 1950 to 2025-26',
                 seoDescription: '₹88.31 per US dollar in 2025-26, up from ₹4.76 in 1950. Yearly USD to INR exchange rate table from 1950 to 2025-26 (IMF and RBI official series).',
-                subtitle: 'IMF calendar years to 1969. RBI financial years from 1970-71.',
+                subtitle: 'IMF estimates: calendar years through 1969. RBI averages: April–March from 1970–71.',
                 punches: { office: 'RBI · IMF', unit: '₹ per US$', period: '2025-26' },
                 status: ['Method break'],
                 note: 'The dashed line shows IMF estimates. RBI switched from official to FEDAI rates in 1992–93.',
@@ -906,7 +906,7 @@ const topic: Topic = {
     },
     {
       title: 'How does India’s output per person compare with other countries?',
-      lede: 'At equal purchasing power, India’s GDP per person rose from 2,140 international dollars in 1990 to 10,039 in 2025. China’s was 25,067 in 2025 and the world average was 21,914. These figures compare output, not the income households receive.',
+      lede: 'In 2025, GDP per person was 10,039 international dollars in India, compared with 25,067 in China and 21,914 worldwide. These figures use 2021 prices and adjust for what money buys in each country. They measure output, not household income.',
       blocks: [
         {
           chart: annualComparison({

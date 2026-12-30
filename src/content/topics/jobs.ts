@@ -370,29 +370,29 @@ const topic: Topic = {
   hindi: 'रोज़गार',
   question: 'Who is in India’s labour force, and what share is unemployed?',
   standfirst:
-    'In November 2026, an estimated 4.7% of India’s labour force aged 15 and over was unemployed. The rate fell from 4.9% in October and matched November 2025.',
+    'India’s estimated unemployment rate for people aged 15 and over fell from 4.9% in October to 4.7% in November 2026.',
   figures: [
-    { chart: 'unemployment-rate-monthly', series: 'india', label: 'Unemployment rate, ages 15+, current weekly status' },
+    { chart: 'unemployment-rate-monthly', series: 'india', label: 'Share of the labour force unemployed, ages 15+ (weekly)' },
     {
       chart: 'unemployment-rate-monthly',
       series: 'lfpr-women',
-      label: 'Women in the labour force, ages 15+, current weekly status',
+      label: 'Share of women aged 15+ in the labour force (weekly)',
     },
-    { chart: 'youth-unemployment', series: 'all-person', label: 'Youth unemployment, ages 15-29, usual status' },
+    { chart: 'youth-unemployment', series: 'all-person', label: 'Youth unemployment, ages 15–29 (annual, usual status)' },
   ],
   nextRelease: 'PLFS for December 2026, expected 15 Jan 2027',
   parts: [
     {
       title: 'How has unemployment changed in towns and villages?',
-      lede: 'Since April 2025 the national rate has ranged from 4.7% to 5.6%. The urban rate fell to a low of 6.3% in November 2026. People without work count as unemployed only if they sought work or were available for it.',
+      lede: 'In November 2026, the estimated unemployment rate fell to 6.3% in towns and cities, its lowest since monthly estimates began in April 2025. In villages it was 3.9%. People without work count as unemployed only if they sought work or were available for it.',
       blocks: [
         {
           chart: {
             kind: 'line',
             slug: 'unemployment-rate-monthly',
             title: 'Unemployment rate in India, April 2025 to November 2026',
-            subtitle: 'Unemployed share of the labour force, current weekly status, rural and urban India.',
-            tableCopy: { note: 'The last column gives the share of women aged 15 and over who work or look for work.' },
+            subtitle: 'Share of India’s labour force aged 15 and over who were unemployed in the week before the interview (current weekly status).',
+            tableCopy: { note: 'The last column measures participation, not unemployment. It counts women in the labour force as a share of all women aged 15 and over.' },
             punches: { office: 'MoSPI', unit: '% 15+', period: 'NOV 2026' },
             status: ['Survey estimate'],
             sources: [plfsMonthlyOct2026, plfsMonthlyPressNov2026, plfsMonthlyPressMar2026],
@@ -447,7 +447,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The quarterly survey covered only towns and cities before 2025. Both age groups recorded their highest urban unemployment rates during the first COVID-19 lockdown.',
+          text: 'Before 2025, the quarterly Periodic Labour Force Survey (PLFS) covered only urban areas. Both groups, ages 15–29 and 15+, include young workers.',
         },
         {
           chart: {
@@ -513,14 +513,14 @@ const topic: Topic = {
     },
     {
       title: 'How has women’s participation in the labour force changed?',
-      lede: 'The Periodic Labour Force Survey (PLFS) measures participation over a year as well as a week. Its annual estimate for women rose from 23.3% in 2017-18 to 41.7% in 2023-24. The 2025 estimate of 40.0% uses a new sample design.',
+      lede: 'In 2025, the PLFS estimated that 40.0% of women aged 15 and over were in the labour force. This measure covers the 12 months before each interview, not just the previous week. The survey also changed how it selected its sample in 2025.',
       blocks: [
         {
           chart: {
             kind: 'line',
             slug: 'labour-force-by-sex-annual',
             title: 'Labour force, work and unemployment in India, 1993-94 to 2025',
-            subtitle: 'Rates for women and men, ages 15 and over, usual status, India.',
+            subtitle: 'Ages 15+, past year. Only unemployment uses the labour force as its base. Other rates cover the whole age group.',
             punches: { office: 'MoSPI', unit: '% 15+', period: '2025' },
             status: ['Survey estimate', 'Method break'],
             note: historyNote,
@@ -598,7 +598,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The next comparison counts everyone aged 15 to 59, including those who did none of the activity. Unpaid care saw a larger rise in participation than either housework or employment for both women and men.',
+          text: 'Of all women aged 15 to 59, 32.8% reported unpaid care on their survey day in 2019 and 41.0% in 2024. For men the share rose from 16.2% to 21.4%.',
         },
         {
           chart: {
@@ -644,10 +644,10 @@ const topic: Topic = {
             slug: 'women-unpaid-work-by-state',
             checked: '2026-11-25',
             title: 'Unpaid domestic and care work by women, by state and UT, 2024',
-            subtitle: 'Average minutes a day per woman aged 6 and over, rural and urban, including women who did none.',
+            subtitle: 'Average minutes a day for all women and girls aged six and over, including those who did neither activity.',
             punches: { office: 'MoSPI', unit: 'min/day', period: '2024' },
             status: ['Survey estimate'],
-            note: 'Each value adds two published figures: unpaid domestic services and unpaid caregiving.',
+            note: 'Each total adds rounded averages for unpaid housework and care. Small samples limit precision in some states and UTs. Chandigarh covers urban areas only.',
             sources: [tus2024],
             format: { decimals: 0, suffix: ' min' },
             data: { file: TIME_USE_STATE, where: { sex: 'female', activity: 'unpaid domestic services and caregiving' }, x: 'geography', note: 'note' },
@@ -682,7 +682,7 @@ const topic: Topic = {
             kind: 'line',
             slug: 'employment-status',
             title: 'Workers in India by type of work, 1993-94 to 2025',
-            subtitle: 'Share of workers of all ages in each type of work, usual status, India.',
+            subtitle: 'Share of India’s workers of all ages in each type of work over the past year (usual status). Self-employment includes unpaid helpers in family businesses.',
             punches: { office: 'MoSPI', unit: '% workers', period: '2025' },
             status: ['Survey estimate', 'Method break'],
             note: historyNote,
@@ -711,7 +711,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Construction gained the most employment share between 1993-94 and 2025. Agriculture’s share fell overall but rose between 2018-19 and 2020-21.',
+          text: 'Construction’s share of India’s workers rose from 3.2% in 1993-94 to 12.0% in 2025, the largest increase among the eight industries.',
         },
         {
           chart: {
@@ -723,7 +723,7 @@ const topic: Topic = {
             punches: { office: 'MoSPI', unit: '% workers', period: '2025' },
             status: ['Survey estimate', 'Method break'],
             note: 'Scales vary by industry. Dashes mark calendar years 2022 to 2024. The 2025 dots follow a survey redesign.',
-            tableCopy: { note: historyTableNote },
+            tableCopy: { note: 'Single years (2022 to 2025) are calendar years. Other periods run July to June. From 2004-05, secondary work had to last at least 30 days a year. Earlier surveys used different industry codes. PLFS replaced NSS in 2017-18 and changed design in 2025.' },
             sources: historySources,
             format: { unit: '%', decimals: 1 },
             series: broadIndustrySeries,
@@ -749,7 +749,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'The share of women workers in agriculture was higher than the share of all workers in that industry in 2025. In construction the comparison went the other way.',
+          text: 'In 2025, 4.6% of women workers were in construction, compared with 12.0% of all workers.',
         },
         {
           chart: {
@@ -810,8 +810,8 @@ const topic: Topic = {
       ],
     },
     {
-      title: 'What share of the young labour force is unemployed?',
-      lede: 'In 2025, the annual unemployment rate among young women was 10.3 percentage points higher in towns than in villages. For young men the gap was 3.6 points. These rates use activity over the past year, not the past week as in the quarterly survey.',
+      title: 'How does youth unemployment differ between towns and villages?',
+      lede: 'In 2025, the unemployment rate for women aged 15 to 29 was 10.3 percentage points higher in towns than in villages. For men the same age, the gap was 3.6 points. These rates use activity over the past year, not the past week as in the quarterly survey.',
       blocks: [
         {
           chart: {
@@ -861,7 +861,7 @@ const topic: Topic = {
             kind: 'states',
             slug: 'women-labour-force-by-state',
             title: 'Women in the labour force by state and UT, 2025',
-            subtitle: 'Share of women aged 15 and over working or seeking work, by usual status over the past year.',
+            subtitle: 'Share of women aged 15 and over who worked, sought work or were available for work over the past year (usual status).',
             punches: { office: 'MoSPI', unit: '% women', period: '2025' },
             status: ['Survey estimate'],
             note: 'Chandigarh covers urban areas only. Small samples make some estimates less precise.',

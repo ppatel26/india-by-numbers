@@ -134,12 +134,11 @@ const topic: Topic = {
   name: 'Science and technology',
   hindi: 'विज्ञान और प्रौद्योगिकी',
   question: 'How many patent applications does India receive, and how much does it spend on research?',
-  standfirst:
-    'The Indian Patent Office received {{110375 plain 0}} applications in FY 2024-25, up from 92,168 a year earlier. Indian residents accounted for most of the increase.',
+  standfirst: 'Indian residents accounted for 91% of the rise in patent applications in India in 2024–25.',
   figures: [
-    { chart: 'patent-applications', series: 'all applicants', label: 'Patent applications filed' },
-    { chart: 'patent-applications', series: 'residents', label: 'Patent applications by Indian residents' },
-    { chart: 'patents-granted', series: 'all', label: 'Patents granted' },
+    { chart: 'patent-applications', series: 'all applicants', x: '2024-25', changeFrom: '2023-24', label: 'Increase in applications', period: '2023–24 to 2024–25' },
+    { chart: 'patent-applications', series: 'residents', x: '2024-25', changeFrom: '2023-24', label: 'Increase from Indian residents', period: '2023–24 to 2024–25' },
+    { chart: 'patent-applications', series: 'all applicants', x: '2024-25', label: 'Total applications' },
   ],
   nextRelease: 'Annual report for 2025-26: not announced',
   parts: [
@@ -155,7 +154,7 @@ const topic: Topic = {
             title: 'Patent applications filed in India by residents and non-residents, 2005-06 to 2024-25',
             subtitle: 'Patent applications filed at the Indian Patent Office each financial year, by Indian residents and by non-residents through each route.',
             punches: { office: 'IP India', unit: 'applications', period: '2024-25' },
-            note: 'Non-residents are split by route. In 2006-07 the parts do not add up to the published total of 28,940.',
+            note: 'In 2006–07 the categories add up to 29,744 applications, but the published total is 28,940.',
             sources: [ar2425, ar1415],
             format: COUNT,
             stacked: true,
@@ -190,7 +189,7 @@ const topic: Topic = {
             slug: 'patent-applications-by-applicant-type',
             checked: CHECKED,
             title: 'Patent applications by Indian applicants by type of applicant, 2020-21 to 2024-25',
-            subtitle: 'Patent applications filed by Indian applicants each financial year, by the category the applicant files under.',
+            subtitle: 'Patent applications by Indian residents in each financial year, grouped by filing fee category.',
             punches: { office: 'IP India', unit: 'applications', period: '2024-25' },
             note: 'The zero for educational institutions in 2020–21 predates their separate fee category, introduced in September 2021. That year the categories sum to 24,336, ten above the published resident total.',
             tableCopy: { note: '' }, // The exception is marked on the 2020–21 row.
@@ -227,7 +226,7 @@ const topic: Topic = {
             slug: 'patent-applications-by-state',
             checked: CHECKED,
             title: 'Patent applications by Indian applicants by state, 2024-25',
-            subtitle: 'Patent applications filed by Indian applicants, by the state or UT of the applicant, all routes.',
+            subtitle: 'Patent applications by Indian residents across all filing routes, by state or union territory.',
             punches: { office: 'IP India', unit: 'applications', period: '2024-25' },
             note: 'Counts use the applicant’s address. The office does not list Lakshadweep, so its count is unknown.',
             sources: [ar2425],
@@ -257,7 +256,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Chandigarh had just 289 applications. But per million residents, that came to about 230 filings, compared with 200 in Tamil Nadu.',
+          text: 'Chandigarh’s 289 applications in FY 2024–25 amounted to about 230 per million residents, compared with 200 in Tamil Nadu.',
         },
         {
           chart: {
@@ -338,7 +337,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Even as new grants fell in FY 2024-25, the number of patents still in force rose. It reached {{230480 plain 0}} on 1 April 2025, including patents granted in earlier years.',
+          text: 'India granted fewer patents in FY 2024–25, but the number still in force rose.',
         },
         {
           chart: {
@@ -346,7 +345,7 @@ const topic: Topic = {
             slug: 'patents-in-force',
             checked: CHECKED,
             title: 'Patents in force in India held by Indian and foreign patentees, 2005-06 to 2024-25',
-            subtitle: 'Patents in force at each financial year end, including earlier grants. The latest count is for 1 April 2025.',
+            subtitle: 'Patents in force at the end of each financial year, including earlier grants.',
             punches: { office: 'IP India', unit: 'patents', period: '2024-25' },
             note: 'A patent stays in force for up to 20 years from filing while its owner pays the yearly renewal fee.',
             sources: [ar2425, ar1415],
@@ -408,7 +407,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'What falls under “Other fields”? Biotechnology alone accounted for more than a third of the 12,114 applications in that group in FY 2024-25.',
+          text: 'Biotechnology accounted for more than a third of the 12,114 applications in “Other fields” in FY 2024–25.',
         },
         {
           chart: {
@@ -416,7 +415,7 @@ const topic: Topic = {
             slug: 'patent-applications-by-field',
             checked: '2026-11-27',
             title: 'Patent applications in India by field of invention, 2024-25',
-            subtitle: 'Patent applications filed in 2024-25, by the field of invention the office assigns, with the fields in the "other fields" group shown inside its box.',
+            subtitle: 'The patent office assigned each FY 2024–25 application to one field. Smaller boxes within “Other fields” show its parts.',
             punches: { office: 'IP India', unit: 'applications', period: '2024-25' },
             note: 'Chemical includes pharmaceuticals. Fields with no applications have no tile, and the table lists them.',
             tableCopy: {
@@ -484,7 +483,7 @@ const topic: Topic = {
           }, 1996),
         },
         {
-          text: 'A new Indian survey changed how spending was measured. The World Bank’s December update puts it at 0.83% of GDP in 2021 and 0.82% in 2022. These estimates do not show how much spending grew from 2020.',
+          text: 'India changed how it measured research spending in 2021. The World Bank’s December 2026 update estimates spending at 0.83% of GDP in 2021 and 0.82% in 2022. Neither estimate is directly comparable with 2020.',
         },
         {
           chart: annualComparison({

@@ -115,7 +115,7 @@ export function countryLines(chart: Chart, width: 'wide' | 'narrow') {
   const replacement = fertility && svg`<g fill="var(--slate)">
     <path d="M${left} ${y(2.1)}H${right}" stroke="var(--slate)" stroke-dasharray="2 3"/>
     <path d="M${left + 6} ${y(2.1)}v30" stroke="var(--slate)"/>
-    <text x="${left + 2}" y="${y(2.1) + 46}">Replacement 2.1</text></g>`
+    <text x="${left + 2}" y="${y(2.1) + 46}">Replacement ≈ 2.1</text></g>`
   const startY = y(gdp ? 9400 : 2.9)
   const start = (gdp || chart.slug === 'co2-per-person-comparison') && svg`<g font-weight="700">
     <path d="M${left} ${y(india.values[0]!)}V${startY}" stroke="var(--ink)"/>

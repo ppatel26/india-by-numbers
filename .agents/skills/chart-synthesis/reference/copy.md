@@ -2,6 +2,17 @@
 
 Read the rendered chart, including its legend, labels, survey warning and footer. For each supporting sentence, ask: **What could a reader get wrong if we cut this?** Cut repeated takeaways and facts already clear in that view. Add words when they prevent a specific misreading. A word count is not a target.
 
+## Write the topic opening
+
+Read [Fleet’s VOICE.md](https://github.com/ppatel26/fleet/blob/main/VOICE.md), especially sections 2 and 3, before drafting topic prose. If access is unavailable, use the checks below and say so. Keep private examples out of the site.
+
+Use Our World in Data as the writing reference. Its [life expectancy page](https://ourworldindata.org/grapher/life-expectancy) starts the explanation with people living longer, then shows how much longer. Its [savings chart](https://ourworldindata.org/grapher/share-of-adults-who-report-saving-money-in-the-past-year) names the people, action and time window. The full survey definition sits below the chart.
+
+1. Verify the opening figures against the source rows. Lead with one finding in everyday words. For a trend, say how much changed over what period. For a comparison, name who did what. Save the next finding for its section.
+2. Put the figures that support the finding first, in reading order. State the shared measure once. If the opening names the measure, the labels can simply say “India” and “United States”.
+3. Keep the population and period beside the figures. Read the opening aloud. If a qualification buries the finding, move it to a short second sentence or caption. Keep technical definitions in “What you should know”.
+4. Inspect the desktop and phone openings, search description and share image separately. Can a reader tell what changed or differs, for whom and when? Use `shareCaption` for context the image loses without the opening sentence.
+
 ## Choose the title
 
 Use one verified finding for a comparison. Name the groups and the difference that matters. Prefer “Conviction rates: 88% in Puducherry, 7% in West Bengal” to “Very different conviction rates”. When the marks already print the figures, the relationship can be clearer: “Defence pay and pensions nearly match capital spending, upkeep and operations”.

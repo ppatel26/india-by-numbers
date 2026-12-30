@@ -166,8 +166,11 @@ interface ChartBase {
   /** Optional search description for the chart's own page and Dataset JSON-LD; overrides descriptionOf(). */
   seoDescription?: string
   subtitle: string
+  /** A map can show just one group or date from a wider comparison. */
+  mapCopy?: { title?: string; subtitle?: string; note?: string }
   /** Replace plot instructions in the table. An empty string hides the line. */
   tableCopy?: {
+    title?: string
     subtitle?: string
     note?: string
     unit?: string
@@ -415,6 +418,8 @@ export interface Figure {
   series?: string
   /** x value. Default: the latest. */
   x?: string
+  /** Show the difference from this earlier observation of the same series. */
+  changeFrom?: string
   label: string
   /** Replaces the period punch, for example 'From 7 Oct 2026'. */
   period?: string
@@ -470,6 +475,8 @@ export interface Topic {
   /** One plain question for the home and topics lists. */
   question: string
   standfirst: string
+  /** Shared context for the figures when the share image omits the introduction. */
+  shareCaption?: string
   figures: readonly [Figure, Figure, Figure]
   /** Meta strip, for example 'CPI for November 2026, expected 14 Dec 2026'. */
   nextRelease: string

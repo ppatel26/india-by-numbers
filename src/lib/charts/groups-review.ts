@@ -13,8 +13,8 @@ export const groups: Record<string, Decision> = {
     question: 'How much did Nagaland close the gap with India in births at health facilities?',
     decision: 'Rank by change and keep both shares on the same scale. Nagaland had the largest gain but still the lowest share. Exclude Manipur from changes, not from the earlier survey.',
     lookup: 'Chandigarh’s share fell by 1.1 percentage points.',
-    title: 'Births in health facilities rose from 45.7% to 62.2% in Nagaland',
-    subtitle: 'India rose from 88.6% to 90.6%. Each survey covers births in the previous five years.',
+    title: 'In Nagaland, the estimated share of births in health facilities rose from 45.7% to 62.2%',
+    subtitle: 'Each survey covers all births in the previous five years.',
   },
   '116': {
     question: 'How did tobacco use among women in Mizoram compare with India?',
@@ -76,14 +76,14 @@ export const groups: Record<string, Decision> = {
     lookup: 'Arunachal Pradesh registered 43.7% of estimated deaths, more than Nagaland but less than half.',
     title: 'Nagaland registered 26.8% of estimated deaths but more births than estimated',
     subtitle: 'Registered births and deaths as a share of each estimated total, 2024.',
-    note: 'ORGI caps states and UTs at 100%, not India. Registrations use place of occurrence, estimates use residence. In Nagaland, 94.2% of birth registrations came more than a year after birth (CRS Statement 27), so this is not coverage of babies born in 2024.',
+    note: 'ORGI caps states and UTs at 100%, not India. Registrations count births and deaths where they happened. Estimates count them where people lived. In Nagaland, 94.2% of birth registrations came more than a year after birth (CRS Statement 27), so this is not coverage of babies born in 2024.',
     focus: ['india', 'nagaland'],
   },
   '127': {
     question: 'How did India’s life expectancy change around 2021 compared with other countries?',
     decision: 'Draw all eight annual series on common axes. Put India in heavier ink on top, mark its 2021 dip and separate close labels without moving the endpoints.',
     lookup: 'India ended above Indonesia (71.1 years) and Nepal (70.4), but below the world average of 73.3 in 2023.',
-    title: 'India’s life expectancy rose to 72 years after a dip in 2021',
+    title: 'In 2023, India’s estimated life expectancy was 1.3 years below the world average',
     subtitle: 'Life expectancy at birth, in years. UN country estimates and World Bank global average.',
     alternative: '1990 vs 2023',
     plot: countryLines,
@@ -125,7 +125,7 @@ export const groups: Record<string, Decision> = {
     question: 'Did India close the gap in researchers per million people?',
     decision: 'Keep all five series on one scale, with black dots for India and grey squares for the world. Separate observations preserve irregular survey intervals. Compare both the shortfall and the ratio for all six matched years.',
     lookup: 'India reached 16.4% of the world rate in 2018, then slipped to 15.7% in 2020. China remained below the world average in 2020.',
-    title: 'India more than doubled its researchers per million from 2000 to 2020, yet the gap with the world grew',
+    title: 'From 2000 to 2020, India’s researchers per million more than doubled, but the gap with the world average widened',
     subtitle: 'Full-time equivalents per million people. Each dot marks a survey year.',
     alternative: '2000 vs 2020',
     plot: researchHistory,
@@ -183,7 +183,7 @@ export const groups: Record<string, Decision> = {
     question: 'Which modes covered the longest distance on overnight trips?',
     decision: 'Keep household shares side by side rather than stacking overlapping groups. Table 7 counts one primary mode per trip. Rural walking sets the omitted maximum at 0.4%.',
     lookup: 'Inter-city rail was a main mode for 14.0% of rural and 22.7% of urban households making overnight trips.',
-    title: 'Buses led overnight travel in both rural and urban India',
+    title: 'Buses were the most common main transport for rural and urban households on overnight trips',
     subtitle: 'Main modes used by households that completed a domestic overnight trip in the previous 28 travel days.',
     note: 'The National Household Travel Survey counts only the mode covering the longest distance on each trip. Households can count under several modes across trips. Trips covered at least 50 km and lasted over 24 hours. Each omitted mode accounted for at most 0.4%.',
     focus: ['bus'],
@@ -203,7 +203,7 @@ export const groups: Record<string, Decision> = {
     lookup: 'Odisha was the only subdivision with excess rain (+29%). India was 13% below normal.',
     title: '28 of 36 subdivisions got less rain than usual, but IMD classed only 17 as deficient',
     subtitle: 'Monsoon rainfall as a percentage above or below normal, June to September 2026.',
-    note: 'IMD’s Special Daily Weather Report of 30 September 2026 rounds India’s shortfall from 12.6% to 13%. Deficient means 20–59% below normal. Subdivisions differ from states.',
+    note: 'IMD’s Special Daily Weather Report of 30 September 2026 rounds India’s shortfall from 12.6% to 13%. Subdivisions differ from states.',
     focus: ['Telangana', 'Tamil Nadu, Puducherry & Karaikal'],
     plot(chart, width) {
       if (chart.kind !== 'dots') throw new Error(chart.slug)
@@ -211,7 +211,9 @@ export const groups: Record<string, Decision> = {
       const deficient = series.find(s => s.key === 'deficient')!.points.length
       const normal = series.find(s => s.key === 'normal')!.points.filter(p => p.y! < 0).length
       const refs = [{ value: -20, label: '−20% threshold' }, ...chart.refs!]
-      const dots = embed(renderDots({ ...chart, refs }, width).html, 0, 30, WIDTH[width])
+      const labels: Record<string, string> = { excess: 'Excess: Odisha only', deficient: 'Deficient: 20–59% below normal' }
+      const legend = chart.series.map(s => ({ ...s, label: labels[s.key] ?? s.label }))
+      const dots = embed(renderDots({ ...chart, series: legend, refs }, width).html, 0, 30, WIDTH[width])
       return frame(width, 30 + dots.height, chart.title, svg`<text y="16" font-size="${width === 'wide' ? 16 : 14}" font-weight="600" fill="var(--ink)">Below normal: ${deficient} deficient + ${normal} in normal range</text>${dots.el}`)
     },
   },
@@ -220,14 +222,14 @@ export const groups: Record<string, Decision> = {
     decision: 'Keep the paired dots and signed differences for all 33 paired areas. India’s 2001 numerator includes Manipur but its denominator omits three subdivisions. Keep Manipur’s 2011 dot without inventing a 2001 rate.',
     lookup: 'Himachal Pradesh gained 120.03 places of worship per lakh people. Manipur has only a 2011 rate.',
     title: 'Places of worship per lakh people rose most in Assam and fell most in Tripura',
-    subtitle: 'Change is the 2011 rate minus the 2001 rate for places used only for worship. The rate fell in 12 of 33 areas with both years, but only Tripura’s count fell.',
+    subtitle: 'Change is the 2011 rate minus the 2001 rate for places used only for worship.',
   },
   '218': {
     question: 'How common were religious trips compared with holidays in rural and urban India?',
     decision: 'Mark the two purposes on one scale. A dot for the difference alone would hide how much more common holidays were in urban areas.',
     lookup: 'Health trips outnumbered holidays in rural areas but not in urban areas.',
     title: 'In rural India, estimated overnight trips for religion outnumbered holidays nearly four to one',
-    subtitle: 'Trips per 100 households in the 365 days before interview, by main purpose, 2025–26.',
+    subtitle: 'Overnight trips ending in the 365 days before each interview, per 100 households by main purpose, 2025–26.',
     focus: ['pilgrimage-religious', 'holidaying-leisure-recreation'],
   },
   '222': {

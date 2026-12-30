@@ -134,9 +134,9 @@ const topic: Topic = {
   hindi: 'व्यापार',
   question: 'Does India spend more abroad than it earns?',
   standfirst:
-    'In FY 2025-26, India ran a deficit on goods and a surplus on services. After income and transfers, the estimated current account deficit was 0.61% of GDP.',
+    'In 2025–26, India imported more goods than it exported. For services, the reverse was true.',
   figures: [
-    { chart: 'current-account-balance', label: 'Current account balance, share of GDP' },
+    { chart: 'current-account-balance', label: 'Current account balance as a share of GDP (provisional)' },
     { chart: 'merchandise-exports-imports', series: 'exports', label: 'Goods exports, customs data' },
     { chart: 'forex-reserves', series: 'total', label: 'Foreign exchange reserves, end of March 2026' },
   ],
@@ -193,7 +193,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'India earned a US$216.6 billion surplus on services. Private transfers closed the remaining goods trade gap. But India paid out US$48.2 billion more in investment income and wages than it received, tipping the current account into deficit.',
+          text: 'Trade and private transfers left India US$24.1 billion ahead in 2025–26. Net payments abroad for income and wages (US$48.2 billion) and official transfers (US$1.3 billion) turned that surplus into a deficit.',
         },
         {
           chart: {
@@ -206,7 +206,7 @@ const topic: Topic = {
             tableCopy: { subtitle: 'India’s current account balance and net flows by component, US$ billion per financial year, 2006-07 to 2025-26.' },
             punches: { office: 'RBI', unit: 'US$ billion', period: '2025-26' },
             status: ['Provisional'],
-            note: 'The parts add up to the current account balance, within rounding. The data table gives the balance for each year.',
+            note: 'Rounding can make the parts differ slightly from the current account balance.',
             sources: [T128, T130],
             format: USD,
             sign: { above: 's5', below: 's1', aboveLabel: 'Net inflow', belowLabel: 'Net outflow' },
@@ -253,7 +253,7 @@ const topic: Topic = {
     },
     {
       title: 'How much did India receive in private transfers?',
-      lede: 'Private transfers into India rose from US$30.8 billion in FY 2006-07 to US$155.1 billion in FY 2025-26. After deducting transfers sent abroad, India received a net US$144.8 billion in FY 2025-26.',
+      lede: 'Preliminary estimates put private transfers into India at US$155.1 billion in FY 2025-26. India sent US$10.3 billion abroad, leaving net receipts of US$144.8 billion.',
       blocks: [
         {
           chart: {
@@ -302,7 +302,7 @@ const topic: Topic = {
     },
     {
       title: 'Which goods does India export and import?',
-      lede: 'In FY 2025-26, the goods deficit was US$333.2 billion in customs data and US$337.3 billion in the balance of payments. The two measures count different items.',
+      lede: 'For FY 2025-26, provisional customs figures put India’s goods deficit at US$333.2 billion. The preliminary balance of payments estimate was US$337.3 billion because it covers a different set of goods.',
       blocks: [
         {
           chart: {
@@ -343,7 +343,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'Engineering goods accounted for the biggest rise in exports from FY 2020-21 to FY 2025-26. Start one year later and electronics led instead.',
+          text: 'From FY 2020-21 to FY 2025-26, engineering goods had the largest increase in export value. From FY 2021-22 to the same endpoint, electronics had the largest increase.',
         },
         {
           chart: {
@@ -396,7 +396,7 @@ const topic: Topic = {
           },
         },
         {
-          text: 'India imported more than twice as much electronics by value as it exported in FY 2025-26. The import figures for petroleum include crude oil.',
+          text: 'India imported more than twice as much electronics by value as it exported in FY 2025-26.',
         },
         {
           chart: {
@@ -449,7 +449,7 @@ const topic: Topic = {
     },
     {
       title: 'Who are India’s largest buyers and suppliers?',
-      lede: 'In FY 2025-26, the United States bought the most Indian goods (US$87.3 billion) and sold India US$53.5 billion. China supplied the most goods (US$131.6 billion) and bought US$19.5 billion from India.',
+      lede: 'Of 38 partners listed by the RBI, the US bought the most Indian goods and China supplied the most in 2025–26. Provisional totals were US$87.3 billion and US$131.6 billion respectively.',
       blocks: [
         {
           chart: {
@@ -461,7 +461,7 @@ const topic: Topic = {
             subtitle: 'Top 12 of the 38 partners RBI lists, by total trade in US$ billion.',
             punches: { office: 'RBI · DGCI&S', unit: 'US$ billion', period: '2025-26' },
             status: ['Provisional'],
-            note: 'We add the DGCI&S customs figures before rounding.',
+            note: 'Total trade is the sum of exports and imports in DGCI&S customs data, before rounding.',
             sources: [T119],
             // The subtitle supplies the unit for both the chart and the table.
             format: { multiply: USD.multiply, decimals: 2 },
@@ -496,7 +496,7 @@ const topic: Topic = {
     },
     {
       title: 'How many months of imports could India’s reserves cover?',
-      lede: 'On 31 March 2026, India held US$691.1 billion in foreign exchange reserves, equivalent to 10.59 months of imports. On 31 March 1991 it held US$5.8 billion.',
+      lede: 'India’s foreign exchange reserves on 31 March 2026 could cover an estimated 10.59 months of imports, down from 17.38 months on 31 March 2021.',
       blocks: [
         {
           text: 'The value of India’s gold reserves rose from US$52.7 billion in March 2024 to US$115.4 billion in March 2026. Foreign currency assets remained the largest component at US$552.3 billion.',

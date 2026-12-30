@@ -198,7 +198,7 @@ function agePyramid(period: '1951' | '1961' | '2026'): Chart {
     subtitle: projected
       ? 'Share of all people in each age group and sex, India, 1 March.'
       : historicalCensus
-        ? 'People by age group and sex, India. Groups from age 35 span 10 to 15 years, so their bars are longer.'
+        ? 'People by age and sex in India. From age 35, the census used three wider groups: 35–44, 45–59 and 60 and over.'
         : 'Estimated share of the total population on 1 July.',
     tableCopy: {
       subtitle: projected
@@ -294,10 +294,10 @@ const projectedFertilityStates: Chart = {
   kind: 'dots',
   title: 'Assumed fertility rate by state and UT, 2026-30',
   seoTitle: 'Projected fertility rate (TFR) by state, 2026-30',
-  subtitle: 'Children per woman assumed for each state and UT.',
+  subtitle: 'The 2020 projections give one fertility rate for 2026–30 combined.',
   punches: { office: 'MoHFW · NCP', unit: 'per woman', period: '2026-30' },
   status: ['Projection'],
-  note: 'One rate covers the five years. The north-eastern states other than Assam share one rate.',
+  note: 'Only 22 states and UTs have separate rates. The seven north-eastern states other than Assam share a single rate.',
   sources: [projectionsTable('3')],
   format: { decimals: 2 },
   pin: ['india'],
@@ -389,11 +389,17 @@ const growthIndia: Chart = {
   processing: ['Divide the end count by the start count. Take the nth root, where n is the number of years in the period. Subtract one and multiply by 100.'],
 }
 
+const projectedGrowthRateTitle = 'Projected population growth from 2011 to 2026: 27.1% in Bihar and 21.5% in Uttar Pradesh'
 const projectedGrowthStates: Chart = {
   slug: 'population-growth-by-state-2026',
   kind: 'states',
   title: 'Projected population growth by state and UT, 2011 to 2026',
   subtitle: 'Change from Census 2011 to the projected population on 1 March 2026.',
+  mapCopy: {
+    title: projectedGrowthRateTitle,
+    subtitle: 'Percentage change in population from March 2011 to March 2026, projected in 2020.',
+  },
+  tableCopy: { title: projectedGrowthRateTitle },
   note: 'MoHFW gives separate figures for Telangana and Ladakh.',
   punches: { office: 'MoHFW · NCP', unit: '% change', period: '2011-2026' },
   status: ['Projection'],
@@ -415,7 +421,7 @@ const registeredBirthRatioStates: Chart = {
   title: 'Sex ratio of registered births by state and UT, 2024',
   subtitle: 'Girls per 1,000 boys among births registered in 2024, 35 states and UTs.',
   punches: { office: 'ORGI · CRS', unit: 'per 1,000 boys', period: '2024' },
-  note: 'A count of registered births, not a survey estimate. ORGI gives no figure for Sikkim.',
+  note: 'The ratios exclude births registered more than a year late. ORGI gives no figure for Sikkim, so the India total excludes it.',
   sources: [{ ...CRS_2024, release: `${CRS_2024.release}, Statement 26 and paragraph 3.18.1` }],
   format: { decimals: 0 },
   series: [{ key: '2024', label: 'Sex ratio, registered births', color: 'ink', file: 'health/crs-sex-ratio-at-birth-by-state.csv', where: { period: '2024' }, note: 'note' }],
@@ -485,7 +491,7 @@ const topic: Topic = {
   hindi: 'जनसंख्या',
   question: 'How many people live in India, and how fast is the population growing?',
   standfirst:
-    'The 2011 census counted {{1210854977 crore 2}} people in India. The figure for 1 March 2026, {{1425908000 crore 1}}, is a projection. The next count comes from the 2027 census.',
+    'India’s 2011 census counted {{1210854977 crore 2}} people. The projection for 1 March 2026 was {{1425908000 crore 1}}.',
   figures: [
     {
       chart: 'population-projection',
@@ -510,7 +516,7 @@ const topic: Topic = {
             kind: 'line',
             title: "India's population, 1901 to 2026",
             subtitle: 'Census counts through 2011, then projections made in 2020.',
-            note: 'The census totals include interpolated figures for Assam in 1981 and Jammu and Kashmir in 1991.',
+            note: 'The censuses before and after each gap provide estimates for Assam in 1981 and Jammu and Kashmir in 1991.',
             punches: { office: 'ORGI', unit: 'persons', period: '1901-2026' },
             status: ['Projection'],
             sources: [censusA02, projectionsT8],
@@ -557,7 +563,7 @@ const topic: Topic = {
             nextRelease: 'not announced',
           },
         },
-        { text: 'Only one census decade saw a decline. India had 0.31% fewer people in 1921 than in 1911.' },
+        { text: 'Only 1911–21 saw a fall: 0.31% over the decade, or about 0.03% a year.' },
         { chart: growthIndia },
       ],
     },
@@ -622,7 +628,7 @@ const topic: Topic = {
     },
     {
       title: 'How have fertility, births and deaths changed?',
-      lede: 'India’s Sample Registration System estimates that fertility fell from 5.2 children per woman in 1971 to 1.9 in 2024. The rate describes how many children a woman would have if that year’s birth rates at each age stayed the same.',
+      lede: 'India’s Sample Registration System (SRS) estimates that fertility fell from 5.2 children per woman in 1971 to 1.9 in 2024. The rate describes how many children a woman would have if that year’s birth rates at each age stayed the same.',
       blocks: [
         {
           periods: [
@@ -636,7 +642,7 @@ const topic: Topic = {
                 slug: 'fertility-rate-by-state',
                 kind: 'dots',
                 title: 'Fertility rate by state, 2019 and 2024',
-                subtitle: 'Children a woman would have at current rates, 22 bigger states and UTs.',
+                subtitle: 'Children a woman would have at each year’s birth rates, rounded to one decimal place.',
                 punches: { office: 'ORGI · SRS', unit: 'per woman', period: '2024' },
                 status: ['Survey estimate'],
                 sources: [srsReportT15],
@@ -739,7 +745,7 @@ const topic: Topic = {
           ],
         },
         {
-          text: 'Among newborns, boys still outnumbered girls. The survey estimates the ratio over three years at a time.',
+          text: 'The survey estimated 918 girls born for every 1,000 boys in 2022–24.',
         },
         { chart: birthRatioIndia },
         {
@@ -819,7 +825,7 @@ const topic: Topic = {
                 slug: 'population-growth-by-state',
                 kind: 'states',
                 title: 'Population growth by state and UT, 2001 to 2011',
-                subtitle: 'Percentage change between censuses. DD combines Dadra and Nagar Haveli with Daman and Diu.',
+                subtitle: 'Percentage change between censuses. Dadra and Nagar Haveli and Daman and Diu are counted together.',
                 punches: { office: 'ORGI', unit: '% change', period: '2001-2011' },
                 note: 'In 2011, Telangana was part of Andhra Pradesh and Ladakh part of Jammu and Kashmir.',
                 missing: { telangana: 'Included in Andhra Pradesh', ladakh: 'Included in Jammu and Kashmir' },
@@ -853,7 +859,7 @@ const topic: Topic = {
           ],
         },
         {
-          text: 'Bihar grew faster, but a much smaller share of its population lived in towns and cities. In the 2011 census, the urban share was 11.29% in Bihar and 47.70% in Kerala.',
+          text: 'In the 2011 census, 11.29% of people in Bihar lived in towns and cities, compared with 47.70% in Kerala.',
         },
         {
           periods: [
@@ -899,7 +905,7 @@ const topic: Topic = {
     },
     {
       title: 'How fast could India’s population grow to 2036?',
-      lede: 'The National Commission on Population projects a smaller increase from 2026 to 2036 than from 2016 to 2026. Its 2020 projection puts the population at {{1522288000 crore 1}} on 1 March 2036.',
+      lede: 'In 2020, the National Commission on Population projected that India would have {{1522288000 crore 1}} people on 1 March 2036.',
       blocks: [
         {
           // LATER: the board frame has a Map tab (state projections for 2026, same file); 'line' has no map view.
@@ -960,7 +966,7 @@ const topic: Topic = {
     },
     {
       title: 'How many migrants from India live abroad?',
-      lede: 'The UN counts migrants living abroad at mid-year, including people who left India many years earlier.',
+      lede: 'The UN estimates that {{18533845 crore 2}} migrants from India lived abroad on 1 July 2024, including people who left decades earlier.',
       blocks: [
         {
           chart: {
@@ -1035,19 +1041,19 @@ const topic: Topic = {
     },
     {
       title: 'How does India’s fertility rate compare with other countries?',
-      lede: 'For 2023, the UN estimated 2.0 children per woman in India, compared with 1.9 in India’s own survey. The UN estimates put India below Pakistan (3.6) and above China (1.0).',
+      lede: 'For 2023, the UN estimated 2.0 children per woman in India, compared with 3.6 in Pakistan and 1.0 in China. India’s own survey estimated 1.9 children per woman that year.',
       blocks: [
         {
           chart: annualComparison({
             slug: 'fertility-rate-comparison',
             file: 'wdi-fertility-rate.csv',
             title: 'Fertility rates in India and other countries',
-            subtitle: "Children a woman would have at each year's birth rates, seven countries and the world. UN estimates, through the World Bank.",
+            subtitle: "Children a woman would have at each year's birth rates, seven countries and the world. The UN estimates each country’s rate. The World Bank calculates the world average.",
             unit: 'births per woman',
             latest: '2023',
             format: { decimals: 3 },
             sources: [WDI.fertility],
-            refs: [{ value: 2.1, label: 'Replacement 2.1' }],
+            refs: [{ value: 2.1, label: 'Replacement ≈ 2.1' }],
             know: [
               'The total fertility rate is the number of children a woman would have if she lived through the birth rates of one year, at each age.',
               'WDI takes these values from the UN Population Division, World Population Prospects 2024, medium variant. We checked all seven countries from 1990 onwards against the UN file. They agree to three decimals.',

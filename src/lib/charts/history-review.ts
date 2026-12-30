@@ -77,7 +77,7 @@ export const history: Record<string, Decision> = {
     decision: 'Show all six recent estimates to distinguish the five below 2.1 from 2019 at 2.1. A separate projection row avoids mistaking the UN’s 1.93 for an SRS result.',
     lookup: 'The UN projects 1.93 children per woman in 2026.',
     title: 'India’s estimated fertility rate stayed below replacement level from 2020 to 2024',
-    subtitle: 'Births per woman at each year’s rates. Replacement level is about 2.1.',
+    subtitle: 'At about 2.1 births per woman, each generation replaces itself in the absence of migration.',
     note: 'The survey’s geographic coverage varied in its early years.',
     plot: vitalRates,
   },
@@ -122,9 +122,9 @@ export const history: Record<string, Decision> = {
     question: 'How did inflation move after the January 2026 change of basket?',
     decision: 'Mark January on the new base and keep the RBI band. The ten increases are within one basket, not a comparison with December 2025.',
     lookup: 'November’s 6.17% was above the RBI’s 6% upper limit.',
-    title: 'India’s inflation rate rose from 2.74% in January to 6.17% in November 2026',
+    title: 'India’s inflation rose from 2.74% in January to a provisional 6.17% in November 2026',
     subtitle: 'Year-on-year change in consumer prices for industrial workers through 2011, then for all India.',
-    note: 'Rates for June to December 2013 use the 2010 base. The CPI basket changed in January 2026.',
+    note: 'No figures for April–May 2020. The basket changed in January 2026 (2024=100). Earlier figures from 2012 use 2012=100 except June–December 2013 (2010=100).',
     plot(chart, width, social) {
       if (chart.kind !== 'line' || !chart.band) throw new Error(chart.slug)
       // Reserve shading for the RBI target. The short change of base is dated in the note.
@@ -190,12 +190,13 @@ export const history: Record<string, Decision> = {
     note: 'In January–May 2013, the rural index used a 2010 base and the urban index a 2012 base. Both used 2010 for the rest of 2013. April and May 2020 are missing.',
     callouts: [
       { series: 'urban-2012', x: '2019-05', label: 'May 2019: Urban 4.51%' },
-      { series: 'rural-2012', x: '2019-05', label: 'Rural +1.86%' },
+      { series: 'rural-2012', x: '2019-05', label: 'May 2019: Rural 1.86%' },
     ],
     plot(chart, width) {
       if (chart.kind !== 'line') throw new Error(chart.slug)
       const w = WIDTH[width]
-      const plot = embed(renderLine({ ...chart, spans: undefined }, width).html, 0, 0, w)
+      const compact = width === 'narrow'
+      const plot = embed(renderLine({ ...chart, spans: undefined, callouts: compact ? [] : chart.callouts }, width).html, 0, 0, w)
       const series = seriesOf(chart)
       const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']
       const step = (w - 48) / months.length
@@ -211,7 +212,10 @@ export const history: Record<string, Decision> = {
               ${i === 1 && svg`<text y="27" text-anchor="middle">${month}</text>`}</g>`
           })}</g>`
       })
-      return frame(width, plot.height + 180, chart.title, svg`${plot.el}<g transform="translate(0 ${plot.height + 24})" fill="var(--ink)" font-size="${width === 'wide' ? 16 : 14}">
+      const bottom = plot.height + (compact ? 28 : 0)
+      return frame(width, bottom + 180, chart.title, svg`${plot.el}
+        ${compact && svg`<text y="${plot.height + 22}" font-size="14" fill="var(--ink)">May 2019: Rural 1.86%, urban 4.51%</text>`}
+        <g transform="translate(0 ${bottom + 24})" fill="var(--ink)" font-size="${width === 'wide' ? 16 : 14}">
         <text font-weight="600">Rural minus urban (percentage points)</text>${gapRows}</g>`)
     },
   },
@@ -244,14 +248,14 @@ export const history: Record<string, Decision> = {
     question: 'How much did industrial growth slow after the October peak on the new base?',
     decision: 'Show the full history with separate bases. Label the October peak and keep April 2021 blank. The two-year recovery calculation is useful context, but a different measure.',
     lookup: 'Industrial output fell 57.3% year on year in April 2020.',
-    title: 'India’s industrial growth slowed from 14.2% in October to 2.8% in November 2026',
+    title: 'Industrial output growth slowed from 14.2% in October to an estimated 2.8% in November 2026',
     subtitle: 'Change in output from the same month a year earlier.',
   },
   '041': {
     question: 'Did mining move with the other three sectors?',
     decision: 'Distinguish mining from its peers. Four aligned histories retain each sector’s level and the zero line. A rank alone would hide months when the slowest sector still grew.',
     lookup: 'Electricity and gas growth slowed from 21.0% in October to 9.8% in November 2026.',
-    title: 'Mining was the only industrial sector to shrink in November 2026',
+    title: 'November 2026 estimates show a fall in output only in mining and quarrying',
     subtitle: 'Year-on-year change in output by sector in India, base 2022–23.',
     callouts: [
       { series: 'mining', x: '2025-09', label: 'Sep 2025: 15.7%' },
@@ -293,7 +297,7 @@ export const history: Record<string, Decision> = {
     question: 'Did credit cards overtake debit cards first in payment value or in number?',
     decision: 'Date each crossing on its own scale. Shares would hide the rise in credit payments alongside the fall in debit payments.',
     lookup: 'Debit card payments still outnumbered credit card payments in 2022.',
-    title: 'Credit card payments overtook debit card payments in value in 2021 and in number in 2023',
+    title: 'Credit cards overtook debit cards in payment value in 2021 and in payment count in 2023',
     subtitle: 'Monthly card payments in India, with values in rupees at current prices.',
     note: 'Figures include RBI revisions but exclude ATM withdrawals and cards issued by regional rural banks.',
     callouts: [
@@ -377,7 +381,8 @@ export const history: Record<string, Decision> = {
     ],
     plot(chart, width) {
       if (chart.kind !== 'line' || !chart.panels) throw new Error(chart.slug)
-      const panels = chart.panels.map(p => p.series.includes('lfpr-female') ? { ...p, label: 'Participation · 2025: women 40%, men 79.1%' } : p)
+      const panels = chart.panels.map(p => p.series.includes('lfpr-female') ? { ...p, label: 'Participation · 2025: women 40%, men 79.1%' }
+        : p.series.includes('wpr-female') ? { ...p, label: 'Share in work' } : p)
       return renderLine({ ...chart, panels }, width)
     },
   },
@@ -402,8 +407,8 @@ export const history: Record<string, Decision> = {
     question: 'How much did spending per person rise after inflation in the two comparable HCES surveys?',
     decision: 'Print the earlier HCES levels next to the endpoints. Rural growth was 71/2,008 and urban growth 122/3,510. Neither rate spans a survey change.',
     lookup: 'Urban spending rose from ₹3,510 to ₹3,632 per month at 2011–12 prices.',
-    title: 'After inflation, spending per person rose about 3.5% in both rural and urban India',
-    subtitle: 'Monthly household spending per person at 2011–12 prices, comparing 2022–23 with 2023–24.',
+    title: 'After inflation, spending per person rose about 3.5% in rural and urban India from 2022–23 to 2023–24',
+    subtitle: 'Monthly household spending per person at 2011–12 prices.',
     callouts: [{ series: 'rural-hces', x: '2022-23' }, { series: 'urban-hces', x: '2022-23' }],
   },
   '077': {
@@ -418,7 +423,7 @@ export const history: Record<string, Decision> = {
     question: 'Was the difference between the rice and wheat harvests bigger than the pulse harvest?',
     decision: 'Keep each crop and align a signed difference below. Show the latest reversal without implying it was the first.',
     lookup: 'India harvested 117.94 million tonnes of wheat in 2024–25.',
-    title: 'India harvested more rice than wheat and pulses combined for two years running',
+    title: 'India harvested more rice than wheat and pulses combined in 2023–24 and 2024–25',
     subtitle: 'Production in million tonnes per agricultural year, July to June.',
     note: cropNote,
     plot: annualGap,

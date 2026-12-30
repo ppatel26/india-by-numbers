@@ -98,7 +98,7 @@ export const series: Record<string, Decision> = {
     decision: 'Label the solid lines where both age groups have values. A single change bar would hide the rise in wasting in 2015–16.',
     lookup: 'Severe wasting affected an estimated 5.2% of children under five in 2023–24.',
     title: 'Among children under five, stunting fell from 48% to 29%, but wasting stayed near 20%',
-    subtitle: 'Stunting means low height for age. Wasting means low weight for height. India, 2005–06 to 2023–24.',
+    subtitle: 'Stunting means low height for age. Wasting means low weight for height. Children under five in India, 2005–06 to 2023–24.',
     note: 'Wasting includes severe wasting. Dashed lines cover only the last two children under three of ever-married women.',
     callouts: [
       { series: 'stunted', x: '2006', label: '48.0% in 2005–06' },
@@ -111,7 +111,7 @@ export const series: Record<string, Decision> = {
     lookup: 'The card-only estimate reached 87.1% in 2023–24.',
     title: 'By card or recall, full vaccination rose from 77% in 2019–21 to 83% in 2023–24',
     subtitle: 'Estimated share of children aged 12–23 months in India who received all basic doses.',
-    note: '“Card seen” and “Card only” cover only children whose cards the interviewer saw. From 2019–21, pentavalent doses can count in place of DPT.',
+    note: '“Card or recall” uses vaccination cards or mothers’ answers. “Card seen” and “Card only” cover children whose cards interviewers saw, but the two measures are not directly comparable. From 2019–21, pentavalent doses can count in place of DPT.',
     callouts: [
       { series: 'card-or-recall', x: '2020', label: 'Card or recall: 76.6% in 2019–21' },
       { series: 'card-seen', x: '1999', label: 'Card seen' },
@@ -168,7 +168,7 @@ export const series: Record<string, Decision> = {
     question: 'How could annual gains rise as the growth rate fell?',
     decision: 'Keep the total on a line, breaking at the 2003 change of edition. Pair each recent gain with its rate in separate rows so the units are clear without a second scale.',
     lookup: 'In 2022 India gained 27,392 publication credits, up 15.8% from 2021.',
-    title: 'India added about 27,000 publication credits each year from 2021 to 2023 as growth slowed',
+    title: 'India added about 27,000 publication credits a year from 2021 to 2023, but the percentage increase slowed',
     note: 'Only papers with English titles and abstracts count. Earlier editions may not be comparable with figures from 2003 onwards.',
     callouts: [{ series: 'india', x: '2020' }],
     plot(chart, width) {
@@ -193,7 +193,7 @@ export const series: Record<string, Decision> = {
     question: 'How much did the turnout gap between women and men narrow?',
     decision: 'Keep all three series but break the total after the two valid-vote observations and before the 2024 figure excluding post. Name MoSPI because its 1971 gap is absent from ECI’s atlas.',
     lookup: 'In 1962, turnout was 46.6% for women and 62.0% for men.',
-    title: 'Women’s Lok Sabha turnout edged past men’s in 2019 and 2024',
+    title: 'Women’s Lok Sabha turnout overtook men’s in 2019 and stayed ahead in 2024',
     subtitle: 'MoSPI puts women 15.4 percentage points behind men in 1962 and 0.2 points ahead in both 2019 and 2024.',
     note: 'The 1952 and 1957 totals count valid votes only. Unlike 2019, the 2024 total excludes postal ballots. Including them raises turnout to 66.10%.',
   },
@@ -210,7 +210,7 @@ export const series: Record<string, Decision> = {
     decision: 'Label the last three elections, where MoSPI and ECI agree. Separate scales keep the four-seat decline visible. Flag earlier differences rather than replacing MoSPI’s observations.',
     lookup: 'Women won more seats in 2024 than in 2014.',
     title: 'In 2024, 74 more women stood for the Lok Sabha than in 2019, but four fewer won',
-    subtitle: 'One bar per general election, 1957 to 2024. The two panels use different scales.',
+    subtitle: 'The two panels use different scales for candidates and winners, 1957–2024.',
     note: 'MoSPI gives no split for 1951–52. Its early figures differ from ECI’s atlas: 27 women elected in 1957 rather than 22, and 52 in 1999 rather than 49. Surat had no contest in 2024.',
     callouts: [
       { series: 'candidates', x: '2024', label: '2014: 668 · 2019: 726 · 2024: 800' },
@@ -288,7 +288,7 @@ export const series: Record<string, Decision> = {
     question: 'How did deaths per lakh people change around the lockdown year?',
     decision: 'Keep early dates as dots. Break the path at the first documented use of the Registrar General’s population projections, rather than assuming a common population series.',
     lookup: 'The rate fell from 12.1 in 2019 to 10.4 in 2020. The reported 2024 rate was 12.6 per lakh.',
-    title: 'India’s road death rate rebounded after the 2020 lockdown year',
+    title: 'India recorded 12.6 road deaths per lakh people in 2024, up from 10.4 in 2020',
     subtitle: 'Police count deaths within 30 days of a crash. The rate is per lakh residents, not per journey.',
     plot(chart, width) {
       if (chart.kind !== 'line') throw new Error(chart.slug)
@@ -384,9 +384,9 @@ export const series: Record<string, Decision> = {
     question: 'How did the two largest reported population shares change between censuses?',
     decision: 'Use rounded census shares rather than hundredths of a point of change. Coverage differed, but the direction for both groups holds with 1961 or 1971 as the starting year.',
     lookup: 'Christians accounted for 2.30% of the population in 2011.',
-    title: 'The Hindu share of the census population fell from 85% to 80% and the Muslim share rose from 10% to 14%',
+    title: 'Religion in India’s censuses, 1951–2011',
     subtitle: 'Shares of people covered by each census in India, 1951 to 2011, on separate scales.',
-    note: 'Coverage changed. In 1951 the Census omitted Jammu and Kashmir and several other areas and combined the last two categories as “Others”. It excluded Sikkim in 1961 and 1971, and Arunachal Pradesh in 1961. In 1981 it omitted Assam and mostly used the household head’s religion. In 1991 it omitted Jammu and Kashmir and 33 Maharashtra villages, and in 2001 three Manipur subdivisions.',
+    note: 'In 1951 the Census omitted Jammu and Kashmir and several other areas. It combined other religions and unstated religion as “Others”. It excluded Sikkim in 1961 and 1971, and Arunachal Pradesh in 1961. In 1981 it omitted Assam and mostly used the household head’s religion. In 1991 it omitted Jammu and Kashmir and 33 Maharashtra villages, and in 2001 three Manipur subdivisions.',
     callouts: [
       { series: 'religion-0-early', x: '1951', label: '84.98%' },
       { series: 'religion-1-early', x: '1951', label: '9.91%' },

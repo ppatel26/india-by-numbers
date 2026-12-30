@@ -106,16 +106,11 @@ export function renderBars(chart: Of<'bars'>, width: Width, inPanel = false): Ma
   // A stack, or a panel on a range its caller set, fills the plot to its longest bar: no axis is drawn.
   const scale = scaleLinear().domain([min, max]).range([m.left, W - m.right])
   const x = chart.stacked || chart.axis ? scale : scale.nice()
-  // These comparisons add mutually exclusive categories. Keep the parts
-  // in their original rows and print the subtotal once beside the key.
-  const subtotal = (s: SeriesData, keys: readonly string[]) =>
-    formatNumber(keys.reduce((n, k) => n + val(s, k)!.y!, 0), chart.format).text
-  const focus = chart.focus
   let summary = ''
-  if (focus && chart.slug === 'land-possessed-by-farm-households') {
-    summary = `Up to 0.40 ha: ${series.map(s => `${s.key === 'rural' ? 'all rural' : 'farm'} ${subtotal(s, focus)}`).join(' · ')}`
-  } else if (focus && chart.slug === 'farm-loans-by-source') {
-    summary = `Moneylenders combined: ${subtotal(series[0]!, focus.filter(k => k.endsWith('moneylender')))}`
+  if (chart.focus && chart.slug === 'farm-loans-by-source') {
+    const lenders = chart.focus.filter(k => k.endsWith('moneylender'))
+    const subtotal = lenders.reduce((n, k) => n + val(series[0]!, k)!.y!, 0)
+    summary = `Moneylenders combined: ${formatNumber(subtotal, chart.format).text}`
   }
   // Name the reading order even when a long key wraps to several lines.
   const keyRows = series.length > 1 && !direct ? 1 + legendRows(series, W) : 0

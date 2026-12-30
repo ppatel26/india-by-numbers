@@ -216,7 +216,7 @@ export const trends: Record<string, Decision> = {
     lookup: 'Industry accounted for 25.87% of gross value added in 2025-26.',
     title: 'Services first accounted for more than half of India’s GVA in 2012–13',
     subtitle: 'Sector shares of gross value added (GVA) at current prices.',
-    note: 'The primary sector includes farming, forestry, fishing and mining. The base year changed from 2011–12 to 2022–23.',
+    note: 'The primary sector includes farming, forestry, fishing and mining. Industry includes manufacturing, utilities and construction. Figures from 2022–23 use the 2022–23 base instead of 2011–12.',
     alternative: 'Composition',
     plot(chart, width) {
       if (chart.kind !== 'area') throw new Error(chart.slug)
@@ -297,7 +297,7 @@ export const trends: Record<string, Decision> = {
     title: 'Government and households each paid about 43% of India’s health bill in 2023–24',
     period: 'NHA: FY 2017–18 to 2023–24, WHO: 2023',
     unit: '% of total (NHA) or current (WHO) health spending',
-    subtitle: 'India’s National Health Accounts (NHA) show near-equal shares of total spending since adding sources in 2022–23. WHO counts only current spending, excluding capital.',
+    subtitle: 'India’s National Health Accounts (NHA) include capital spending, while WHO estimates exclude it.',
     note: 'Gap: government share minus household out-of-pocket share, in percentage points. WHO uses domestic government spending and calendar years. Insurers and others pay the balance.',
     alternative: 'Since 2000',
     plot(chart, width) {
@@ -323,7 +323,7 @@ export const trends: Record<string, Decision> = {
     plot(chart, width) {
       if (chart.kind !== 'line') throw new Error(chart.slug)
       return renderLine({ ...chart, y: { min: 18, max: 33 }, markers: [], callouts: [
-        { series: 'women', x: '2017-18', label: '2017–18: women first lead by 0.1 point' },
+        { series: 'women', x: '2017-18', label: '2017–18: women ahead by 0.1 point' },
         { series: 'women', x: '2021-22', label: '2021–22: women ahead by 0.2 points' },
       ] }, width)
     },

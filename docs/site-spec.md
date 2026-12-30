@@ -143,7 +143,7 @@ Follows the UK topic page (`screenshots/derived/topic-desktop-age-structure-top.
 
 1. Header.
 2. Object. The topic object at the top. Taksal rule 1.
-3. Title block. Kicker (topic name in mono), title, two intro paragraphs: the questions the page answers, then what the page holds. UK intro.
+3. Title block. Give the topic in English and Hindi. [Lead with one finding in plain language](../.agents/skills/chart-synthesis/reference/copy.md#write-the-topic-opening). Keep the population and period clear beside the figures.
 4. Key figures. Three or four hero numbers with hallmarks, in a ledger. New.
 5. "Last updated" and "Next release" line, with dates and a link to `/releases/`. OWID key facts, at topic level.
 6. "On this page". A numbered list of parts. Sticky on the left at desktop. A menu button on mobile. UK (`topic-mobile-section-menu-open.png`).
