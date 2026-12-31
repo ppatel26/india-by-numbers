@@ -699,36 +699,40 @@
   {
     "id": "047",
     "slug": "usd-inr-daily",
-    "sha256": "056ce4169c0f071b19274b39ecfde1b56e06671b02ea33c3660c1591e61c8003",
+    "sha256": "55f2a776b4981eadeb61a450d48986055ccff985daf055cd64f65273fcaeb688",
     "verdict": "annotate",
-    "finding": "May had the highest reference rate, but July had half the days at or above ₹96 per dollar and the longest run.",
-    "evidence": "July had ten of the 20 quotes at or above ₹96. May’s ₹96.8441 exceeded October’s ₹96.7733. On 29 December the rate was ₹93.6424, down ₹3.2017 from May.",
-    "reason": "Keep all 239 dated observations and label the October return towards the high. Counting days above one threshold hides the size of the falls.",
+    "finding": "The dollar’s rise in March 2026 equalled 97.72% of its net rise over the year.",
+    "evidence": "From 27 February to 30 March the rate rose ₹3.7001, from ₹90.9542 to ₹94.6543. From 1 January to 31 December it rose ₹3.7866, from ₹89.9792 to ₹93.7658. The other 11 months rose by ₹5.2309 and fell by ₹5.1444. On 31 December the rate was ₹3.0783 below the May peak.",
+    "reason": "The March share depends on the start date: from 2 March the rise is ₹3.2029. Monthly changes also hide the May and October highs. Keep all 241 dated rates and the gap to the May peak.",
     "rows": [
       1,
+      39,
+      40,
+      57,
       89,
-      126,
-      133,
-      135,
       185,
-      239
+      200,
+      219,
+      241
     ]
   },
   {
     "id": "048",
     "slug": "usd-inr-monthly",
-    "sha256": "ee559a83714c883654acdf63566caf9a08b5720561384624fd66d55d6bea5f5a",
+    "sha256": "bb1dfb6628743f431df0e42c7080cee117f6a05ae7aec40a02b2d2add561be93",
     "verdict": "annotate",
-    "finding": "The monthly rate exceeded its year-earlier level for 63 consecutive months through November 2026, the longest run in the file. Partial December would make 64.",
-    "evidence": "The run began in September 2021. There were 24 monthly falls within it. The November average was ₹93.6503 against ₹42.5178 at the start. December covers only 20 quotes.",
-    "reason": "Keep the levels for lookup. Separate the latest full month from December and identify the change of publisher in 2018.",
+    "finding": "The monthly rate exceeded its year-earlier level for 64 consecutive months, September 2021 to December 2026, the longest run in the file.",
+    "evidence": "The next longest run lasted 40 months, to December 2002. The rate fell from the previous month in 25 of the 64. Without the two comparisons that use February 2021, which averages 8 days, the run is 58 months. December 2026 averaged ₹92.7255 over 22 working days, against ₹42.5178 in September 1998.",
+    "reason": "A count of months shows persistence but loses the price of a dollar. Keep the levels for lookup. December is complete, so it replaces November as the last full month.",
     "rows": [
       1,
+      13,
+      52,
       113,
       265,
       277,
+      328,
       335,
-      338,
       339,
       340
     ]
