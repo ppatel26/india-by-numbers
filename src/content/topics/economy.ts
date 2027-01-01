@@ -140,8 +140,8 @@ const IMF_IFS: Source = {
 
 const FBIL_ARCHIVE: Source = {
   publisher: 'RBI (FBIL)',
-  release: 'Reference Rate Archive, US dollar, working days 1 Jan to 29 Dec 2026',
-  released: '2026-12-29',
+  release: 'Reference Rate Archive, US dollar, working days 1 Jan to 31 Dec 2026',
+  released: '2026-12-31',
   url: 'https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx',
 }
 
@@ -765,7 +765,7 @@ const topic: Topic = {
       title: 'How many rupees does a US dollar cost?',
       lede: 'A dollar cost ₹88.31 on average in FY 2025-26 and ₹94.65 at the end of March 2026. The estimated average for the calendar year 1950 was ₹4.76.',
       blocks: [
-        { text: 'A dollar cost ₹93.64 on 29 December 2026, up from ₹93.37 the day before. A rise in this rate means the rupee weakened.' },
+        { text: 'A dollar cost ₹93.77 on 31 December 2026, up from ₹89.98 on 1 January. A rise in this rate means the rupee weakened.' },
         {
           periods: [
             {
@@ -777,7 +777,7 @@ const topic: Topic = {
                 title: 'The rupee in 2026, day by day',
                 subtitle: 'FBIL reference rate on each working day. A higher line means a weaker rupee.',
                 tableCopy: { subtitle: 'FBIL reference rate on each working day. A higher rate means a weaker rupee.' },
-                punches: { office: 'FBIL', unit: '₹ per US$', period: '29 DEC 2026' },
+                punches: { office: 'FBIL', unit: '₹ per US$', period: '31 DEC 2026' },
                 sources: [FBIL_ARCHIVE, RBI_HOME],
                 format: { unit: '₹', decimals: 2 },
                 series: [
@@ -794,12 +794,12 @@ const topic: Topic = {
                   'Weekends and market holidays have no rate.',
                 ],
                 processing: [
-                  'Read the US dollar rate for each working day from 1 January to 29 December 2026 in the RBI Reference Rate Archive (source FBIL). pipeline/refresh/refresh.py reads the archive each weekday.',
-                  'Check 15 December 2026 against the "Current Rates" box on the RBI home page, and 10 to 24 December 2026 against a second read of the archive on 25 December 2026.',
+                  'Read the US dollar rate for each working day from 1 January to 31 December 2026 in the RBI Reference Rate Archive (source FBIL). pipeline/refresh/refresh.py reads the archive each weekday.',
+                  'Check 15 December 2026 against the "Current Rates" box on the RBI home page, and 17 to 31 December 2026 against a second read of the archive on 31 December 2026.',
                   "Keep the publisher's four decimals in the data. Days with no rate have no row.",
                 ],
-                checked: '2026-12-29',
-                nextRelease: '2026-12-30 (estimated)',
+                checked: '2026-12-31',
+                nextRelease: 'not announced',
               },
             },
 
@@ -813,8 +813,7 @@ const topic: Topic = {
                 subtitle: 'Monthly average of the daily reference rate. A higher line means a weaker rupee.',
                 tableCopy: { subtitle: 'Monthly average of the daily reference rate. A higher rate means a weaker rupee.' },
                 punches: { office: 'RBI', unit: '₹ per US$', period: 'DEC 2026' },
-                status: ['Provisional'],
-                note: 'December 2026 covers 20 working days through 29 December. February 2021 averages only 8 days.',
+                note: 'December 2026 covers all 22 working days. February 2021 averages only 8 days.',
                 markers: [{ x: '2018-07', label: 'FBIL from Jul 2018' }],
                 sources: [RBI_ARCHIVE_LONG, FBIL_RATES, FBIL_ARCHIVE],
                 format: { unit: '₹', decimals: 2 },
@@ -837,8 +836,8 @@ const topic: Topic = {
                   'Take RBI rates to 9 July 2018 and FBIL rates after. Average the days of each month. Start in September 1998, the first full month.',
                   'Check the financial-year average of the daily rates, 1999-00 to 2025-26, against RBI Handbook Table 133. All are within ₹0.08.',
                 ],
-                checked: '2026-12-29',
-                nextRelease: '2026-12-30 (estimated)',
+                checked: '2026-12-31',
+                nextRelease: 'not announced',
               },
             },
             {
